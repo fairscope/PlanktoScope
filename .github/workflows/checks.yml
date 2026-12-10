@@ -4,6 +4,9 @@
 # self-hosted runner), this workflow only lints and tests the code, so it does
 # not depend on any physical machine being online.
 #
+# Not covered here, because they need a Raspberry Pi OS install or a pinned
+# `just`: `systemd-analyze verify` on the os services and `just --fmt --check`.
+#
 # Security: this repository is public and receives pull requests from forks.
 # This workflow must stay on the plain `pull_request` event (never
 # `pull_request_target`), use no secrets, and keep read-only permissions.
@@ -21,7 +24,8 @@ permissions:
 
 concurrency:
   group: checks-${{ github.ref }}
-  cancel-in-progress: true
+  # Keep every run on main, only cancel superseded runs on pull requests
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   javascript:
@@ -98,6 +102,8 @@ jobs:
 
       - uses: astral-sh/setup-uv@v6
         with:
+          # Same uv as the justfile's install-uv
+          version: '0.13.6'
           # Same Python as Raspberry Pi OS (trixie); newer versions lack wheels
           python-version: '3.13'
 
