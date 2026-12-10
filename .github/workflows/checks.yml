@@ -1,0 +1,140 @@
+# Checks that run on GitHub-hosted machines, for every pull request.
+#
+# Unlike ci.yml (which installs everything on a real Raspberry Pi through a
+# self-hosted runner), this workflow only lints and tests the code, so it does
+# not depend on any physical machine being online.
+#
+# Security: this repository is public and receives pull requests from forks.
+# This workflow must stay on the plain `pull_request` event (never
+# `pull_request_target`), use no secrets, and keep read-only permissions.
+
+name: Checks
+
+on:
+  push:
+    branches:
+      - 'main'
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  javascript:
+    name: JavaScript
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # lib tests run `git describe` on software/v* tags
+          fetch-depth: 0
+          fetch-tags: true
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: |
+          npm ci --force
+          (cd lib && npm ci)
+          (cd backend && npm ci)
+          (cd frontend && npm ci --force)
+          (cd node-red && npm ci)
+          (cd os/rauc && npm ci)
+          (cd os/image && npm ci)
+          (cd os/pkos && npm ci)
+
+      - name: Lint
+        run: npx eslint .
+
+      - name: Test lib
+        working-directory: lib
+        run: node --test
+
+      - name: Test node-red nodes
+        working-directory: node-red/nodes
+        run: node --test
+
+      - name: Test backend
+        working-directory: backend
+        run: node --test
+
+      - name: Build and test frontend
+        working-directory: frontend
+        run: |
+          npx vite build
+          node --test
+
+  python:
+    name: Python (${{ matrix.project }})
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - controller
+          - segmenter
+          - reporter
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install system packages
+        if: matrix.project == 'controller'
+        # python-prctl (pulled in by picamera2) needs the libcap headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libcap-dev
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        working-directory: ${{ matrix.project }}
+        run: uv sync --locked --group dev
+
+      - name: Check
+        working-directory: ${{ matrix.project }}
+        run: uv run poe check
+
+  config:
+    name: Shell, config files and workflows
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends shellcheck
+          ./os/developer-mode/install-actionlint.sh
+          ./os/developer-mode/install-config-file-validator.sh
+
+      - name: Shellcheck
+        working-directory: os
+        run: shellcheck */*.sh
+
+      - name: Validate config files
+        run: |
+          validator node-red/projects/dashboard/flows.json
+          validator node-red/global.json
+          validator os/mediamtx/mediamtx.yaml
+          validator os/image/user-data.yaml
+          validator os/image/autoboot.ini
+          validator os/image/cloud-init-local-override.ini
+
+      - name: Lint workflows
+        run: actionlint --shellcheck="" # TODO: Enable shellcheck for actionlint
