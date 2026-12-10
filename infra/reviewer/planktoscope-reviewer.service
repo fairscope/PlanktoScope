@@ -1,0 +1,10 @@
+[Unit]
+Description=Review green pull requests of fairscope/PlanktoScope
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/planktoscope-reviewer/reviewer.env
+ExecStart=/usr/bin/env node %h/PlanktoScope-reviewer/infra/reviewer/review-prs.mjs
+TimeoutStartSec=30min
+Nice=10
