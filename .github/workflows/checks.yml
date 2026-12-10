@@ -97,6 +97,9 @@ jobs:
           sudo apt-get install -y --no-install-recommends libcap-dev
 
       - uses: astral-sh/setup-uv@v6
+        with:
+          # Same Python as Raspberry Pi OS (trixie); newer versions lack wheels
+          python-version: '3.13'
 
       - name: Install dependencies
         working-directory: ${{ matrix.project }}
