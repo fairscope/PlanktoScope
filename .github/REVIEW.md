@@ -29,7 +29,7 @@ The prompt may contain one section headed `Gate facts`, placed right after the d
 
 ## Dependency updates
 
-Dependency updates are always door 2: a maintainer decides, and your verdict informs that decision. When the only changes are dependency versions in manifests and lockfiles (for example a Dependabot pull request), the upstream source code is out of scope: do not mark correctness as "not verified" for that reason alone. Instead check that:
+Dependency updates are always door 2: a maintainer decides, and your verdict informs that decision. When the only changes are npm or Python (uv) dependency versions in manifests and lockfiles (for example a Dependabot pull request; Docker images and GitHub Actions follow the normal checklist), the upstream source code is out of scope: do not mark correctness as "not verified" for that reason alone. Instead check that:
 
 - the new version satisfies the range declared before this PR, or, if the PR edits the range, that the new range is the smallest change that admits the new version;
 - the registry host is unchanged;
