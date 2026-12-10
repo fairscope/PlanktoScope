@@ -91,4 +91,8 @@ ci: check-secrets base setup setup-dev test format setup setup-dev
 
 # Fail if a private key is committed
 check-secrets:
-    ! git grep -nIE -e 'PRIVATE KEY-{5}' -- ':!*.min.js'
+    #!/usr/bin/env bash
+    status=0
+    git grep --recurse-submodules -nIE -e 'PRIVATE KEY-{5}' -- ':!*.min.js' || status=$?
+    # git grep exits 1 when nothing matches, 0 on a match, >1 on error
+    test "$status" -eq 1
