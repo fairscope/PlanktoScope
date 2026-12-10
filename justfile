@@ -87,4 +87,8 @@ install-node:
 # We run setup and setup-dev twice to ensure it is idempotent
 
 # TODO: Run developer-mode (twice)
-ci: base setup setup-dev test format setup setup-dev
+ci: check-secrets base setup setup-dev test format setup setup-dev
+
+# Fail if a private key is committed
+check-secrets:
+    ! git grep -nIE -e 'PRIVATE KEY-{5}' -- ':!*.min.js'

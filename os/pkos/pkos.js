@@ -101,7 +101,24 @@ async function prepare() {
   )
 }
 
+// The signing key is never stored in the repository.
+// RAUC_KEY is a file path or a PKCS#11 URI (for example a YubiKey).
+// RAUC_CERT defaults to the certificate shipped in the repository.
+function getSigningCredentials() {
+  const key = process.env.RAUC_KEY
+  if (!key) {
+    throw new Error("RAUC_KEY is not set. See os/rauc/README.md#signing")
+  }
+  const cert =
+    process.env.RAUC_CERT ||
+    fileURLToPath(import.meta.resolve("../rauc/planktoscope-rauc-cert.pem"))
+  return { cert, key }
+}
+
 async function createBundle(device, bootname, version) {
+  // Fail early, before copying partitions
+  getSigningCredentials()
+
   const date = new Date().toISOString()
   const build = date
   version ??= date.split("T")[0]
@@ -146,7 +163,8 @@ async function createBundle(device, bootname, version) {
   await $`fallocate --dig-holes ${root_img}`
   await $`e2fsck -fn ${root_img}`
   const bundle_path = join(tmpdir, `PlanktoScopeOS-${version}.raucb`)
-  await $`rauc --cert ${fileURLToPath(import.meta.resolve("../rauc/planktoscope-rauc-cert.pem"))} --key ${fileURLToPath(import.meta.resolve("../rauc/planktoscope-rauc-key.pem"))} bundle ${bundle_dir} ${bundle_path}`
+  const { cert, key } = getSigningCredentials()
+  await $`rauc --cert ${cert} --key ${key} bundle ${bundle_dir} ${bundle_path}`
   await rm(bundle_dir, {
     recursive: true,
     force: true,
