@@ -3,6 +3,7 @@
 import { fileURLToPath } from "node:url"
 import { join } from "node:path"
 import { readFile, writeFile, rm, mkdir } from "node:fs/promises"
+import { X509Certificate, createPrivateKey } from "node:crypto"
 
 import { parse, stringify } from "ini"
 import { $ } from "../../lib/exec.js"
@@ -101,7 +102,36 @@ async function prepare() {
   )
 }
 
+// The signing key is never stored in the repository.
+// RAUC_KEY is a file path or a PKCS#11 URI (for example a YubiKey).
+// RAUC_CERT defaults to the certificate shipped in the repository.
+async function getSigningCredentials() {
+  const key = process.env.RAUC_KEY
+  if (!key) {
+    throw new Error("RAUC_KEY is not set. See os/rauc/README.md#signing")
+  }
+  const cert =
+    process.env.RAUC_CERT ||
+    fileURLToPath(import.meta.resolve("../rauc/planktoscope-rauc-cert.pem"))
+  const x509 = new X509Certificate(await readFile(cert))
+
+  // Check that key and certificate match before the slow partition copy
+  if (!key.startsWith("pkcs11:")) {
+    const private_key = createPrivateKey(await readFile(key))
+    if (!x509.checkPrivateKey(private_key)) {
+      throw new Error(
+        `RAUC_KEY does not match ${cert}. To sign with the previous key, set RAUC_CERT. See os/rauc/README.md#key-rotation`,
+      )
+    }
+  }
+
+  return { cert, key }
+}
+
 async function createBundle(device, bootname, version) {
+  // Fail early, before copying partitions
+  const { cert, key } = await getSigningCredentials()
+
   const date = new Date().toISOString()
   const build = date
   version ??= date.split("T")[0]
@@ -134,23 +164,26 @@ async function createBundle(device, bootname, version) {
     (part) => part.partlabel === `ROOT_${bootname}`,
   )
 
-  await $`dd if=${part_firmware.path} of=${join(bundle_dir, manifest.image.FIRMWARE.filename)} bs=64M`
-
-  // TODO: Consider creating an img file instead with "mkfs.ext4 rootfs.img"
-  // mount it as loop device "mount -o loop rootfs.img /mnt"
-  // then rsync files into it
-  const root_img = join(bundle_dir, manifest.image.ROOT.filename)
-  await $`dd if=${part_root.path} of=${root_img} bs=64M`
-  await $`e2fsck -fn ${root_img}`
-  await $`zerofree ${root_img}`
-  await $`fallocate --dig-holes ${root_img}`
-  await $`e2fsck -fn ${root_img}`
   const bundle_path = join(tmpdir, `PlanktoScopeOS-${version}.raucb`)
-  await $`rauc --cert ${fileURLToPath(import.meta.resolve("../rauc/planktoscope-rauc-cert.pem"))} --key ${fileURLToPath(import.meta.resolve("../rauc/planktoscope-rauc-key.pem"))} bundle ${bundle_dir} ${bundle_path}`
-  await rm(bundle_dir, {
-    recursive: true,
-    force: true,
-  })
+  try {
+    await $`dd if=${part_firmware.path} of=${join(bundle_dir, manifest.image.FIRMWARE.filename)} bs=64M`
+
+    // TODO: Consider creating an img file instead with "mkfs.ext4 rootfs.img"
+    // mount it as loop device "mount -o loop rootfs.img /mnt"
+    // then rsync files into it
+    const root_img = join(bundle_dir, manifest.image.ROOT.filename)
+    await $`dd if=${part_root.path} of=${root_img} bs=64M`
+    await $`e2fsck -fn ${root_img}`
+    await $`zerofree ${root_img}`
+    await $`fallocate --dig-holes ${root_img}`
+    await $`e2fsck -fn ${root_img}`
+    await $`rauc --cert ${cert} --key ${key} bundle ${bundle_dir} ${bundle_path}`
+  } finally {
+    await rm(bundle_dir, {
+      recursive: true,
+      force: true,
+    })
+  }
   return bundle_path
 }
 
