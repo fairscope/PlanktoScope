@@ -17,12 +17,11 @@ Tested with:
 - NVMe `/dev/nvme0n1`)
 
 ```sh
-cd PlanktoScope/os/image
-npm ci --omit=dev
-# List disk devices and copy approrpriate "PATH"
+cd /opt/PlanktoScope/os/image
+# List disk devices and copy appropriate device "PATH"
 lsblk -d -o +path,ID,model
 # Run the script ⚠️ it will erase everything on the device
-sudo NODE_DEBUG=execa ./make-disk.js <PATH> /tmp
+sudo NODE_DEBUG=execa ./make-disk.js <DEVICEPATH>
 ```
 
 You know should have a device with the partition table documented below.
@@ -38,19 +37,6 @@ Both slots are bootable and contain a Raspberry Pi OS operating system. You can 
 
 To change the boot partition permanently update `/bootloader/autoboot.txt`. See below how to remount `/bootloader` readwrite.
 
-### Installing PlanktoScope software
-
-Boot the PlanktoScope into the newly flashed disk and connect Ethernet.
-
-Find its IP address using your router dashboard or `nmap 123 192.168.1.0/24`.
-
-```sh
-ssh pi@192.168.1.xxx
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/fairscope/PlanktoScope/HEAD/os/setup.sh)"
-```
-
-Congratulations, the slot is running PlanktoScope OS.
-
 ## How does it work
 
 ### Partition table
@@ -64,7 +50,7 @@ The partition table is as such:
 | /dev/`${device_node}`p3 | FIRMWARE_B |                   | /boot/firmware    | vfat | 256M                |
 | /dev/`${device_node}`p4 | ROOT_A     | /                 |                   | ext4 | 10G                 |
 | /dev/`${device_node}`p5 | ROOT_B     |                   | /                 | ext4 | 10G                 |
-| /dev/`${device_node}`p6 | DATA       | /data             | /data             | ext4 | rest of avail space |
+| /dev/`${device_node}`p6 | DATA       | /data             | /data             | ext4 | 5G                  |
 
 The following documentation assumes you are familiar with the traditional Raspberry Pi OS partitions (`bootfs`/`rootfs`) and boot flow.
 
@@ -112,6 +98,14 @@ sudo mount -o remound,ro /boot/firmware/
 `DATA` is a partition shared between A and B.
 
 It contains `/home` and `machine-id` and anything else that needs to be shared between `A` and `B`.
+It is created with a small size. To expend it to the remaining space of the disk:
+
+```sh
+sudo mount -o remount,rw /bootloader
+sudo touch /bootloader/grow-data
+sudo reboot
+```
+
 
 ---
 
