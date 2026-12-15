@@ -12,7 +12,7 @@
     "observable-polyfill": "^0.0.29",
     "postcss": "^8.5.25",
     "solid-js": "^1.9.14",
-    "vite": "^7.2.6",
+    "vite": "^7.3.8",
     "vite-plugin-pages": "^0.33.1",
     "vite-plugin-solid": "^2.11.10",
     "vite-plugin-solid-svg": "^0.8.1",
