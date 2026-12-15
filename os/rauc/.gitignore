@@ -5,3 +5,7 @@
 *.log
 
 temp-dir
+
+# Never commit signing keys
+*key*.pem
+*.key
