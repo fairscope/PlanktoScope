@@ -202,6 +202,11 @@ The metadata and data for each image is organised in various levels (image, obje
 """
 
 
+# Version of the archive layout, written in the TSV as `process_export_version`.
+# "2": sample_id holds the sample as typed, acq_id holds "<sample>_<acquisition>".
+EXPORT_VERSION = "2"
+
+
 def dtype_to_ecotaxa(dtype):
     """Determines the EcoTaxa header field type annotation for the dtype"""
     # Note: this code was copied from the MIT-licensed MorphoCut library at
@@ -237,10 +242,11 @@ def ecotaxa_export(archive_filepath, metadata, image_base_path, keep_files=False
             logger.error("No objects metadata recorded, cannot continue the export")
             return 0
 
-        # Concatenated sample+acq id for both TSV columns and the filename.
-        # acq_id is built downstream of sample_id (the imager directory layout
-        # produces acq_id = "<sample_id>_<suffix>"), so naively joining them
-        # duplicates the sample_id; strip the redundant prefix when present.
+        # Combined sample+acq id, for the acq_id column and the TSV filename.
+        # EcoTaxa needs acq_id to be unique in a project, and the same acquisition
+        # id (such as the default one) is often used again for another sample.
+        # Some acquisition ids already start with "<sample_id>_": strip that prefix
+        # so that the sample is not written twice.
         sample_id = metadata.get("sample_id", "unknown_sample").replace(" ", "_")
         acquisition_id = metadata.get("acq_id", "unknown_acq").replace(" ", "_")
         if acquisition_id.startswith(sample_id + "_"):
@@ -248,8 +254,13 @@ def ecotaxa_export(archive_filepath, metadata, image_base_path, keep_files=False
         else:
             acq_suffix = acquisition_id
         combined_id = f"{sample_id}_{acq_suffix}"
-        metadata["sample_id"] = combined_id
+        # The sample_id column keeps the sample as typed, so that EcoTaxa groups
+        # the acquisitions of one sample.
         metadata["acq_id"] = combined_id
+
+        # Lets a reader tell this layout from the archives of v2026.0.x, where
+        # sample_id also held the combined id. Absent in older archives.
+        metadata["process_export_version"] = EXPORT_VERSION
 
         # sometimes the camera resolution is not exported as string
         if not isinstance(metadata["acq_camera_resolution"], str):

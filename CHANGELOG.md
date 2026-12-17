@@ -7,6 +7,12 @@ and this project uses [Calendar Versioning](https://calver.org/) with a `YYYY.mi
 for all releases after `v2.3.0`.
 All dates in this file are given in the [UTC time zone](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).
 
+## Unreleased
+
+### Changed
+
+- (Breaking change; Application: segmenter) In the EcoTaxa TSV, `sample_id` now holds the sample as typed instead of `<sample>_<acquisition>`, so that EcoTaxa groups the acquisitions of one sample. `acq_id` is unchanged. A new column, `process_export_version`, is `2` in these archives and absent from older ones.
+
 ## v2026.0.0 - UNRELEASED
 
 Support for PlanktoScope 2.1 was removed. [More info](https://github.com/fairscope/PlanktoScope/pull/821)
