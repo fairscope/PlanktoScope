@@ -19,6 +19,7 @@ nav:
   - Home: index.md
   - Setup:
       - setup/index.md
+      - v3.0 first start: setup/v3.0-first-start.md
       - Hardware:
           - setup/hardware/index.md
           - v2.5: # poe(make-minimal): exclude
@@ -35,6 +36,10 @@ nav:
           - Post-Installation Configuration: setup/software/config.md
   - Operation:
       - operation/index.md
+      - Connect to your PlanktoScope: operation/connect.md
+      - Your first acquisition: operation/first-acquisition.md
+      - Get your data out: operation/your-data.md
+      - Calibrate your PlanktoScope: operation/calibration.md
       - Graphical User Interface: operation/user-interface.md
       - Maintenance: operation/maintenance.md
       - Software Reset & Upgrades: operation/software-upgrades.md
