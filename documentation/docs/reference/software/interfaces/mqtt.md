@@ -174,35 +174,29 @@ The Python backend can send status updates on the `status/focus` topic which are
 
 ## Light
 
-The Light API controls the state of the LED lighting system in the PlanktoScope:
+The Light API controls the sample illumination LED of the PlanktoScope. It is served by the light service of the controller (`controller/light/main.py`):
 
-- **MQTT topics for commands**: `actuator/light`
-- **MQTT topics for status updates**: `status/light`
-- **Commands**: `on`, `off`, `status`
+- **MQTT topic for commands**: `light`
+- **MQTT topic for status updates**: `status/light` (retained)
+- **Commands**: `on`, `off`, `save`
 
 ### `on` command
 
-The `on` command turns on the sample illumination LED. For example:
+The `on` command turns on the sample illumination LED, optionally at a given intensity. For example:
 
 ```json
 {
   "action": "on",
+  "value": 0.5
 }
 ```
 
 The `on` command has the following parameters:
 
-| Field    | Description                                        | Type    | Accepted Values |
-| -------- | -------------------------------------------------- | ------- | --------------- |
-| `action` | Specifies the `on` command.                        | string  | `on`            |
-
-#### `on` command responses
-
-The Python backend can send status updates on the `status/light` topic in response to the `on` command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error            | Cause                                                             |
-| ----------------------- | ----------------------------------------------------------------- |
-| `On`                    | The LED turned on successfully.                                   |
+| Field    | Description                                                                                                               | Type   | Accepted Values            |
+| -------- | ------------------------------------------------------------------------------------------------------------------------- | ------ | -------------------------- |
+| `action` | Specifies the `on` command.                                                                                               | string | `on`                       |
+| `value`  | LED intensity, from 0 to 1. Values outside this range are clamped. A value of 0 turns the LED off.<br />Defaults to `1`. | number | 0 ≤ `value` ≤ 1 (optional) |
 
 ### `off` command
 
@@ -216,52 +210,35 @@ The `off` command turns off the sample illumination LED. For example:
 
 The `off` command has the following parameters:
 
-| Field    | Description                                       | Type    | Accepted Values |
-| -------- | ------------------------------------------------- | ------- | --------------- |
-| `action` | Specifies the `off` command.                      | string  | `off`           |
+| Field    | Description                  | Type   | Accepted Values |
+| -------- | ---------------------------- | ------ | --------------- |
+| `action` | Specifies the `off` command. | string | `off`           |
 
-#### `off` command responses
+### `save` command
 
-The Python backend can send status updates on the `status/light` topic in response to the `off` command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error            | Cause                                                             |
-| ----------------------- | ----------------------------------------------------------------- |
-| `Off`                   | The LED turned off successfully.                                  |
-
-### `status` command
-
-The `status` command requests the backend to publish the status of the led. For example:
+The `save` command asks the LED driver to store its current setting, on LED drivers that support it. For example:
 
 ```json
 {
-  "action": "status"
+  "action": "save"
 }
 ```
 
-The `status` command has the following parameters:
+### Status updates
 
-| Field    | Description                                       | Type    | Accepted Values |
-| -------- | ------------------------------------------------- | ------- | --------------- |
-| `action` | Specifies the `status` command.                   | string  | `status`        |
+The light service publishes the state of the LED on the `status/light` topic when it starts and after each `on` or `off` command. The message is retained, so a new subscriber receives the current state at once. For example:
 
-#### `status` command responses
+```json
+{
+  "status": "On",
+  "value": 0.5
+}
+```
 
-The Python backend can send status updates on the `status/light` topic in response to the `status` command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error            | Cause                                                             |
-| ----------------------- | ----------------------------------------------------------------- |
-| `On`                    | The LED turned on successfully.                                   |
-| `Off`                   | The LED turned off successfully.                                  |
-
-
-### Non-response status updates
-
-The Python backend can send status updates on the `status/light` topic which are not triggered by any command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error | Description                                                |
-| ------------ | ---------------------------------------------------------- |
-| `Ready`      | The backend has become ready to respond to Light commands. |
-| `Dead`       | The backend will no longer respond to Light commands.      |
+| Field    | Description                               | Type   | Values      |
+| -------- | ----------------------------------------- | ------ | ----------- |
+| `status` | Whether the LED is on.                    | string | `On`, `Off` |
+| `value`  | The intensity reported by the LED driver. | number | from 0 to 1 |
 
 ## Imager
 
@@ -303,8 +280,8 @@ The `settings` command has the following parameters:
 | `action`                  | Specifies the `settings` command.                                           | string | `settings`                                                                     |
 | `iso`                     | Simulated ISO image sensitivity.                                            | int    | 0 < `iso` ≤ 650 (higher values may be accepted for certain cameras) (optional) |
 | `shutter_speed`           | Exposure time (in μs).                                                      | int    | 125 ≤ `shutter_speed` (optional)                                               |
-| `white_balance_gain.red`  | White balance red gain.                                                     | float  | 0.0 ≤ `white_balance_gain.red` ≤ 32.0 (optional)                               |
-| `white_balance_gain.blue` | White balance blue gain.                                                    | float  | 0.0 ≤ `white_balance_gain.blue` ≤ 32.0 (optional)                              |
+| `white_balance_gain.red`  | White balance red gain, multiplied by 100 (`100` is a gain of 1.0).         | float  | 0 ≤ `white_balance_gain.red` ≤ 3200 (optional)                                 |
+| `white_balance_gain.blue` | White balance blue gain, multiplied by 100 (`100` is a gain of 1.0).        | float  | 0 ≤ `white_balance_gain.blue` ≤ 3200 (optional)                                |
 | `white_balance`           | White balance mode. (`off` specifies the use of manual white balance gains) | string | `auto`, `off` (optional)                                                       |
 
 #### `settings` command responses
@@ -452,7 +429,7 @@ Processing information:
 
 | Field              | Description                              | Type    |
 | ------------------ | ---------------------------------------- | ------- |
-| `process_pixel`    | Pixel processing method.                 | string  |
+| `process_pixel`    | Pixel size, in µm per pixel. The segmenter gives object sizes in µm when it is set, in pixels otherwise. | number  |
 | `process_datetime` | Date and time of processing.             | string  |
 | `process_id`       | Processing identifier.                   | integer |
 | `process_uuid`     | Processing UUID.                         | string  |
@@ -556,12 +533,12 @@ For details on how images are processed, refer to our technical reference on [im
 
 ### `segment` command
 
-The `segment` command initiates processing of images stored in the specified path, optionally exporting the results to an EcoTaxa-compatible archive. The various `settings` parameters of this command provide control over the behavior of image processing. For example, this command initiates processing of all images in the `/path/to/segment` directory:
+The `segment` command initiates processing of images stored in the specified path, optionally exporting the results to an EcoTaxa-compatible archive. The various `settings` parameters of this command provide control over the behavior of image processing. For example, this command initiates processing of all images in one acquisition folder:
 
 ```json
 {
   "action": "segment",
-  "path": "/path/to/segment",
+  "path": ["/home/pi/data/img/example"],
   "settings": {
     "force": false,
     "recursive": true,
@@ -575,7 +552,7 @@ The `segment` command has the following parameters:
 
 | Parameter              | Description                                                                                                                                                                                                | Type               | **Accepted Values**                                |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | -------------------------------------------------- |
-| `path`                 | Path to the directory of images to process.<br />Defaults to `/home/pi/data/img`.                                                                                                                          | file path (string) | any subdirectory of `/home/pi/data/img` (optional) |
+| `path`                 | List of the directories of images to process. Give it in every command.                                                                                                                                   | list of file paths (strings) | subdirectories of `/home/pi/data/img`              |
 | `settings`.`force`     | Force re-segmentation of already-processed directories, ignoring the existence of `done` files which otherwise prevent already-segmented directories from being processed again.<br />Defaults to `false`. | boolean            | `true`, `false` (optional)                         |
 | `settings`.`recursive` | Process datasets in all subdirectories of `path`.<br />Defaults to `true`.                                                                                                                                 | boolean            | `true`, `false` (optional)                         |
 | `settings`.`ecotaxa`   | Export an EcoTaxa-compatible archive.<br />Defaults to `true`.                                                                                                                                             | boolean            | `true`, `false` (optional)                         |
