@@ -38,6 +38,7 @@ nav:
       - operation/index.md
       - Connect to your PlanktoScope: operation/connect.md
       - Your first acquisition: operation/first-acquisition.md
+      - Get your data out: operation/your-data.md
       - Graphical User Interface: operation/user-interface.md
       - Maintenance: operation/maintenance.md
       - Software Reset & Upgrades: operation/software-upgrades.md

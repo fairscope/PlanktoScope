@@ -112,7 +112,7 @@ The **Gallery** section shows every object found, with its measurements. You can
 
 <!-- Screenshot: images/ui-2026/validation-gallery.png -->
 
-If the panels and the gallery look right, export the acquisition for EcoTaxa. If they do not, fix the cause and take a new acquisition; you can delete the bad one from the tables of Segmentation and Validation. A deletion cannot be undone.
+If the panels and the gallery look right, download the EcoTaxa zip with **Download .zip** (see [Get your data out](your-data.md)). If they do not, fix the cause and take a new acquisition; you can delete the bad one from the tables of Segmentation and Validation. A deletion cannot be undone.
 
 ## 7. After the acquisition
 
