@@ -75,7 +75,7 @@ jobs:
         # documentation site, and stop if a path is used by both.
         run: |
           clashes=$(cd _docs-pages && find . -type f | while read -r f; do
-            [[ -e "../documentation/site/$f" ]] && echo "$f"
+            if [[ -e "../documentation/site/$f" ]]; then echo "$f"; fi
           done)
           if [[ -n "$clashes" ]]; then
             echo "::error::These pages of docs/ clash with the documentation site: $clashes"
