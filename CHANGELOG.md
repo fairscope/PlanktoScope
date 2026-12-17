@@ -13,6 +13,10 @@ All dates in this file are given in the [UTC time zone](https://en.wikipedia.org
 
 - (Breaking change; Application: segmenter) In the EcoTaxa TSV, `sample_id` now holds the sample as typed instead of `<sample>_<acquisition>`, so that EcoTaxa groups the acquisitions of one sample. `acq_id` is unchanged. A new column, `process_export_version`, is `2` in these archives and absent from older ones.
 
+### Fixed
+
+- (Application: segmenter, GUI) The name of the EcoTaxa archive, `ecotaxa_<sample>_<acquisition>.zip`, is now a safe file name: every character of the sample and acquisition ids other than ASCII letters, digits, `.`, `_` and `-` becomes `_`, so a slash, a quote, a colon or an accent in an id no longer breaks the file name. When a character was replaced, the name ends with `_` and 8 hexadecimal digits computed from the ids, so that ids such as `été` and `étè` no longer give the same name and the second archive no longer replaces the first. Ids made only of safe characters keep their old name. The interface finds both the new and the old names, so archives exported earlier keep their download link.
+
 ## v2026.0.0 - UNRELEASED
 
 Support for PlanktoScope 2.1 was removed. [More info](https://github.com/fairscope/PlanktoScope/pull/821)
