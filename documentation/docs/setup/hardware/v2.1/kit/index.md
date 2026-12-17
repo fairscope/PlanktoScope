@@ -95,8 +95,8 @@ To complete your PlanktoScope kit, you'll need to fabricate the structure. This 
 
 You can download the necessary fabrication patterns for the structure here; two versions are available, one for material with 5 mm thickness, and the other for material with 1/4 inch thickness:
 
-- 5 mm thickness: [SVG file](../../../../assets/hardware/v2.1/case/PlanktoScope-Case-5mm.svg) (recommended), [DXF file](../../../../assets/hardware/v2.1/case/PlanktoScope-Case-5mm.dxf)
-- 1/4 inch thickness: [DXF file](../../../../assets/hardware/v2.1/case/PlanktoScope-Case-0.25in.dxf)
+- 5 mm thickness: [SVG file](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.1/case/PlanktoScope-Case-5mm.svg) (recommended), [DXF file](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.1/case/PlanktoScope-Case-5mm.dxf)
+- 1/4 inch thickness: [DXF file](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.1/case/PlanktoScope-Case-0.25in.dxf)
 
 Since DXF files don't include unit information, when you open or import one of these DXF files you may need to rescale all dimensions to achieve the correct sizes. You can check whether dimensions are correct by checking the length and width of part M against the actual dimensions shown below:
 

@@ -12,7 +12,7 @@
 
 | Files                                                                                | Description                              |
 | ------------------------------------------------------------------------------------ | ---------------------------------------- |
-| [PlanktoScope-Case.dxf](../../../../assets/hardware/v2.5/case/PlanktoScope-Case.dxf) | PlanktoScope Case export for CNC Milling |
+| [PlanktoScope-Case.dxf](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/case/PlanktoScope-Case.dxf) | PlanktoScope Case export for CNC Milling |
 
 ### Tools
 
@@ -183,10 +183,10 @@ There are two main types of electronic components that can be mounted onto a PCB
 
 | Files                                                                                                          | Description                                   |
 | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| [Planktoscope-Hat-gerbers.zip](../../../../assets/hardware/v2.5/hat/Planktoscope-Hat-gerbers.zip)              | The exported Gerber files for PCB fabrication |
-| [Planktoscope-Hat-bom.csv](../../../../assets/hardware/v2.5/hat/assembly/Planktoscope-Hat-bom.csv)             | The list of used SMD components               |
-| [Planktoscope-Hat.pdf](../../../../assets/hardware/v2.5/hat/assembly/Planktoscope-Hat.pdf)                     | The SMD assembly footprints                   |
-| [Planktoscope-Hat-PnP-front.txt](../../../../assets/hardware/v2.5/hat/assembly/Planktoscope-Hat-PnP-front.txt) | Pick-and-place machine instructions           |
+| [Planktoscope-Hat-gerbers.zip](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/hat/Planktoscope-Hat-gerbers.zip)              | The exported Gerber files for PCB fabrication |
+| [Planktoscope-Hat-bom.csv](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/hat/assembly/Planktoscope-Hat-bom.csv)             | The list of used SMD components               |
+| [Planktoscope-Hat.pdf](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/hat/assembly/Planktoscope-Hat.pdf)                     | The SMD assembly footprints                   |
+| [Planktoscope-Hat-PnP-front.txt](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/hat/assembly/Planktoscope-Hat-PnP-front.txt) | Pick-and-place machine instructions           |
 
 ### PCB manufacturing process
 
@@ -337,7 +337,7 @@ To ensure the quality of the produced PCB, request data validation from the cust
 
 | Files                                                                                                                        | Description                     |
 | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| [Planktoscope-Hat-bom-through-hole.csv](../../../../assets/hardware/v2.5/hat/assembly/Planktoscope-Hat-bom-through-hole.csv) | The list of used SMD components |
+| [Planktoscope-Hat-bom-through-hole.csv](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/hat/assembly/Planktoscope-Hat-bom-through-hole.csv) | The list of used SMD components |
 
 !!! warning
 
@@ -581,4 +581,4 @@ Now insert the foam edge in to the case and glue it to the outer wall.
 
 <!-- ![all kit parts](images/XXXXX.jpg) -->
 
-Now divide all the components for the kit, and pack it in the hard case. You can find the full list of components for the kit in the v2.5 hardware [BOM (Bill of Materials)](../../../../assets/hardware/v2.5/bom.csv). However, this BOM does not include ordering links, since such links will need to be different for each country. If you've customized the v2.5 hardware BOM for your own v2.5 PlanktoScope kit (e.g. by finding and adding part ordering links from suppliers in your country for each component), please share your custom BOM to our GitHub Discussions thread for [v2.5 Localized Hardware BOMs](https://github.com/fairscope/PlanktoScope/discussions/297), so that other members of our community can learn from your work!
+Now divide all the components for the kit, and pack it in the hard case. You can find the full list of components for the kit in the v2.5 hardware [BOM (Bill of Materials)](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/bom.csv). However, this BOM does not include ordering links, since such links will need to be different for each country. If you've customized the v2.5 hardware BOM for your own v2.5 PlanktoScope kit (e.g. by finding and adding part ordering links from suppliers in your country for each component), please share your custom BOM to our GitHub Discussions thread for [v2.5 Localized Hardware BOMs](https://github.com/fairscope/PlanktoScope/discussions/297), so that other members of our community can learn from your work!
