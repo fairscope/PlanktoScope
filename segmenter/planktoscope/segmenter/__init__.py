@@ -29,6 +29,7 @@ import json
 # Library for starting processes
 import multiprocessing
 import os
+import re
 
 # Library to be able to sleep for a given duration
 import time
@@ -52,6 +53,19 @@ import planktoscope.segmenter.encoder
 import planktoscope.segmenter.operations
 
 logger.info("planktoscope.segmenter is loaded")
+
+
+_UNSAFE_FILE_NAME_CHARS = re.compile(r"[^A-Za-z0-9._-]")
+
+
+def safe_file_name_part(text: str) -> str:
+    """Make one part of the EcoTaxa archive name safe as a file name (#102).
+
+    Every character other than ASCII letters, digits, ".", "_" and "-" becomes "_",
+    so a slash cannot create a sub-folder and spaces, quotes, colons or accents cannot
+    break a later copy or upload. Names made only of safe characters are unchanged.
+    """
+    return _UNSAFE_FILE_NAME_CHARS.sub("_", str(text))
 
 
 ################################################################################
@@ -919,8 +933,7 @@ class SegmenterProcess(multiprocessing.Process):
             acq_suffix = acquisition
         self.__archive_fn = os.path.join(
             self.__ecotaxa_path,
-            # TODO #102 sanitize the filename to remove potential problems with spaces and special characters
-            f"ecotaxa_{sample}_{acq_suffix}.zip",
+            f"ecotaxa_{safe_file_name_part(sample)}_{safe_file_name_part(acq_suffix)}.zip",
         )
 
         self.__working_path = path
