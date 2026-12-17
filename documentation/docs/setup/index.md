@@ -1,5 +1,13 @@
 # Setup
 
+## Which PlanktoScope do you have?
+
+- **PlanktoScope v3.0** (2026, sold assembled by FairScope, with a screen and a power button): go to [PlanktoScope v3.0: first start](hardware/v3.0/index.md).
+- **PlanktoScope v2.6** (sold by FairScope, assembled or as a kit): see the [instruction manual of the v2.6](https://drive.google.com/file/d/1Fws-w_plW2jeCOc11278F0fweiJt8WUe/view), then [Connect to your PlanktoScope](../operation/connect.md).
+- **Older or self-built PlanktoScope**: read the rest of this page.
+
+FairScope's instruction manuals are all listed on [fairscope.com/resource-links](https://www.fairscope.com/resource-links).
+
 This section of the PlanktoScope documentation will help you get to a working PlanktoScope. Every PlanktoScope has two aspects which have to work together: the hardware and the software. Depending on what hardware you already have, you should start at different places in the documentation:
 
 - "I have a product from FairScope": you probably received either a fully-assembled Planktoscope or a PlanktoScope do-it-yourself assembly kit. For more information, see the [FairScope product](#fairscope-product) section of this page.
@@ -11,7 +19,7 @@ This section of the PlanktoScope documentation will help you get to a working Pl
 
 You probably purchased either a fully-assembled PlanktoScope or a do-it-yourself assembly kit from FairScope. The various sections of this documentation will provide you with instructions for how to proceed:
 
-- If you purchased a fully-assembled PlanktoScope, it is ready for you to use! You should go to our [operation guide](../operation/index.md) to learn how to operate your PlanktoScope.
+- If you purchased a fully-assembled PlanktoScope, first do the Quick Setup of its instruction manual (flow cell and fluidic line), then go to our [operation guide](../operation/index.md). For a v3.0, follow [PlanktoScope v3.0: first start](hardware/v3.0/index.md).
 - If you purchased a do-it-yourself assembly kit from FairScope, you should go to our [hardware setup guide](hardware/index.md) to learn how to assemble your kit into a working PlanktoScope. The software will already have been set up for you, so after you finish setting up the hardware you can proceed to our [operation guide](../operation/index.md) to learn how to operate your PlanktoScope.
 
 ## Fully-assembled PlanktoScope
