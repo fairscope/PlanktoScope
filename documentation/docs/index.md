@@ -6,7 +6,7 @@ hide:
 
 # PlanktoScope documentation
 
-![A PlanktoScope](images/project_description/planktoscope_hero.png){ .hero }
+![A PlanktoScope](images/project_description/planktoscope_hero.jpg){ .hero }
 
 The PlanktoScope is a low-cost, open-source and portable microscope. It pumps a water sample through a flow cell, takes thousands of images of the plankton in it, then cuts out each organism and measures it, so that you can count and identify what lives in the water.
 

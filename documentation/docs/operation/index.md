@@ -2,7 +2,12 @@
 
 This section follows a sample from the water to EcoTaxa. Read the pages in this order the first time.
 
-![A PlanktoScope in use](../images/getting_started/BWS01556.JPG)
+```mermaid
+flowchart LR
+    A["Collect<br/>a sample"] --> B["Image it<br/>on the dashboard"]
+    B --> C["Load it<br/>into EcoTaxa"]
+    C -.-> D["Rinse the<br/>fluidic path"]
+```
 
 1. [Collect a sample](sample-collection.md) with a plankton net, or take one from a culture.
 2. [Your first acquisition](first-acquisition.md): fill the flow cell, focus, describe the sample, take the images, find the objects and check their quality.

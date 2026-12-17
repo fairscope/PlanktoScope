@@ -4,6 +4,14 @@ This page takes you from a water sample to images, objects and an EcoTaxa file, 
 
 The dashboard has one page per step, in this order: **Preview**, **Metadata**, **Acquisition**, **Segmentation** and **Validation**.
 
+```mermaid
+flowchart LR
+    P["Preview<br/>light, focus"] --> M["Metadata<br/>describe the sample"]
+    M --> A["Acquisition<br/>take the images"]
+    A --> S["Segmentation<br/>find the objects"]
+    S --> V["Validation<br/>check, export"]
+```
+
 <!-- Screenshot: images/ui-2026/home.png -->
 
 ## 1. Prepare the sample and the fluidic path
