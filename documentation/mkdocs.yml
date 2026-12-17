@@ -35,6 +35,7 @@ nav:
           - Post-Installation Configuration: setup/software/config.md
   - Operation:
       - operation/index.md
+      - Connect to your PlanktoScope: operation/connect.md
       - Graphical User Interface: operation/user-interface.md
       - Maintenance: operation/maintenance.md
       - Software Reset & Upgrades: operation/software-upgrades.md

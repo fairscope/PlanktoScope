@@ -40,16 +40,11 @@ Insert the microSD card into the Raspberry Pi computer installed in your Plankto
 
 ## Connect to the PlanktoScope
 
-Power on your PlanktoScope, and wait for it to start up. Note that it may take a minute to start up. Once it has finished starting up, its internal Raspberry Pi computer should create a new isolated Wi-Fi network (which we call the PlanktoScope's _Wi-Fi hotspot_) whose name starts with the word `PlanktoScope ` followed by your PlanktoScope's _machine name_, a unique randomly-generated name; for example, if your PlanktoScope's machine name is `sponge-bob`, then the Wi-Fi network will be named `PlanktoScope sponge-bob`. The password of this Wi-Fi network is `copepode`.
+Power on your PlanktoScope and wait a minute or two for it to start. Then follow [Connect to your PlanktoScope](../../operation/connect.md).
 
 !!! info
 
     You will not be able to access the PlanktoScope's graphical user interface by plugging in a display to the Raspberry Pi. This is because the SD card image we provide does not include a graphical desktop or web browser, in order to keep the SD card image file smaller and to keep the PlanktoScope's Raspberry Pi running more efficiently.
-
-Once your PlanktoScope has created its Wi-Fi hotspot, you can connect your computer (or phone/tablet/etc.) directly to the PlanktoScope - either through its Wi-Fi hotspot or through an Ethernet cable directly to the PlanktoScope's Ethernet port. Afterwards, you can open a web browser on your computer to access the PlanktoScope's graphical user interface at one of the following URLs (try them in the following order, and just use the first one which works):
-
-- <http://planktoscope-{machine-name}.local> (this should work unless you're on a computer or web browser without mDNS support)
-- <http://192.168.4.1> (this should always work on computers connected to the PlanktoScope's Wi-Fi hotspot, unless your computer is also connected to some other device meant to be accessed with that URL)
 
 ## Next steps
 

@@ -4,36 +4,9 @@ This page provides basic instructions for operating your PlanktoScope.
 
 ![getting started](../images/getting_started/BWS01556.JPG)
 
-## Connect directly to your PlanktoScope
+## Connect to your PlanktoScope
 
-In order to operate your PlanktoScope, you will need to connect to your PlanktoScope from a separate device (a computer, tablet, or phone) with a web browser. If this is your first time setting up or connecting to your PlanktoScope, you will need to set up a direct network connection between your computer and your PlanktoScope.
-
-### Connect with an Ethernet cable
-
-You can connect your PlanktoScope to a router with an Ethernet cable. It will be accessible via its network ip address or `http://planktoscope-{machine-name}`.
-
-### Connect with the PlanktoScope's Wi-Fi hotspot
-
-Your PlanktoScope will create its own isolated Wi-Fi network (like a Wi-Fi hotspot, but without internet access). The Wi-Fi hotspot created by your PlanktoScope should appear on your computer's list of available Wi-Fi networks a few minutes after you turn on power to your PlanktoScope.
-
-The name of your PlanktoScope's Wi-Fi hotspot will be of the format `PlanktoScope {machine-name}`; `{machine-name}` has the format `{random word}-{random word}`; in the above screenshot, the highlighted Wi-Fi hotspot is from a PlanktoScope with machine name `chain-list-27764`. Your PlanktoScope's machine name corresponds exactly to the serial number of the Raspberry Pi computer in your PlanktoScope. You should connect your computer to the Wi-Fi hotspot specific to your PlanktoScope.
-
-!!! tip
-
-    You may want to write down the PlanktoScope's machine name in a note (or on your PlanktoScope) for future reference; this will be especially important if you might have multiple PlanktoScopes in the future.
-
-The password is `copepode`.
-
-### Access your PlanktoScope's software
-
-Once you connect your computer (or phone/tablet/etc.) to your PlanktoScope, you will need to access your PlanktoScope's software from a web browser on your computer.
-
-If you know the machine name of your PlanktoScope (which you can determine from the name of your PlanktoScope's Wi-Fi hotspot, as described above), you can try using your web browser to open a URL of format `http://planktoscope-{machine-name}.local`, where `{machine-name}` should be substituted with your PlanktoScope's machine name. If you don't know your PlanktoScope's machine name, you can try using your web browser to open <http://planktoscope.local>. Both of these URLs should work unless you're on a computer or web browser without mDNS support; notably, older versions of Android did not support mDNS, and web browsers installed on Linux computers via Flatpak [do not yet support mDNS](https://github.com/flatpak/xdg-desktop-portal/discussions/1365).
-!!! warning
-
-    <http://planktoscope.local> may behave in weird ways if your computer is directly connected to multiple PlanktoScopes or if it's connected to a Wi-Fi router or Ethernet router (or to a VPN or other LAN) which has multiple PlanktoScopes connected to it. In such a situation, those URLs may cause you to access the software for a different PlanktoScope connected to your computer than the one you had intended to access. You should instead use the machine-specific URL of format `http://planktoscope-{machine-name}.local`.
-
-If those URLs don't work for you and you're connecting your computer directly to your PlanktoScope (i.e. via your PlanktoScope's Wi-Fi hotspot, or via an Ethernet cable from your computer to your PlanktoScope's Ethernet port), then you can try opening <http://192.168.4.1> in your web browser instead.
+You use your PlanktoScope from a web browser on a computer, tablet or phone. See [Connect to your PlanktoScope](connect.md) for the three ways to reach it and the address to open.
 
 ## Acquire data on plankton samples
 
