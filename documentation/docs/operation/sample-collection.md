@@ -4,7 +4,7 @@ You need water that contains plankton. A culture from a lab works. In the field,
 
 ## Plankton net
 
-![A plankton net](../images/hardware/planktoscope_collecting_device.png)
+![A plankton net](../images/hardware/planktoscope_collecting_device.jpg)
 
 A plankton net is a cone of fine mesh that ends in a small bottle, the cod end. As the net moves through the water, the mesh lets water out and keeps the plankton, which collect in the cod end.
 
