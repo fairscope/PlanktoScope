@@ -42,17 +42,17 @@ The object-extraction step takes the following inputs:
 
 - A segmentation mask
 
-- The sample metadata field `acq_minimum_mesh`: the diameter of the smallest spherical object which is expected to be in the sample, usually 20 µm. This value is set on the "Fluidic Acquisition" page of the PlanktoScope's Node-RED dashboard as the "Min fraction size" field.
+- The minimum object size, `process_min_ESD`: the smallest area-equivalent diameter (the diameter of a circle with the same area as the object) to keep, in µm. It is chosen for each run in the "Minimal area-equivalent diameter (µm)" field of the dashboard's Segmentation page, and is 20 µm by default.
 
-- The sample metadata field `process_pixel`: the pixel size calibration of the PlanktoScope, in units of µm per pixel; then the area (in units of µm<sup>2</sup>) per pixel is `process_pixel * process_pixel`. This value is set on the "Hardware Settings" page of the PlanktoScope's Node-RED dashboard as the "Pixel size calibration: um per pixel" field.
+- The metadata field `process_pixel`: the size of a pixel, in µm. It is set by the magnification chosen on the dashboard's Acquisition page.
 
-First, the object-extraction step calculates a *minimum-area threshold* for objects to extract using the input segmentation mask: the threshold (in units of pixel<sup>2</sup>) is calculated as `pi * (acq_minimum_mesh / 2 / process_pixel) ^ 2`.
+First, the object-extraction step converts the minimum object size into pixels: `process_min_ESD / process_pixel`. Without a valid `process_pixel`, the minimum size is used as a number of pixels.
 
-Next, the object-extraction step [identifies all connected regions](https://scikit-image.org/docs/0.19.x/api/skimage.measure.html#skimage.measure.label) of the input segmentation mask and [measures properties of those regions](https://scikit-image.org/docs/0.19.x/api/skimage.measure.html#skimage.measure.regionprops). The object-extraction step then discards any region whose filled area (`area_filled` in scikit-image) is less than the minimum-area threshold.
+Next, the object-extraction step [identifies all connected regions](https://scikit-image.org/docs/0.19.x/api/skimage.measure.html#skimage.measure.label) of the input segmentation mask and [measures properties of those regions](https://scikit-image.org/docs/0.19.x/api/skimage.measure.html#skimage.measure.regionprops). It then discards any region whose area-equivalent diameter (`equivalent_diameter_area` in scikit-image) is smaller than the minimum object size in pixels.
 
 ### Metadata calculation
 
-For each resulting region after the minimum-area threshold is applied, that region will be used to extract a segmented and cropped image of the object (including pixels in any holes in the object) from the input median-corrected image. This cropped image is used to calculate some metadata fields about the distribution of colors in the object's segmented image:
+For each region kept after the minimum-size filter, that region will be used to extract a segmented and cropped image of the object (including pixels in any holes in the object) from the input median-corrected image. This cropped image is used to calculate some metadata fields about the distribution of colors in the object's segmented image:
 
 - `MeanHue`: the mean of the *hue* channel of the image in a [hue-saturation-value (HSV) representation](https://en.wikipedia.org/wiki/HSL_and_HSV) of the image
 

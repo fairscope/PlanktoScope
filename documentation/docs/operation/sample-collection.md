@@ -1,17 +1,23 @@
-# Sample collection
+# Collect a sample
 
-The most common way to collect samples for the PlanktoScope is to use a plankton net.
+You need water that contains plankton. A culture from a lab works. In the field, the usual tool is a plankton net; even a small lake or river has enough plankton.
 
-## Plankton Net
+## Plankton net
 
-A plankton net is a scientific tool used to collect plankton samples from aquatic environments. Plankton are small, drifting organisms that play a vital role in marine ecosystems. They include a diverse range of species, including bacteria, algae, protozoa, and small animals such as crustaceans and mollusks. Plankton nets are designed to capture these tiny organisms as they drift through the water column.
+![A plankton net](../images/hardware/planktoscope_collecting_device.png)
 
-Plankton nets typically consist of a fine mesh net attached to a long, narrow handle. The net is usually cone- or cylinder-shaped, with a small opening at the base and a wider opening at the top. The net is lowered into the water and dragged through the water column, collecting plankton as it goes. The collected plankton is then collected in a sample bottle or container for further study.
+A plankton net is a cone of fine mesh that ends in a small bottle, the cod end. As the net moves through the water, the mesh lets water out and keeps the plankton, which collect in the cod end.
 
-Plankton nets can be used in a variety of aquatic environments, including oceans, lakes, and rivers. They are commonly used in scientific research to study the diversity and abundance of plankton in different ecosystems, as well as their role in the food web and the broader ecosystem. Plankton nets are also used in environmental monitoring programs to track changes in plankton populations over time.
+- **Mesh**: down to 20 µm. The finer the mesh, the smaller the organisms you keep, and the faster the net clogs.
+- **Towing**: behind a boat at less than 2 knots, or by hand from a bank or a pier.
+- **Making one**: a net can be sewn with a good sewing machine and some hardware.
 
-![network list](../images/hardware/planktoscope_collecting_device.png)
+Write down what you will need for the [Metadata page](first-acquisition.md#3-metadata-describe-your-sample): date, time and position at the start and the end of the tow, net opening, net length, mesh size, and the volume of water filtered.
 
-The simplest device you can use is a plankton net. It should be made of a fine mesh, down to 20 micron. It can be towed behind a boat at low speed (less than 2 knots) or towed by hand in a river or a lake.
+## Before the acquisition
 
-Plankton nets can be made easily with a good sewind machine and some hardware.
+Sieve the sample with the sieve of the optic line you use, so that no object is larger than the flow cell can take. For concentration and dilution, follow the [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5).
+
+## Next
+
+[Your first acquisition](first-acquisition.md).

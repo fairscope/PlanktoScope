@@ -20,7 +20,7 @@ You can use `Raspberry Pi Imager` (v2) -> `OS` -> `Use custom`
 1. Wait for the image to be written
 2. Re-insert the SDCard
 3. Open the `bootfs` partition
-4. Replace the content of the file `user-data` with [this](/os/image/user-data.yaml)
+4. Replace the content of the file `user-data` with [this](https://github.com/fairscope/PlanktoScope/blob/main/os/image/user-data.yaml)
 
 Then boot into Raspberry Pi OS and type the following commands using SSH
 
@@ -161,7 +161,7 @@ sudo dd bs=1M if=/dev/device status=progress conv=fdatasync | xz > sdcard.img.xz
 xzcat sdcard.img.xz | sudo dd bs=1M of=/dev/device status=progress conv=fdatasync
 ```
 
-See also the operating guide [SD Card Cloning](../../operation/clone-sd.md).
+See also [Back up the SD card](../../operation/clone-sd.md).
 
 ## Working with GPIOs on the CLI
 
@@ -172,7 +172,7 @@ https://lloydrochester.com/post/hardware/libgpiod-intro-rpi/
 This is a quick setup guide. See also
 
 - [documentation README](https://github.com/fairscope/PlanktoScope/blob/main/documentation/README.md)
-- [Writing Documentation](./documentation.md)
+- [Improve the documentation](./index.md#improve-the-documentation)
 
 Install dependencies:
 

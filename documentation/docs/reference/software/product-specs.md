@@ -1,6 +1,34 @@
-# Product Specifications
+# Software specifications
 
-The PlanktoScope OS includes all software which needs to run on the PlanktoScope's hardware to provide the [overall functionality of a PlanktoScope](../index.md). Product specifications for the PlanktoScope OS are listed below for ranges of software version numbers. To see software versions listed individually in chronological order, refer to the [project release notes](https://github.com/fairscope/PlanktoScope/releases) or the [software changelog](./changelog.md). To understand how to interpret software version numbers, refer to our description of the PlanktoScope OS's [version numbering system](./release-process.md#version-numbering).
+What each version of the PlanktoScope OS does and which hardware it runs on, newest first. For the full list of changes, see the [changelog](./changelog.md); for how versions are numbered, see the [release process](./release-process.md#version-numbering).
+
+## v2026.0
+
+### Functionalities
+
+- Image acquisition: stop-flow imaging, 4056 × 3040 pixel JPEG images.
+- Live preview: 1440 × 1080 pixels on a Raspberry Pi 4, 1920 × 1440 on a Raspberry Pi 5, with zoom.
+- On-board segmentation of the objects, with a minimum object size in µm (area-equivalent diameter) chosen for each run.
+- Export of data for [EcoTaxa](https://ecotaxa.obs-vlfr.fr/).
+- New dashboard, organised by step: Preview, Metadata, Acquisition, Segmentation, Validation, with quality control panels.
+- Calibration from the dashboard: camera, white balance, lightness, pixel size, pump.
+- Software updates from the dashboard, online or from a file, with two system copies (A/B).
+- Wi-Fi hotspot on the 5 GHz band; Wi-Fi frequencies set from the region chosen at first start.
+- Automation: MQTT-based API.
+
+### Base operating system
+
+- Distro: Raspberry Pi OS Lite (2026-10-06), based on Debian 13 (trixie).
+- Binary target architecture: 64-bit (aarch64, also known as arm64).
+- One image for all supported PlanktoScopes.
+
+### Supported hardware
+
+- PlanktoScope v3.0 (recognised from its electronics board) and v2.6.
+- Raspberry Pi 4 Model B or Raspberry Pi 5.
+- Storage: at least 32 GB.
+
+Not supported any more: PlanktoScope v2.1. Use v2025.0.0 for it.
 
 ## v2025.0.0
 
@@ -23,7 +51,7 @@ Advanced operations:
 
 - User interfacing: web browser interfaces for system administration, system monitoring, and troubleshooting
 - Automation: MQTT-based API
-- Application deployment: ability to add software as OCI containers using Docker, optionally via [Forklift](https://docs-edge.planktoscope.community/reference/software/architecture/os/#package-management-with-forklift)
+- Application deployment: ability to add software as OCI containers using Docker, optionally via Forklift
 - System configuration: ability to reversibly add, remove, replace, or override OS configuration files via Forklift
 
 ### Base operating system
@@ -96,7 +124,7 @@ Advanced operations:
 
 - User interfacing: web browser interfaces for system administration, system monitoring, and troubleshooting
 - Automation: MQTT-based API
-- Application deployment: ability to add software as OCI containers using Docker, optionally via [Forklift](https://docs-edge.planktoscope.community/reference/software/architecture/os/#package-management-with-forklift)
+- Application deployment: ability to add software as OCI containers using Docker, optionally via Forklift
 - System configuration: ability to reversibly add, remove, replace, or override OS configuration files via Forklift
 
 ### Base operating system
@@ -163,7 +191,7 @@ Advanced operations:
 
 - User interfacing: web browser interfaces for system administration, system monitoring, and troubleshooting
 - Automation: MQTT-based API
-- Application deployment: ability to add software as OCI containers using Docker, optionally via [Forklift](https://docs-edge.planktoscope.community/reference/software/architecture/os/#package-management-with-forklift)
+- Application deployment: ability to add software as OCI containers using Docker, optionally via Forklift
 
 ### Base operating system
 

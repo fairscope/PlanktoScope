@@ -9,65 +9,63 @@ edit_uri: edit/main/documentation/docs/
 # neither published nor found by the site search. Put a page back in the menu
 # and remove it from this list when it is ready.
 exclude_docs: |
-  /community/trainings.md
-  /community/contribute/tips-and-tricks.md
-  /operation/sample-collection.md
   /setup/hardware/index-noguides.md
   /setup/hardware/v2.6/
 
 nav:
   - Home: index.md
-  - Setup:
+  - Get started:
       - setup/index.md
-      - Hardware:
-          - setup/hardware/index.md
-          - v2.5: # poe(make-minimal): exclude
-              - setup/hardware/v2.5/index.md # poe(make-minimal): exclude
-              - Kit Production: setup/hardware/v2.5/kit/index.md # poe(make-minimal): exclude
-              - Assembly: setup/hardware/v2.5/assembly/index.md # poe(make-minimal): exclude
-          - v2.1: # poe(make-minimal): exclude
-              - setup/hardware/v2.1/index.md # poe(make-minimal): exclude
-              - Kit Production: setup/hardware/v2.1/kit/index.md # poe(make-minimal): exclude
-              - Assembly: setup/hardware/v2.1/assembly/index.md # poe(make-minimal): exclude
-      - Software:
-          - setup/software/index.md
-          - Standard Installation: setup/software/standard-install.md
-          - Post-Installation Configuration: setup/software/config.md
-  - Operation:
+      - First start (v3.0): setup/v3.0-first-start.md
+      - Connect to your PlanktoScope: operation/connect.md
+      - Install the software: setup/software/standard-install.md
+  - Use it:
       - operation/index.md
-      - Graphical User Interface: operation/user-interface.md
-      - Maintenance: operation/maintenance.md
-      - Software Reset & Upgrades: operation/software-upgrades.md
-      - SD Card Cloning: operation/clone-sd.md
-  - Troubleshooting:
-      - troubleshooting/index.md
+      - Collect a sample: operation/sample-collection.md
+      - Your first acquisition: operation/first-acquisition.md
+      - Get your data out: operation/your-data.md
+      - Calibrate: operation/calibration.md
+      - The dashboard, page by page: operation/user-interface.md
+  - Look after it:
+      - Clean after each use: operation/maintenance.md
+      - Update or reset the software: operation/software-upgrades.md
+      - Back up the SD card: operation/clone-sd.md
+  - Get help:
+      - Troubleshooting: troubleshooting/index.md
+      - FAQ: faq.md
   - Community:
       - community/index.md
       - Contribute:
-          - Github: community/contribute/github.md
-          - Hardware: community/contribute/hardware.md
-          - Software: community/contribute/software.md
-          - Documentation: community/contribute/documentation.md
+          - community/contribute/index.md
+          - Developer tips: community/contribute/tips-and-tricks.md
+          - Hardware development: community/contribute/hardware.md
+      - Trainings: community/trainings.md
       - Code of Conduct: community/code-of-conduct.md
       - License: community/license.md
-  - Technical Reference:
+  - Reference:
       - reference/index.md
-      - Hardware:
-          - Product Specifications: reference/hardware/product-specs.md
-          - Planktoscope HAT: reference/hardware/hat.md
-          - Changelog: reference/hardware/changelog.md
-      - Software:
-          - Product Specifications: reference/software/product-specs.md
-          - Functionalities:
-              - Camera Settings: reference/software/functionalities/camera-settings.md
-              - Sample Imaging: reference/software/functionalities/sample-imaging.md
-              - Image Segmentation: reference/software/functionalities/segmentation.md
-          - Interfaces:
-              - MQTT API: reference/software/interfaces/mqtt.md
-              - Exported Metadata: reference/software/interfaces/exported-metadata.md
-          - Release Process: reference/software/release-process.md
-          - Changelog: reference/software/changelog.md
-  - Frequently Asked Questions: faq.md
+      - Software specifications: reference/software/product-specs.md
+      - How the software works:
+          - Camera settings: reference/software/functionalities/camera-settings.md
+          - Sample imaging: reference/software/functionalities/sample-imaging.md
+          - Image segmentation: reference/software/functionalities/segmentation.md
+      - Exported metadata: reference/software/interfaces/exported-metadata.md
+      - MQTT API: reference/software/interfaces/mqtt.md
+      - Release process: reference/software/release-process.md
+      - Changelog: reference/software/changelog.md
+  - Hardware:
+      - setup/hardware/index.md
+      - v2.5: # poe(make-minimal): exclude
+          - setup/hardware/v2.5/index.md # poe(make-minimal): exclude
+          - Kit Production: setup/hardware/v2.5/kit/index.md # poe(make-minimal): exclude
+          - Assembly: setup/hardware/v2.5/assembly/index.md # poe(make-minimal): exclude
+      - v2.1: # poe(make-minimal): exclude
+          - setup/hardware/v2.1/index.md # poe(make-minimal): exclude
+          - Kit Production: setup/hardware/v2.1/kit/index.md # poe(make-minimal): exclude
+          - Assembly: setup/hardware/v2.1/assembly/index.md # poe(make-minimal): exclude
+      - Product Specifications: reference/hardware/product-specs.md
+      - Planktoscope HAT: reference/hardware/hat.md
+      - Changelog: reference/hardware/changelog.md
 
 theme:
   logo: images/logos/planktoscope_white.png
@@ -114,6 +112,13 @@ plugins:
   - social:
       enabled: !ENV [DOCS_DEPLOY, false]
   - search
+  - redirects:
+      redirect_maps:
+        setup/software/index.md: setup/software/standard-install.md
+        setup/software/config.md: setup/software/standard-install.md
+        community/contribute/github.md: community/contribute/index.md
+        community/contribute/software.md: community/contribute/index.md
+        community/contribute/documentation.md: community/contribute/index.md
 
 markdown_extensions:
   - admonition

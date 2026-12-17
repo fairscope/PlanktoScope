@@ -299,7 +299,7 @@ Here are a few ways to improve this training program:
 1. **Continuously update the material**: Continuously update the material, adding new information and best practices as it becomes available.
 1. **Use different learning methods**: Use different learning methods to accommodate different learning styles, such as hands-on activities, group discussions, and online resources.
 1. **Encourage participation**: Encourage participation and collaboration among attendees, creating an interactive and dynamic learning experience.
-1. **Use modern technologies**: Use modern technologies to enhance the learning experience, such as virtual reality, gamification, and AI-based learning.
+1. **Use modern technologies**: Use modern technologies to enhance the learning experience, such as virtual reality and gamification.
 1. **Assess the impact**: Assess the impact of the program on the attendees and make changes as necessary to ensure that the program is achieving its intended goals.
 
-For more information on how to contribute to this document and improve this training program, please see the [contribute section on Writing Documentation](./contribute/documentation.md).
+For more information on how to contribute to this document and improve this training program, please see the [Contribute](./contribute/index.md#improve-the-documentation) page.

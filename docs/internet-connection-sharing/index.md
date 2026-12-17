@@ -1,5 +1,7 @@
 # Enabling Internet Connection Sharing (ICS)
 
+This page is now part of the documentation: see [Connect to your PlanktoScope](https://docs.planktoscope.community/operation/connect/#cable-to-your-computer).
+
 ## Overview
 
 Internet Connection Sharing (ICS) allows a computer with an active internet connection to share that connection with other devices through another network interface (Ethernet, Wi-Fi, etc.).

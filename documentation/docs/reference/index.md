@@ -1,16 +1,16 @@
-# Technical Reference
+# Reference
 
-The PlanktoScope is a modular, open-source platform for high-throughput quantitative imaging of plankton samples. Its small size, ease of use, and low cost make it suitable for a variety of applications, including the monitoring of laboratory cultures or natural micro-plankton communities. It can be controlled from any WiFi-enabled device and can be easily reconfigured to meet the changing needs of the user.
+This section explains how the PlanktoScope software works, for users who want to understand their data and for developers.
 
-## Key Features
+| Page | What it covers |
+| --- | --- |
+| [Software specifications](software/product-specs.md) | What each version does and which hardware it runs on |
+| [Camera settings](software/functionalities/camera-settings.md) | Exposure, gain and white balance |
+| [Sample imaging](software/functionalities/sample-imaging.md) | How images are taken: stop-flow imaging |
+| [Image segmentation](software/functionalities/segmentation.md) | How objects are found in the images and measured |
+| [Exported metadata](software/interfaces/exported-metadata.md) | The EcoTaxa file: content and columns |
+| [MQTT API](software/interfaces/mqtt.md) | Messages to drive the PlanktoScope from a program |
+| [Release process](software/release-process.md) | How versions are numbered and published |
+| [Changelog](software/changelog.md) | What changed in each version |
 
-Here are some key features of the PlanktoScope:
-
-1. **Low cost**: The PlanktoScope is designed to be affordable, with parts costing under $1000.
-2. **Modular**: The PlanktoScope is modular, meaning it can be easily reconfigured to meet the changing needs of users.
-3. **Open-source**: The PlanktoScope is based on open-source hardware and software, making it accessible to a wide community of engineers, researchers, and citizens.
-4. **Versatility**: The PlanktoScope is versatile, and can be used to study a variety of plankton types, including laboratory cultures and natural micro-plankton communities.
-5. **High-throughput**: The PlanktoScope is capable of high-throughput quantitative imaging, allowing users to analyze large numbers of samples quickly and efficiently.
-6. **WiFi-enabled**: The PlanktoScope can be controlled from any WiFi-enabled device, making it easy to use and deploy in a variety of settings.
-7. **Portable**: The PlanktoScope is small and portable, making it easy to transport and use in the field.
-8. **Ease of use**: The PlanktoScope is designed to be easy to use, with instructions for assembly and use available on the PlanktoScope website.
+For the hardware, see the [Hardware](../setup/hardware/index.md) section.
