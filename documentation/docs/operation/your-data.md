@@ -45,7 +45,7 @@ Deleting an acquisition on **Segmentation** or **Validation** erases it from the
 ## Load an acquisition into EcoTaxa
 
 1. Download the EcoTaxa zip of the acquisition, as above.
-2. Import it into your EcoTaxa project. EcoTaxa's own help explains accounts, projects and imports: see [About EcoTaxa](https://ecotaxa.obs-vlfr.fr/gui/about/) and the help pages inside the application. The [PlanktoScope protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-d5uc86sw) also has a chapter on EcoTaxa.
+2. Import it into your EcoTaxa project. EcoTaxa's own help explains accounts, projects and imports: see [About EcoTaxa](https://ecotaxa.obs-vlfr.fr/gui/about/) and the help pages inside the application. The [PlanktoScope protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) also has a chapter on EcoTaxa.
 3. When the import is done, check that the number of objects is the number shown on **Validation**, and that the sample is the right one.
 
 In the table inside the zip:
@@ -58,5 +58,5 @@ In the table inside the zip:
 
 Several acquisitions of the same sample land in one EcoTaxa sample. Use a different sample name for each real sample, so that two samples do not merge.
 
-Archives made by earlier software, up to and including v2026.0.0-beta.1 and v2026.0.1, put `<sample>_<acquisition>` in `sample_id` too: in EcoTaxa, each of their acquisitions became a sample of its own. The column `process_export_version` tells them apart: it is `2` in the new archives, and absent in the old ones.
+Archives made by earlier software, up to and including v2026.0.0-beta.1 and the [v2026.0.1 release](https://github.com/fairscope/PlanktoScope/releases/tag/v2026.0.1), put `<sample>_<acquisition>` in `sample_id` too: in EcoTaxa, each of their acquisitions became a sample of its own. The column `process_export_version` tells them apart: it is `2` in the new archives, and absent in the old ones.
 

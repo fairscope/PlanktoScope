@@ -12,6 +12,12 @@ When this imaging mode is started, the PlanktoScope will repeatedly perform the 
 
 1. The PlanktoScope's pump will pull some fixed volume of sample ("Volume between images" in the Advanced Parameters of the Acquisition page, in µL) from the sample intake and move the same volume of sample down through the PlanktoScope's flowcell.
 
-2. After the PlanktoScope's pump finishes pumping the specified volume, the pump will stop and the PlanktoScope will wait for some short fixed duration of time ("Stabilization Delay" in the Advanced Parameters of the Acquisition page). This waiting period is intended to allow the sample in the PlanktoScope's flowcell to stop flowing, so that all objects in the camera's field-of-view will (hopefully) stop moving - because moving objects will cause [distortion effects](https://en.wikipedia.org/wiki/Rolling_shutter#Distortion_effects) to appear in images captured with rolling-shutter cameras such as those used in the PlanktoScope.
+2. After the PlanktoScope's pump finishes pumping the specified volume, the pump will stop and the
+   PlanktoScope will wait for some short fixed duration of time ("Stabilization Delay" in the Advanced
+   Parameters of the Acquisition page). This waiting period is intended to allow the sample in the
+   PlanktoScope's flowcell to stop flowing, so that all objects in the camera's field-of-view will
+   (hopefully) stop moving - because moving objects will cause [distortion
+   effects](https://en.wikipedia.org/wiki/Rolling_shutter#Distortion_effects) to appear in images
+   captured with rolling-shutter cameras such as those used in the PlanktoScope.
 
 3. The PlanktoScope will capture and save an image of its entire field-of-view.

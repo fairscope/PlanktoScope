@@ -15,4 +15,4 @@ After each acquisition, [rinse the fluidic path](maintenance.md).
 
 ## Protocol
 
-For quantitative imaging, follow the community protocol [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-d5uc86sw) on protocols.io. A [PDF of its version 4](protocol-v4.pdf) is available for offline use.
+For quantitative imaging, follow the community protocol [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) on protocols.io. A [PDF of its version 4](protocol-v4.pdf) is available for offline use.

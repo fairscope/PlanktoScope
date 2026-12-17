@@ -46,7 +46,7 @@ The object-extraction step takes the following inputs:
 
 - The metadata field `process_pixel`: the size of a pixel, in µm. It is set by the magnification chosen on the dashboard's Acquisition page.
 
-First, the object-extraction step converts the minimum object size into pixels: `process_min_ESD / process_pixel`.
+First, the object-extraction step converts the minimum object size into pixels: `process_min_ESD / process_pixel`. Without a valid `process_pixel`, the minimum size is used as a number of pixels.
 
 Next, the object-extraction step [identifies all connected regions](https://scikit-image.org/docs/0.19.x/api/skimage.measure.html#skimage.measure.label) of the input segmentation mask and [measures properties of those regions](https://scikit-image.org/docs/0.19.x/api/skimage.measure.html#skimage.measure.regionprops). It then discards any region whose area-equivalent diameter (`equivalent_diameter_area` in scikit-image) is smaller than the minimum object size in pixels.
 

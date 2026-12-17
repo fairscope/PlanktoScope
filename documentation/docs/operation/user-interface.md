@@ -13,7 +13,7 @@ The button with the name of your PlanktoScope, at the top right, opens the main 
 | **Home** | Back to the home page. |
 | **Preview** to **Validation** | The five steps of an acquisition. |
 | **Update your PlanktoScope** | Opens the software update page. See [Update or reset the software](software-upgrades.md). |
-| **Learn the basics** | Opens the [PlanktoScope protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-d5uc86sw) on protocols.io. |
+| **Learn the basics** | Opens the [PlanktoScope protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) on protocols.io. |
 | **Reboot** | Restarts the PlanktoScope. |
 | **Shutdown** | Shuts the PlanktoScope down. Always do this before you unplug it. |
 

@@ -16,7 +16,7 @@ Write down what you will need for the [Metadata page](first-acquisition.md#3-met
 
 ## Before the acquisition
 
-Sieve the sample with the sieve of the optic line you use, so that no object is larger than the flow cell can take. For concentration and dilution, follow the [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-d5uc86sw).
+Sieve the sample with the sieve of the optic line you use, so that no object is larger than the flow cell can take. For concentration and dilution, follow the [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5).
 
 ## Next
 
