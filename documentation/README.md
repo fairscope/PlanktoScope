@@ -1,73 +1,72 @@
 # documentation
 
-This directory contains the PlanktoScope's documentation system. Documentation sources are in the `docs` subdirectory, while other files and subdirectories are used for building the documentation sources into a documentation website.
+This directory contains the PlanktoScope's documentation site. The pages are in the `docs` subdirectory; the other files are used to build them into a website.
 
-## Usage
+## The site
 
-### View the documentation
+There is one site: <https://docs.planktoscope.community>. It shows the documentation of the `main` branch of <https://github.com/fairscope/PlanktoScope> and is published with this repository's GitHub Pages; <https://fairscope.github.io/PlanktoScope/> redirects to it.
 
-You can view the published documentation at the following URLs:
+### What publishes it
 
-- <https://docs-edge.planktoscope.community/>: this shows the "edge" (i.e. development) version of documentation on the `main` branch of the main PlanktoScope repository at https://github.com/fairscope/PlanktoScope . Note that this version probably contains errors and broken content, and it is not an official release of the documentation. This version of the documentation is hosted as a way for documentation maintainers to preview changes while working together across pull requests.
-- <https://docs-beta.planktoscope.community/>: this shows the "beta" version of documentation on the `beta` branch of the main PlanktoScope repository. This version is shown to beta testers; it probably has problems, but it is more reliable than the "edge" version
-- <https://docs.planktoscope.community>: this shows the "stable" version of documentation on the `stable` branch of the main PlanktoScope repository. This is the up-to-date version of PlanktoScope documentation which all PlanktoScope users should refer to as the official documentation website.
+The workflow [`publish-documentation`](../.github/workflows/documentation-publish.yml) builds the site and publishes it with this repository's GitHub Pages:
 
-### Develop the documentation
+- on each merge into `main` that changes `documentation/`, `hardware/`, the top-level `docs/` folder or `CHANGELOG.md`;
+- by hand: anyone with write access to the repository can start it from the Actions tab ("publish-documentation", then "Run workflow"). It publishes only `main`.
 
-First, use your favorite Git client (such as [Github Desktop](https://desktop.github.com/) or, if you already have some experience with Git, [GitKraken](https://www.gitkraken.com/)) to clone the PlanktoScope repository to your computer. For the rest of this development guide, we will assume you've cloned it to `/some/path/here/PlanktoScope` - you should replace that with the actual path where your local clone of the PlanktoScope repository is stored on your computer.
+The pages of the top-level `docs/` folder (`/image/` and `/internet-connection-sharing/`, where <https://fairscope.com/ics> points) are built with Jekyll and added to the site at the same addresses. Edit them in `docs/`, not in `documentation/docs/`.
 
-#### Installing development tools
+## Develop the documentation
 
-You will need to install Python 3.8 or a more recent version of Python on your computer. If you don't have an appropriate version of Python installed on your computer, you can follow these instructions to install Python: <https://realpython.com/installing-python/>
+First, clone the PlanktoScope repository to your computer with your favorite Git client (such as [GitHub Desktop](https://desktop.github.com/) or, if you already have some experience with Git, [GitKraken](https://www.gitkraken.com/)). The commands below are run from the repository's `documentation` directory.
 
-Once you have Python, [install uv](https://docs.astral.sh/uv/).
+### Installing development tools
 
-Now you can use uv to install the various Python tools and dependencies needed to build the documentation sources.
+You need Python 3.13.5 or a more recent 3.x version (as `pyproject.toml` requires) and [uv](https://docs.astral.sh/uv/). uv can install the right Python version for you:
 
 ```sh
 cd documentation
+uv python install
 uv sync
 ```
 
-#### Making changes
+### Making changes
 
-To make changes, directly edit the files in the `docs` subdirectory using a text editor such as [Kate](https://kate-editor.org/), a Markdown editor such as [MarkText](https://github.com/marktext/marktext), or an IDE such as [Visual Studio Code](https://code.visualstudio.com/). You should make changes while live-previewing their consequences (see the next section, "Live-previewing changes" for instructions).
+Edit the files in the `docs` subdirectory with a text editor such as [Kate](https://kate-editor.org/), a Markdown editor such as [MarkText](https://github.com/marktext/marktext), or an IDE such as [Visual Studio Code](https://code.visualstudio.com/), while you preview the site (see "Previewing changes").
 
-#### Adding pictures
+A new page appears in the site only once it is in the menu (`nav` in `mkdocs.yml`). Pages not ready to be published are listed in `exclude_docs` in `mkdocs.yml`.
+
+### Adding pictures
 
 Put the pictures of a page in an `images/` folder next to the page, as the hardware guides do (for example `docs/setup/hardware/v2.5/kit/images/`), and link them with a relative path such as `images/example.jpg`. Give each picture a short descriptive name, use JPEG or PNG, and keep its resolution to what is needed for it to be clear on screen.
 
-#### Live-previewing changes
+### Previewing changes
 
-Usually, you should edit the documentation sources (in `/some/path/here/PlanktoScope/documentation/docs`) while running a live preview of the documentation site. You can start the live preview server in your terminal using the following commands:
+Start the preview server:
 
 ```sh
-cd documentation
 uv run poe preview
 ```
 
-Then you can open the documentation website in your web browser at http://localhost:8000/ . Whenever you change a documentation source file, save your changes, and return to the web browser tab with the locally hosted documentation site, your changes will automatically appear within a few seconds!
+Then open <http://localhost:8000/> in your web browser. Each time you save a page, the preview shows the change within a few seconds.
 
-#### Checking for errors
+### Checking for errors
 
-While changing the documentation source files, you should regularly check the documentation for errors. We provide some tools to help automate this process. You can run these tools in your terminal using the following commands:
+Before you open a pull request, build the site in strict mode and check its links:
 
 ```sh
-cd documentation
 uv run poe check
 ```
 
-#### Locally building the documentation website
+No workflow runs this check on pull requests yet, so run it yourself.
 
-Usually you will not need to manually build a local copy of the documentation website, because we automate the process on GitHub as part of the process of deploying our documentation to a website on the internet. However, you can build a local copy of the documentation website using the following commands:
+### Building the website
+
+You rarely need to, since the workflow builds the site, but you can build it into the `site` folder:
 
 ```sh
-cd documentation
 uv run poe build
 ```
 
-(this also works for `preview`, `check`, and any other subcommands of `poe`)
+### Publishing your changes
 
-#### Publishing your changes
-
-To publish your changes, make a [pull request](https://github.com/fairscope/PlanktoScope/pulls) on our GitHub repository with a branch titled `feature/docs-<description of your changes>` (e.g. `feature/docs-fix-broken-link` or `feature/docs-improve-assembly-instructions`), and configure the pull request to merge the branch into the `main` branch. Once we merge the pull request, your changes will be published to the "edge" version of our documentation website (see the above "View the documentation" section of this README for the URL of the "edge" version of our documentation website).
+Open a [pull request](https://github.com/fairscope/PlanktoScope/pulls) into `main`. Once it is merged, the workflow publishes the site within a few minutes.
