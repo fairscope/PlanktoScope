@@ -1,0 +1,97 @@
+name: publish-documentation
+
+# Builds the documentation site and publishes it to this repository's GitHub Pages.
+# Runs on each merge into main that changes the documentation, and by hand.
+# The pages of the top-level docs/ folder are built with Jekyll and served at the
+# same paths as before (/image/, /internet-connection-sharing/).
+
+on:
+  push:
+    branches:
+      - 'main'
+    paths:
+      - 'documentation/**'
+      - 'hardware/**'
+      - 'docs/**'
+      - 'CHANGELOG.md'
+      - '.github/workflows/documentation-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One publication at a time; a newer run waits for the running one to finish.
+concurrency:
+  group: 'documentation-publish'
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install dependencies for mkdocs-material image-processing libraries
+        run: sudo apt-get -y install libcairo2-dev libfreetype6-dev libffi-dev libjpeg-dev libpng-dev libz-dev imgp pngquant
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install
+
+      - name: Install dependencies
+        working-directory: ./documentation
+        run: uv sync --locked
+
+      - name: Set up Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build documentation
+        env:
+          DOCS_DEPLOY: true
+          DOCS_SITEURL: ${{ steps.pages.outputs.base_url }}/
+        working-directory: documentation
+        run: uv run poe build
+
+      - name: Build the pages of docs/
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_docs-pages
+
+      - name: Add the pages of docs/ to the site
+        run: |
+          for dir in _docs-pages/*/; do
+            name=$(basename "$dir")
+            if [[ -e "documentation/site/$name" ]]; then
+              echo "::error::docs/$name clashes with a page of the documentation site"
+              exit 1
+            fi
+          done
+          sudo cp -r _docs-pages/*/ documentation/site/
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./documentation/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
