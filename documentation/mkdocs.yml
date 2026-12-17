@@ -5,6 +5,16 @@ site_url: !ENV DOCS_SITEURL
 repo_url: https://github.com/fairscope/PlanktoScope
 edit_uri: edit/main/documentation/docs/
 
+# Pages that are not in the menu are left out of the build, so that they are
+# neither published nor found by the site search. Put a page back in the menu
+# and remove it from this list when it is ready.
+exclude_docs: |
+  /community/trainings.md
+  /community/contribute/tips-and-tricks.md
+  /operation/sample-collection.md
+  /setup/hardware/index-noguides.md
+  /setup/hardware/v2.6/
+
 nav:
   - Home: index.md
   - Setup:
@@ -25,8 +35,6 @@ nav:
           - Post-Installation Configuration: setup/software/config.md
   - Operation:
       - operation/index.md
-      # (@ethanjli) I'm hiding this page because I don't consider it ready for public use:
-      # - Sample Collection: operation/sample-collection.md
       - Graphical User Interface: operation/user-interface.md
       - Maintenance: operation/maintenance.md
       - Software Reset & Upgrades: operation/software-upgrades.md
@@ -40,8 +48,6 @@ nav:
           - Hardware: community/contribute/hardware.md
           - Software: community/contribute/software.md
           - Documentation: community/contribute/documentation.md
-      # (@ethanjli) I'm hiding this page because I don't consider it ready for public use:
-      # - Trainings: community/trainings.md
       - Code of Conduct: community/code-of-conduct.md
       - License: community/license.md
   - Technical Reference:

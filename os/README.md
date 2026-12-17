@@ -6,7 +6,7 @@ This directory contains a `setup.sh` script which you can run on an installation
 
 ### Setup
 
-For setup instructions, please refer to the [non-standard installation guide](../../..//documentation/docs/setup/software/nonstandard-install.md) for the PlanktoScope software.
+For how the PlanktoScope OS image is built, please refer to [`image/README.md`](image/README.md).
 
 ### SD card cloning
 
