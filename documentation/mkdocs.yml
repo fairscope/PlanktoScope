@@ -149,7 +149,7 @@ markdown_extensions:
 extra:
   social:
     - icon: fontawesome/brands/github-alt
-      link: https://github.com/PlanktoScope
+      link: https://github.com/fairscope/PlanktoScope
     - icon: fontawesome/brands/slack
       link: https://planktoscope.slack.com
 
