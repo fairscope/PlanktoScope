@@ -37,8 +37,8 @@ Thanks to a brew new architecture; the camera preview is now much better quality
 
 The resolution of the preview was increased from 800x600 to
 
-* PlanktoScope v2.6: 1440x1080 (3.24x better)
-* PlanktoScope v3.0: 2028x1520 (6.4x better)
+* on a Raspberry Pi 4: 1440x1080 (3.24x more pixels)
+* on a Raspberry Pi 5: 1920x1440 (5.76x more pixels)
 
 As a reminder, the PlanktoScope captures images at 4056x3040.
 
@@ -64,7 +64,7 @@ The PlanktoScope can now connect to a WiFi access point.
 
 **New base**
 
-PlanktoScope OS is now based on Rapberry Pi OS 2025-11-24 which is powered by [Debian Trixie](https://www.debian.org/releases/trixie/index.html) 13.2.
+PlanktoScope OS is now based on Raspberry Pi OS 2026-10-06 (Lite, 64-bit), which is powered by [Debian 13 (trixie)](https://www.debian.org/releases/trixie/index.html).
 
 **Faster boot**
 
