@@ -18,3 +18,32 @@ a.headerlink {
 .md-source__fact:nth-child(1n+2)::before {
   margin-left: 0;
 }
+
+/* Home page */
+.md-typeset img.hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 1.5rem;
+  border-radius: 12px;
+}
+@media screen and (min-width: 76.25em) {
+  .md-typeset .grid.cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.md-typeset .grid.cards > ul > li {
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 4px 16px rgba(103, 78, 167, 0.15);
+}
+.md-typeset .grid.cards .lg {
+  color: var(--md-accent-fg-color);
+}
+/* More air in long pages */
+.md-typeset h2 {
+  margin-top: 2.4em;
+}

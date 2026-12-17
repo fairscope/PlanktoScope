@@ -78,6 +78,13 @@ theme:
     text: Atkinson Hyperlegible
     code: Oxygen Mono
   features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
     - navigation.instant
     - navigation.instant.progress
     - navigation.indexes
