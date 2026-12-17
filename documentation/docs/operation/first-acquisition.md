@@ -119,4 +119,4 @@ If the panels and the gallery look right, download the EcoTaxa zip with **Downlo
 1. Rinse the fluidic path: push clean water (distilled if possible) through the flow cell, then a 5 to 10% bleach solution or alcohol, then water again. See [Maintenance](maintenance.md).
 2. Switch the PlanktoScope off from the dashboard before you unplug it.
 
-For a full field protocol, see the [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe).
+For a full field protocol, see the [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-d5uc86sw).

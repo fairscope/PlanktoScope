@@ -44,10 +44,9 @@ Deleting an acquisition on **Segmentation** or **Validation** erases it from the
 
 ## Load an acquisition into EcoTaxa
 
-1. Create an account on [EcoTaxa](https://ecotaxa.obs-vlfr.fr/), and a project for your images (or ask the manager of an existing project to add you).
-2. Download the EcoTaxa zip of the acquisition, as above.
-3. In your EcoTaxa project, choose to import images and metadata, and upload the zip.
-4. When the import is done, check that the number of objects is the number shown on **Validation**, and that the sample is the one you typed.
+1. Download the EcoTaxa zip of the acquisition, as above.
+2. Import it into your EcoTaxa project. EcoTaxa's own help explains accounts, projects and imports: see [About EcoTaxa](https://ecotaxa.obs-vlfr.fr/gui/about/) and the help pages inside the application. The [PlanktoScope protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-d5uc86sw) also has a chapter on EcoTaxa.
+3. When the import is done, check that the number of objects is the number shown on **Validation**, and that the sample is the right one.
 
 In the table inside the zip:
 
