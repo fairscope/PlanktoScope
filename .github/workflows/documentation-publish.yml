@@ -31,6 +31,8 @@ defaults:
 
 jobs:
   build:
+    # A manual run publishes only main, never another branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
