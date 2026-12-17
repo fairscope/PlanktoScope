@@ -39,6 +39,9 @@ jobs:
       pages: read
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          # Full history, for the page dates of git-revision-date-localized.
+          fetch-depth: 0
 
       - name: Install dependencies for mkdocs-material image-processing libraries
         run: sudo apt-get -y install libcairo2-dev libfreetype6-dev libffi-dev libjpeg-dev libpng-dev libz-dev imgp pngquant
