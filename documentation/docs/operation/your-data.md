@@ -10,15 +10,15 @@ Everything is under `/home/pi/data/` on the PlanktoScope:
 /home/pi/data/
 ├── img/                       raw images, one folder per acquisition
 │   └── 2026-06-12/            sampling date, from the Metadata page
-│       └── Station_4/         sample
-│           └── net_1/         acquisition
+│       └── <sample>/          sample id, spaces become _
+│           └── <acquisition>/ acquisition id, spaces become _
 │               ├── 2026-06-12_09-41-07-123456.jpg   one image, named by its UTC time
 │               ├── metadata.json
 │               └── integrity.check
 ├── objects/                   objects found by the segmentation
 └── export/
     └── ecotaxa/               one zip per acquisition, ready for EcoTaxa
-        └── ecotaxa_Station_4_net_1.zip
+        └── ecotaxa_<sample>_<acquisition>.zip
 ```
 
 - `metadata.json` holds what you entered on the Metadata page and the settings of the acquisition.
@@ -53,12 +53,11 @@ In the table inside the zip:
 
 | Column | Holds | Example |
 | --- | --- | --- |
-| `sample_id` | The sample, as you typed it on Metadata | `Station 4` |
+| `sample_id` | The sample id of the acquisition, as recorded in its `metadata.json` | `Station 4` |
 | `acq_id` | The sample and the acquisition, joined by `_` | `Station_4_net_1` |
 | `process_pixel` | The size of a pixel, in µm, set by the magnification | `0.75` |
 
 Several acquisitions of the same sample land in one EcoTaxa sample. Use a different sample name for each real sample, so that two samples do not merge.
 
-Archives made before December 2026 put `<sample>_<acquisition>` in `sample_id` too: in EcoTaxa, each of their acquisitions became a sample of its own. The column `process_export_version` tells them apart: it is `2` in the new archives, and absent in the old ones.
+Archives made by earlier software, up to and including v2026.0.0-beta.1 and v2026.0.1, put `<sample>_<acquisition>` in `sample_id` too: in EcoTaxa, each of their acquisitions became a sample of its own. The column `process_export_version` tells them apart: it is `2` in the new archives, and absent in the old ones.
 
-The full list of columns is in [Exported metadata](../reference/software/interfaces/exported-metadata.md).

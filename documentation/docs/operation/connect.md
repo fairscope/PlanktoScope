@@ -94,7 +94,7 @@ On a GNOME desktop (Ubuntu, Fedora, Debian):
 
 ## What is not possible yet
 
-- Connecting the PlanktoScope to an existing Wi-Fi network ([#886](https://github.com/fairscope/PlanktoScope/issues/886)). Use a cable instead.
+- Connecting the PlanktoScope to an existing Wi-Fi network from the dashboard ([#886](https://github.com/fairscope/PlanktoScope/issues/886)). Use a cable instead.
 - Turning off the Wi-Fi of the PlanktoScope ([#701](https://github.com/fairscope/PlanktoScope/issues/701)).
 
 If something does not work, see [Troubleshooting](../troubleshooting/index.md#connection).
