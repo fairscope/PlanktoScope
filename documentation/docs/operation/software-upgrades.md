@@ -37,6 +37,8 @@ After the restart, check the version on the **Software Version** card of the hom
 
 ## Rewrite the card
 
+This applies to PlanktoScopes that run from a micro-SD card. A PlanktoScope v3.0 keeps its system on an internal SSD: update it from the dashboard.
+
 Rewriting the micro-SD card installs a version from scratch and erases everything on the card. Use it to move from v2025.0.0 or older to 2026, whose system is organised differently, or to go back to an older version.
 
 1. [Copy your data](your-data.md#copy-your-data-to-your-computer) to your computer.

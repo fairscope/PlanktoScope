@@ -2,6 +2,8 @@
 
 A copy of the whole micro-SD card keeps the system, your settings, your calibration and your acquisitions in one file. If the card fails, you write the copy to a new card and the PlanktoScope is back as it was.
 
+This page is for PlanktoScopes that run from a micro-SD card. A PlanktoScope v3.0 keeps its system on an internal SSD.
+
 To keep only your acquisitions, [copy your data](your-data.md#copy-your-data-to-your-computer) instead: it is faster and takes less space.
 
 Use a copy for the PlanktoScope it comes from. To set up another PlanktoScope, [install the software](../setup/software/standard-install.md) from the release image: a copy would give it the calibration of the first one.

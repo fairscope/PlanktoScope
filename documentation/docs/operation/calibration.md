@@ -52,7 +52,9 @@ Measures the size of a pixel with a micrometric ruler.
 3. Enter the known distance between them, in µm.
 4. Save. The page shows the result in µm per pixel.
 
-Compare it with the pixel size of your magnification setting: 0.53 µm (High Mag), 0.75 µm (Medium Mag) or 1.34 µm (Low Mag). In this version of the software, an acquisition uses the factory pixel size of its magnification setting (a saved Pixel Size calibration does not replace it). The value used is written in the `process_pixel` column of the EcoTaxa export (see [Get your data out](your-data.md)). Every size in the export is in µm, computed with it. A large difference means that the parts mounted do not match the setting chosen.
+Compare it with the pixel size of your magnification setting: 0.53 µm (High Mag), 0.75 µm (Medium Mag) or 1.34 µm (Low Mag). A large difference means that the parts mounted do not match the setting chosen.
+
+The pixel size an acquisition used is written in the `process_pixel` column of its EcoTaxa export (see [Get your data out](your-data.md)), and every size in the export, in µm, is computed with it. After a Pixel Size calibration, check there that your next acquisition used the value you saved: choosing a magnification on the Acquisition page sets the pixel size back to the value of that setting.
 
 ### Pump
 

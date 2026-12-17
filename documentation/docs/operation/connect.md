@@ -12,7 +12,7 @@ In every case, you can also try `http://planktoscope-{machine-name}.local`, wher
 
 ## Find the name and the address of your PlanktoScope
 
-Each PlanktoScope has a _machine name_ made of two words, for example `chain-list`. It never changes.
+Each PlanktoScope has a _machine name_ made of two words, for example `chain-list`. It comes from the serial number of the Raspberry Pi, so it stays the same as long as the Raspberry Pi is not replaced.
 
 On a PlanktoScope v3.0, the screen shows the machine name at the top, and the address to open at the bottom. While no cable gives the PlanktoScope another address, the screen shows `http://192.168.4.1`.
 

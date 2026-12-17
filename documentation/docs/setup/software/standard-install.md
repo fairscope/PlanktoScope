@@ -4,6 +4,8 @@
 
 A PlanktoScope runs its own operating system, the PlanktoScope OS, from a micro-SD card in its Raspberry Pi computer. This page explains how to write the PlanktoScope OS to a card and start it for the first time.
 
+A PlanktoScope v3.0 keeps its system on an internal SSD, not on a micro-SD card, and this page does not apply to it.
+
 If your PlanktoScope came from FairScope, the PlanktoScope OS is already installed: go to [Connect to your PlanktoScope](../../operation/connect.md). To move an installed PlanktoScope to a newer version, see [Update or reset the software](../../operation/software-upgrades.md).
 
 ## Which version to install

@@ -40,7 +40,7 @@ Deleting an acquisition on **Segmentation** or **Validation** erases it from the
 ## Times in your data
 
 - The **sampling date and time** are the ones you typed on the Metadata page. They are in UTC.
-- The names of the image files and the time of processing come from the clock of the PlanktoScope, in UTC. On a PlanktoScope v3.0, a battery keeps this clock when the instrument is unplugged. Check the date shown by the PlanktoScope before an acquisition if it has been unplugged for long.
+- The names of the image files come from the clock of the PlanktoScope, in UTC. The column `acq_local_datetime` of the export is the same clock in local time, without a time zone. On a PlanktoScope v3.0, a battery keeps this clock when the instrument is unplugged. Check the date shown by the PlanktoScope before an acquisition if it has been unplugged for long.
 
 ## Load an acquisition into EcoTaxa
 
