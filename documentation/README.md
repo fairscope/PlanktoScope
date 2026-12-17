@@ -33,6 +33,10 @@ uv sync
 
 To make changes, directly edit the files in the `docs` subdirectory using a text editor such as [Kate](https://kate-editor.org/), a Markdown editor such as [MarkText](https://github.com/marktext/marktext), or an IDE such as [Visual Studio Code](https://code.visualstudio.com/). You should make changes while live-previewing their consequences (see the next section, "Live-previewing changes" for instructions).
 
+#### Adding pictures
+
+Put the pictures of a page in an `images/` folder next to the page, as the hardware guides do (for example `docs/setup/hardware/v2.5/kit/images/`), and link them with a relative path such as `images/example.jpg`. Give each picture a short descriptive name, use JPEG or PNG, and keep its resolution to what is needed for it to be clear on screen.
+
 #### Live-previewing changes
 
 Usually, you should edit the documentation sources (in `/some/path/here/PlanktoScope/documentation/docs`) while running a live preview of the documentation site. You can start the live preview server in your terminal using the following commands:
