@@ -149,3 +149,50 @@ The convex hull is the smallest convex polygon which encloses the region.
 Finally, a segmented and cropped image of the object (including pixels in any holes in the object) is saved from the input median-corrected image, but with the crop expanded by up to 10 pixels in each direction (TODO: check whether this description is accurate - the corresponding code is extremely unreadable).
 
 Thus, the output of the output-extraction step is a set of objects, each with a corresponding cropped image saved to file and with a corresponding list of metadata values.
+
+## EcoTaxa export archive
+
+When the export to EcoTaxa is requested, the segmenter writes one ZIP archive per acquisition into the `export/ecotaxa/` folder of the data folder (`/home/pi/data/export/ecotaxa/` on a PlanktoScope). The archive holds the image of every object and one TSV table, with one row per object.
+
+### Sample and acquisition columns
+
+Each row of the table carries the metadata of the acquisition. Two of its columns identify the sample and the acquisition in EcoTaxa:
+
+- `sample_id`: the sample id, as typed by the operator.
+- `acq_id`: `<sample>_<acquisition>`, with every space replaced by `_`. If the acquisition id already starts with `<sample>_`, the sample is not repeated. EcoTaxa needs `acq_id` to be unique in a project, and the same acquisition id is often used again for another sample: putting the sample in front keeps the two apart.
+
+| Sample typed | Acquisition typed | `sample_id` | `acq_id` |
+|---|---|---|---|
+| `S1` | `A_001` | `S1` | `S1_A_001` |
+| `S2` | `A_001` | `S2` | `S2_A_001` |
+| `GG45` | `GG45_5_2` | `GG45` | `GG45_5_2` |
+| `Station 4` | `net 1` | `Station 4` | `Station_4_net_1` |
+
+So all the acquisitions of one sample share its `sample_id`, and EcoTaxa groups them under that sample.
+
+The column `process_export_version` tells which layout an archive follows:
+
+- `2`: the layout above.
+- Column absent: an archive written by an earlier version. From v2026.0.0-beta.1 on, both `sample_id` and `acq_id` held `<sample>_<acquisition>`; before v2026.0.0-beta.1, they held the sample and acquisition ids of the acquisition's metadata.
+
+Archives already imported into EcoTaxa are not changed. In one EcoTaxa project, an archive without `process_export_version` and an archive with version `2` place the same sample under two names (for example `S1_A_001` and `S1`).
+
+### File names
+
+The TSV table inside the archive is named `ecotaxa_<acq_id>.tsv`, for example `ecotaxa_Station_4_net_1.tsv`.
+
+The archive itself is named `ecotaxa_<sample>_<acquisition>.zip`, built as follows:
+
+1. Spaces in the sample and acquisition ids become `_`.
+2. If the acquisition id starts with `<sample>_`, that prefix is removed, so that the sample is not written twice.
+3. In both parts, every character other than ASCII letters, digits, `.`, `_` and `-` becomes `_`. A slash can therefore not place the archive in a sub-folder, and quotes, colons, accents or emoji do not reach the file name.
+4. If step 3 replaced at least one character, `_` and the first 8 hexadecimal digits of the SHA-256 of `<sample>`, a NUL character and `<acquisition>` (in UTF-8, after step 1) are added before `.zip`. Without them, ids such as `été` and `étè` would both give `_t_`, and the second archive would replace the first.
+
+Ids made only of safe characters keep the name they had before this rule existed.
+
+| Sample | Acquisition | Archive |
+|---|---|---|
+| `Tara_2026-12-01` | `Tara_2026-12-01_1` | `ecotaxa_Tara_2026-12-01_1.zip` |
+| `Côte d'Azur` | `Côte d'Azur_1` | `ecotaxa_C_te_d_Azur_1_89b9faf4.zip` |
+
+The web interface rebuilds the same name to show the download link of an acquisition's archive. It looks for this name first, then for the name an archive had before this rule, so archives exported by an earlier version keep their download link.
