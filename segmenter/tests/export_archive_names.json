@@ -1,0 +1,28 @@
+{
+  "about": "Sample id, acquisition id and the EcoTaxa archive name both the segmenter (export_archive_file_name) and the web interface (lib/db.js exportArchiveFileName) must give (#102). A name ends with an 8-digit hash of the ids when a character was replaced, so different ids never share an archive. Read by segmenter/tests/test_archive_name.py and lib/db.test.js.",
+  "cases": [
+    ["Tara_2026-12-01", "Tara_2026-12-01_1", "ecotaxa_Tara_2026-12-01_1.zip"],
+    ["GG45", "5_2", "ecotaxa_GG45_5_2.zip"],
+    ["station.4", "net-200um", "ecotaxa_station.4_net-200um.zip"],
+    ["Côte d'Azur", "Côte d'Azur_1", "ecotaxa_C_te_d_Azur_1_89b9faf4.zip"],
+    ["baie de l'été", "nuit", "ecotaxa_baie_de_l__t__nuit_e701a29c.zip"],
+    ["Station 4", "net 1", "ecotaxa_Station_4_net_1.zip"],
+    ["it's", "it's_2", "ecotaxa_it_s_2_58cb9b08.zip"],
+    ["S1", "\"night\"", "ecotaxa_S1__night__4deeeeab.zip"],
+    ["S1", "12:30", "ecotaxa_S1_12_30_d077d036.zip"],
+    ["north/south", "a", "ecotaxa_north_south_a_c7340702.zip"],
+    ["S1", "a\\b", "ecotaxa_S1_a_b_1f31f292.zip"],
+    ["..", "../up", "ecotaxa_.._.._up_78f49c2e.zip"],
+    ["..", ".._1", "ecotaxa_.._1.zip"],
+    ["S1", "S1", "ecotaxa_S1_S1.zip"],
+    ["shrimp 🦐", "1", "ecotaxa_shrimp___1_b3a0ef5b.zip"],
+    ["été", "A_001", "ecotaxa__t__A_001_d88bbb40.zip"],
+    ["étè", "A_001", "ecotaxa__t__A_001_5c133ef0.zip"],
+    ["北海", "A_001", "ecotaxa____A_001_7b55f50a.zip"],
+    ["南海", "A_001", "ecotaxa____A_001_304e1735.zip"],
+    ["Port:A", "A_001", "ecotaxa_Port_A_A_001_1b1edf67.zip"],
+    ["Port A", "A_001", "ecotaxa_Port_A_A_001.zip"],
+    ["a/b", "c", "ecotaxa_a_b_c_51a83b4c.zip"],
+    ["a", "b/c", "ecotaxa_a_b_c_bd4f6d7a.zip"]
+  ]
+}

@@ -23,12 +23,16 @@
 # Library to get date and time for folder name and filename
 import datetime
 
+# Library to hash the ids in the EcoTaxa archive name
+import hashlib
+
 # Libraries manipulate json format, execute bash commands
 import json
 
 # Library for starting processes
 import multiprocessing
 import os
+import re
 
 # Library to be able to sleep for a given duration
 import time
@@ -52,6 +56,61 @@ import planktoscope.segmenter.encoder
 import planktoscope.segmenter.operations
 
 logger.info("planktoscope.segmenter is loaded")
+
+
+_UNSAFE_FILE_NAME_CHARS = re.compile(r"[^A-Za-z0-9._-]")
+
+
+def safe_file_name_part(text: str) -> str:
+    """Make one part of the EcoTaxa archive name safe as a file name (#102).
+
+    Every character other than ASCII letters, digits, ".", "_" and "-" becomes "_",
+    so a slash cannot create a sub-folder and spaces, quotes, colons or accents cannot
+    break a later copy or upload. Names made only of safe characters are unchanged.
+    """
+    return _UNSAFE_FILE_NAME_CHARS.sub("_", str(text))
+
+
+def export_archive_file_name(sample: str, acquisition: str) -> str:
+    """Name of the EcoTaxa archive of one acquisition.
+
+    Spaces become "_" first, as the segmenter and the imager's folder names
+    already do, so both callers start from the same ids.
+    acq_id is built downstream of sample_id (the imager directory layout
+    produces acq_id = "<sample_id>_<suffix>"), so naively joining them
+    duplicates the sample_id; the redundant prefix is stripped, then each part
+    is made safe (#102).
+    If making the parts safe changed a character, two different ids could give
+    the same name ("été" and "étè" both give "_t_") and the second export would
+    replace the first archive. So the name then ends with the first 8 hex
+    digits of the SHA-256 of the ids. Ids made only of safe characters keep
+    the name they always had.
+    Lowercase `ecotaxa_` prefix — EcoTaxa rejects archives starting with capital E.
+    The web interface rebuilds this name to find the archive (lib/db.js,
+    exportArchiveFileName): keep both the same.
+    """
+    sample = str(sample).replace(" ", "_")
+    acquisition = str(acquisition).replace(" ", "_")
+    if acquisition.startswith(sample + "_"):
+        acq_suffix = acquisition[len(sample) + 1 :]
+    else:
+        acq_suffix = acquisition
+    safe_sample = safe_file_name_part(sample)
+    safe_suffix = safe_file_name_part(acq_suffix)
+    name = f"ecotaxa_{safe_sample}_{safe_suffix}"
+    if (safe_sample, safe_suffix) != (sample, acq_suffix):
+        name += "_" + export_ids_hash(sample, acquisition)
+    return name + ".zip"
+
+
+def export_ids_hash(sample: str, acquisition: str) -> str:
+    """First 8 hex digits of the SHA-256 of "<sample>\\0<acquisition>" in UTF-8.
+
+    The NUL separator cannot occur in a folder name, so ("a/b", "c") and
+    ("a", "b/c") hash differently.
+    """
+    ids = f"{sample}\0{acquisition}".encode("utf-8")
+    return hashlib.sha256(ids).hexdigest()[:8]
 
 
 ################################################################################
@@ -909,18 +968,8 @@ class SegmenterProcess(multiprocessing.Process):
         }
 
         # Define the name of the .zip file that will contain the images and the .tsv table for EcoTaxa.
-        # acq_id is built downstream of sample_id (the imager directory layout
-        # produces acq_id = "<sample_id>_<suffix>"), so naively joining them
-        # duplicates the sample_id; strip the redundant prefix when present.
-        # Lowercase `ecotaxa_` prefix — EcoTaxa rejects archives starting with capital E.
-        if acquisition.startswith(sample + "_"):
-            acq_suffix = acquisition[len(sample) + 1 :]
-        else:
-            acq_suffix = acquisition
         self.__archive_fn = os.path.join(
-            self.__ecotaxa_path,
-            # TODO #102 sanitize the filename to remove potential problems with spaces and special characters
-            f"ecotaxa_{sample}_{acq_suffix}.zip",
+            self.__ecotaxa_path, export_archive_file_name(sample, acquisition)
         )
 
         self.__working_path = path
