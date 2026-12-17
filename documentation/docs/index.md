@@ -30,7 +30,7 @@ This site explains how to use the PlanktoScope and its 2026 software. Assembly g
 
     Image a sample and get your data into EcoTaxa.
 
-    [:octicons-arrow-right-24: Your first acquisition](operation/first-acquisition.md)
+    [:octicons-arrow-right-24: Use it](operation/index.md)
 
 -   :material-tools:{ .lg .middle } __Look after it__
 
@@ -38,7 +38,9 @@ This site explains how to use the PlanktoScope and its 2026 software. Assembly g
 
     Clean it, update it, back it up.
 
-    [:octicons-arrow-right-24: Clean after each use](operation/maintenance.md)
+    [:octicons-arrow-right-24: Clean](operation/maintenance.md) ·
+    [Update](operation/software-upgrades.md) ·
+    [Back up](operation/clone-sd.md)
 
 -   :material-lifebuoy:{ .lg .middle } __Get help__
 
