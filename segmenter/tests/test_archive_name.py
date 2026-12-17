@@ -5,7 +5,7 @@ import pathlib
 
 import pytest
 
-from planktoscope.segmenter import export_archive_file_name, safe_file_name_part
+from planktoscope.segmenter import export_archive_file_name, export_ids_hash, safe_file_name_part
 
 
 @pytest.mark.parametrize(
@@ -48,3 +48,35 @@ def test_archive_name_matches_the_shared_table(sample, acquisition, expected):
     # lib/db.test.js checks the web interface against the same table, so both
     # sides name the archive the same way.
     assert export_archive_file_name(sample, acquisition) == expected
+
+
+def test_different_ids_never_share_a_name():
+    # Two archives with one name: the second export would replace the first.
+    names = {}
+    for sample, acquisition, expected in _shared_cases():
+        ids = (sample.replace(" ", "_"), acquisition.replace(" ", "_"))
+        assert names.setdefault(expected, ids) == ids, (expected, ids, names[expected])
+
+
+@pytest.mark.parametrize(
+    ("sample", "acquisition", "name_before_102"),
+    [
+        ("Tara_2026-12-01", "Tara_2026-12-01_1", "ecotaxa_Tara_2026-12-01_1.zip"),
+        ("Station_4", "net_1", "ecotaxa_Station_4_net_1.zip"),
+        ("..", ".._1", "ecotaxa_.._1.zip"),
+    ],
+)
+def test_safe_ids_keep_the_name_they_had(sample, acquisition, name_before_102):
+    assert export_archive_file_name(sample, acquisition) == name_before_102
+
+
+def test_hash_is_added_only_when_a_character_was_replaced():
+    assert export_archive_file_name("Port_A", "A_001") == "ecotaxa_Port_A_A_001.zip"
+    name = export_archive_file_name("Port:A", "A_001")
+    assert name.startswith("ecotaxa_Port_A_A_001_") and name != "ecotaxa_Port_A_A_001.zip"
+    assert name == f"ecotaxa_Port_A_A_001_{export_ids_hash('Port:A', 'A_001')}.zip"
+
+
+def test_ids_hash_separates_the_two_ids():
+    assert export_ids_hash("a/b", "c") != export_ids_hash("a", "b/c")
+    assert len(export_ids_hash("été", "A_001")) == 8
