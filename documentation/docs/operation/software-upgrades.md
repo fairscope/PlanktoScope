@@ -4,7 +4,7 @@ Your PlanktoScope's embedded Raspberry Pi computer has a PlanktoScope-specific o
 
 The PlanktoScope project aims to keep improving the PlanktoScope software by fixing problems and making the software simpler and easier to use, [releasing](../reference/software/release-process.md) a new version of the software at least once (or hopefully twice) each year. At the same time, we aim to keep the software compatible with all previous officially-released versions of the PlanktoScope hardware. For this reason, we strongly recommend everyone to keep their PlanktoScopes updated to run the latest stable release of the PlanktoScope software; and the PlanktoScope documentation will only support the latest stable release. You can always find the latest stable release at <https://github.com/fairscope/PlanktoScope/releases/latest>, which will redirect you to a web page for a specific release.
 
-All URLs in this guide are written assuming you access your PlanktoScope using [planktoscope.local](http://planktoscope.local) as the domain name; if you need to use a [different domain name](./connect.md), you should substitute that domain name into the links on this page.
+All addresses in this guide are written for a device on the PlanktoScope's Wi-Fi, where the PlanktoScope is at `192.168.4.1`. If you reach it at another address, as described in [Connect to your PlanktoScope](./connect.md), use that address instead.
 
 ## Back up your data & settings
 
@@ -16,7 +16,7 @@ Before you reset/upgrade/downgrade the software installed on your PlanktoScope, 
 
 Advanced users may also want to take the following actions, depending on what changes they have made:
 
-- If you don't want to write down your white balance gains and hardware settings/calibrations, you can instead back up your PlanktoScope's hardware settings file, which is saved at `/home/pi/PlanktoScope/hardware.json`, for example in the file browser at <http://planktoscope.local/admin/fs/files/opt/PlanktoScope/> . This file includes some hidden settings not exposed in the PlanktoScope's Node-RED dashboard - so if you have changed any such settings by editing this file, then you may want to back up this file.
+- If you don't want to write down your white balance gains and hardware settings/calibrations, you can instead back up your PlanktoScope's hardware settings file, which is saved at `/home/pi/PlanktoScope/hardware.json`, for example in the file browser at <http://192.168.4.1/admin/fs/files/opt/PlanktoScope/> . This file includes some hidden settings not exposed in the PlanktoScope's Node-RED dashboard - so if you have changed any such settings by editing this file, then you may want to back up this file.
 
 ## Reset the PlanktoScope OS
 

@@ -12,7 +12,7 @@ In every case, you can also try `http://planktoscope-{machine-name}.local`, wher
 
 ## Find the name and the address of your PlanktoScope
 
-Each PlanktoScope has a _machine name_ made of two words, for example `sponge-bob`. It never changes.
+Each PlanktoScope has a _machine name_ made of two words and a number, for example `chain-list-27764`. It never changes.
 
 On a PlanktoScope v3.0, the screen shows the machine name at the top, and the address to open at the bottom. While no cable gives the PlanktoScope another address, the screen shows `http://192.168.4.1`.
 
@@ -27,7 +27,7 @@ On a PlanktoScope without a screen, the machine name is in the name of its Wi-Fi
 A minute or two after it starts, your PlanktoScope creates its own Wi-Fi network.
 
 1. On your device, open the list of Wi-Fi networks.
-2. Choose the network named `PlanktoScope {machine-name}`, for example `PlanktoScope sponge-bob`.
+2. Choose the network named `PlanktoScope {machine-name}`, for example `PlanktoScope chain-list-27764`.
 3. Type the password: `copepode`.
 4. In your web browser, open `http://192.168.4.1`.
 

@@ -19,9 +19,9 @@ nav:
   - Home: index.md
   - Setup:
       - setup/index.md
+      - v3.0 first start: setup/v3.0-first-start.md
       - Hardware:
           - setup/hardware/index.md
-          - v3.0 first start: setup/hardware/v3.0/index.md
           - v2.5: # poe(make-minimal): exclude
               - setup/hardware/v2.5/index.md # poe(make-minimal): exclude
               - Kit Production: setup/hardware/v2.5/kit/index.md # poe(make-minimal): exclude
