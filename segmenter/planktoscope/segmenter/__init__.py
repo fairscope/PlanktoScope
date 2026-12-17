@@ -68,6 +68,24 @@ def safe_file_name_part(text: str) -> str:
     return _UNSAFE_FILE_NAME_CHARS.sub("_", str(text))
 
 
+def export_archive_file_name(sample: str, acquisition: str) -> str:
+    """Name of the EcoTaxa archive of one acquisition.
+
+    acq_id is built downstream of sample_id (the imager directory layout
+    produces acq_id = "<sample_id>_<suffix>"), so naively joining them
+    duplicates the sample_id; the redundant prefix is stripped first, on the
+    ids as given, then each part is made safe (#102).
+    Lowercase `ecotaxa_` prefix — EcoTaxa rejects archives starting with capital E.
+    The web interface rebuilds this name to find the archive (lib/db.js,
+    exportArchiveFileName): keep both the same.
+    """
+    if acquisition.startswith(sample + "_"):
+        acq_suffix = acquisition[len(sample) + 1 :]
+    else:
+        acq_suffix = acquisition
+    return f"ecotaxa_{safe_file_name_part(sample)}_{safe_file_name_part(acq_suffix)}.zip"
+
+
 ################################################################################
 # Main Segmenter class
 ################################################################################
@@ -923,17 +941,8 @@ class SegmenterProcess(multiprocessing.Process):
         }
 
         # Define the name of the .zip file that will contain the images and the .tsv table for EcoTaxa.
-        # acq_id is built downstream of sample_id (the imager directory layout
-        # produces acq_id = "<sample_id>_<suffix>"), so naively joining them
-        # duplicates the sample_id; strip the redundant prefix when present.
-        # Lowercase `ecotaxa_` prefix — EcoTaxa rejects archives starting with capital E.
-        if acquisition.startswith(sample + "_"):
-            acq_suffix = acquisition[len(sample) + 1 :]
-        else:
-            acq_suffix = acquisition
         self.__archive_fn = os.path.join(
-            self.__ecotaxa_path,
-            f"ecotaxa_{safe_file_name_part(sample)}_{safe_file_name_part(acq_suffix)}.zip",
+            self.__ecotaxa_path, export_archive_file_name(sample, acquisition)
         )
 
         self.__working_path = path

@@ -1,0 +1,20 @@
+{
+  "about": "Sample id, acquisition id and the EcoTaxa archive name both the segmenter (export_archive_file_name) and the web interface (lib/db.js exportArchiveFileName) must give (#102). Read by segmenter/tests/test_archive_name.py and lib/db.test.js.",
+  "cases": [
+    ["Tara_2026-12-01", "Tara_2026-12-01_1", "ecotaxa_Tara_2026-12-01_1.zip"],
+    ["GG45", "5_2", "ecotaxa_GG45_5_2.zip"],
+    ["station.4", "net-200um", "ecotaxa_station.4_net-200um.zip"],
+    ["Côte d'Azur", "Côte d'Azur_1", "ecotaxa_C_te_d_Azur_1.zip"],
+    ["baie de l'été", "nuit", "ecotaxa_baie_de_l__t__nuit.zip"],
+    ["Station 4", "net 1", "ecotaxa_Station_4_net_1.zip"],
+    ["it's", "it's_2", "ecotaxa_it_s_2.zip"],
+    ["S1", "\"night\"", "ecotaxa_S1__night_.zip"],
+    ["S1", "12:30", "ecotaxa_S1_12_30.zip"],
+    ["north/south", "a", "ecotaxa_north_south_a.zip"],
+    ["S1", "a\\b", "ecotaxa_S1_a_b.zip"],
+    ["..", "../up", "ecotaxa_.._.._up.zip"],
+    ["..", ".._1", "ecotaxa_.._1.zip"],
+    ["S1", "S1", "ecotaxa_S1_S1.zip"],
+    ["shrimp 🦐", "1", "ecotaxa_shrimp___1.zip"]
+  ]
+}
