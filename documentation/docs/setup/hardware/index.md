@@ -54,4 +54,4 @@ Once you have figured out what hardware version of the PlanktoScope you will bui
 
 ## Next steps
 
-After making an assembly kit (if necessary) and building a PlanktoScope from your assembly kit, you should proceed to our [software setup guide](../software/index.md).
+After making an assembly kit (if necessary) and building a PlanktoScope from your assembly kit, you should proceed to our [software setup guide](../software/standard-install.md).

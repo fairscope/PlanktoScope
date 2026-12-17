@@ -1,14 +1,24 @@
-# Maintenance and Repair
+# Clean after each use
 
-Instructions for maintaining and repairing the PlanktoScope.
+## Rinse the fluidic path
 
-## Cleaning the optics
+After every acquisition, so that organisms and salt do not dry in the tubing and the flow cell:
 
-* Begin by turning off the microscope and unplugging it from any power source.
-  Gently remove any dust or debris using a soft, dry cloth.
-* To clean the lenses and other optics, use a lens cleaning solution and a lens cleaning tissue or cloth. Gently wipe the optics in a circular motion, starting from the center and working outward. Avoid applying too much pressure or using a rough cloth, as this can scratch or damage the optics.
-* Once you have finished cleaning the optics, use a dry cloth to remove any excess moisture or cleaning solution.
+1. Push clean water through the flow cell, distilled if possible.
+2. Push a 5 to 10% bleach solution, or alcohol.
+3. Push clean water again.
 
-## Software
+Use the pump from the **Preview** page, or a syringe on the inlet tube.
 
-For information about maintaining the software on your PlanktoScope (such as installing software updates), see our [software reset & upgrades guide](./software-upgrades.md).
+## Clean the optics
+
+1. Switch the PlanktoScope off and unplug it.
+2. Remove dust with a soft, dry cloth.
+3. Clean the lenses with lens cleaning solution and lens tissue. Wipe gently in circles, from the centre outwards. Do not press: a rough cloth or too much pressure scratches the lens.
+4. Dry with a clean cloth.
+
+Clean the outside of the flow cell the same way if it has fingerprints on it.
+
+## Keep the software up to date
+
+See [Update or reset the software](software-upgrades.md).

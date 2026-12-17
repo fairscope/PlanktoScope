@@ -1,13 +1,21 @@
-# Frequently Asked Questions
+# Frequently asked questions
 
-This FAQ has been compiled to answer common questions about the PlanktoScope project and how you can get involved. We hope you find it useful and we look forward to working with you to advance our knowledge of the oceans!
+## Where can I buy a PlanktoScope?
 
-## Can I purchase a PlanktoScope?
+[FairScope](https://www.fairscope.com/), the company started by the inventor of the PlanktoScope, sells it assembled or as a kit. See [Get a PlanktoScope](setup/index.md#get-a-planktoscope) for the differences.
 
-You can purchase a PlanktoScope - either as a kit of parts to assemble yourself or as a fully preassembled device - from a small business called [FairScope](https://www.fairscope.com/), which was started by the inventor of the PlanktoScope in order to make PlanktoScopes easier to obtain. For more information, please refer to our page on [how to obtain a PlanktoScope](setup/index.md).
+## Can I build one myself?
 
-## Where do I get support or find the necessary tools to build PlanktoScope?
+Yes. The designs are open. A [fablab](https://fablabs.io/labs) or a [hackerspace](https://wiki.hackerspaces.org/List_of_Hacker_Spaces) near you may have the tools and people to help. See [Make your own kit](setup/index.md#make-your-own-kit).
 
-To find the necessary tools and knowledge to produce the PlanktoScope, consider visiting a [Fablab](https://fablabs.io/labs) or [Hackspaces](https://wiki.hackerspaces.org/List_of_Hacker_Spaces) in your region. These organizations often have a culture of openness and may be willing to support you with your project.
+## Which software version should I use?
 
-And if you have specific questions or problems, you can always report them in the [Slack Channel](https://planktoscope.slack.com/) and in the best case you will find someone there who can support you.
+The [latest release](https://github.com/fairscope/PlanktoScope/releases/latest). See [Install the software](setup/software/standard-install.md#which-version-to-install).
+
+## Where are my images?
+
+On the PlanktoScope, until you copy them. See [Get your data out](operation/your-data.md).
+
+## Something does not work. Who can help?
+
+See [Troubleshooting](troubleshooting/index.md), then ask the community on [Slack](https://www.planktoscope.org/join) or [GitHub](https://github.com/fairscope/PlanktoScope/discussions/categories/help-support).

@@ -1,0 +1,45 @@
+# Contribute
+
+Thank you for helping the PlanktoScope. You can report a problem, improve the documentation, or change the software or the hardware.
+
+## Talk first
+
+- Ask questions and share your builds on the [PlanktoScope Slack](https://www.planktoscope.org/join).
+- Report a bug or propose a change in the [issues](https://github.com/fairscope/PlanktoScope/issues) of the repository. Before you start work on something, find or open an issue for it and say there that you take it.
+- Looking for a first task? See the issues labelled [good first issue](https://github.com/fairscope/PlanktoScope/labels/good%20first%20issue).
+
+## Propose a change
+
+All changes go through a pull request on [fairscope/PlanktoScope](https://github.com/fairscope/PlanktoScope):
+
+1. [Fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) the repository and create a branch with a descriptive name.
+2. Make your change. Keep one subject per pull request.
+3. Open a [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to the `main` branch. Give it a title that says what it changes: titles go into the release notes.
+4. The automatic checks must pass, and a maintainer reviews the change before it is merged.
+
+Open the pull request as a draft while the work is in progress.
+
+Write commit messages as a verb in the imperative that completes "This commit will…", with a capital letter and no final full stop. For example: `Fix the home page button`.
+
+## Where the code is
+
+| Folder | What it contains |
+| --- | --- |
+| `controller/` | Hardware controller (camera, pump, focus, light), in Python |
+| `segmenter/` | Segmenter: finds and measures the objects in the images, in Python |
+| `node-red/` | The dashboard, built with Node-RED. Its flows are in the [fairscope/dashboard](https://github.com/fairscope/dashboard) repository, included at `node-red/projects/dashboard` |
+| `frontend/`, `backend/`, `lib/` | Other web pages of the PlanktoScope and their services, in JavaScript |
+| `os/` | Scripts that build the PlanktoScope OS |
+| `documentation/` | This documentation |
+
+Each folder has a `README.md` that explains how to set it up and test it. The parts talk to each other through MQTT messages, described in the [MQTT API](../../reference/software/interfaces/mqtt.md). [Developer tips](tips-and-tricks.md) explains how to work on a PlanktoScope from your computer.
+
+## Improve the documentation
+
+The pages are Markdown files in [`documentation/docs/`](https://github.com/fairscope/PlanktoScope/tree/main/documentation/docs), built with [MkDocs](https://www.mkdocs.org/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/). How to preview a change and check it is described in [`documentation/README.md`](https://github.com/fairscope/PlanktoScope/blob/main/documentation/README.md).
+
+For a small fix, the pencil icon at the top of each page opens it for editing on GitHub.
+
+## Hardware
+
+See [Hardware development](hardware.md).

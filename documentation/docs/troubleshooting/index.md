@@ -1,6 +1,6 @@
 # Troubleshooting
 
-We don't yet have complete documentation to help you troubleshoot problems with your PlanktoScope! For now, you should [sign up](https://www.planktoscope.org/join) to join the PlanktoScope community on Slack, and ask for help in the `#3-start-testing` channel on Slack; or, if you have a GitHub account, you can start a new discussion in the PlanktoScope GitHub repository's ["Help/Support" forum](https://github.com/fairscope/PlanktoScope/discussions/categories/help-support). Below, we provide some guides for troubleshooting particular situations:
+Find your problem below. If it is not listed, or the steps do not help, [ask for help](#ask-for-help).
 
 ## Connection
 
@@ -16,20 +16,20 @@ If your computer is connected to the PlanktoScope by cable and to the internet b
 
 For example, on Fedora and Ubuntu, the setting is called "Use this connection only for resources on its network", in the IPv4 and IPv6 tabs of the Ethernet adapter options.
 
-## Error with camera or Python backend
+## The dashboard does not respond, or the preview stays black
 
-A common (and very broad) category of problems results in an error message like `If you see this, there probably is an error either with your camera or with the python service. Please try restarting your machine.` being displayed instead of a camera preview in the Node-RED dashboard. This error message can be caused by a variety of potential failure modes such as a disconnected camera or a crash in the Python hardware controller program (which controls the PlanktoScope's camera as well as the pump, focusing motors, etc.). If you see this problem, we recommend first checking whether the Python hardware controller is responsive to button-presses in the Node-RED dashboard for moving the pump and/or the focusing stepper motors; if so, then there is likely a problem specifically with the camera hardware or the camera preview. Otherwise, it is very possible that the Python hardware controller has crashed for other reasons. Troubleshooting this situation will require you to download the Python hardware controller's error logs so that you can attach the logs with a request for help on the PlanktoScope Slack community.
+1. Reload the page in your web browser.
+2. Restart the PlanktoScope: open the menu with the name of your PlanktoScope (top right) and choose **Reboot**. Wait two minutes and open the dashboard again.
+3. If the problem comes back, [ask for help](#ask-for-help).
 
-To download the Python hardware controller's logs, please use your web browser to [navigate to your PlanktoScope's landing page](../operation/connect.md) and then click on the "Backend logs file manager" link:
+## The storage is full
 
-![landing page](./images/download-hardware-controller-logs-1.png)
-This will open a new tab with a file browser; please click on the "control" folder, which collects the log files of the Python hardware controller:
+The **Storage** card of the home page turns red above 90%. [Copy your data](../operation/your-data.md#copy-your-data-to-your-computer) to your computer, then delete the acquisitions you no longer need from the **Segmentation** page. A deletion cannot be undone.
 
-![landing page](./images/download-hardware-controller-logs-2.png)
-Then click on the download button in the upper-right toolbar:
+## Ask for help
 
-![landing page](./images/download-hardware-controller-logs-3.png)
-This will open a dialogue to select the archive format for downloading the logs. You can click the ".zip" button:
+Ask on the [PlanktoScope Slack](https://www.planktoscope.org/join), in the `#3-start-testing` channel, or in the [Help/Support forum](https://github.com/fairscope/PlanktoScope/discussions/categories/help-support) on GitHub. Say:
 
-![landing page](./images/download-hardware-controller-logs-4.png)
-This will open a file saving dialogue to download a ZIP archive of the Python hardware controller's logs. Then you can upload this as an attachment to a message on Slack or GitHub asking for help with troubleshooting your problem.
+- which PlanktoScope you have (v3.0, v2.6, other);
+- the software version, from the **Software Version** card of the home page;
+- what you did, what you expected, and what happened instead, with a screenshot if you can.

@@ -1,51 +1,58 @@
-# Standard Installation
+# Install the software
 
-![easy install](../../images/software/IMG_1532.jpg)
+![A micro-SD card being inserted](../../images/software/IMG_1532.jpg)
 
-This page provides instructions for installing the most recent standard version of the PlanktoScope OS on a PlanktoScope.
+A PlanktoScope runs its own operating system, the PlanktoScope OS, from a micro-SD card in its Raspberry Pi computer. This page explains how to write the PlanktoScope OS to a card and start it for the first time.
 
-## Set up the SD card
+If your PlanktoScope came from FairScope, the PlanktoScope OS is already installed: go to [Connect to your PlanktoScope](../../operation/connect.md). To move an installed PlanktoScope to a newer version, see [Update or reset the software](../../operation/software-upgrades.md).
 
-If you purchased a fully-assembled PlanktoScope or a DIY-assembly PlanktoScope kit from FairScope which includes a microSD card, then the SD card is already set up with the PlanktoScope OS, and you should skip to [the next step](#insert-the-sd-card-into-the-planktoscope).
+## Which version to install
 
-### Prerequisites
+Install the latest release from the [releases page](https://github.com/fairscope/PlanktoScope/releases/latest). Since 2026, one image works for every supported PlanktoScope: the software recognises a PlanktoScope v3.0 from its electronics board, and treats any other PlanktoScope as a v2.6.
 
-In order to complete this step, you will need all of the following:
+| Version | Supported PlanktoScopes | Image to download |
+| --- | --- | --- |
+| v2026.0.x | v3.0, v2.6 | `PlanktoScopeOS-2026.0.x.img.xz` |
+| v2025.0.0 | v2.6 and older (one image per electronics board) | `PlanktoScope-OS-v2025.0.0+<board>.img.xz` |
 
-1. A microSD card for your Raspberry Pi.
-2. A separate computer which can flash SD card images to your microSD card.
+Version numbers follow the pattern `year.minor.patch`: the year of the release, then a number that goes up with new features, then a number that goes up with bug fixes. The [software specifications](../../reference/software/product-specs.md) list what each version supports, and the [changelog](../../reference/software/changelog.md) what changed.
 
-### Download the PlanktoScope software SD card image
+Releases marked "Pre-release" on GitHub are test versions. Use them only if you are ready to report problems.
 
-For ease of setup, we distribute the PlanktoScope OS as SD card image files. You can download the latest release from the [stable releases page](https://github.com/fairscope/PlanktoScope/releases?q=prerelease%3Afalse+draft%3Afalse&expanded=true) for the PlanktoScope project on GitHub (if you are experienced with the PlanktoScope software, you can also try the latest alpha or beta testing releases on the [full releases page](https://github.com/fairscope/PlanktoScope/releases?q=draft%3Afalse&expanded=true)). Each released version of the PlanktoScope OS has downloadable SD card images under the "Assets" dropdown, which has multiple SD card image files corresponding to different types of PlanktoScope hardware; for information about how to select the appropriate SD card image for your PlanktoScope hardware, refer to the ["Hardware configurations"](index.md#hardware-configurations) section of the software setup overview.
+## What you need
 
-### Write the image to the SD card
+- A micro-SD card of at least 32 GB. The PlanktoScope OS takes about 21 GB; the rest holds your images, so a larger card lets you keep more data on the PlanktoScope.
+- A computer with a card reader (a micro-SD to SD or USB adapter may be needed).
+- [Raspberry Pi Imager](https://www.raspberrypi.com/software/), free, for Windows, macOS and Linux.
 
-To write the image file to your microSD card:
+## Write the image to the card
 
-1. Download, install, and start the latest version of the [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
-2. Plug your microSD card into your computer; you may need to use a microSD-to-SD-card adapter, and/or an SD-card-to-USB adapter.
-3. Press the "Choose Device" button. Select "No filtering" from the menu. It actually doesn't matter what you select here.
-4. Press the "Choose OS" button. Select "Use custom" from the menu (this is why it doesn't matter what you selected in the "Choose Device" menu). In the file dialog, open the PlanktoScope SD card image file you downloaded in the previous section of this setup guide.
-5. Press the "Choose Storage" button. Select your SD card from the menu.
-6. Press the "Next" button. A pop-up dialog should appear asking if you would like to customize the OS. You should probably press the "No" button unless you are already experienced with the PlanktoScope software, because most of the settings inside don't matter to typical users of the PlanktoScope software, and because it's possible to break the software with incorrect settings.
-7. A pop-up dialog should appear asking you to confirm whether you selected the correct SD card and want to wipe all data on the SD card in order to write the PlanktoScope SD card image to your SD card. If you are ready, press the "Yes" button.
-8. The Raspberry Pi Imager will begin overwriting your SD card with the PlanktoScope SD card image. This will take a while to finish.
+1. Download the image (`.img.xz` file) of the version you chose. You do not need to unzip it.
+2. Start Raspberry Pi Imager and plug the micro-SD card into your computer.
+3. Click **Choose Device** and select **No filtering**.
+4. Click **Choose OS**, then **Use custom**, and open the image you downloaded.
+5. Click **Choose Storage** and select your micro-SD card. Check that it is the card: everything on it will be erased.
+6. Click **Next**. When asked whether to apply OS customisation settings, click **No**. These settings are not needed and wrong ones can stop the PlanktoScope from working.
+7. Confirm with **Yes**. Writing and checking take several minutes.
+8. When Raspberry Pi Imager says it is finished, eject the card and remove it.
 
-Once flashing is complete, unmount the SD card and remove it from the computer.
+## Start the PlanktoScope
 
-## Insert the SD card into the PlanktoScope
+1. With the PlanktoScope switched off and unplugged, insert the card into the Raspberry Pi.
+2. Switch the PlanktoScope on and wait two minutes.
+3. [Connect to your PlanktoScope](../../operation/connect.md) and open its dashboard.
 
-Insert the microSD card into the Raspberry Pi computer installed in your PlanktoScope.
+You cannot use the PlanktoScope by plugging a screen into the Raspberry Pi: the PlanktoScope OS has no desktop. You always use it from a web browser on another device.
 
-## Connect to the PlanktoScope
+## Answer the first-start questions
 
-Power on your PlanktoScope and wait a minute or two for it to start. Then follow [Connect to your PlanktoScope](../../operation/connect.md).
+The first time you open the PlanktoScope's address, the dashboard shows a setup page that asks for two things:
 
-!!! info
+- **Region**: the country where you use the PlanktoScope. It sets the Wi-Fi frequencies allowed there.
+- **Timezone**: your time zone.
 
-    You will not be able to access the PlanktoScope's graphical user interface by plugging in a display to the Raspberry Pi. This is because the SD card image we provide does not include a graphical desktop or web browser, in order to keep the SD card image file smaller and to keep the PlanktoScope's Raspberry Pi running more efficiently.
+Click **Save Configuration**. The dashboard then opens its home page.
 
-## Next steps
+## Next
 
-Now that you have installed the software and accessed the PlanktoScope software's user interface from your web browser, you should proceed to our guide for [configuring your PlanktoScope](config.md).
+[Calibrate](../../operation/calibration.md) your PlanktoScope if you assembled it yourself, then do [your first acquisition](../../operation/first-acquisition.md).

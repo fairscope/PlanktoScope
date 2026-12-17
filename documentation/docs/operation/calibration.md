@@ -27,7 +27,7 @@ If it ends with **Calibration Failed**, check that the flow cell is full and cle
 
 ## The Calibration page
 
-The Calibration page is not in the menu. Open it by adding `/dashboard/calibration` to the address of your PlanktoScope, for example `http://192.168.4.1/dashboard/calibration`. Its tools are meant for setting up an instrument, not for every acquisition.
+The Calibration page is not in the menu. Open it by adding `/ps/node-red-v2/dashboard/calibration` to the address of your PlanktoScope, for example `http://192.168.4.1/ps/node-red-v2/dashboard/calibration`. Its tools are meant for setting up an instrument, not for every acquisition.
 
 <!-- Screenshot: images/ui-2026/calibration.png -->
 

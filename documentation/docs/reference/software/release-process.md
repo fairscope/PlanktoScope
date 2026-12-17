@@ -41,4 +41,4 @@ However, we encourage all PlanktoScope users who use the stable release channel 
 
 ## Upgrading to a new release or pre-release
 
-In order to use a new release or pre-release of the PlanktoScope OS, please follow the [software reset & upgrades guide](../../operation/software-upgrades.md).
+In order to use a new release or pre-release of the PlanktoScope OS, follow [Update or reset the software](../../operation/software-upgrades.md).
