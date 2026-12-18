@@ -18,6 +18,7 @@ dependencies = [
     "loguru>=0.7.3,<0.8",
     "opencv-python-headless>=4.6.0.66,<5",
     "scikit-image>=0.25.2,<0.26",
+    "scipy>=1.16.2,<2",
 ]
 
 [project.urls]
