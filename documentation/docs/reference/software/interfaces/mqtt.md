@@ -48,7 +48,11 @@ A **status** is a message the device publishes on its `status/…` topic. Most c
 
 Some status topics are **retained**: the broker keeps the last message and gives it to you as soon as you subscribe, so you know the current state at once.
 
-A message that is not valid JSON, has no `action`, or has a wrong parameter is ignored without an answer, unless an error status is listed below. One exception: on `imager/image`, always give `action`. Without it, the imager writes the same error in its log again and again, until it receives the next command.
+A message that is not a valid JSON object is ignored: no status and no answer.
+A message without `action`, or with a wrong parameter, gets no status, unless an error status is listed below.
+When a message with a response topic has no `action`, or an `action` they do not know, the pump, the focus, the light, the bubbler and the screen still send their [answer](#get-an-answer-to-one-command), although they did nothing.
+With a wrong parameter, do not count on an answer from any of them, and check what you send: a value of the wrong type can stop the program of that device.
+On `imager/image`, always give `action`: without it, the imager writes the same error in its log again and again, until it receives the next command.
 
 | Device | Command topic | Status topic | Retained |
 | --- | --- | --- | --- |
@@ -117,7 +121,7 @@ The dashboard shows distances in µm: its 100 µm is `0.1` here.
 
 | Status | Meaning |
 | --- | --- |
-| `{"status": "Started", "duration": 0.02}` | The stage moves. `duration` is the expected time, in seconds |
+| `{"status": "Started", "duration": 0.02}` | The stage moves. `duration` is the expected time, in seconds: the number of motor steps divided by the steps per second. It is not rounded: for this move, a v3.0 (40 steps per mm) sends `0.02` and a machine with 27 steps per mm sends `0.019994212962962964` |
 | `{"status": "Done"}` | The move is finished |
 | `{"status": "Interrupted"}` | The stage was stopped by `stop` |
 

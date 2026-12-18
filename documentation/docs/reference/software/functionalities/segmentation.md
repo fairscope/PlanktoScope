@@ -59,7 +59,10 @@ The mask says which pixels belong to an object. It is built in this order:
 
 Each connected area of the mask is a candidate object. The segmenter keeps those whose **equivalent diameter** (the diameter of a disc with the same area) is at least the minimum size.
 
-The minimum size, `process_min_ESD`, is in µm. You choose it for each run in the **Minimal area-equivalent diameter (µm)** field of the Segmentation page; it is 20 µm by default. It is converted to pixels with the size of a pixel, `process_pixel`, which comes from the magnification chosen on the Acquisition page.
+The minimum size, `process_min_ESD`, is in µm.
+You choose it for each run in the **Minimal area-equivalent diameter (µm)** field of the Segmentation page; it is 20 µm by default.
+It is converted to pixels with the size of a pixel, `process_pixel`, which comes from the magnification chosen on the Acquisition page.
+If the acquisition has no valid `process_pixel`, the minimum size is read as a number of pixels.
 
 For each object kept, the segmenter:
 
@@ -105,9 +108,9 @@ The values come from the [region properties of scikit-image](https://scikit-imag
 | `major`, `minor` | µm | Long and short axes of the ellipse that fits the object best |
 | `elongation` | | `major / minor`. 1 for a disc, higher for a long object |
 | `eccentricity` | 0 to 1 | Eccentricity of the same ellipse. 0 for a disc |
-| `angle` | degrees | Angle of the long axis, from 0 to 180 |
-| `circ.` | 0 to 1 | Roundness, holes filled: `4π × area / perim.²`. 1 for a disc |
-| `circex` | 0 to 1 | Roundness, holes excluded: `4π × area_exc / perim.²` |
+| `angle` | degrees | Angle between the long axis and the horizontal axis of the image, from 0 to 180, counted anticlockwise as you look at the image: 0 or 180 for a horizontal object, 45 for an object that rises to the right, 90 for a vertical one, 135 for an object that goes down to the right |
+| `circ.` | | Roundness, holes filled: `4π × area / perim.²`. The highest values are for discs, lower values for other shapes. The outline of a shape made of pixels is measured approximately, so the value is not exactly 1 for a disc and is not capped: a drawn disc gives about 0.9 to 0.95 above 20 pixels across, and more than 1 under about 10 pixels across |
+| `circex` | | Roundness, holes excluded: `4π × area_exc / perim.²`. Same remark as for `circ.` |
 | `perimareaexc` | 1/µm | `perim. / area_exc` |
 | `perimmajor` | | `perim. / major` |
 | `extent` | 0 to 1 | Share of the bounding box filled by the object |

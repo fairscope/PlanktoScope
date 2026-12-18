@@ -45,7 +45,9 @@ Each column name starts with the level it describes.
 
 The sample and acquisition columns are what you typed on the [Metadata](../../../operation/user-interface.md#metadata) and [Acquisition](../../../operation/user-interface.md#acquisition) pages. Only the fields shown for your sampling gear are filled.
 
-The measurements of each object are prefixed with `object_`: the area is the column `object_area`. Lengths are in µm and areas in µm².
+The measurements of each object are prefixed with `object_`: the area is the column `object_area`.
+Lengths are in µm and areas in µm² when the acquisition has a valid pixel size (`process_pixel`); without it, they are in pixels and pixels².
+Positions in the image (`object_bx`, `object_by`, `object_bw`, `object_bh`, `object_x`, `object_y`, `object_local_centroid_col`, `object_local_centroid_row`) are always in pixels.
 
 ## Identifiers
 
