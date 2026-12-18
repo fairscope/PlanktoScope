@@ -1,5 +1,15 @@
 # Your first acquisition
 
+!!! tip "In short"
+
+    1. **Preview**: light **On**, pump the sample in, focus, then **Calibrate**.
+    2. **Metadata**: describe the sample.
+    3. **Acquisition**: choose the magnification, set the number of images, **Start**.
+    4. **Segmentation**: **Segment**.
+    5. **Validation**: check the quality, then **Download .zip** for EcoTaxa.
+    
+    Afterwards, rinse the fluidic path with distilled water and shut down from the menu.
+
 This page takes you from a water sample to images, objects and an EcoTaxa file, with the dashboard of the 2026 software. It assumes your PlanktoScope is switched on and that you have opened its dashboard (see [Connect to your PlanktoScope](connect.md)).
 
 The dashboard has one page per step, in this order: **Preview**, **Metadata**, **Acquisition**, **Segmentation** and **Validation**.

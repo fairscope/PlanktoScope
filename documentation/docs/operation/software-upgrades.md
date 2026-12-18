@@ -1,5 +1,13 @@
 # Update or reset the software
 
+!!! tip "In short"
+
+    1. Open the menu with the name of your PlanktoScope (top right) and choose **Update your PlanktoScope**.
+    2. With internet: **Check for update**, **Install**, then **Restart**.
+    3. Without internet: download [PlanktoScopeOS-2026.0.1.raucb](https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-2026.0.1.raucb) (1.3 GB) on a computer, choose it under **Offline update**, then **Install** and **Restart**.
+    
+    Coming from v2025.0.0 or older? Rewrite the card instead (below).
+
 Keep your PlanktoScope on the [latest release](https://github.com/fairscope/PlanktoScope/releases/latest) of the PlanktoScope OS: new releases fix problems, and this documentation describes the latest one. To see which version you have, look at the **Software Version** card on the home page of the dashboard.
 
 There are two ways to change the version:
