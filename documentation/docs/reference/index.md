@@ -1,16 +1,19 @@
 # Reference
 
-This section explains how the PlanktoScope software works, for users who want to understand their data and for developers.
+Precise information on how the PlanktoScope software works, for users who want to understand their data and for developers.
 
-| Page | What it covers |
+| I want to know | Page |
 | --- | --- |
-| [Software specifications](software/product-specs.md) | What each version does and which hardware it runs on |
-| [Camera settings](software/functionalities/camera-settings.md) | Exposure, gain and white balance |
-| [Sample imaging](software/functionalities/sample-imaging.md) | How images are taken: stop-flow imaging |
-| [Image segmentation](software/functionalities/segmentation.md) | How objects are found in the images and measured |
-| [Exported metadata](software/interfaces/exported-metadata.md) | The EcoTaxa file: content and columns |
-| [MQTT API](software/interfaces/mqtt.md) | Messages to drive the PlanktoScope from a program |
-| [Release process](software/release-process.md) | How versions are numbered and published |
-| [Changelog](software/changelog.md) | What changed in each version |
+| Which programs run on the machine, on which ports and addresses | [How the software is organised](software/architecture.md) |
+| What each version does and which hardware it runs on | [Software specifications](software/product-specs.md) |
+| How exposure, gain and white balance are set | [Camera settings](software/functionalities/camera-settings.md) |
+| How images are taken | [Sample imaging](software/functionalities/sample-imaging.md) |
+| How objects are found in the images and measured | [Image segmentation](software/functionalities/segmentation.md) |
+| What is in the EcoTaxa file | [Exported metadata](software/interfaces/exported-metadata.md) |
+| How to drive the PlanktoScope from a program | [MQTT API](software/interfaces/mqtt.md) |
+| How versions are numbered and published | [Release process](software/release-process.md) |
+| What changed in each version | [Changelog](software/changelog.md) |
+
+For the thresholds of the quality control panels, see [Check the quality](../operation/quality-control.md#thresholds). For each control of the dashboard, see [The dashboard, page by page](../operation/user-interface.md).
 
 For the hardware, see the [Hardware](../setup/hardware/index.md) section.

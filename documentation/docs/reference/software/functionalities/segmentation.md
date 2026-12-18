@@ -1,151 +1,139 @@
-# Image Segmentation
+# Image segmentation
 
-This document explains how the PlanktoScope software's *segmenter* program processes raw images (captured by the PlanktoScope's [sample-imaging functionality](./sample-imaging.md)) in order to detect objects - such as plankton, microplastics, and other particles - and to extract each object into its own [segmented image](https://en.wikipedia.org/wiki/Image_segmentation) for downstream use, such as for uploading to EcoTaxa. This document also lists and explains the metadata fields added by the PlanktoScope segmenter for uploading to EcoTaxa.
+!!! tip "In short"
 
-Currently, the segmenter only operates in batch-processing mode: the segmenter takes as input a complete raw image dataset, and it produces as output a complete segmented object dataset as well as an export archive of segmented objects which can be uploaded to EcoTaxa.
+    The **segmenter** takes the raw images of an acquisition and, for each one:
 
-When the segmenter starts, it will perform a *median-calculation* step on the first ten images of the dataset of raw images. The median-calculation step outputs a *median image* which is then used as an input for an *image-correction* step on each raw image; the median image will occasionally be recalculated (conditions triggering a recalculation are described below). Each image-cleaning step outputs a *median-corrected image* is then used as the input for a *mask-calculation* step. Each mask-calculation step outputs a *segmentation mask* which is then used as an input for an *object-extraction* step.
+    1. removes the background,
+    2. finds what is darker than the background,
+    3. keeps the objects larger than the minimum size (20 µm by default),
+    4. saves one small image per object, with its measurements.
 
-For each raw image from the input dataset, after the object-extraction step outputs a set of objects, the number of extracted objects is accumulated into a [cumulative moving average](https://en.wikipedia.org/wiki/Moving_average#Cumulative_average) of the number of objects extracted per raw image. However, before the cumulative moving average is updated, the number of extracted objects is compared against the previous value of the cumulative moving average (calculated after the previous raw image was processed): if the number of extracted objects is greater than the previous value of the cumulative moving average by more than 20, then the median image will be recalculated for the next raw image. The input for the next median-calculation step will usually be the next 10 consecutive raw images, unless the next raw image is one of the last 10 raw images - in which case the previous ten images will instead be used as the input for the next median-calculation step. Yes, this logic is complicated, and yes, for some reason we don't center the sequence of raw images around the next raw image as our input to the median-calculation step.
+    It then writes one zip file for [EcoTaxa](https://ecotaxa.obs-vlfr.fr/). You start it from the [Segmentation page](../../../operation/first-acquisition.md#5-segmentation-find-the-objects) of the dashboard.
 
-## Median-calculation step
+This page describes each step precisely, and lists the measurements of each object.
 
-The median-calculation step takes as input a sequence of consecutive raw images, but if the image sequence consists of an even number of images then the last image is excluded from the calculation. The median-calculation step uses the raw images to calculate a *median image*, in which the color of each pixel of the output is calculated as the median of the colors of the corresponding pixels in the input images.
+## Steps
 
-The output of this step is supposed to be an estimate of what the the "background" of the image would be if there were no objects within the field-of-view. However, this step is not robust to sample density: if a sample is dense enough that certain pixel locations overlap with objects in more than half of any consecutive sequence of ten images, the color of the "background" in those pixel locations will be estimated as the color of an object in one of those images.
+```mermaid
+flowchart LR
+    raw[Raw images] --> flat[1. Background]
+    flat --> corrected[2. Corrected image]
+    corrected --> mask[3. Mask]
+    mask --> objects[4. Objects]
+    objects --> zip[5. EcoTaxa zip]
+```
 
-## Image-correction step
+The segmenter works on one acquisition at a time, image after image, in the order of their names.
 
-The image-correction step takes as input a median image and a raw image. First, the image-correction step divides the color of each pixel of the raw image by the color of the corresponding pixel of the median image; this is probably intended to correct for inhomogeneous illumination in the raw image, and to remove any objects which had been stuck to the flow cell (and thus were included in the median image) from the raw image. Next, the image-correction step slightly [rescales](https://scikit-image.org/docs/0.19.x/api/skimage.exposure.html#skimage.exposure.rescale_intensity) the intensity range of the resulting image (TODO: determine what the effect of this intensity-rescaling operation is - does it make the image brighter or dimmer? Does it increase or decrease the contrast? Does it clip the white value? Why is this step performed???). The final result is a *median-corrected image*.
+### 1. Background
 
-## Mask-calculation step
+The segmenter computes a **background image** from the first 10 images of the acquisition: each pixel takes the median of the 10 values at its place. An object that passes on one image disappears; what stays on every image (uneven light, dust on the glass) remains.
 
-The mask-calculation step takes as input a median-corrected image and the result from the previous mask-calculation step. It consists of the following operations:
+The median needs an odd number of images, so 9 are really used. With fewer than 10 images, all of them are used, minus one if their number is even.
 
-1. "Simple threshold": this operation applies a [global threshold](https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html#gae8a4a146d1ca78c626a53577199e9c57) to the input corrected image, using the [triangle algorithm](https://bioimagebook.github.io/chapters/2-processing/3-thresholding/thresholding.html#triangle-method) to calculate an optimal threshold value for the image; the output is a mask in which each pixel is set to 0 if the corresponding pixel of the input image is greater than the threshold, and to 255 otherwise. The resulting mask should select for objects which appear darker than the background of the image.
+The background is computed again when one image gives over 20 objects more than the average of the images before it. This happens for example when the light or the focus changed. The new background uses the 10 images that follow, or the 10 images before when the end of the acquisition is near.
 
-2. "Erode": this operation [erodes](https://docs.opencv.org/3.4/d4/d86/group__imgproc__filter.html#gaeb1e0c1033e3f6b891a25d0511362aeb) the mask with a 2-pixel-by-2-pixel square kernel. In the resulting mask, small regions (such as thresholded noise) are eliminated.
+!!! warning
 
-3. "Dilate": this operation [dilates](https://docs.opencv.org/3.4/d4/d86/group__imgproc__filter.html#ga4ff0f3318642c4f469d0e11f242f3b6c) the mask with an 8-pixel-diameter circular kernel. In the resulting mask, regions remaining after the previous "erode" operation are padded with a margin.
+    In a very dense sample, a pixel can be covered by objects on more than half of the 10 images. The background then holds a ghost of these objects, and the segmenter misses objects at this place. Dilute the sample; see [Check the quality](../../../operation/quality-control.md).
 
-4. "Close": this operation [dilates and then erodes](https://docs.opencv.org/4.x/d4/d86/group__imgproc__filter.html#ga67493776e3ad1a3df63883829375201f) the mask with an 8-pixel-diameter circular kernel. In the resulting mask, small holes in regions remaining after the previous "dilate" operation are eliminated.
+### 2. Corrected image
 
-5. "Erode2": this operation [erodes](https://docs.opencv.org/3.4/d4/d86/group__imgproc__filter.html#gaeb1e0c1033e3f6b891a25d0511362aeb) the mask with an 8-pixel-diameter circular kernel, inverting the effect of the previous "dilate" operation.
+Each raw image is divided by the background, pixel by pixel. The background becomes a uniform, almost white grey, and the objects keep their colours. The result is scaled so that a pixel 4 % brighter than the background is pure white.
 
-The final result these operations is a spatially-filtered *segmentation mask* where the value of each pixel represents whether that pixel is part of an object or part of the background of the input corrected image.
+### 3. Mask
 
-## Object-extraction step
+The mask says which pixels belong to an object. It is built in this order:
 
-The object-extraction step takes the following inputs:
+| Operation | What it does |
+| --- | --- |
+| Threshold | Keeps the pixels darker than a threshold. The threshold is computed for each image with the [triangle method](https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html#gae8a4a146d1ca78c626a53577199e9c57) |
+| Remove previous mask (optional, off by default) | Drops what was at the same place on the image before: objects stuck on the glass |
+| Erode, 2 × 2 pixel square | Removes isolated pixels |
+| Dilate, 8 pixel disc | Grows what is left, to join the parts of one object |
+| Close, 8 pixel disc | Fills the small holes |
+| Erode, 8 pixel disc | Brings the objects back to their size |
 
-- A median-corrected image
+### 4. Objects
 
-- A segmentation mask
+Each connected area of the mask is a candidate object. The segmenter keeps those whose **equivalent diameter** (the diameter of a disc with the same area) is at least the minimum size.
 
-- The minimum object size, `process_min_ESD`: the smallest area-equivalent diameter (the diameter of a circle with the same area as the object) to keep, in µm. It is chosen for each run in the "Minimal area-equivalent diameter (µm)" field of the dashboard's Segmentation page, and is 20 µm by default.
+The minimum size, `process_min_ESD`, is in µm. You choose it for each run in the **Minimal area-equivalent diameter (µm)** field of the Segmentation page; it is 20 µm by default. It is converted to pixels with the size of a pixel, `process_pixel`, which comes from the magnification chosen on the Acquisition page.
 
-- The metadata field `process_pixel`: the size of a pixel, in µm. It is set by the magnification chosen on the dashboard's Acquisition page.
+For each object kept, the segmenter:
 
-First, the object-extraction step converts the minimum object size into pixels: `process_min_ESD / process_pixel`. Without a valid `process_pixel`, the minimum size is used as a number of pixels.
+- measures it (see [Measurements](#measurements)),
+- cuts its image out of the corrected image, with a margin of up to 10 pixels on each side (less for an object near the edge of the image), and saves it as `<image>_<n>.jpg`.
 
-Next, the object-extraction step [identifies all connected regions](https://scikit-image.org/docs/0.19.x/api/skimage.measure.html#skimage.measure.label) of the input segmentation mask and [measures properties of those regions](https://scikit-image.org/docs/0.19.x/api/skimage.measure.html#skimage.measure.regionprops). It then discards any region whose area-equivalent diameter (`equivalent_diameter_area` in scikit-image) is smaller than the minimum object size in pixels.
+### 5. Results
 
-### Metadata calculation
+| What | Where |
+| --- | --- |
+| One image per object | `objects/` folder of the data, same sub-folders as the acquisition |
+| EcoTaxa zip: the object images and a table of their measurements | `ecotaxa_<sample>_<acquisition>.zip`, see [Exported metadata](../interfaces/exported-metadata.md) |
+| Control images of each step: background (`flat_color.jpg`), corrected image, masks, image with the objects outlined | `clean/` folder of the data |
+| `done.txt` | In the folder of the acquisition. It marks the acquisition as segmented |
 
-For each region kept after the minimum-size filter, that region will be used to extract a segmented and cropped image of the object (including pixels in any holes in the object) from the input median-corrected image. This cropped image is used to calculate some metadata fields about the distribution of colors in the object's segmented image:
+The folders are described in [Get your data out](../../../operation/your-data.md#where-the-data-are).
 
-- `MeanHue`: the mean of the *hue* channel of the image in a [hue-saturation-value (HSV) representation](https://en.wikipedia.org/wiki/HSL_and_HSV) of the image
+## Measurements
 
-- `StdHue`: the standard deviation of the hue channel of the image in an HSV representation of the image
+Each measurement is a column of the EcoTaxa table, with the prefix `object_`: `area` is the column `object_area`.
 
-- `MeanSaturation`: the standard deviation of the *saturation* channel of the image in an HSV representation of the image
+Lengths are in µm and areas in µm², converted with the size of a pixel (`process_pixel`). Positions in the image are in pixels. If the acquisition has no valid pixel size, everything is in pixels.
 
-- `StdSaturation`: the standard deviation of the saturation channel of the image in an HSV representation of the image
+The values come from the [region properties of scikit-image](https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.regionprops).
 
-- `MeanValue`: the standard deviation of the *value* channel of the image in an HSV representation of the image
+### Size
 
-- `StdValue`: the standard deviation of the value channel of the image in an HSV representation of the image
+| Name | Unit | Meaning |
+| --- | --- | --- |
+| `area` | µm² | Area of the object, holes filled |
+| `area_exc` | µm² | Area of the object, holes excluded |
+| `%area` | 0 to 1 | Share of the object made of holes: `1 - area_exc / area`. Despite its name, it is not a percentage |
+| `equivalent_diameter` | µm | Diameter of the disc with the same area as `area_exc` |
+| `perim.` | µm | Length of the outline |
+| `convex_area` | µm² | Area of the convex hull: the smallest shape without hollows that contains the object |
+| `width`, `height` | µm | Size of the bounding box: the smallest upright rectangle that contains the object |
+| `bounding_box_area` | µm² | Area of the bounding box |
 
-Additionally, some metadata for the object is calculated from the [region properties calculated by scikit-image](https://scikit-image.org/docs/0.19.x/api/skimage.measure.html#regionprops) for that object's region:
-
-- `label`: The identifier of the object's region, as assigned by scikit-image. This corresponds to the `label` region property in scikit-image.
-
-#### Basic area properties
-
-- `area_exc`: Number of pixels in the region (excluding pixels in any holes). This corresponds to the `area` region property in scikit-image.
-
-- `area`: Number of pixels of the region with all holes filled in (i.e. including pixels in any holes). This corresponds to the `area_filled` region property in scikit-image. Yes, it's somewhat confusing that the PlanktoScope segmenter renames scikit-image's `area` region property to `area_exc` and renames scikit-image's `area_filled` region property to `area`.
-
-- `%area`: Ratio between the number of pixels in any holes in the region and the total number of pixels of the region with all holes filled in; calculated as `1 - area_exc / area`. In other words, this represents the proportion of the region which consists of holes. Yes, `%area` is a misleading name both because of the `%` in the name and because of the `area` in the name.
-
-#### Equivalent-circle properties
-
-- `equivalent_diameter`: The diameter (in pixels) of a circle with the same number of pixels in its area as the number of pixels in the region (excluding pixels in any holes). This corresponds to the `equivalent_diameter_area` property in scikit-image.
-
-#### Equivalent-ellipse properties
-
-- `eccentricity`: Eccentricity of the ellipse that has the same second-moments as the region; eccentricity is the ratio of the focal distance (distance between focal points) over the major axis length. The value is in the interval [0, 1), where a value of 0 represents a circle. This corresponds to the `eccentricity` property in scikit-image.
-
-- `major`: The length (in pixels) of the major axis of region's equivalent ellipse. This corresponds to the `axis_major_length` property in scikit-image.
-
-- `minor`: The length (in pixels) of the minor axis of the region's equivalent ellipse. This corresponds to the `axis_minor_length` property in scikit-image.
-
-- `elongation`: The ratio between `major` and `minor`.
-
-- `angle`: Angle (in degrees) between the x-axis of the input median-corrected image and the major axis of the region's equivalent ellipse. Values range from 0 deg to 180 deg counter-clockwise. This is calculated from the `orientation` property in scikit-image.
-
-#### Equivalent-object perimeter properties
-
-- `perim.`: Perimeter (in pixels) of an object which approximates the region's contour as a line through the centers of border pixels using a 4-connectivity. This corresponds to the `perimeter` property in scikit-image.
-
-- `perimareaexc`: Ratio between the perimeter and the number of pixels in the region (excluding pixels in any holes). Calculated as `perim. / area_exc`.
-
-- `perimmajor`: Ratio between the perimeter and the length of the major axis of the region's equivalent ellipse. Calculated as `perim. / major`.
-
-- `circ.`: The [roundness](https://en.wikipedia.org/wiki/Roundness#Roundness_error_definitions) of the region's equivalent object, including pixels in any holes. Calculated as `4 * π * area / (perim. * perim.)`. Ranges from 1 for a perfect circle to 0 for highly non-circular shapes.
-
-- `circex`: The roundness of the region's equivalent object, excluding pixels in any holes. Calculated as `4 * π * area_exc / (perim. * perim.)`. Ranges from 1 for a perfect circle to 0 for highly non-circular shapes or shapes with many large holes.
-
-#### Bounding box properties
-
-The bounding box is the smallest rectangle which includes all pixels of the region, under the constraint that the edges of the box are parallel to the x- and y-axes of the input median-corrected image.
-
-- `bx`: x-position (in pixels) of the top-left corner of the region's bounding box, relative to the top-left corner of the input median-corrected image. This corresponds to the second element of the `bbox` property in scikit-image.
-
-- `by`: y-position (in pixels) of the top-left corner of the region's bounding box, relative to the top-left corner of the input median-corrected image. This corresponds to the first element of the `bbox` property in scikit-image.
-
-- `width`: Width (in number of pixels) of the region's bounding box. This is calculated from the elements of the `bbox` property in scikit-image.
-
-- `height`: Height (in number of pixels) of the region's bounding box. This is calculated from the elements of the `bbox` property in scikit-image.
-
-- `bounding_box_area`: Number of pixels in the region's bounding box; equivalent to `width * height`. This corresponds to the `area_bbox` region property in scikit-image.
-
-- `extent`: Ratio between the number of pixels in the region (excluding pixels in any holes) and the number of pixels in the region's bounding box; equivalent to `area_exc / bounding_box_area`. This corresponds to the `extent` region property in scikit-image.
-
-#### Convex hull properties
-
-The convex hull is the smallest convex polygon which encloses the region.
-
-- `convex_area`: Number of pixels in the convex hull of the region. This corresponds to the `area_convex` region property in scikit-image.
-
-- `solidity`: Ratio between the number of pixels in the region (excluding pixels in any holes) and the number of pixels in the convex hull of the region. Equivalent to `area_exc / convex_area`. This corresponds to the `solidity` region property in scikit-image.
-
-#### Unweighted centroid properties
-
-- `x`: x-position (in pixels) of the centroid of the object, relative to the top-left corner of the input median-corrected image. This corresponds to the second element of the `centroid` region property in scikit-image.
-
-- `y`: y-position (in pixels) of the centroid of the object, relative to the top-left corner of the input median-corrected image. This corresponds to the first element of the `centroid` region property in scikit-image.
-
-- `local_centroid_col`: x-position (in pixels) of the centroid of the object, relative to the top-left corner of the region's bounding box; equivalent to `x - bx`. This corresponds to the second element of the `centroid_local` region property in scikit-image.
-
-- `local_centroid_row`: y-position (in pixels) of the centroid of the object, relative to the top-left corner of the region's bounding box; equivalent to `y - by`. This corresponds to the first element of the `centroid_local` region property in scikit-image.
-
-#### Topological properties
-
-- `euler_number`: The [Euler characteristic](https://en.wikipedia.org/wiki/Euler_characteristic) of the set of non-zero pixels. Computed as the number of connected components subtracted by the number of holes (with 2-connectivity). This corresponds to the `euler_number` property in scikit-image.
-
-### Output image cropping
-
-Finally, a segmented and cropped image of the object (including pixels in any holes in the object) is saved from the input median-corrected image, but with the crop expanded by up to 10 pixels in each direction (TODO: check whether this description is accurate - the corresponding code is extremely unreadable).
-
-Thus, the output of the output-extraction step is a set of objects, each with a corresponding cropped image saved to file and with a corresponding list of metadata values.
+### Shape
+
+| Name | Unit | Meaning |
+| --- | --- | --- |
+| `major`, `minor` | µm | Long and short axes of the ellipse that fits the object best |
+| `elongation` | | `major / minor`. 1 for a disc, higher for a long object |
+| `eccentricity` | 0 to 1 | Eccentricity of the same ellipse. 0 for a disc |
+| `angle` | degrees | Angle of the long axis, from 0 to 180 |
+| `circ.` | 0 to 1 | Roundness, holes filled: `4π × area / perim.²`. 1 for a disc |
+| `circex` | 0 to 1 | Roundness, holes excluded: `4π × area_exc / perim.²` |
+| `perimareaexc` | 1/µm | `perim. / area_exc` |
+| `perimmajor` | | `perim. / major` |
+| `extent` | 0 to 1 | Share of the bounding box filled by the object |
+| `solidity` | 0 to 1 | Share of the convex hull filled by the object. Low for an object with spines or arms |
+| `euler_number` | | 1 minus the number of holes |
+
+### Position in the raw image
+
+| Name | Unit | Meaning |
+| --- | --- | --- |
+| `label` | | Number of the object in the acquisition. It keeps counting from one image to the next |
+| `bx`, `by` | pixels | Top-left corner of the bounding box, from the top-left corner of the image |
+| `bw`, `bh` | pixels | Width and height of the bounding box |
+| `x`, `y` | pixels | Centre of gravity of the object, from the top-left corner of the image |
+| `local_centroid_col`, `local_centroid_row` | pixels | The same, from the top-left corner of the bounding box |
+
+### Colour and sharpness
+
+The colours are measured on the pixels of the object, in the [hue, saturation, value](https://en.wikipedia.org/wiki/HSL_and_HSV) system.
+
+| Name | Range | Meaning |
+| --- | --- | --- |
+| `MeanHue`, `StdHue` | 0 to 179 | Mean and standard deviation of the hue: the colour itself |
+| `MeanSaturation`, `StdSaturation` | 0 to 255 | Mean and standard deviation of the saturation: 0 is grey, 255 a vivid colour |
+| `MeanValue`, `StdValue` | 0 to 255 | Mean and standard deviation of the value: 0 is black, 255 is white |
+| `blur_laplacian` | | Sharpness of the object: the energy of the Laplacian divided by the energy of the gradient, measured on the object and one pixel around it. Higher is sharper, whatever the size and the contrast of the object. The [focus panel](../../../operation/quality-control.md#thresholds) of the quality control uses it |
+| `threshold` | 0 to 255 | Threshold used for the mask of this image |
+
+The outline of each object is also computed. It is used by the dashboard and is not in the EcoTaxa table.
