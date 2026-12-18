@@ -4,11 +4,21 @@
 
 After every acquisition, so that organisms and salt do not dry in the tubing and the flow cell:
 
-1. Push clean water through the flow cell, distilled if possible.
-2. Push a 5 to 10% bleach solution, or alcohol.
-3. Push clean water again.
+1. Run distilled water through the line at a high flow rate.
+2. Check that no plankton or debris is left, above all on the inner walls of the flow cell.
 
 Use the pump from the **Preview** page, or a syringe on the inlet tube.
+
+## Clean deeply when the line is very dirty
+
+1. Pump 10 ml of Decon 90 diluted to 10% in distilled water at a low flow rate.
+2. Leave it in the line for 30 minutes to one night.
+3. Rinse with 30 ml of distilled water at a high flow rate.
+
+## Store the flow cell wet
+
+1. Leave distilled water in the flow cell and close the top with a Luer plug. Leave the bottom open, so that pressure does not build up.
+2. For a long storage, add 1% bleach to the distilled water. It stops bacteria and biofilm.
 
 ## Clean the optics
 
