@@ -1,34 +1,28 @@
-# Hardware Development
+# Hardware development
 
-![planktoscope_hero](../../images/project_description/planktoscope_versions_01.png)
+The hardware of the PlanktoScope is open: the case, the electronics and the parts list are published for anyone to build and improve.
 
-## PlanktoScope Case
+## Where the files are
 
-![autodesk_fusion_360](../../images/logos/autodesk_fusion_360.png){ align=right width="200"}
+The design files of the v2.1, v2.5 and v2.6 are in the [`hardware` folder](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware) of the repository, at the tag `software/v2025.0.0`:
 
-As a hardware engineer working on the PlanktoScope Case, you will be using Autodesk Fusion 360 for the development of the case design. Fusion 360 is a comprehensive computer-aided design (CAD) software that allows you to create and analyze complex 3D models, perform simulations and stress tests, and collaborate with team members in real-time.
+| Folder | Content |
+| --- | --- |
+| [`v2.1/`](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware/v2.1) | Laser-cut case (`.dxf`) |
+| [`v2.5/`](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware/v2.5) | Parts list, CNC-milled case (`.dxf`), PlanktoScope HAT (gerbers, assembly files) |
+| [`v2.6/`](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware/v2.6) | Parts list |
 
-To get started with the project, you will need to install a development environment on your computer. Here are the steps to follow:
+How to make and assemble each version is in the [Hardware](../../setup/hardware/index.md) section.
 
-* Download and install [Fusion 360 from the Autodesk website](https://www.autodesk.com/products/fusion-360/overview).
-* Create a free Autodesk account and log in to Fusion 360.
-* Join the PlanktoScope Case team in Fusion 360. This will give you access to all of the project files and allow you to collaborate with other team members.
-* Familiarize yourself with the Fusion 360 interface and tools. There are many resources available online, including tutorials and user guides, to help you get up to speed.
-* Start designing and testing your case components in Fusion 360. You can use the software to create 3D models, run simulations and stress tests, and collaborate with other team members in real-time.
+## Tools
 
-By following these steps, you will be able to successfully install a development environment and participate in the PlanktoScope Case using Autodesk Fusion 360.
+- The case is designed with [Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview).
+- The PlanktoScope HAT is designed with Autodesk Eagle. The board is described in [PlanktoScope HAT](../../reference/hardware/hat.md).
 
-## PlanktoScope Hat
+## Propose a change
 
-![autodesk_eagle](../../images/logos/autodesk_eagle.png){ align=right width="200"}
+1. Describe the problem or the idea in an [issue](https://github.com/fairscope/PlanktoScope/issues), with photos or drawings.
+2. Discuss it on the [PlanktoScope Slack](https://www.planktoscope.org/join): others may have solved it already.
+3. Share your modified files in the issue.
 
-As a hardware engineer working on the PlanktoScope Hat, you will be using [Autodesk Eagle](http://eagle.autodesk.com/) to design and develop the electronic components of the hat. Autodesk Eagle is a powerful and widely used software platform for designing and laying out printed circuit boards (PCBs).
-
-To participate in the project, you will need to install a development environment on your computer that includes Autodesk Eagle and any other necessary tools and libraries. Here are the steps you can follow to set up your development environment:
-
-* Download and install Autodesk Eagle from the [official website](http://eagle.autodesk.com/). Make sure to select the appropriate version for your operating system (Windows, Mac, or Linux).
-* Follow the instructions provided by Autodesk to complete the installation process. This may involve entering a license key or activating the software through your Autodesk account.
-* Once Autodesk Eagle is installed, you may need to install additional libraries or tools depending on the specific requirements of the PlanktoScope Hat. These may include libraries for communicating with specific hardware components, or tools for debugging and testing your designs.
-* Once you have installed all the necessary tools and libraries, you should be ready to start working on the PlanktoScope Hat using Autodesk Eagle. You can begin by opening the project files and familiarizing yourself with the existing design, or by creating new designs as needed.
-
-By following these steps, you can set up a development environment that allows you to contribute to the PlanktoScope Hat using Autodesk Eagle.
+The hardware files are under the [CERN-OHL-S-2.0 license](../license.md): if you distribute a modified design, you publish its sources under the same license.

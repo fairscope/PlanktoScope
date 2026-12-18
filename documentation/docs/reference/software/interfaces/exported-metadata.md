@@ -1,11 +1,24 @@
 # Exported metadata
 
-The **Download .zip** button of the Validation page gives one zip file per acquisition, ready to load into [EcoTaxa](https://ecotaxa.obs-vlfr.fr/). This page describes what is in it. To load it, see [Get your data out](../../../operation/your-data.md#load-an-acquisition-into-ecotaxa).
+!!! tip "In short"
+
+    The **Download .zip** button of the Validation page gives one zip file per acquisition, ready to load into [EcoTaxa](https://ecotaxa.obs-vlfr.fr/). It holds one image per object and one table with one line per object. To load it, see [Get your data out](../../../operation/your-data.md#load-an-acquisition-into-ecotaxa).
+
+This page describes the table.
 
 ## Content of the zip
 
-- One JPEG image per object found by the segmenter, named after the object.
-- One table, `ecotaxa_<sample>_<acquisition>.tsv`, with one line per object.
+| File | Content |
+| --- | --- |
+| `<image>_<n>.jpg` | One JPEG per object found by the segmenter: object number `n` of the raw image `<image>` |
+| `ecotaxa_<sample>_<acquisition>.tsv` | The table: one line per object |
+
+The zip itself is named `ecotaxa_<sample>_<acquisition>.zip`, with spaces replaced by `_`. When the acquisition name starts with the sample name, the sample name is written only once.
+
+| | Name of the zip |
+| --- | --- |
+| With v2026.0.1 | The names as typed, apart from the spaces |
+| From the next release | Each character other than a letter without accent, a digit, `.`, `_` or `-` also becomes `_`. When a character was replaced, the name ends with `_` and 8 characters computed from the two names, so that two different names never give the same file |
 
 ## Format of the table
 
@@ -16,30 +29,33 @@ The table follows the EcoTaxa import format:
 - Line 2 holds the type of each column: `[f]` for numbers, `[t]` for text.
 - Each next line describes one object.
 
-The metadata of the acquisition (sample, acquisition, process) are repeated on every line.
+The metadata of the sample, the acquisition and the processing are repeated on every line.
 
 ## Columns
 
 Each column name starts with the level it describes.
 
-| Prefix | Level | Main columns |
+| Prefix | Level | Columns |
 | --- | --- | --- |
 | `img_` | Image file | `img_file_name`, the JPEG of the object; `img_rank`, always `1` |
-| `object_` | One object | `object_id`; where and when the sample was taken: `object_date`, `object_time` (UTC), `object_lat`, `object_lon`, and their `_end` versions, `object_depth_min`, `object_depth_max`; then the measurements of the object |
-| `acq_` | The acquisition | `acq_id`, `acq_instrument`, camera settings, number of images, volumes |
-| `sample_` | The sample | `sample_id`, `sample_project`, operator, sampling gear and its settings |
-| `process_` | The segmentation | `process_id`, `process_pixel` (size of a pixel, in µm), `process_export_version` |
+| `object_` | One object | `object_id`; where and when the sample was taken: `object_date`, `object_time` (UTC), `object_lat`, `object_lon`, their `_end` versions, `object_depth_min`, `object_depth_max`; then the [measurements](../functionalities/segmentation.md#measurements) of the object |
+| `acq_` | The acquisition | `acq_id`, `acq_instrument`, `acq_instrument_serial_number`, camera settings (`acq_camera_resolution`, `acq_camera_iso`, `acq_camera_shutter_speed`), number of images (`acq_nb_frame`), volumes, `acq_local_datetime`, `acq_uuid` |
+| `sample_` | The sample | `sample_id`, `sample_project`, `sample_operator`, sampling gear and its settings, `sample_uuid` |
+| `process_` | The segmentation | `process_id`, `process_datetime` (UTC), `process_uuid`, `process_pixel` (size of a pixel, in µm), and the seven operations applied, `process_1st_operation` to `process_7th_operation` |
 
-The measurements of each object (area, equivalent diameter, ellipse, perimeter, bounding box, convex hull, centroid, colour) are described in [Image segmentation](../functionalities/segmentation.md#metadata-calculation). In the table, each one is prefixed with `object_`.
+The sample and acquisition columns are what you typed on the [Metadata](../../../operation/user-interface.md#metadata) and [Acquisition](../../../operation/user-interface.md#acquisition) pages. Only the fields shown for your sampling gear are filled.
+
+The measurements of each object are prefixed with `object_`: the area is the column `object_area`. Lengths are in µm and areas in µm².
 
 ## Identifiers
 
-| Column | Content | Example |
+| Column | With v2026.0.1 | From the next release |
 | --- | --- | --- |
-| `sample_id` | The sample, as typed on the Metadata page | `Station 4` |
-| `acq_id` | The sample and the acquisition, joined by `_`, spaces replaced by `_`. Unique in an EcoTaxa project. | `Station_4_net_1` |
-| `object_id` | The object, unique in the acquisition | |
+| `object_id` | The raw image and the number of the object in this image, from 0: `<image>_<n>`. Unique in the acquisition | The same |
+| `acq_id` | The sample and the acquisition, joined by `_`, spaces replaced by `_`: `Station_4_net_1`. Unique in an EcoTaxa project | The same |
+| `sample_id` | The same value as `acq_id` | The sample id as typed: `Station 4` |
+| `process_export_version` | Absent | `2` |
 
-`process_export_version` is `2` since the change of `sample_id` described in [Get your data out](../../../operation/your-data.md#load-an-acquisition-into-ecotaxa). Archives from v2026.0.1 and earlier do not have this column.
+What this changes in EcoTaxa is explained in [Get your data out](../../../operation/your-data.md#samples-and-acquisitions-in-ecotaxa).
 
-The object outlines are not in the table: EcoTaxa rejects text fields longer than 250 characters.
+The outline of each object is not in the table: EcoTaxa rejects text fields longer than 250 characters.

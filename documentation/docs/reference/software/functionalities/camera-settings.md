@@ -1,49 +1,34 @@
 # Camera settings
 
-This page explains the camera settings that control the brightness and the colours of the images: shutter speed (exposure time), ISO (sensor gain), and the red and blue white-balance gains.
+!!! tip "In short"
 
-In the 2026 dashboard you do not set them by hand. The camera calibration of the Preview page sets them, and the Calibration page adjusts the white balance and the lightness. See [Calibrate](../../../operation/calibration.md).
+    You do not set the camera by hand. The **camera calibration** of the Preview page sets the light and the white balance for you. Run it at the start of each session: see [Calibrate](../../../operation/calibration.md).
 
-## Image brightness
+This page explains the settings behind it, for those who drive the camera from the [MQTT API](../interfaces/mqtt.md#camera-settings).
 
-### "Shutter Speed" (actually exposure time)
+The camera of the PlanktoScope is a [Raspberry Pi High Quality Camera](https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/), driven with the [picamera2](https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf) library.
 
-The shutter speed setting, which is specified in units of microseconds (μs), is used to set the
-`ExposureTime` control with the [picamera2
-library](https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf#page=76&zoom=100,153,0); a
-higher value for this setting will make captured images brighter and - when objects are moving -
-blurrier. To prevent the camera from capturing blurry images of moving objects, the value of this
-setting should be minimized; usually the default value of 125 μs is appropriate. For a detailed
-explanation of the exposure time of the camera sensor, refer to the [picamera library's discussion
-of "exposure time"](https://picamera.readthedocs.io/en/release-1.13/fov.html#exposure-time).
+## Brightness
 
-### "ISO" (actually sensor gain)
+Three things make the image brighter or darker.
 
-The ISO setting is multiplied by a camera-dependent conversion factor (0.0184 for the Pi Camera v2
-Module found in PlanktoScope hardware v2.1; and 0.023125 for the Pi HQ Camera Module found in
-PlanktoScope hardware v2.5 and subsequent hardware versions); the result is used to set the
-`AnalogueGain` control with the picamera2 library. A higher value for this setting will make the
-camera sensor more sensitive to light, and thus make captured images brighter and noisier. To
-prevent the camera from capturing excessively dark images - which will prevent the PlanktoScope's
-segmenter from correctly detecting objects - the value of this setting should not be too low. To
-prevent the camera from "washing out" images by making everything excessively bright - which will
-destroy visual detail in the images - the value of this setting should not be too high, either. For
-a detailed explanation of the analog gain of the camera sensor, refer to the [picamera library's
-discussion of "sensor gain"](https://picamera.readthedocs.io/en/release-1.13/fov.html#sensor-gain)
-and the [picamera2
-library](https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf#page=76&zoom=100,153,0)'s
-discussion of the `AnalogueGain` control and the `DigitalGain` property.
+| Setting | Unit | Default | Effect |
+| --- | --- | --- | --- |
+| Light intensity | 0 to 1 | Set by the calibration | More light gives a brighter image, with no drawback until the background saturates. It is the first setting to change |
+| Exposure time (`shutter_speed`) | µs | 125 | A longer exposure gives a brighter image, and more blur on anything that still moves. Keep it short |
+| Sensitivity (`iso`) | | 150 | A higher value amplifies the signal of the sensor: brighter image, more noise |
 
-## Image color balance
+The sensitivity is sent to the sensor as an analogue gain: `gain = iso / 43.24`, so that ISO 100 is a gain of 2.3125. The gain goes from 0 to 16.
 
-The PlanktoScope's camera can operate with "Automatic White Balance" mode either enabled or disabled. In ["Automatic White Balance" mode](https://datasheets.raspberrypi.com/camera/raspberry-pi-camera-guide.pdf#page=31&zoom=100,96,501), the camera ignores any manually-set white-balance settings and instead applies an adaptive algorithm to automatically (and gradually) correct the color balance of the images to prevent them from appearing more red or more blue than we would expect the images to be. However, "Automatic White Balance" mode prevents images from having consistent calibrations, so we recommend always disabling "Automatic White Balance" mode when collecting data with the PlanktoScope, and instead manually calibrating the camera's white-balance settings.
+The target is a background that is bright but not saturated: a lightness around 230 on a scale of 255. A dark background hides the transparent objects from the segmenter; a saturated background erases their details. The [quality control](../../../operation/quality-control.md) checks it on each acquisition.
 
-The camera's manual white-balance settings consist of two normalized color values, which are the
-*red gain* and the *blue gain*. The red gain can be understood as a multiplier applied to the image
-to achieve the desired ratio between the redness of the image and the greenness of the image, so a
-higher value will make the image appear redder. Similarly, the blue gain can be understood as a
-multiplier applied to the image to achieve the desired ratio between the blueness of the image and
-the greenness of the image, so a higher value will make the image appear bluer. For a deeper
-conceptual explanation of white balance, refer to the first two pages of Freescale Semiconductor's
-application note on [white balance and color correction in digital
-cameras](https://www.nxp.com/docs/en/application-note/AN1904.pdf).
+## Colours
+
+The white balance is the pair of gains applied to the red and the blue channels, relative to green. A higher red gain makes the image redder, a higher blue gain makes it bluer.
+
+| Mode | What happens | Use |
+| --- | --- | --- |
+| Fixed gains (`white_balance: "off"`) | The gains you set are used for every image | Always, for data you want to compare |
+| Automatic (`white_balance: "auto"`) | The camera changes the gains all the time, from what it sees | Not for acquisitions: a sample rich in one colour would shift the colours of all the others |
+
+The camera calibration finds the two gains that make the empty background grey, and keeps them fixed. Each gain goes from 0 to 32.

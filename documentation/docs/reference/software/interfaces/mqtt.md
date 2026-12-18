@@ -1,660 +1,354 @@
-# Planktoscope MQTT API Reference
+# MQTT API
 
-The MQTT API is the primary programming interface for controlling the PlanktoScope. The API is served by the PlanktoScope's Python backend, and data is sent across the API with the following architecture:
+!!! tip "In short"
+
+    Every part of the PlanktoScope is driven by [MQTT](https://mqtt.org/) messages: the dashboard uses them, and your own program can send the same ones.
+
+    1. [Connect](../../../operation/connect.md) your computer to the PlanktoScope.
+    2. Connect an MQTT client to `192.168.4.1`, port `1883`. There is no user name and no password.
+    3. Publish a command, as JSON text, on the topic of a device. Listen to `status/#` to follow what happens.
+
+    ```sh
+    # Follow everything the PlanktoScope reports
+    mosquitto_sub -h 192.168.4.1 -t 'status/#' -v
+
+    # Turn the light on
+    mosquitto_pub -h 192.168.4.1 -t light -m '{"action":"on"}'
+
+    # Pump 1 mL forward at 3 mL/min
+    mosquitto_pub -h 192.168.4.1 -t actuator/pump \
+      -m '{"action":"move","direction":"FORWARD","volume":1,"flowrate":3}'
+    ```
+
+    `mosquitto_pub` and `mosquitto_sub` come with the [Mosquitto](https://mosquitto.org/download/) clients.
+
+This page describes PlanktoScope OS 2026.
+
+## How it works
 
 ```mermaid
-flowchart TD
-    API[API Client] -->|Command| Broker[MQTT Broker]
-    Broker -->|Command| Backend[Python Backend]
-    Backend -->|Status Update| Broker[MQTT Broker]
-    Broker -->|Status Update| API
+flowchart LR
+    client[Your program] -->|command| broker{{MQTT broker}}
+    broker -->|command| device[Pump, focus, light, imager, segmenter]
+    device -->|status| broker
+    broker -->|status| client
 ```
 
-Most messages in the MQTT API are organized according to a request-response pattern in which the API client sends a *command* as a request to take some action, and then the Python backend sends one or more responses as *status updates* about how the Python backend's state has changed as a result of the command:
+| | |
+| --- | --- |
+| Broker | Mosquitto, on the PlanktoScope |
+| Address | The address of the PlanktoScope: `192.168.4.1` on its own Wi-Fi |
+| Ports | `1883` for MQTT, `9001` for MQTT over WebSocket (for a web page) |
+| Login | None |
+| Payload | A JSON object, as text |
 
-- **API clients** send commands to the Python backend (via the MQTT broker), and receive status updates from the Python backend (also via the MQTT broker). The PlanktoScope's Node-RED dashboard is an API client, but other programs are also allowed to act as API clients.
-- The **MQTT broker** passes commands and status updates between the API client(s) and the Python backend. The MQTT broker runs on the PlanktoScope and accepts connections from API clients on port 1883.
-- The **Python backend** handles commands, takes actions (e.g. changing the state of hardware actuators), and publishes status updates both in response to commands and in response to changes in internal state. Currently, parts of the Python backend also act as MQTT API clients to other parts of the Python backend.
+A **command** is a message you publish on the topic of a device. Its `action` field says what to do; the other fields are its parameters.
 
-Every MQTT message in the PlanktoScope's MQTT API is published on a specific *topic*, which is a slash-delimited path of strings (e.g. `actuator/pump`). Every MQTT message in the PlanktoScope's MQTT API carries a *payload*, which is a JSON object serialized as a string:
+A **status** is a message the device publishes on its `status/…` topic. Most carry a `status` field. Subscribe before you send a command, or you may miss the first status.
 
-- Messages which are commands usually specify the type of command in an `action` field of the payload object; other fields of the payload object are parameters of the command.
-- Messages which are status updates have a single field in the payload object, `status`, which is a string containing a status or error message.
+Some status topics are **retained**: the broker keeps the last message and gives it to you as soon as you subscribe, so you know the current state at once.
 
-In the rest of this reference document, we organize our description of the MQTT API into sections corresponding to distinct functionalities of the Python backend:
+A message that is not valid JSON, has no `action`, or has a wrong parameter is ignored without an answer, unless an error status is listed below. One exception: on `imager/image`, always give `action`. Without it, the imager writes the same error in its log again and again, until it receives the next command.
+
+| Device | Command topic | Status topic | Retained |
+| --- | --- | --- | --- |
+| [Pump](#pump) | `actuator/pump` | `status/pump` | Yes |
+| [Focus](#focus) | `actuator/focus` | `status/focus` | Yes |
+| [Light](#light) | `light` | `status/light` | Yes |
+| [Bubbler](#bubbler) | `actuator/bubbler` | `status/bubbler` | Yes |
+| [Screen](#screen) | `display` | | |
+| [Camera and acquisition](#camera-and-acquisition) | `imager/image` | `status/imager` | No |
+| [Segmenter](#segmenter) | `segmenter/segment` | `status/segmenter` | No |
+
+### Get an answer to one command
+
+The pump, the focus, the light, the bubbler and the screen also answer in the MQTT 5 request-response way: publish your command with a **response topic** property, and the device publishes its answer on that topic when the command is handled. Any **correlation data** you send comes back with the answer. The answer is always JSON: the value asked for `get-configuration`, `null` for the other pump commands, and `{}` for the focus, the light, the bubbler and the screen.
+
+This is how to read the pump calibration, for example with the [MQTT.js](https://github.com/mqttjs/MQTT.js) library:
+
+```js
+import mqtt from "mqtt"
+
+const client = await mqtt.connectAsync("mqtt://192.168.4.1", { protocolVersion: 5 })
+await client.subscribeAsync("my-program/answer")
+client.on("message", (topic, payload) => console.log(payload.toString()))
+// {"pump_steps_per_ml": 3220}
+
+await client.publishAsync("actuator/pump", JSON.stringify({ action: "get-configuration" }), {
+  properties: { responseTopic: "my-program/answer" },
+})
+```
 
 ## Pump
 
-The Pump API controls the movement of fluid through the PlanktoScope:
+Topic `actuator/pump`. Status on `status/pump`, retained.
 
-- **MQTT topics for commands**: `actuator/pump`
-- **MQTT topics for status updates**: `status/pump`
-- **Commands**: `move`, `stop`
-
-### `move` command
-
-The `move` command initiates movement of fluid through the PlanktoScope by driving the PlanktoScope pump's stepper motor. For example, this command makes the pump move 10 mL of fluid forwards through the PlanktoScope's fluidic path, at a rate of 1 mL/min:
-
-```json
-{
-  "action": "move",
-  "direction": "FORWARD",
-  "volume": 10,
-  "flowrate": 1
-}
-```
-
-The `move` command has the following parameters:
-
-| Field       | Description                                                        | Type   | Accepted Values            |
-| ----------- | ------------------------------------------------------------------ | ------ | -------------------------- |
-| `action`    | Specifies the `move` command.                                      | string | `move`                     |
-| `direction` | Direction to run the pump.                                         | string | `FORWARD`, `BACKWARD`      |
-| `volume`    | Total volume of sample to pump before stopping automatically (mL). | float  | 0 < `volume`               |
-| `flowrate`  | Speed of pumping (mL/min).                                         | float  | 0 < `flowrate` ≤ 45 mL/min |
-
-#### `move` command responses
-
-The Python backend can send status updates on the `status/pump` topic, in response to the `move` command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error                                | Cause                                                                                                  |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `Started`                                   | The pump has started moving in response to a valid `move` command.                                     |
-| `Error, the message is missing an argument` | One or more required parameters (`direction`, `volume`, `flowrate`) are missing in the `move` command. |
-| `Error, The flowrate should not be == 0`    | An invalid value (0) was provided for the `flowrate` field.                                            |
-| `Done`                                      | The pump has successfully stopped after fully pumping the specified volume of sample.                  |
-
-Note: the MQTT API does not yet completely specify error messages in response to invalid values for the `direction`, `volume`, and `flowrate` parameters.
-
-### `stop` command
-
-The `stop` command interrupts any ongoing movement of fluid through the PlanktoScope and cuts off power to the PlanktoScope pump's stepper motor:
+| Action | Parameters | Effect |
+| --- | --- | --- |
+| `move` | `direction`: `"FORWARD"` or `"BACKWARD"`<br>`volume`: mL<br>`flowrate`: mL/min, above 0 | Pumps the volume, then stops. A flow rate above the limit of the machine is lowered to that limit: 20 mL/min on a v3.0 |
+| `stop` | | Stops the pump |
+| `get-configuration` | | Answers `{"pump_steps_per_ml": …}` on the response topic |
+| `set-configuration` | `pump_steps_per_ml`: number | Saves the pump calibration: the number of motor steps for 1 mL |
 
 ```json
-{
-  "action": "stop"
-}
+{ "action": "move", "direction": "FORWARD", "volume": 10, "flowrate": 3 }
 ```
 
-The `stop` command has the following parameters:
-
-| Field    | Description                   | Type   | Accepted Values |
-| -------- | ----------------------------- | ------ | --------------- |
-| `action` | Specifies the `stop` command. | string | `stop`          |
-
-#### `stop` command responses
-
-The Python backend can send status updates on the `status/pump` topic, in response to the `stop` command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error  | Cause                                                                                                                                                                                        |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Interrupted` | The pump has stopped moving in response to a valid `stop` command, interrupting any ongoing `move` command.<br />Sent in response to any Pump `stop` command, and any Imager `stop` command. |
-
-### Non-response status updates
-
-The Python backend can send status updates on the `status/pump` topic which are not triggered by any command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error | Cause                                                     |
-| ------------ | --------------------------------------------------------- |
-| `Ready`      | The backend has become ready to respond to Pump commands. |
-| `Dead`       | The backend will no longer respond to Pump commands.      |
+| Status | Meaning |
+| --- | --- |
+| `{"status": "Started", "duration": 200.0}` | The pump runs. `duration` is the expected time, in seconds |
+| `{"status": "Done"}` | The volume has been pumped |
+| `{"status": "Interrupted"}` | The pump was stopped by `stop` |
 
 ## Focus
 
-The Focus API controls the movement of the sample stage focusing motors in the PlanktoScope:
+Topic `actuator/focus`. Status on `status/focus`, retained.
 
-- **MQTT topics for commands**: `actuator/focus`
-- **MQTT topics for status updates**: `status/focus`
-- **Commands**: `move`, `stop`
-
-### `move` command
-
-The `move` command initiates movement of the focusing stage by a specified displacement. For example, this command makes the stage move up by 0.26 mm at a speed of 1 mm/s:
+| Action | Parameters | Effect |
+| --- | --- | --- |
+| `move` | `direction`: `"UP"` or `"DOWN"`<br>`distance`: mm, 45 at most<br>`speed`: mm/s, optional | Moves the sample stage by the distance. Without `speed`, or above the limit, it moves at the limit of the machine: 5 mm/s |
+| `stop` | | Stops the stage |
 
 ```json
-{
-  "action": "move",
-  "direction": "UP",
-  "distance": 0.26,
-  "speed": 1
-}
+{ "action": "move", "direction": "UP", "distance": 0.1 }
 ```
 
-The `move` command has the following parameters:
+The dashboard shows distances in µm: its 100 µm is `0.1` here.
 
-| Field       | Description                                                             | Type   | Accepted Values              |
-| ----------- | ----------------------------------------------------------------------- | ------ | ---------------------------- |
-| `action`    | Specifies the `move` command.                                           | string | `move`                       |
-| `direction` | Direction to move the sample stage.                                     | string | `UP`, `DOWN`                 |
-| `distance`  | Total distance to move the stage before stopping automatically (in mm). | float  | 0 < `distance` ≤ 45.0        |
-| `speed`     | Speed of movement (in mm/s).<br />Defaults to 5.                        | float  | 0 < `speed` ≤ 5.0 (optional) |
-
-#### `move` command responses
-
-The Python backend can send status updates on the `status/focus` topic in response to the `move` command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error | Cause                                                                              |
-| ------------ | ---------------------------------------------------------------------------------- |
-| `Started`    | The focusing motors have started moving in response to a valid `move` command.     |
-| `Error`      | The `move` command is missing the `distance` and/or `direction` fields.            |
-| `Done`       | The focusing motors have successfully stopped after moving the specified distance. |
-
-### `stop` command
-
-The `stop` command interrupts any ongoing movement of the focusing stage and cuts off power to the focusing motors:
-
-```json
-{
-  "action": "stop"
-}
-```
-
-The `stop` command has the following parameters:
-
-| Field    | Description                   | Type   | Accepted Values |
-| -------- | ----------------------------- | ------ | --------------- |
-| `action` | Specifies the `stop` command. | string | `stop`          |
-
-#### `stop` command responses
-
-The Python backend can send status updates on the `status/focus` topic, in response to the `stop` command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error  | Cause                                                                                                                   |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `Interrupted` | The focusing motors have stopped moving in response to a valid `stop` command, interrupting any ongoing `stop` command. |
-
-### Non-response status updates
-
-The Python backend can send status updates on the `status/focus` topic which are not triggered by any command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error | Description                                                |
-| ------------ | ---------------------------------------------------------- |
-| `Ready`      | The backend has become ready to respond to Focus commands. |
-| `Dead`       | The backend will no longer respond to Focus commands.      |
+| Status | Meaning |
+| --- | --- |
+| `{"status": "Started", "duration": 0.02}` | The stage moves. `duration` is the expected time, in seconds |
+| `{"status": "Done"}` | The move is finished |
+| `{"status": "Interrupted"}` | The stage was stopped by `stop` |
 
 ## Light
 
-The Light API controls the sample illumination LED of the PlanktoScope. It is served by the light service of the controller (`controller/light/main.py`):
+Topic `light`. Status on `status/light`, retained.
 
-- **MQTT topic for commands**: `light`
-- **MQTT topic for status updates**: `status/light` (retained)
-- **Commands**: `on`, `off`, `save`
-
-### `on` command
-
-The `on` command turns on the sample illumination LED, optionally at a given intensity. For example:
+| Action | Parameters | Effect |
+| --- | --- | --- |
+| `on` | `value`: intensity from 0 to 1, optional, 1 by default | Turns the LED on at this intensity. `0` turns it off |
+| `off` | | Turns the LED off |
+| `save` | | On a v3.0, stores the present state in the memory of the LED driver. The driver takes this state when it gets power, then the controller turns the LED off when it starts |
 
 ```json
-{
-  "action": "on",
-  "value": 0.5
-}
+{ "action": "on", "value": 0.5 }
 ```
 
-The `on` command has the following parameters:
+| Status | Meaning |
+| --- | --- |
+| `{"status": "On", "value": 0.5}` | The LED is on, at this intensity |
+| `{"status": "Off", "value": …}` | The LED is off |
 
-| Field    | Description                                                                                                               | Type   | Accepted Values            |
-| -------- | ------------------------------------------------------------------------------------------------------------------------- | ------ | -------------------------- |
-| `action` | Specifies the `on` command.                                                                                               | string | `on`                       |
-| `value`  | LED intensity, from 0 to 1. Values outside this range are clamped. A value of 0 turns the LED off.<br />Defaults to `1`. | number | 0 ≤ `value` ≤ 1 (optional) |
+## Bubbler
 
-### `off` command
+Topic `actuator/bubbler`. Status on `status/bubbler`, retained. PlanktoScope v3.0 only.
 
-The `off` command turns off the sample illumination LED. For example:
+| Action | Parameters | Effect |
+| --- | --- | --- |
+| `on` | `value`: power from 0 to 1, optional, 1 by default | Turns the air pump on at this power. `0` turns it off |
+| `off` | | Turns the air pump off |
+| `save` | | Stores the present state in the memory of the driver of the air pump. The driver takes this state when it gets power, then the controller turns the air pump off when it starts |
+
+| Status | Meaning |
+| --- | --- |
+| `{"status": "On", "value": 0.5}` | The bubbler is on, at this power |
+| `{"status": "Off", "value": 0}` | The bubbler is off |
+
+## Screen
+
+Topic `display`. PlanktoScope v3.0 only. The screen shows the machine name at the top and one line of text at the bottom. The system writes the address of the PlanktoScope there, and `OFF` at shutdown.
+
+| Action | Parameters | Effect |
+| --- | --- | --- |
+| `configure` | `config`: `{"status": "text"}` | Writes the text at the bottom of the screen |
+| `clear` | | Meant to erase the screen. The code marks it as not working yet: do not rely on it |
 
 ```json
-{
-  "action": "off"
-}
+{ "action": "configure", "config": { "status": "http://192.168.4.1" } }
 ```
 
-The `off` command has the following parameters:
+## Camera and acquisition
 
-| Field    | Description                  | Type   | Accepted Values |
-| -------- | ---------------------------- | ------ | --------------- |
-| `action` | Specifies the `off` command. | string | `off`           |
+Topic `imager/image`. Status on `status/imager`.
 
-### `save` command
+At start, the imager publishes `{"status": "Starting up"}`, then `{"status": "Ready"}`. It publishes `{"status": "Dead"}` when it stops, and `{"status": "Error: missing camera"}` when no camera answers.
 
-The `save` command asks the LED driver to store its current setting, on LED drivers that support it. For example:
+### Camera settings
 
-```json
-{
-  "action": "save"
-}
-```
+| Action | Parameters | Effect |
+| --- | --- | --- |
+| `settings` | `settings`: an object with one or more of the fields below | Changes the camera settings |
 
-### Status updates
-
-The light service publishes the state of the LED on the `status/light` topic when it starts and after each `on` or `off` command. The message is retained, so a new subscriber receives the current state at once. For example:
-
-```json
-{
-  "status": "On",
-  "value": 0.5
-}
-```
-
-| Field    | Description                               | Type   | Values      |
-| -------- | ----------------------------------------- | ------ | ----------- |
-| `status` | Whether the LED is on.                    | string | `On`, `Off` |
-| `value`  | The intensity reported by the LED driver. | number | from 0 to 1 |
-
-## Imager
-
-The Imager API controls image acquisition with the PlanktoScope's hardware, as well as the PlanktoScope's camera:
-
-- **MQTT topics for commands**: `imager/image`
-- **MQTT topics for status updates**: `status/imager`
-- **Commands**: `settings`, `update_config`, `image`, `stop`
-
-For details on how images are acquired, refer to our technical reference on [sample imaging](../functionalities/sample-imaging.md) in the PlanktoScope.
-
-Generally, commands should be sent in the following order:
-
-1. `settings` command: Configure the camera settings.
-2. `update_config` command: Update the dataset metadata for the next image acquisition.
-3. `image` command: Initiate image acquisition.
-4. `stop` command: Stop any in-progress image acquisition.
-
-### `settings` command
-
-The `settings` command changes the camera settings. The fields `iso`, `shutter_speed`, `white_balance_gain` and `white_balance` are optional - if a field is omitted, its setting will not be changed. Here's an example of a command with values specified for all fields:
+| Field of `settings` | Value | Range |
+| --- | --- | --- |
+| `shutter_speed` | Exposure time, in µs | 125 by default |
+| `iso` | Sensitivity. The analogue gain of the sensor is `iso` / 43.24 | 0 to 691, 150 by default |
+| `image_gain` | `{"analog": gain}`: the analogue gain itself, instead of `iso` | 0 to 16 |
+| `white_balance` | `"off"` for fixed gains, `"auto"` for automatic white balance | Use `"off"` for data you want to compare |
+| `white_balance_gain` | `{"red": r, "blue": b}`: the gains multiplied by 100. `199` means a gain of 1.99 | 0 to 3200 |
 
 ```json
 {
   "action": "settings",
   "settings": {
-    "iso": 100,
-    "shutter_speed": 40,
-    "white_balance_gain": { "red": 100, "blue": 100 },
-    "white_balance": "auto",
+    "shutter_speed": 125,
+    "iso": 150,
+    "white_balance": "off",
+    "white_balance_gain": { "red": 199, "blue": 165 }
   }
 }
 ```
 
-The `settings` command has the following parameters:
+The `settings` command gets no answer on `status/imager`. A command with a wrong value, or without the `settings` field, changes nothing: the reason is only written in the log of the controller.
 
-| Parameter                 | Description                                                                 | Type   | Accepted Values                                                                |
-| ------------------------- | --------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------ |
-| `action`                  | Specifies the `settings` command.                                           | string | `settings`                                                                     |
-| `iso`                     | Simulated ISO image sensitivity.                                            | int    | 0 < `iso` ≤ 650 (higher values may be accepted for certain cameras) (optional) |
-| `shutter_speed`           | Exposure time (in μs).                                                      | int    | 125 ≤ `shutter_speed` (optional)                                               |
-| `white_balance_gain.red`  | White balance red gain, multiplied by 100 (`100` is a gain of 1.0).         | float  | 0 ≤ `white_balance_gain.red` ≤ 3200 (optional)                                 |
-| `white_balance_gain.blue` | White balance blue gain, multiplied by 100 (`100` is a gain of 1.0).        | float  | 0 ≤ `white_balance_gain.blue` ≤ 3200 (optional)                                |
-| `white_balance`           | White balance mode. (`off` specifies the use of manual white balance gains) | string | `auto`, `off` (optional)                                                       |
+What these settings do to the image is explained in [Camera settings](../functionalities/camera-settings.md).
 
-#### `settings` command responses
+### Take one image
 
-The Python backend can send status updates on the `status/imager` topic in response to the `settings` command. The `status` field of such status updates can have any of the following values:
+| Action | Parameters | Effect |
+| --- | --- | --- |
+| `capture` | `jpeg`: `false` to skip the JPEG, optional<br>`dng`: `true` to also save the raw image, optional | Saves one image in `/home/pi/data/captures/`, named after the UTC date and time |
 
-| Status/Error                                   | Cause                                                                          |
-| ---------------------------------------------- | ------------------------------------------------------------------------------ |
-| `Camera settings updated`                      | The camera settings have been successfully updated.                            |
-| `Camera settings error`                        | The settings command is missing required parameters.                           |
-| `Iso number not valid`                         | The provided `iso` value is not allowed.                                       |
-| `Shutter speed not valid`                      | The provided `shutter_speed` value is not allowed.                             |
-| `White balance gain not valid`                 | The provided `white_balance_gain` object is not valid or has an invalid value. |
-| `White balance mode {white_balance} not valid` | The provided `white_balance` value is not allowed.                             |
+The answer on `status/imager` gives the paths, `null` for a file that was not asked:
 
-### `update_config` command
+```json
+{ "action": "capture", "jpeg": "/home/pi/data/captures/2026-05-12_09-30-00-123456.jpg", "dng": null }
+```
 
-The `update_config` command sets/changes the metadata which will be saved with the dataset which to be acquired by the next `image` command. For example:
+### Run an acquisition
+
+An acquisition takes two commands: `update_config` gives the metadata, then `image` starts the imaging.
+
+| Action | Parameters | Effect |
+| --- | --- | --- |
+| `update_config` | `config`: the metadata of the acquisition, as an object | Stores the metadata for the next acquisition |
+| `image` | `nb_frame`: number of images<br>`sleep`: wait after each pumping, in seconds<br>`volume`: volume pumped between two images, in mL<br>`pump_direction`: `"FORWARD"` or `"BACKWARD"`<br>`pump_flowrate`: mL/min, optional, 2 by default | Starts the acquisition. For each image: pump, wait, take the image. See [Sample imaging](../functionalities/sample-imaging.md) |
+| `pause` | | Pauses the acquisition after the current image |
+| `resume` | | Resumes a paused acquisition |
+| `stop` | | Stops the acquisition. The images already taken are kept |
+
+The imager needs these three fields. They give the folder of the acquisition: `/home/pi/data/img/<object_date>/<sample_id>/<acq_id>/`, with spaces replaced by `_`.
+
+| Field of `config` | Content |
+| --- | --- |
+| `object_date` | Date of the sampling, for example `"2026-05-12"` |
+| `sample_id` | Name of the sample |
+| `acq_id` | Name of the acquisition. It must be new for this sample: an existing folder is refused |
+
+To segment the acquisition later, also give:
+
+- `sample_project`, the name of the project. The segmenter always reads it: without it, the segmentation of this acquisition fails with the status `An exception was raised during the segmentation`.
+- `process_pixel`, the size of a pixel in µm, so that the segmenter measures in µm.
+
+All the fields you give are saved as they are in `metadata.json`. The segmenter keeps only the fields whose name starts with `acq`, `sample`, `object`, `process` or `calibration`: these end up as columns of the [EcoTaxa file](exported-metadata.md), the others are left out. The dashboard sends the fields of its Metadata and Acquisition pages.
 
 ```json
 {
   "action": "update_config",
   "config": {
-    "sample_project": "fairscope bzh",
-    "sample_id": "fairscope_bzh_estacade",
-    "sample_uuid": "uuid-1234",
-    "sample_ship": "Fairscope",
-    "sample_operator": "jeremy",
-    "sample_sampling_gear": "net",
-    "sample_concentrated_sample_volume": 70,
-    "sample_total_volume": 100,
-    "sample_dilution_factor": 10,
-    "sample_speed_through_water": "5 knots",
-    "sample_instrument": "PlanktoScope v2.6",
-    "sample_bottom_depth": "N/A",
-    "sample_depth_min": 0.1,
-    "sample_depth_max": 0.5,
-    "sample_temperature": "N/A",
-    "sample_salinity": "N/A",
-    "sample_date": "2024-05-15",
-    "acq_id": "fairscope_bzh_estacade_2",
-    "acq_instrument": "PlanktoScope v2.6",
-    "acq_magnification": "1.2",
-    "acq_camera_id": "deep-point-8125",
-    "acq_camera_lens": "N/A",
-    "acq_software": "PlanktoScope v2024.0.0-alpha.1",
-    "acq_atlas_id": "N/A",
-    "acq_resolution": "1080p",
-    "acq_stacks_count": "N/A",
-    "acq_time_between_frames": 0.3,
-    "acq_brightness": "N/A",
-    "acq_contrast": "N/A",
-    "acq_sharpness": "N/A",
-    "acq_saturation": "N/A",
-    "acq_gamma": "N/A",
-    "acq_uuid": "acq-uuid-5678",
-    "acq_volume": 2.50,
-    "acq_imaged_volume": 1.04,
-    "acq_minimum_mesh": 300,
-    "acq_maximum_mesh": 300,
-    "acq_min_esd": 300,
-    "acq_max_esd": 300,
-    "acq_nb_frame": 500,
-    "acq_local_datetime": "2024-05-15T09:00:00Z",
-    "acq_caamera_iso": 400,
-    "acq_camera_shutter_speed": 500,
-    "object_date": "2024-05-15",
-    "object_time": "09:00:00Z",
-    "object_lat": 48.7273,
-    "object_lon": -3.9814,
-    "object_depth_min": 0.1,
-    "object_depth_max": 0.5,
-    "process_pixel": 0.75,
-    "process_datetime": "2024-05-15T09:00:00Z",
-    "process_id": "Process01",
-    "process_uuid": "proc-uuid-7890",
-    "process_source": "https://www.github.com/PlanktonPlanet/PlanktoScope",
-    "process_commit": "CommitHash",
-    "sample_gear_net_opening": 300,
-    "object_date_end": "2024-05-15",
-    "object_time_end": "10:00:00Z",
-    "object_lat_end": 48.7274,
-    "object_lon_end": -3.9815
+    "object_date": "2026-05-12",
+    "sample_id": "Station 4",
+    "acq_id": "net_1",
+    "sample_project": "Bay survey",
+    "sample_operator": "Jane",
+    "process_pixel": 0.75
   }
 }
 ```
 
-The metadata should contain comprehensive information about the sample, acquisition process, object details, and processing parameters to ensure accurate tracking and reproducibility of the dataset. The `update_config` command has the following parameters:
-
-Sample information:
-
-| Field                               | Description                 | Type    |
-| ----------------------------------- | --------------------------- | ------- |
-| `sample_project`                    | Project name.               | string  |
-| `sample_id`                         | Sample identifier.          | integer |
-| `sample_uuid`                       | Sample UUID.                | string  |
-| `sample_ship`                       | Ship name.                  | string  |
-| `sample_operator`                   | Operator name.              | string  |
-| `sample_sampling_gear`              | Sampling gear description.  | string  |
-| `sample_concentrated_sample_volume` | Concentrated sample volume. | float   |
-| `sample_total_volume`               | Total volume.               | float   |
-| `sample_dilution_factor`            | Dilution factor.            | float   |
-| `sample_speed_through_water`        | Speed through water.        | float   |
-
-Acquisition information:
-
-| Field                      | Description                            | Type    |
-| -------------------------- | -------------------------------------- | ------- |
-| `acq_id`                   | Acquisition identifier.                | integer |
-| `acq_instrument`           | Acquisition instrument.                | string  |
-| `acq_magnification`        | Magnification level.                   | string  |
-| `acq_camera_id`            | Camera identifier.                     | integer |
-| `acq_camera_lens`          | Camera lens.                           | string  |
-| `acq_software`             | Acquisition software.                  | string  |
-| `acq_volume`               | Acquisition volume.                    | float   |
-| `acq_imaged_volume`        | Imaged volume.                         | float   |
-| `acq_minimum_mesh`         | Minimum mesh size.                     | float   |
-| `acq_maximum_mesh`         | Maximum mesh size.                     | float   |
-| `acq_min_esd`              | Minimum equivalent spherical diameter. | float   |
-| `acq_max_esd`              | Maximum equivalent spherical diameter. | float   |
-| `acq_nb_frame`             | Number of frames captured.             | integer |
-| `acq_local_datetime`       | Local date and time of acquisition.    | string  |
-| `acq_camera_resolution`    | Camera resolution.                     | string  |
-| `acq_camera_iso`           | Camera ISO setting.                    | float   |
-| `acq_camera_shutter_speed` | Camera shutter speed.                  | float   |
-
-Object information:
-
-| Field              | Description                           | Type   |
-| ------------------ | ------------------------------------- | ------ |
-| `object_date`      | Date of the sample recording.         | string |
-| `object_time`      | Time of the sample recording.         | string |
-| `object_lat`       | Latitude of the sample location.      | float  |
-| `object_lon`       | Longitude of the sample location.     | float  |
-| `object_depth_min` | Minimum depth of the sample location. | float  |
-| `object_depth_max` | Maximum depth of the sample location. | float  |
-| `object_date_end`  | End date of the sample recording.     | string |
-| `object_time_end`  | End time of the sample recording.     | string |
-| `object_lat_end`   | End latitude of the sample location.  | float  |
-| `object_lon_end`   | End longitude of the sample location. | float  |
-
-`object` here refers to sample, it is not related to segmentation. [ref](https://planktoscope.slack.com/archives/C01V5ENKG0M/p1770830726633419)
-
-Processing information:
-
-| Field              | Description                              | Type    |
-| ------------------ | ---------------------------------------- | ------- |
-| `process_pixel`    | Pixel size, in µm per pixel. The segmenter gives object sizes in µm when it is set, in pixels otherwise. | number  |
-| `process_datetime` | Date and time of processing.             | string  |
-| `process_id`       | Processing identifier.                   | integer |
-| `process_uuid`     | Processing UUID.                         | string  |
-| `process_source`   | Source of processing software or method. | string  |
-| `process_commit`   | Commit hash of the software used.        | string  |
-
-#### `update_config` command responses
-
-The Python backend can send status updates on the `status/imager` topic in response to the `update_config` command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error                  | Description                                                                      |
-| ----------------------------- | -------------------------------------------------------------------------------- |
-| `Config updated`              | The metadata has been successfully updated.                                      |
-| `Configuration message error` | The command is missing the required `config` field.                              |
-| `Busy`                        | Image acquisition is already in progress, so dataset metadata cannot be changed. |
-
-### `image` command
-
-The `image` command initiates acquisition of one raw image dataset consisting of a specified number of images, via [stop-flow imaging](../functionalities/sample-imaging.md). For example, this command initiates acquisition of 200 images, with 1 mL of sample pumped between each image and an image stabilization period of 0.1 seconds between the end of pumping and the triggering of the image capture for each acquired image:
-
 ```json
-{
-  "action": "image",
-  "pump_direction": "FORWARD",
-  "volume": 1,
-  "nb_frame": 200,
-  "sleep": 0.1
-}
+{ "action": "image", "nb_frame": 100, "sleep": 0.5, "volume": 0.006, "pump_direction": "FORWARD", "pump_flowrate": 3 }
 ```
 
-A valid `update_config` command with a unique `(object_date, sample_id, acq_id)` combination must be sent some time before each `image` command. If an `update_config` command has not been sent before the `image` command, the `image` command will trigger a “Started” response status and then do nothing (this is a software bug which needs to be fixed so that an error status is reported instead).
+| Status | Meaning |
+| --- | --- |
+| `{"status": "Config updated"}` | The metadata is stored |
+| `{"status": "Configuration message error"}` | The `config` field is missing |
+| `{"status": "Busy"}` | `update_config` was sent during an acquisition |
+| `{"status": "Started"}` | The acquisition starts |
+| `{"status": "Image 3/100 saved to 2026-05-12_09-30-02-123456.jpg"}` | One image was saved |
+| `{"type": "progress", "path": "/home/pi/data/img/…/2026-05-12_09-30-02-123456.jpg", "current": 3, "total": 100}` | The same, for a program |
+| `{"status": "Paused"}`, `{"status": "Resumed"}` | Answer to `pause` and `resume` |
+| `{"status": "Done", "path": "/home/pi/data/img/2026-05-12/Station_4/net_1"}` | All the images are taken. `path` is the folder of the acquisition |
+| `{"status": "Interrupted"}` | The acquisition was stopped by `stop` |
+| `{"status":"Image 3/100 WAS NOT CAPTURED! STOPPING THE PROCESS!"}}` | The file of an image is missing after its capture. The acquisition stops there, without `Done`. This message ends with two `}`: it is not valid JSON, so read it as text |
+| `{"status": "Error"}` | A parameter of `image` is missing or wrong |
+| `{"status": "Configuration update error: Chosen id are already in use!"}` | This sample already has an acquisition with this `acq_id` |
+| `{"status": "Configuration update error: object_date is missing!"}` | The metadata has no `object_date` |
 
-The `image` command has the following parameters:
+The imager adds these fields to the metadata, then writes everything in `metadata.json`, in the folder of the acquisition, when the acquisition ends:
 
-| Parameter        | Description                                                                                                                      | Type    | Accepted Values        |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------- | ---------------------- |
-| `pump_direction` | Direction of sample pumping.                                                                                                     | string  | `FORWARD`, `BACKWARD`. |
-| `volume`         | Volume (in mL) of sample to pump between each captured image.                                                                    | float   | 0 < `volume`           |
-| `nb_frame`       | Number of frames to capture.                                                                                                     | integer | 0 < `nb_frame`         |
-| `sleep`          | Duration (in s) to wait after pumping has stopped before saving an image, to allow the sample objects to stabilize in the image. | float   | 0 < `sleep`            |
+| Field | Content |
+| --- | --- |
+| `acq_local_datetime` | Start of the acquisition, at the clock of the PlanktoScope |
+| `acq_camera_resolution` | Size of the images, for example `4056x3040` |
+| `acq_camera_iso`, `acq_camera_shutter_speed` | Camera settings |
+| `acq_uuid`, `sample_uuid` | Random identifiers |
+| `acq_instrument_serial_number` | Serial number of the machine, when it has one |
+| `acq_nb_frame` | Number of images really taken |
+| `interrupted` | `true` when the acquisition was stopped before its end |
 
-#### `image` command responses
-
-The Python backend can send status updates on the `status/imager` topic, in response to the `image` command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error                                                       | Description                                                                                                                                         |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Started`                                                          | The image capture process has started successfully.                                                                                                 |
-| `Error`                                                            | At least one field of the `image` command is missing or has an invalid value.                                                                       |
-| `Error: missing camera`                                            | No camera is available to use for image acquisition.                                                                                                |
-| `Configuration update error: object_date is missing!`              | The last time the `update_config` command was sent, it did not have an `object_date` parameter.                                                     |
-| `Configuration update error: Chosen id are already in use!`        | The `(object_date, sample_id, acq_id)` combination for the dataset (set by the last `update_config` command) is already used by a previous dataset. |
-| `Image {index}/{nb_frame} saved to {filename}`                     | An image has been successfully captured and saved.                                                                                                  |
-| `Image {index}/{nb_frame} WAS NOT CAPTURED! STOPPING THE PROCESS!` | An error occurred during image capture; the ongoing image acquisition has finished with failure, resulting in an incomplete dataset.                |
-| `Done`                                                             | The image acquisition finished successfully, resulting in a complete dataset.                                                                       |
-
-### `stop` command
-
-This message interrupts any in-progress image acquisition routine and stops any ongoing sample pumping.
-
-```json
-{
-  "action": "stop"
-}
-```
-
-The `stop` command has the following parameters:
-
-| Field    | **Description**               | Type   | Accepted Values |
-| -------- | ----------------------------- | ------ | --------------- |
-| `action` | Specifies the `stop` command. | string | `stop`          |
-
-#### `stop` command responses
-
-The Python backend can send status updates on the `status/imager` topic, in response to the `stop` command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error message | Description                                         |
-| -------------------- | --------------------------------------------------- |
-| `Interrupted`        | The image capture process was stopped successfully. |
-
-### Non-response status updates
-
-The Python backend can send status updates on the `status/imager` topic which are not triggered by any command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error            | Description                                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------------------- |
-| `Starting up`           | The backend will soon attempt to initialize the camera.                                        |
-| `Error: missing camera` | A camera was not detected.                                                                     |
-| `Ready`                 | The camera is now operational, and the backend has become ready to respond to Imager commands. |
-| `Dead`                  | The backend will no longer respond to Imager commands.                                         |
+During an acquisition, the imager drives the pump itself with the [pump](#pump) commands. Do not send pump commands at the same time.
 
 ## Segmenter
 
-The Segmenter API controls the processing of acquired images:
+Topic `segmenter/segment`. Status on `status/segmenter`.
 
-- **MQTT topics for commands**: `segmenter/segment`
-- **MQTT topics for status updates**: `status/segmenter`, `status/segmenter/object_id`, `status/segmenter/metric`
-- **Commands**: `segment`
+| Action | Parameters | Effect |
+| --- | --- | --- |
+| `segment` | `path`: list of folders, required<br>`settings`: object, required, see below | Segments the acquisitions found in these folders |
+| `stop` | | Stops the segmentation after the current image |
 
-For details on how images are processed, refer to our technical reference on [image segmentation](../functionalities/segmentation.md) in the PlanktoScope.
+!!! warning
 
-### `segment` command
+    Give `path` and `settings` in every `segment` command. `path` is always a list, even for one folder. `settings` can be empty (`{}`) to use the defaults. Without `settings`, the segmenter answers `Started`, then fails and never sends `Done`. Without `path`, it walks through the whole disk of the PlanktoScope.
 
-The `segment` command initiates processing of images stored in the specified path, optionally exporting the results to an EcoTaxa-compatible archive. The various `settings` parameters of this command provide control over the behavior of image processing. For example, this command initiates processing of all images in one acquisition folder:
+| Field of `settings` | Default | Effect |
+| --- | --- | --- |
+| `process_min_ESD` | `20` | Smallest object kept: equivalent diameter, in µm |
+| `force` | `false` | Segment again the acquisitions that are already segmented |
+| `recursive` | `true` | Also look in the sub-folders of `path` |
+| `ecotaxa` | `true` | Write the EcoTaxa zip |
+| `keep` | `true` | Keep the control images of each step, in the `clean` folder |
+| `remove_previous_mask` | `false` | Ignore what was at the same place in the previous image: it removes objects stuck on the glass |
+| `process_id` | | Name of this processing, written in the EcoTaxa file |
 
 ```json
 {
   "action": "segment",
-  "path": ["/home/pi/data/img/example"],
-  "settings": {
-    "force": false,
-    "recursive": true,
-    "ecotaxa": true,
-    "keep": true
-  }
+  "path": ["/home/pi/data/img/2026-05-12/Station_4/net_1"],
+  "settings": { "process_min_ESD": 20, "force": true, "recursive": false }
 }
 ```
 
-The `segment` command has the following parameters:
+| Status | Meaning |
+| --- | --- |
+| `{"status": "Ready"}` | The segmenter has started and waits for a command |
+| `{"status": "Started"}` | A segmentation starts |
+| `{"status": "Calculating flat"}` | The background image is being computed |
+| `{"status": "Segmenting image 2026-05-12_09-30-02-123456.jpg, image 3/100"}` | One image is being segmented |
+| `{"status": "Done"}` | Everything asked is segmented |
+| `{"status": "Interrupted"}` | The segmentation was stopped by `stop` |
+| `{"status": "An exception was raised during the segmentation: …."}` | The segmentation failed. The text gives the reason |
+| `{"status": "Dead"}` | The segmenter stops |
 
-| Parameter              | Description                                                                                                                                                                                                | Type               | **Accepted Values**                                |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | -------------------------------------------------- |
-| `path`                 | List of the directories of images to process. Give it in every command.                                                                                                                                   | list of file paths (strings) | subdirectories of `/home/pi/data/img`              |
-| `settings`.`force`     | Force re-segmentation of already-processed directories, ignoring the existence of `done` files which otherwise prevent already-segmented directories from being processed again.<br />Defaults to `false`. | boolean            | `true`, `false` (optional)                         |
-| `settings`.`recursive` | Process datasets in all subdirectories of `path`.<br />Defaults to `true`.                                                                                                                                 | boolean            | `true`, `false` (optional)                         |
-| `settings`.`ecotaxa`   | Export an EcoTaxa-compatible archive.<br />Defaults to `true`.                                                                                                                                             | boolean            | `true`, `false` (optional)                         |
-| `settings.keep`        | Keep ROI files generated when exporting an EcoTaxa-compatible archive. It has no effect if `settings.ecotaxa` is `false`.<br />Defaults to `true`.                                                         | boolean            | `true`, `false` (optional)                         |
+Two more topics follow the objects as they are found:
 
-#### `segment` command responses
+| Topic | Message |
+| --- | --- |
+| `status/segmenter/object_id` | `{"object_id": "112"}`: number of the object in the acquisition. It keeps counting from one image to the next |
+| `status/segmenter/metric` | `{"name": "2026-05-12_09-30-02-123456_3", "metadata": {…}}`: the name of the object (its image, then its number in this image, from 0) and its measurements, as in [Image segmentation](../functionalities/segmentation.md#measurements) |
 
-The Python backend can send status updates on the `status/segmenter` topic, in response to the `segment` command. The `status` field of such status updates can have any of the following values:
+What the segmenter does and where it writes its results is explained in [Image segmentation](../functionalities/segmentation.md).
 
-| Status/Error message                                   | Description                                                          |
-| ------------------------------------------------------ | -------------------------------------------------------------------- |
-| `Started`                                              | The segmentation process has begun.                                  |
-| `Busy`                                                 | The segmenter is currently running and cannot update configurations. |
-| `Calculating flat`                                     | The frame background is being calculated.                            |
-| `Segmenting image %s, image %d/%d`                     | Segmentation of a specific image is in progress.                     |
-| `An exception was raised during the segmentation: %s.` | An error occurred during segmentation.                               |
-| `Done`                                                 | Processing has finished for the specified datasets.                  |
+## Topics used by the web pages
 
-As the Python backend performs segmentation, it will repeatedly send additional status updates on the `status/segmenter/object_id` topic, once for each object isolated by the segmenter. Each status update is a JSON object with the following fields:
+The backend answers on these topics, in the request-response way. The web pages of the PlanktoScope use them. They are listed for information and may change between versions.
 
-| Field       | Description                  | **Type** |
-| ----------- | ---------------------------- | -------- |
-| `object_id` | A scikit-image region label. | integer  |
-
-As the Python backend performs segmentation, it will repeatedly send additional status updates on the `status/segmenter/metric` topic, once for each object isolated by the segmenter. Each status update is a JSON object with the following fields:
-
-| Field      | Description                                                                                                                                                               | **Type** |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| `name`     | An object ID, which is a undersctore-delimited concatenation of the name of the raw image which was processed and the object ID reported by `status/segmenter/object_id`. | string   |
-| `metadata` | Metadata for the object.                                                                                                                                                  | struct   |
-
-The `metadata` field of status updates sent on the `status/segmenter/metric` topic is an object with the following fields:
-
-| Field                 | Description                                                                                                                       | Type    |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `label`               | Label of the object.                                                                                                              | integer |
-| `width`               | Width of the smallest rectangle enclosing the object.                                                                             | integer |
-| `height`              | Height of the smallest rectangle enclosing the object.                                                                            | integer |
-| `bx`                  | X coordinate of the top left point of the smallest rectangle enclosing the object.                                                | integer |
-| `by`                  | Y coordinate of the top left point of the smallest rectangle enclosing the object.                                                | integer |
-| `circ`                | Circularity: (4 ∗ π ∗ Area) / Perimeter^2. A value of 1 indicates a perfect circle, approaching 0 indicates an elongated polygon. | float   |
-| `area_exc`            | Surface area of the object excluding holes, in square pixels.                                                                     | integer |
-| `area`                | Surface area of the object in square pixels.                                                                                      | integer |
-| `%area`               | Percentage of object’s surface area that is comprised of holes.                                                                   | float   |
-| `major`               | Primary axis of the best fitting ellipse for the object.                                                                          | float   |
-| `minor`               | Secondary axis of the best fitting ellipse for the object.                                                                        | float   |
-| `y`                   | Y position of the center of gravity of the object.                                                                                | float   |
-| `x`                   | X position of the center of gravity of the object.                                                                                | float   |
-| `convex_area`         | The area of the smallest polygon within which all points in the object fit.                                                       | integer |
-| `perim`               | The length of the outside boundary of the object.                                                                                 | float   |
-| `elongation`          | The result of dividing the `major` parameter by the `minor` parameter.                                                            | float   |
-| `perimareaexc`        | The result of dividing the `perim` parameter by the `area_exc` parameter.                                                         | float   |
-| `perimmajor`          | The result of dividing the `perim` parameter by the `major` parameter.                                                            | float   |
-| `circex`              | (4 ∗ π ∗ area_exc) / perim^2.                                                                                                     | float   |
-| `angle`               | Angle between the primary axis and a line parallel to the x-axis of the image.                                                    | float   |
-| `bounding_box_area`   | Area of the bounding box enclosing the object.                                                                                    | integer |
-| `eccentricity`        | Eccentricity of the object.                                                                                                       | float   |
-| `equivalent_diameter` | Diameter of a circle with the same area as the object.                                                                            | float   |
-| `euler_number`        | Euler number of the object.                                                                                                       | integer |
-| `extent`              | Ratio of object area to bounding box area.                                                                                        | float   |
-| `local_centroid_col`  | Column position of the local centroid.                                                                                            | float   |
-| `local_centroid_row`  | Row position of the local centroid.                                                                                               | float   |
-| `solidity`            | Ratio of object area to convex area.                                                                                              | float   |
-| `MeanHue`             | Mean hue value of the object.                                                                                                     | float   |
-| `MeanSaturation`      | Mean saturation value of the object.                                                                                              | float   |
-| `MeanValue`           | Mean value (brightness) of the object.                                                                                            | float   |
-| `StdHue`              | Standard deviation of the hue value of the object.                                                                                | float   |
-| `StdSaturation`       | Standard deviation of the saturation value of the object.                                                                         | float   |
-| `StdValue`            | Standard deviation of the value (brightness) of the object.                                                                       | float   |
-
-### `stop` command
-
-The `stop` command interrupts any ongoing image processing. For example:
-
-```json
-{
-  "action": "stop"
-}
-```
-
-The `stop` command has the following parameters:
-
-| Parameter | Type   | Accepted Values | Description                                |
-| --------- | ------ | --------------- | ------------------------------------------ |
-| `action`  | string | "stop"          | Specifies the action to stop segmentation. |
-
-!!! warning
-    The functionality for this command has not yet been implemented. Currently an `Interrupted` status is sent as a response on the `segmenter/segment` topic even though no interruption will actual happen.
-
-#### `stop` command responses
-
-The Python backend can send status updates on the `segmenter/segment` topic, in response to the `stop` command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error message | Description                               |
-| -------------------- | ----------------------------------------- |
-| `Interrupted`        | The segmentation process was interrupted. |
-
-### Non-response status updates
-
-The Python backend can send status updates on the `status/segmenter` topic which are not triggered by any command. The `status` field of such status updates can have any of the following values:
-
-| Status/Error | Description                                                    |
-| ------------ | -------------------------------------------------------------- |
-| `Ready`      | The backend has become ready to respond to Segmenter commands. |
-| `Dead`       | The backend will no longer respond to Segmenter commands.      |
+| Topic | Use |
+| --- | --- |
+| `software-updater`, `software-updater/status`, `software-updater/update-available` | Software update |
+| `config/wifis`, `config/wifis/scan`, `config/wifis/connect` | Wi-Fi networks seen by the PlanktoScope |
+| `led-operating-time`, `status/led-operating-time` | Time the LED has been on |
+| `factory/init`, `factory/update` | Setup of a new machine |

@@ -1,23 +1,43 @@
 # Sample imaging
 
-This document explains how the PlanktoScope software captures images of samples and how it uses the image-acquisition settings on the Acquisition page of the dashboard.
+!!! tip "In short"
 
-Currently, the PlanktoScope software only has one sample-imaging mode, which we call "stop-flow imaging":
+    The PlanktoScope takes its images with the sample **stopped**. For each image, it:
 
-## Stop-flow imaging
+    1. pumps a small volume, to bring new sample in front of the camera,
+    2. waits for the flow to stop,
+    3. takes one image.
 
-This imaging mode is optimized to allow capture of high-quality images using low-cost, high-resolution camera modules such as the [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/) and the [Raspberry Pi High Quality Camera](https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/) (refer to the [hardware product specifications](../../hardware/product-specs.md) to see which camera modules are used in each version of the PlanktoScope hardware), whose [rolling-shutter](https://en.wikipedia.org/wiki/Rolling_shutter) designs can introduce artifacts around moving objects while the camera is capturing an image.
+    This is called stop-flow imaging. It repeats until the number of images you asked for is reached.
 
-When this imaging mode is started, the PlanktoScope will repeatedly perform the following sequence of actions until a desired number of images ("Number of Images" on the Acquisition page) is captured:
+## Why stop the flow
 
-1. The PlanktoScope's pump will pull some fixed volume of sample ("Volume between images" in the Advanced Parameters of the Acquisition page, in µL) from the sample intake and move the same volume of sample down through the PlanktoScope's flowcell.
+The camera reads its sensor line by line (a [rolling shutter](https://en.wikipedia.org/wiki/Rolling_shutter)). An object that moves during the reading comes out distorted. Stopping the flow gives sharp, undistorted objects with an affordable, high-resolution camera.
 
-2. After the PlanktoScope's pump finishes pumping the specified volume, the pump will stop and the
-   PlanktoScope will wait for some short fixed duration of time ("Stabilization Delay" in the Advanced
-   Parameters of the Acquisition page). This waiting period is intended to allow the sample in the
-   PlanktoScope's flowcell to stop flowing, so that all objects in the camera's field-of-view will
-   (hopefully) stop moving - because moving objects will cause [distortion
-   effects](https://en.wikipedia.org/wiki/Rolling_shutter#Distortion_effects) to appear in images
-   captured with rolling-shutter cameras such as those used in the PlanktoScope.
+## The settings
 
-3. The PlanktoScope will capture and save an image of its entire field-of-view.
+The settings are on the [Acquisition page](../../../operation/user-interface.md#acquisition) of the dashboard. The last three are under **Advanced Parameters**; choosing a magnification fills them.
+
+| Setting | What it changes | High Mag | Medium Mag | Low Mag |
+| --- | --- | --- | --- | --- |
+| Number of Images | How many times the sequence runs | 10 by default | | |
+| Volume between images | Volume pumped at step 1 | 3 µL | 6 µL | 15 µL |
+| Flowrate between images | Speed of the pump at step 1 | 1 mL/min | 3 mL/min | 3 mL/min |
+| Stabilization Delay | Wait of step 2 | 1.5 s | 0.5 s | 0.5 s |
+
+## Choose the volume between images
+
+Each image shows a fixed volume of sample: the field of view of the camera multiplied by the depth of the flow cell.
+
+- If the volume pumped between two images is **smaller** than this volume, part of the sample is seen twice, and the same object can be counted twice.
+- If it is **larger**, part of the sample passes without being seen. Nothing is counted twice, and the acquisition goes through the sample faster.
+
+The dashboard computes both totals for you, under Advanced Parameters: **Volume Imaged** and **Total Volume Pumped**.
+
+## Choose the stabilization delay
+
+If the delay is too short, the objects still move when the image is taken: they look stretched or tilted. If it is longer than needed, the acquisition only takes more time. Heavy objects keep sinking in the flow cell during the wait, so a very long delay does not help either.
+
+## For developers
+
+The sequence is run by the imager, on the `image` command of the [MQTT API](../interfaces/mqtt.md#run-an-acquisition). Its code is in [`controller/imager/stopflow.py`](https://github.com/fairscope/PlanktoScope/blob/main/controller/imager/stopflow.py).
