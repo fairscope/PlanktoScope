@@ -14,8 +14,10 @@ Install the latest release from the [releases page](https://github.com/fairscope
 
 | Version | Supported PlanktoScopes | Image to download |
 | --- | --- | --- |
-| v2026.0.x | v3.0, v2.6 | `PlanktoScopeOS-2026.0.x.img.xz` |
-| v2025.0.0 | v2.6 and older (one image per electronics board) | `PlanktoScope-OS-v2025.0.0+<board>.img.xz` |
+| v2026.0.1 | v3.0, v2.6 | [PlanktoScopeOS-2026.0.1.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-2026.0.1.img.xz) (1.6 GB) |
+| v2025.0.0 | v2.6 from FairScope | [PlanktoScope-OS-v2025.0.0+fairscope-latest.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Bfairscope-latest.img.xz) (1.4 GB) |
+| v2025.0.0 | v2.5, and other PlanktoScopes with the PlanktoScope HAT | [PlanktoScope-OS-v2025.0.0+planktoscopehat.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Bplanktoscopehat.img.xz) (1.4 GB) |
+| v2025.0.0 | v2.1, and other PlanktoScopes with the Adafruit HAT | [PlanktoScope-OS-v2025.0.0+adafruithat.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Badafruithat.img.xz) (1.4 GB) |
 
 Version numbers follow the pattern `year.minor.patch`: the year of the release, then a number that goes up with new features, then a number that goes up with bug fixes. The [software specifications](../../reference/software/product-specs.md) list what each version supports, and the [changelog](../../reference/software/changelog.md) what changed.
 
