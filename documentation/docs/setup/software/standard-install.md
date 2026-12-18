@@ -2,6 +2,14 @@
 
 ![A micro-SD card being inserted](../../images/software/IMG_1532.jpg)
 
+!!! tip "In short"
+
+    1. Download [PlanktoScopeOS-2026.0.1.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-2026.0.1.img.xz) (1.6 GB).
+    2. Write it to a micro-SD card of 32 GB or more with [Raspberry Pi Imager](https://www.raspberrypi.com/software/): **Choose OS > Use custom**, and answer **No** to OS customisation.
+    3. Put the card in the PlanktoScope, switch it on, wait two minutes, then [connect to it](../../operation/connect.md).
+    
+    Skip this page for a PlanktoScope v3.0 or a PlanktoScope from FairScope: the software is already installed.
+
 A PlanktoScope runs its own operating system, the PlanktoScope OS, from a micro-SD card in its Raspberry Pi computer. This page explains how to write the PlanktoScope OS to a card and start it for the first time.
 
 A PlanktoScope v3.0 keeps its system on an internal SSD, not on a micro-SD card, and this page does not apply to it.

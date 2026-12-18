@@ -1,5 +1,13 @@
 # Connect to your PlanktoScope
 
+!!! tip "In short"
+
+    1. Switch the PlanktoScope on and wait two minutes.
+    2. Join the Wi-Fi `PlanktoScope {machine-name}` with the password `copepode`.
+    3. Open [http://192.168.4.1](http://192.168.4.1) in your web browser.
+    
+    No 5 GHz Wi-Fi on your device? Use a cable, below.
+
 You use your PlanktoScope from a web browser, on a computer, tablet or phone. This page shows the three ways to reach it, and which address to open for each.
 
 | Way | What you need | Address to open |

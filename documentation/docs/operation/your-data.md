@@ -1,5 +1,12 @@
 # Get your data out
 
+!!! tip "In short"
+
+    - **For EcoTaxa**: on **Validation**, click **Download .zip** next to the acquisition, then import the zip into your EcoTaxa project.
+    - **Everything else**: open [http://192.168.4.1/ps/data/browse/](http://192.168.4.1/ps/data/browse/) (or `/ps/data/browse/` on the address you use) and download files or folders.
+    
+    Deleting an acquisition on the PlanktoScope cannot be undone: copy it first.
+
 This page says where your PlanktoScope keeps its data, how to copy them to your computer, and how to load an acquisition into [EcoTaxa](https://ecotaxa.obs-vlfr.fr/), the web application where plankton images are sorted and identified. It is written for the 2026 software.
 
 ## Where the data are
