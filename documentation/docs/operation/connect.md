@@ -10,6 +10,8 @@
 
 You use your PlanktoScope from a web browser, on a computer, tablet or phone. This page shows the three ways to reach it, and which address to open for each.
 
+This page describes the 2026 software. On a PlanktoScope that still runs v2025.0.0 or older, the Wi-Fi network is named `pkscope-{machine-name}` and other details differ: see the [documentation of v2025.0.0](https://github.com/fairscope/PlanktoScope/blob/documentation/v2025.0.0/documentation/docs/operation/index.md).
+
 | Way | What you need | Address to open |
 | --- | --- | --- |
 | [Wi-Fi of the PlanktoScope](#wi-fi-of-the-planktoscope) | A device with 5 GHz Wi-Fi | `http://192.168.4.1` |
@@ -42,6 +44,14 @@ A minute or two after it starts, your PlanktoScope creates its own Wi-Fi network
 This Wi-Fi uses the 5 GHz band. It is faster than 2.4 GHz, but its range is shorter: stay in the same room as the PlanktoScope. A device that only has 2.4 GHz Wi-Fi does not see this network: use a cable instead.
 
 When the PlanktoScope is also connected by cable to a network that has internet, the devices on its Wi-Fi reach the internet through it. Otherwise, they keep using their other connections, if any, for the internet.
+
+| Setting of the Wi-Fi | Value |
+| --- | --- |
+| Name (SSID) | `PlanktoScope {machine-name}` |
+| Password | `copepode` |
+| Band | 5 GHz |
+| Address of the PlanktoScope | `192.168.4.1` |
+| Addresses given to your devices | `192.168.4.x` |
 
 ## Cable to a router
 

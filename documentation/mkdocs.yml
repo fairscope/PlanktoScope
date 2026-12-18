@@ -14,36 +14,37 @@ exclude_docs: |
 
 nav:
   - Home: index.md
-  - Get started:
+  - Set up:
       - setup/index.md
       - First start (v3.0): setup/v3.0-first-start.md
       - Connect to your PlanktoScope: operation/connect.md
       - Install the software: setup/software/standard-install.md
-  - Use it:
+      - Calibrate: operation/calibration.md
+  - Acquire:
       - operation/index.md
       - Collect a sample: operation/sample-collection.md
       - Your first acquisition: operation/first-acquisition.md
-      - Get your data out: operation/your-data.md
-      - Calibrate: operation/calibration.md
+      - Check the quality: operation/quality-control.md
       - The dashboard, page by page: operation/user-interface.md
-  - Look after it:
       - Clean after each use: operation/maintenance.md
+  - Data and updates:
+      - Get your data out: operation/your-data.md
       - Update or reset the software: operation/software-upgrades.md
       - Back up the SD card: operation/clone-sd.md
-  - Get help:
+  - Help and community:
       - Troubleshooting: troubleshooting/index.md
       - FAQ: faq.md
-  - Community:
-      - community/index.md
-      - Contribute:
-          - community/contribute/index.md
+      - Community:
+          - community/index.md
+          - Contribute: community/contribute/index.md
           - Developer tips: community/contribute/tips-and-tricks.md
           - Hardware development: community/contribute/hardware.md
-      - Trainings: community/trainings.md
-      - Code of Conduct: community/code-of-conduct.md
-      - License: community/license.md
+          - Trainings: community/trainings.md
+          - Code of Conduct: community/code-of-conduct.md
+          - License: community/license.md
   - Reference:
       - reference/index.md
+      - How the software is organised: reference/software/architecture.md
       - Software specifications: reference/software/product-specs.md
       - How the software works:
           - Camera settings: reference/software/functionalities/camera-settings.md
