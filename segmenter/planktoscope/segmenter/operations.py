@@ -18,6 +18,7 @@
 # Logger library compatible with multiprocessing
 import cv2
 import numpy as np
+import scipy.stats  # type: ignore[import-untyped]
 from loguru import logger
 
 __mask_to_remove = None
@@ -278,3 +279,24 @@ def calculate_blur(img, mask=None):
     if edge_energy <= 1e-6:
         return None  # no edges -> focus is undefined for this object
     return float((lap * lap).sum() / edge_energy)
+
+
+def skewness_and_kurtosis(channel, mask):
+    """Skewness and excess kurtosis of one image channel, inside the object's mask.
+
+    Both use scipy.stats with bias=False (the sample estimates corrected for the
+    number of pixels), so small and large objects are on the same footing.
+    Kurtosis is Fisher's definition: 0 for a normal distribution.
+
+    Returns (None, None) where a value is not defined: skewness needs at least
+    3 pixels and kurtosis at least 4, and neither exists for a channel with a
+    single value inside the mask.
+    """
+    values = np.asarray(channel, dtype=np.float64)[np.asarray(mask, dtype=bool)]
+    if values.size < 3 or np.all(values == values[0]):
+        return None, None
+    skewness = float(scipy.stats.skew(values, bias=False))
+    kurtosis = (
+        float(scipy.stats.kurtosis(values, fisher=True, bias=False)) if values.size >= 4 else None
+    )
+    return skewness, kurtosis

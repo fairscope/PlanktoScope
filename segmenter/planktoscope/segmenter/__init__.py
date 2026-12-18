@@ -328,9 +328,16 @@ class SegmenterProcess(multiprocessing.Process):
         h_stddev = np.std(h_channel, where=mask)
         s_stddev = np.std(s_channel, where=mask)
         v_stddev = np.std(v_channel, where=mask)
-        # TODO #103 Add skewness and kurtosis calculation (with scipy) here
-        # using https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.skew.html#scipy.stats.skew
-        # and https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.kurtosis.html#scipy.stats.kurtosis
+        # Skewness and excess kurtosis of each channel inside the mask (#103)
+        h_skewness, h_kurtosis = planktoscope.segmenter.operations.skewness_and_kurtosis(
+            h_channel, mask
+        )
+        s_skewness, s_kurtosis = planktoscope.segmenter.operations.skewness_and_kurtosis(
+            s_channel, mask
+        )
+        v_skewness, v_kurtosis = planktoscope.segmenter.operations.skewness_and_kurtosis(
+            v_channel, mask
+        )
         # h_quartiles = np.quantile(h_channel, quartiles)
         # s_quartiles = np.quantile(s_channel, quartiles)
         # v_quartiles = np.quantile(v_channel, quartiles)
@@ -368,6 +375,12 @@ class SegmenterProcess(multiprocessing.Process):
             "StdHue": h_stddev,
             "StdSaturation": s_stddev,
             "StdValue": v_stddev,
+            "SkewnessHue": h_skewness,
+            "SkewnessSaturation": s_skewness,
+            "SkewnessValue": v_skewness,
+            "KurtosisHue": h_kurtosis,
+            "KurtosisSaturation": s_kurtosis,
+            "KurtosisValue": v_kurtosis,
             # "object_minHue": h_quartiles[0],
             # "object_Q05Hue": h_quartiles[1],
             # "object_Q25Hue": h_quartiles[2],

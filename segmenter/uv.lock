@@ -321,6 +321,7 @@ dependencies = [
     { name = "paho-mqtt" },
     { name = "pandas" },
     { name = "scikit-image" },
+    { name = "scipy" },
 ]
 
 [package.dev-dependencies]
@@ -340,6 +341,7 @@ requires-dist = [
     { name = "paho-mqtt", specifier = ">=2.1.0,<3" },
     { name = "pandas", specifier = ">=2.3.3,<3" },
     { name = "scikit-image", specifier = ">=0.25.2,<0.26" },
+    { name = "scipy", specifier = ">=1.16.2,<2" },
 ]
 
 [package.metadata.requires-dev]
