@@ -1,35 +1,127 @@
 # The dashboard, page by page
 
-The dashboard is the web page you use to drive the PlanktoScope. To open it, see [Connect to your PlanktoScope](connect.md). This page lists what each page of the dashboard is for. For the steps of an acquisition in order, see [Your first acquisition](first-acquisition.md).
+The dashboard is the web page you use to drive the PlanktoScope. To open it, see [Connect to your PlanktoScope](connect.md). This page lists every page of the dashboard of the 2026 software, with its buttons and fields. For the steps of an acquisition in order, see [Your first acquisition](first-acquisition.md).
+
+!!! tip "In short"
+
+    | You want to | Go to |
+    | --- | --- |
+    | See the camera, pump, focus | **Preview** |
+    | Describe the sample | **Metadata** |
+    | Take the images | **Acquisition** |
+    | Find the objects | **Segmentation** |
+    | Check the quality, download for EcoTaxa | **Validation** |
+    | Update, reboot, shut down | The menu with the name of your PlanktoScope, top right |
+
+## The bar at the top
+
+| Element | What it does |
+| --- | --- |
+| **PlanktoScope** logo | Back to the home page. The label next to it is the model of your PlanktoScope, for example `v3.0`. |
+| **Preview**, **Metadata**, **Acquisition**, **Segmentation**, **Validation** | The five steps of an acquisition. |
+| Clock | The date and time of your browser, in UTC. |
+| Button with the name of your PlanktoScope | Opens the menu. |
 
 ## Menu
-
-The bar at the top of every page has the five steps of an acquisition: **Preview**, **Metadata**, **Acquisition**, **Segmentation** and **Validation**.
-
-The button with the name of your PlanktoScope, at the top right, opens the main menu:
 
 | Item | What it does |
 | --- | --- |
 | **Home** | Back to the home page. |
 | **Preview** to **Validation** | The five steps of an acquisition. |
-| **Update your PlanktoScope** | Opens the software update page. See [Update or reset the software](software-upgrades.md). |
-| **Learn the basics** | Opens the [PlanktoScope protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) on protocols.io. |
+| **Update your PlanktoScope** | Opens the **Software update** page. See [Update or reset the software](software-upgrades.md). |
+| **Learn the basics** | Opens the [PlanktoScope protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) on protocols.io. It needs internet. |
 | **Reboot** | Restarts the PlanktoScope. |
 | **Shutdown** | Shuts the PlanktoScope down. Always do this before you unplug it. |
 
-## Pages
+## Home
 
-| Page | What it is for | Guide |
+| Element | What it shows or does |
+| --- | --- |
+| **Launch the Preview** | Opens **Preview**. |
+| **Validate your data** | Opens **Validation**. |
+| **Learn the Basics** | Opens the protocol on protocols.io. |
+| **Software Version** | The version of the PlanktoScope OS that is running. |
+| **Images Acquired** | The number of raw images stored on the PlanktoScope. |
+| **Objects Segmented** | The number of object images stored on the PlanktoScope. |
+| **Storage** | How full the storage is. It turns orange above 70% and red above 90%. To free space, see [Free space](your-data.md#free-space). |
+
+## Setup
+
+Shown once, the first time you open the dashboard: **Region** (Wi-Fi frequencies) and **Timezone**, then **Save Configuration**. See [Answer the first-start questions](../setup/software/standard-install.md#answer-the-first-start-questions).
+
+## Preview
+
+The live image of the camera, and the manual controls. Guide: [Preview](first-acquisition.md#2-preview-light-sample-focus-calibration).
+
+| Block | Controls |
+| --- | --- |
+| **Light** | **Off**, **On**. |
+| **Focus** | **Distance** of one move, in µm, from 25 to 10 000. **Near** and **Far** move the stage; **Stop** stops it. |
+| **Pump** | **Flowrate** in ml/min, **Volume** in ml. **Forward** and **Backward** start the pump; **Stop** stops it. |
+| **Bubbler** | **Off**, **25%**, **50%**, **75%**, **100%**. PlanktoScope v3.0 only. |
+| **Calibration** | **Calibrate** opens the **Camera Calibration** window. See [Camera calibration](calibration.md#camera-calibration). |
+
+## Metadata
+
+What you know about the sample. Every change is saved at once. Guide: [Metadata](first-acquisition.md#3-metadata-describe-your-sample).
+
+| Block | Fields |
+| --- | --- |
+| **Sample Information** | **Name of the project**, **Sample ID**, **Operator name**, **Sampling Gear** (Horizontal Net, Vertical Net, Niskin bottle, Lab culture, Demo / Test). |
+| **Starting point** | **Date (UTC)**, **Time (UTC)**, latitude and longitude as decimal degrees or as degrees, minutes and seconds, and a map. |
+| **Ending point** | The same, for the end of a horizontal tow. |
+| **Net Specificity** | **Mouth Opening Diameter** (cm), **Length of the Net** (cm), **Net Mesh Size** (µm). |
+| **Sample information** | **Filtered volume** (L), **Collected Volume** (mL), **Concentration Factor**, **Min depth** and **Max depth of the Sample** (m), **Sieve Mesh Size** (µm), **Sample Comment**. |
+
+The sampling gear decides which blocks and fields can be filled in: see the [table of the guide](first-acquisition.md#3-metadata-describe-your-sample).
+
+## Acquisition
+
+The live image, and what is needed to take the images. Guide: [Acquisition](first-acquisition.md#4-acquisition-take-the-images).
+
+| Element | What it does |
+| --- | --- |
+| Banner | Recalls the project, sample, operator and gear from Metadata. |
+| **Acquisition ID** | Identifies the acquisition within its sample. The dashboard adds 1 to it after each acquisition. |
+| **Acquisition comment** | Free text, written in the data. |
+| **High Mag (100µm)**, **Medium Mag (300µm)**, **Low Mag (500µm)** | The magnification setting: the lenses and the flow cell that are mounted. It sets the pixel size. |
+| **Number of Images** | How many images to take. |
+| **Advanced Parameters** | **Flowcell Thickness**, **Flowrate between images**, **Stabilization Delay**, **Volume between images**, and the computed **Volume Imaged** and **Total Volume Pumped**. See [Advanced parameters](first-acquisition.md#advanced-parameters). |
+| **Start**, **Stop** | Start and end the acquisition. |
+| **Pause Acquisition**, **Resume Acquisition** | Hold and restart it. |
+
+## Segmentation
+
+The acquisitions stored on the PlanktoScope. Guide: [Segmentation](first-acquisition.md#5-segmentation-find-the-objects).
+
+| Element | What it does |
+| --- | --- |
+| Folder icon | Opens the raw images of the acquisition in a new tab. |
+| **Segment** | Opens a window with the **Minimal area-equivalent diameter (µm)**, then starts the segmentation, or adds it to the queue. The button then reads **Queued**, and **Done** at the end. |
+| **Open segmentation queue** | Shows the acquisition being segmented and those waiting, with **Stop current** and **Stop queue**. |
+| Bin icon (**Delete acquisition**) | Erases the raw images of the acquisition, after **Delete permanently**. |
+
+## Validation
+
+The segmented acquisitions. Guides: [Validation](first-acquisition.md#6-validation-check-the-quality-then-export) and [Check the quality](quality-control.md).
+
+| Element | What it does |
+| --- | --- |
+| Folder icon | Opens the object images of the acquisition in a new tab. |
+| **Open** | Shows the metadata, the nine **Quality Control** panels and the **Gallery** of the acquisition. |
+| Download icon (**Download .zip**) | Downloads the EcoTaxa file of the acquisition. |
+| Bin icon (**Delete segmentation**) | Erases the objects, the working images and the EcoTaxa file of the acquisition, after **Confirm Reset**. The raw images stay. |
+
+## Calibration
+
+Four manual tools: **White Balance**, **Lightness**, **Pixel Size** and **Pump Calibration**. The page is not in the menu: add `/ps/node-red-v2/dashboard/calibration` to the address of your PlanktoScope. See [The Calibration page](calibration.md#the-calibration-page).
+
+## Pages outside the dashboard
+
+These pages are on the same address as the dashboard. Replace `192.168.4.1` by the address you use.
+
+| Page | Address | What it is for |
 | --- | --- | --- |
-| **Setup** | Shown once, the first time you open the dashboard: region (Wi-Fi frequencies) and time zone. | [Install the software](../setup/software/standard-install.md#answer-the-first-start-questions) |
-| **Home** | Software version, number of images taken and objects found, storage used, and shortcuts to Preview and Validation. | |
-| **Preview** | Live camera image. Light, pump, focus, bubbler (v3.0), and camera calibration. | [Preview](first-acquisition.md#2-preview-light-focus-sample-calibration) |
-| **Metadata** | Describe the sample: project, sample ID, operator, sampling gear, place and time, net, volumes. | [Metadata](first-acquisition.md#3-metadata-describe-your-sample) |
-| **Acquisition** | Choose the magnification and the number of images, then start the acquisition. | [Acquisition](first-acquisition.md#4-acquisition-take-the-images) |
-| **Segmentation** | List of acquisitions. Find the objects in the images of one or more acquisitions. | [Segmentation](first-acquisition.md#5-segmentation-find-the-objects) |
-| **Validation** | Quality control panels and gallery of the objects found. Download the EcoTaxa file. | [Validation](first-acquisition.md#6-validation-check-the-quality-then-export) |
-| **Calibration** | White balance, lightness, pixel size and pump. Not in the menu. | [Calibrate](calibration.md#the-calibration-page) |
-
-## Storage
-
-The **Storage** card of the home page shows how full the PlanktoScope's storage is. It turns orange above 70% and red above 90%. To free space, [copy your data](your-data.md) to your computer, then delete the acquisitions you no longer need.
+| Software update | `http://192.168.4.1/update` | Install a new version. See [Update or reset the software](software-upgrades.md). |
+| File browser | `http://192.168.4.1/ps/data/browse/` | Browse and download everything under the data folder. See [Get your data out](your-data.md). |
+| Bookmarks | `http://192.168.4.1/bookmarks` | Links to the tools for developers. See [How the software is organised](../reference/software/architecture.md#web-addresses). |

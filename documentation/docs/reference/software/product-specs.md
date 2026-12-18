@@ -20,15 +20,14 @@ What each version of the PlanktoScope OS does and which hardware it runs on, new
 
 - Distro: Raspberry Pi OS Lite (2026-10-06), based on Debian 13 (trixie).
 - Binary target architecture: 64-bit (aarch64, also known as arm64).
-- One image for all supported PlanktoScopes.
 
 ### Supported hardware
 
-- PlanktoScope v3.0 (recognised from its electronics board) and v2.6.
+- PlanktoScope v3.0, which ships with it.
 - Raspberry Pi 4 Model B or Raspberry Pi 5.
 - Storage: at least 32 GB.
 
-Not supported any more: PlanktoScope v2.1. Use v2025.0.0 for it.
+Not supported by v2026.0.1: PlanktoScope v2.6, v2.5 and v2.1. Use [v2025.0.0](#v202500) for them; see [Install the software](../../setup/software/standard-install.md#which-version-to-install).
 
 ## v2025.0.0
 

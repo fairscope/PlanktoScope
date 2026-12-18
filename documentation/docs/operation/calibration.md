@@ -1,5 +1,13 @@
 # Calibrate your PlanktoScope
 
+!!! tip "In short"
+
+    1. Fill the flow cell with sample or clean water, never air.
+    2. On **Preview**, turn the light **On** and focus.
+    3. Press **Calibrate**, then **Start calibration**. Wait for **Calibration Successful**.
+
+    Do it before your first acquisition, after you change the optic line, and when the Lightness or Saturation panel of Validation warns.
+
 The 2026 software has two kinds of calibration:
 
 - the **camera calibration**, which you run from **Preview** before an acquisition, and which runs again by itself when you change the magnification;
@@ -13,23 +21,30 @@ Run it on a new instrument, after you change the optic line, and whenever the Li
 
 1. Fill the flow cell with your sample or with clean water. Do not run it with air in the flow cell.
 2. On **Preview**, turn the light on and focus.
-3. Press **Calibrate**, then **Calibrate** in the window that opens.
+3. Press **Calibrate**, then **Start calibration** in the **Camera Calibration** window. While it runs, the button reads **Stop**.
 
 It runs in three steps:
 
 | Step | What it adjusts |
 | --- | --- |
-| 1. Initialization | Starts from the default settings of the camera and the light. |
+| 1. Initialization | Starts from preset values: a low LED intensity, a red gain of 2.00 and a blue gain of 1.80. |
 | 2. Desaturation | The red and blue gains of the camera, until the image has no colour cast (target 0% saturation). |
-| 3. Exposure | The intensity of the LED, until the image reaches the target brightness (230 out of 255) across the image. |
+| 3. Exposure | The intensity of the LED, until the image reaches the target brightness (230 out of 255). The image is checked as a grid of 400 zones. |
 
-If it ends with **Calibration Failed**, check that the flow cell is full and clean, that the light is on and that the image is in focus, then run it again.
+At the end, the window shows **Calibration Successful** with the values found: LED intensity, red and blue gains, saturation and brightness. If it shows **Calibration Failed**, check that the flow cell is full and clean and that the image is in focus, then press **Retry**.
+
+The same window opens by itself on the Acquisition page when you change the magnification.
 
 ## The Calibration page
 
 The Calibration page is not in the menu. Open it by adding `/ps/node-red-v2/dashboard/calibration` to the address of your PlanktoScope, for example `http://192.168.4.1/ps/node-red-v2/dashboard/calibration`. Its tools are meant for setting up an instrument, not for every acquisition.
 
-<!-- Screenshot: images/ui-2026/calibration.png -->
+| Tool | Use it to | When |
+| --- | --- | --- |
+| [White Balance](#white-balance) | Set the colour gains of the camera by hand | Instead of the camera calibration |
+| [Lightness](#lightness) | Set the intensity of the LED by hand | Instead of the camera calibration |
+| [Pixel Size](#pixel-size) | Measure the size of a pixel with a ruler | After you assemble or change the optics |
+| [Pump](#pump) | Measure how much liquid the pump really moves | After you change the pump tube |
 
 ### White Balance
 
@@ -37,20 +52,20 @@ Use it when you want to set the colour gains by hand instead of with the camera 
 
 1. **Refresh Gains** resets the gains to their defaults.
 2. The page shows the red, green and blue values measured on the image, and its saturation.
-3. **Apply Single Step** corrects the gains once; **Auto Zero Saturation** repeats until the saturation is close to 0%.
+3. **Apply Single Step** corrects the gains once; **Auto Calibrate (Target 0%)** repeats until the saturation is close to 0%. **Stop** ends it.
 
 ### Lightness
 
-Sets the intensity of the LED by hand, while the page shows the brightness measured in the centre of the image.
+Under **LED Control**, raise or lower the intensity of the LED by the step you choose. **Measured Luminance** shows the brightness measured in the centre of the image, from 0 to 255. The camera calibration aims at 230.
 
 ### Pixel Size
 
 Measures the size of a pixel with a micrometric ruler.
 
-1. Place a micrometric ruler in the field of view, and reset the markers.
+1. Place a micrometric ruler in the field of view, and press **Reset the positions of the markers**.
 2. Drag the ends of the red line onto two marks of the ruler.
-3. Enter the known distance between them, in µm.
-4. Save. The page shows the result in µm per pixel.
+3. Enter the **Known distance (µm)** between them.
+4. Press **Save calibration**. The page shows the **Real pixel size (µm/pixel)**: the known distance divided by the distance measured on the full-size image, in pixels.
 
 Compare it with the pixel size of your magnification setting: 0.53 µm (High Mag), 0.75 µm (Medium Mag) or 1.34 µm (Low Mag). A large difference means that the parts mounted do not match the setting chosen.
 
@@ -61,8 +76,8 @@ The pixel size an acquisition used is written in the `process_pixel` column of i
 Measures how much liquid the pump really moves.
 
 1. Place a scale under the waste container, and tare it.
-2. Run the test transfer (10 mL by default).
-3. Enter the weight measured, as a volume (1 g of water is 1 mL). The page shows the real speed.
-4. **Validate & Save** stores the corrected number of steps per mL.
+2. Press **Run Test**. The pump moves the **Target Volume**, 10 mL by default.
+3. Enter the weight measured as the **Measured Volume** (1 g of water is 1 mL). The page shows the real speed and the **Suggested steps per 1 mL**: the target volume divided by the measured volume, times the current number of steps.
+4. **Validate & Save** stores the new number of steps per mL.
 
-Run it after you change the pump tube, or if the volumes on Validation look wrong.
+Run it after you change the pump tube, or if the pump does not move the volume you ask for. The default is 3220 steps per mL on a PlanktoScope v3.0.

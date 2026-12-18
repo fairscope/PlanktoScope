@@ -6,78 +6,82 @@ hide:
 
 # PlanktoScope documentation
 
-![A PlanktoScope](images/project_description/planktoscope_hero.jpg){ .hero }
+The PlanktoScope is an open-source, portable microscope for plankton. It pumps a water sample through a flow cell, takes images of it, then cuts out each organism and measures it, so that you can count and identify what lives in the water.
 
-The PlanktoScope is a low-cost, open-source and portable microscope. It pumps a water sample through a flow cell, takes thousands of images of the plankton in it, then cuts out each organism and measures it, so that you can count and identify what lives in the water.
+This site covers the PlanktoScope software, version 2026: the dashboard you open in your web browser, the data it produces and how to keep it up to date. The instruction manuals of the instrument are on [fairscope.com](https://www.fairscope.com/resource-links).
 
-This site explains how to use the PlanktoScope and its 2026 software. Assembly guides for the hardware are on [fairscope.com](https://www.fairscope.com/resource-links).
+!!! tip "In short"
 
-## Where to start
+    1. Switch the PlanktoScope on and wait two minutes.
+    2. Join the Wi-Fi `PlanktoScope {machine-name}` with the password `copepode`.
+    3. Open [http://192.168.4.1](http://192.168.4.1), then follow [Your first acquisition](operation/first-acquisition.md).
+
+## Find your page
 
 <div class="grid cards" markdown>
 
--   :material-rocket-launch-outline:{ .lg .middle } __Get started__
+-   :material-rocket-launch-outline:{ .lg .middle } __Set up__
 
     ---
 
-    Switch on a new PlanktoScope and open its dashboard.
+    [First start (v3.0)](setup/v3.0-first-start.md)
 
-    [:octicons-arrow-right-24: Get started](setup/index.md)
+    [Connect to your PlanktoScope](operation/connect.md)
 
--   :material-microscope:{ .lg .middle } __Use it__
+    [Install the software](setup/software/standard-install.md)
 
-    ---
+    [Calibrate](operation/calibration.md)
 
-    Image a sample and get your data into EcoTaxa.
-
-    [:octicons-arrow-right-24: Use it](operation/index.md)
-
--   :material-tools:{ .lg .middle } __Look after it__
+-   :material-microscope:{ .lg .middle } __Acquire__
 
     ---
 
-    Clean it, update it, back it up.
+    [Collect a sample](operation/sample-collection.md)
 
-    [:octicons-arrow-right-24: Clean](operation/maintenance.md) ·
-    [Update](operation/software-upgrades.md) ·
-    [Back up](operation/clone-sd.md)
+    [Your first acquisition](operation/first-acquisition.md)
 
--   :material-lifebuoy:{ .lg .middle } __Get help__
+    [Check the quality](operation/quality-control.md)
 
-    ---
+    [The dashboard, page by page](operation/user-interface.md)
 
-    Fix something that does not work.
-
-    [:octicons-arrow-right-24: Troubleshooting](troubleshooting/index.md)
-
--   :material-account-group-outline:{ .lg .middle } __Community__
+-   :material-database-arrow-down-outline:{ .lg .middle } __Data and updates__
 
     ---
 
-    Meet other users or improve the PlanktoScope.
+    [Get your data out](operation/your-data.md)
 
-    [:octicons-arrow-right-24: Join the community](community/index.md)
+    [Update or reset the software](operation/software-upgrades.md)
+
+    [Back up the SD card](operation/clone-sd.md)
+
+-   :material-lifebuoy:{ .lg .middle } __Help and community__
+
+    ---
+
+    [Troubleshooting](troubleshooting/index.md)
+
+    [FAQ](faq.md)
+
+    [Community](community/index.md)
+
+    [Contribute](community/contribute/index.md)
 
 -   :material-book-open-variant:{ .lg .middle } __Reference__
 
     ---
 
-    Understand how the software works.
+    [How the software is organised](reference/software/architecture.md)
 
-    [:octicons-arrow-right-24: Reference](reference/index.md)
+    [How objects are found and measured](reference/software/functionalities/segmentation.md)
+
+    [Exported metadata](reference/software/interfaces/exported-metadata.md)
+
+    [MQTT API](reference/software/interfaces/mqtt.md)
 
 </div>
 
-## Why plankton?
+## About the project
 
-Plankton are the living things that drift with the currents in oceans, rivers and lakes. Most are too small to see without a microscope. Phytoplankton, the plant-like part, take up a large share of the carbon dioxide in the air and feed almost all other life in the water. Knowing which plankton live where, and how they change, tells us how healthy the water is.
+Plankton are the living things that drift with the currents in oceans, rivers and lakes. Most are too small to see without a microscope. Knowing which plankton live where, and how they change, tells us how healthy the water is.
 
-Most instruments that image plankton are large and expensive. The PlanktoScope aims to be one that anyone can use, anywhere: scientists, but also sailors, fish and shellfish farmers, teachers and students.
-
-![The PlanktoScope at the tfom23 Expo](images/planktoscope-buildworkshops-tfom23-expo.jpg)
-
-## A community project
-
-The PlanktoScope is developed in the open by a [community](community/index.md) of users and contributors around the world. The software and the documentation are in English; the community also has active French and Japanese speakers.
-
-People have also tried the PlanktoScope on microplastics and cell cultures. These uses have not been assessed yet: if you work on them, [tell the community](community/index.md).
+Most instruments that image plankton are large and expensive. The PlanktoScope aims to be one that anyone can use, anywhere: scientists, but also sailors, fish and shellfish farmers, teachers and students. It is developed in the open by a [community](community/index.md) of users and contributors around the world.

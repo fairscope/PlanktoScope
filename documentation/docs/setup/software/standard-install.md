@@ -1,45 +1,40 @@
 # Install the software
 
-![A micro-SD card being inserted](../../images/software/IMG_1532.jpg)
-
 !!! tip "In short"
 
-    1. Download [PlanktoScopeOS-2026.0.1.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-2026.0.1.img.xz) (1.6 GB).
-    2. Write it to a micro-SD card of 32 GB or more with [Raspberry Pi Imager](https://www.raspberrypi.com/software/): **Choose OS > Use custom**, and answer **No** to OS customisation.
-    3. Put the card in the PlanktoScope, switch it on, wait two minutes, then [connect to it](../../operation/connect.md).
-    
-    Skip this page for a PlanktoScope v3.0 or a PlanktoScope from FairScope: the software is already installed.
+    - **PlanktoScope v3.0**: nothing to install. To get a newer version, [update from the dashboard](../../operation/software-upgrades.md).
+    - **PlanktoScope v2.6 and older**: download the v2025.0.0 image for your electronics board from the [table below](#which-version-to-install), write it to a micro-SD card with [Raspberry Pi Imager](https://www.raspberrypi.com/software/) (**Choose OS > Use custom**, answer **No** to OS customisation), put the card in the PlanktoScope and switch it on.
 
-A PlanktoScope runs its own operating system, the PlanktoScope OS, from a micro-SD card in its Raspberry Pi computer. This page explains how to write the PlanktoScope OS to a card and start it for the first time.
+A PlanktoScope runs its own operating system, the PlanktoScope OS. This page tells you which version your PlanktoScope can run, and how to write it to a micro-SD card.
 
-A PlanktoScope v3.0 keeps its system on an internal SSD, not on a micro-SD card, and this page does not apply to it.
-
-If your PlanktoScope came from FairScope, the PlanktoScope OS is already installed: go to [Connect to your PlanktoScope](../../operation/connect.md). To move an installed PlanktoScope to a newer version, see [Update or reset the software](../../operation/software-upgrades.md).
+If your PlanktoScope came from FairScope, the PlanktoScope OS is already installed: go to [Connect to your PlanktoScope](../../operation/connect.md).
 
 ## Which version to install
 
-Install the latest release from the [releases page](https://github.com/fairscope/PlanktoScope/releases/latest). Since 2026, one image works for every supported PlanktoScope: the software recognises a PlanktoScope v3.0 from its electronics board, and treats any other PlanktoScope as a v2.6.
-
-| Version | Supported PlanktoScopes | Image to download |
+| Your PlanktoScope | Version | Image to download |
 | --- | --- | --- |
-| v2026.0.1 | v3.0, v2.6 | [PlanktoScopeOS-2026.0.1.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-2026.0.1.img.xz) (1.6 GB) |
-| v2025.0.0 | v2.6 from FairScope | [PlanktoScope-OS-v2025.0.0+fairscope-latest.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Bfairscope-latest.img.xz) (1.4 GB) |
-| v2025.0.0 | v2.5, and other PlanktoScopes with the PlanktoScope HAT | [PlanktoScope-OS-v2025.0.0+planktoscopehat.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Bplanktoscopehat.img.xz) (1.4 GB) |
-| v2025.0.0 | v2.1, and other PlanktoScopes with the Adafruit HAT | [PlanktoScope-OS-v2025.0.0+adafruithat.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Badafruithat.img.xz) (1.4 GB) |
+| **v3.0** | v2026.0.1, already installed on its internal SSD | None. [Update from the dashboard](../../operation/software-upgrades.md). |
+| **v2.6** from FairScope | v2025.0.0 | [PlanktoScope-OS-v2025.0.0+fairscope-latest.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Bfairscope-latest.img.xz) (1.4 GB) |
+| **v2.5**, and other PlanktoScopes with the PlanktoScope HAT | v2025.0.0 | [PlanktoScope-OS-v2025.0.0+planktoscopehat.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Bplanktoscopehat.img.xz) (1.4 GB) |
+| **v2.1**, and other PlanktoScopes with the Adafruit HAT | v2025.0.0 | [PlanktoScope-OS-v2025.0.0+adafruithat.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Badafruithat.img.xz) (1.4 GB) |
 
-Version numbers follow the pattern `year.minor.patch`: the year of the release, then a number that goes up with new features, then a number that goes up with bug fixes. The [software specifications](../../reference/software/product-specs.md) list what each version supports, and the [changelog](../../reference/software/changelog.md) what changed.
+!!! warning "v2026.0.1 is for the PlanktoScope v3.0 only"
 
-Releases marked "Pre-release" on GitHub are test versions. Use them only if you are ready to report problems.
+    The [release notes of v2026.0.1](https://github.com/fairscope/PlanktoScope/releases/tag/v2026.0.1) say that it is not compatible with the PlanktoScope v2.6, and that this support will come in a later release. Do not write v2026.0.1 to the card of a v2.6: keep v2025.0.0 until a release announces v2.6 support.
+
+The rest of this documentation describes the 2026 software. The pages for v2025.0.0 are kept with that release: see the [documentation of v2025.0.0](https://github.com/fairscope/PlanktoScope/blob/documentation/v2025.0.0/documentation/docs/index.md).
+
+Releases marked "Pre-release" on the [releases page](https://github.com/fairscope/PlanktoScope/releases) are test versions. Use them only if you are ready to report problems. The [software specifications](../../reference/software/product-specs.md) list what each version supports, and the [changelog](../../reference/software/changelog.md) what changed.
 
 ## What you need
 
-- A micro-SD card of at least 32 GB. The PlanktoScope OS takes about 21 GB; the rest holds your images, so a larger card lets you keep more data on the PlanktoScope.
+- A micro-SD card. Choose 32 GB or more, to leave room for your data.
 - A computer with a card reader (a micro-SD to SD or USB adapter may be needed).
 - [Raspberry Pi Imager](https://www.raspberrypi.com/software/), free, for Windows, macOS and Linux.
 
 ## Write the image to the card
 
-1. Download the image (`.img.xz` file) of the version you chose. You do not need to unzip it.
+1. Download the image (`.img.xz` file) for your PlanktoScope from the table above. You do not need to unzip it.
 2. Start Raspberry Pi Imager and plug the micro-SD card into your computer.
 3. Click **Choose Device** and select **No filtering**.
 4. Click **Choose OS**, then **Use custom**, and open the image you downloaded.
@@ -51,19 +46,24 @@ Releases marked "Pre-release" on GitHub are test versions. Use them only if you 
 ## Start the PlanktoScope
 
 1. With the PlanktoScope switched off and unplugged, insert the card into the Raspberry Pi.
-2. Switch the PlanktoScope on and wait two minutes.
-3. [Connect to your PlanktoScope](../../operation/connect.md) and open its dashboard.
+2. Switch the PlanktoScope on and wait a few minutes: the first start is slower than the next ones.
+3. Join its Wi-Fi network. With v2025.0.0, the network is named `pkscope-{machine-name}` and its password is `copepode`.
+4. In your web browser, open [http://192.168.4.1](http://192.168.4.1).
 
 You cannot use the PlanktoScope by plugging a screen into the Raspberry Pi: the PlanktoScope OS has no desktop. You always use it from a web browser on another device.
 
 ## Answer the first-start questions
 
-The first time you open the PlanktoScope's address, the dashboard shows a setup page that asks for two things:
+**With the 2026 software (PlanktoScope v3.0).** The first time you open the PlanktoScope's address, the dashboard shows a setup page, **Welcome to the PlanktoScope GUI**, that asks for two things:
 
-- **Region**: the country where you use the PlanktoScope. It sets the Wi-Fi frequencies allowed there.
-- **Timezone**: your time zone.
+| Field | What to choose | What it sets |
+| --- | --- | --- |
+| **Region** | The country where you use the PlanktoScope | The Wi-Fi frequencies allowed there |
+| **Timezone** | Your time zone | The local time of the PlanktoScope |
 
-Click **Save Configuration**. The dashboard then opens its home page.
+Click **Save Configuration**. The dashboard then opens its home page. This page is shown once.
+
+**With v2025.0.0.** The image for the PlanktoScope HAT asks for the hardware version (v2.3, v2.5 or v2.6) on the home page of its dashboard. The `fairscope-latest` image is already set to v2.6.
 
 ## Next
 
