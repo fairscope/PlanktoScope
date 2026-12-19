@@ -33,7 +33,6 @@ These pages describe the dashboard of the 2026 software, which runs on the Plank
 For quantitative imaging, follow a protocol: a fixed way to sample, image and count, so that your results can be compared.
 The community protocol is the [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) on protocols.io, from the net to the counts in EcoTaxa.
 The **Learn the basics** item of the dashboard's menu opens it.
-A [PDF of its older version 4](protocol-v4.pdf) is kept for offline use.
 
 This documentation does not copy the protocol: it explains the instrument and its software, and other protocols can exist.
 
