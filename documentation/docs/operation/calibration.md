@@ -44,7 +44,7 @@ The Calibration page is not in the menu. Open it by adding `/ps/node-red-v2/dash
 | [White Balance](#white-balance) | Set the colour gains of the camera by hand | Instead of the camera calibration |
 | [Lightness](#lightness) | Set the intensity of the LED by hand | Instead of the camera calibration |
 | [Pixel Size](#pixel-size) | Measure the size of a pixel with a ruler | After you assemble or change the optics |
-| [Pump](#pump) | Measure how much liquid the pump really moves | After you change the pump tube |
+| [Pump](#pump) | Measure how much liquid the pump really moves | After you change the pump tube. The protocol advises about once a year |
 
 ### White Balance
 
@@ -62,7 +62,7 @@ Under **LED Control**, raise or lower the intensity of the LED by the step you c
 
 Measures the size of a pixel with a micrometric ruler.
 
-1. Place a micrometric ruler in the field of view, and press **Reset the positions of the markers**.
+1. Place a micrometric ruler where the flow cell sits, in focus and parallel to an edge of the image, and press **Reset the positions of the markers**.
 2. Drag the ends of the red line onto two marks of the ruler.
 3. Enter the **Known distance (µm)** between them.
 4. Press **Save calibration**. The page shows the **Real pixel size (µm/pixel)**: the known distance divided by the distance measured on the full-size image, in pixels.
@@ -80,4 +80,9 @@ Measures how much liquid the pump really moves.
 3. Enter the weight measured as the **Measured Volume** (1 g of water is 1 mL). The page shows the real speed and the **Suggested steps per 1 mL**: the target volume divided by the measured volume, times the current number of steps.
 4. **Validate & Save** stores the new number of steps per mL.
 
-Run it after you change the pump tube, or if the pump does not move the volume you ask for. The default is 3220 steps per mL on a PlanktoScope v3.0.
+Run it after you change the pump tube, or if the pump does not move the volume you ask for.
+The [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) advises to do it about once a year (step 9). The default is 3220 steps per mL on a PlanktoScope v3.0.
+
+The pump does not set the **Volume Imaged** of your data: that volume comes from the size of an image, the thickness of the flow cell and the number of images.
+A pump that moves less than it should can show part of the same water in two images, and one that moves more uses more sample.
+In both cases, the **Total Volume Pumped** shown is not the volume really pumped.
