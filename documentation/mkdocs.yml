@@ -110,6 +110,9 @@ theme:
         icon: material/weather-sunny
         name: Switch to dark mode
 
+hooks:
+  - hooks/canonical.py
+
 plugins:
   - git-revision-date-localized:
       fallback_to_build_date: true
