@@ -127,6 +127,12 @@ plugins:
         community/contribute/github.md: community/contribute/index.md
         community/contribute/software.md: community/contribute/index.md
         community/contribute/documentation.md: community/contribute/index.md
+        operation/networking.md: operation/connect.md
+        operation/software-customization.md: reference/software/architecture.md
+        setup/software/nonstandard-install.md: setup/software/standard-install.md
+        reference/software/architecture/os.md: reference/software/architecture.md
+        reference/software/subsystems/installation.md: reference/software/architecture.md
+        reference/software/subsystems/startup.md: reference/software/architecture.md
 
 markdown_extensions:
   - admonition

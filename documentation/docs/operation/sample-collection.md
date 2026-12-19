@@ -55,7 +55,8 @@ Sieve the sample with the sieve of the optic line you use, so that no object is 
 | 300 | 300 µm | 200 µm |
 | 500 | 500 µm | 400 µm |
 
-If the sample is so dense that the objects touch or overlap on the image, dilute it: mix one volume of sample with one volume of water of the same kind (sea water for a marine sample), and look again.
+If the sample is so dense that the objects touch or overlap on the image, dilute it: mix one volume of sample with one volume of filtered water of the same kind (filtered sea water for a marine sample), and look again.
+Filtered water brings no organism of its own into the sample.
 Objects that touch are counted as one, and a dense sample clogs the flow cell.
 
 Note the mesh of the sieve and how many times you concentrated or diluted the sample: the Metadata page asks for the **Sieve Mesh Size** and the **Concentration Factor**.

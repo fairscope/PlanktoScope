@@ -72,7 +72,7 @@ You should now have a sample stage and motor assembly that looks like this.
 ## Step 6: Lenses tapping and mounting
 ![step-12](images/pictures/step-12.webp)
 
-You now need to tap the holes for the M12 lenses in stage and mount **M** and **D**. It is helpful for alignment to do both the objeDtive and tube lens mount together. It is important to do this as straight as possible. A drop of mineral or olive oil can help the process. Be careful to use a right-hand tap (that goes down when turning clockwise).
+You now need to tap the holes for the M12 lenses in stage and mount **M** and **D**. It is helpful for alignment to do both the objective and tube lens mount together. It is important to do this as straight as possible. A drop of mineral or olive oil can help the process. Be careful to use a right-hand tap (that goes down when turning clockwise).
 
 ![step-13](images/pictures/step-13.webp)
 ![step-14](images/pictures/step-14.webp)
