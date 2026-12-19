@@ -18,22 +18,33 @@ The dashboard is the web page you use to drive the PlanktoScope. To open it, see
 | Element | What it does |
 | --- | --- |
 | **PlanktoScope** logo | Back to the home page. The label next to it is the model of your PlanktoScope, for example `v3.0`. |
-| **Preview**, **Metadata**, **Acquisition**, **Segmentation**, **Validation** | The five steps of an acquisition. |
 | Clock | The date and time of your browser, in UTC. |
 | Button with the name of your PlanktoScope | Opens the menu. |
 
+## The bar of the five steps
+
+![The bar of the five steps, with Segmentation selected](images/dashboard/steps-bar.png)
+
+**Preview**, **Metadata**, **Acquisition**, **Segmentation** and **Validation** are the five steps of an acquisition, in order.
+This second bar sits under the bar at the top, on these five pages only.
+The Home, Setup and Calibration pages do not have it: use the menu from there.
+
 ## Menu
+
+![The menu of the dashboard](images/dashboard/menu.png){ width="260" }
 
 | Item | What it does |
 | --- | --- |
 | **Home** | Back to the home page. |
 | **Preview** to **Validation** | The five steps of an acquisition. |
-| **Update your PlanktoScope** | Opens the **Software update** page. See [Update or reset the software](software-upgrades.md). |
-| **Learn the basics** | Opens the [PlanktoScope protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) on protocols.io. It needs internet. |
+| **Update your PlanktoScope** | Opens the **Software update** page. See [Update or reset the software](software-upgrades.md). The red dot on its icon is always there: it does not mean that an update is waiting. |
+| **Learn the basics** | Opens the [PlanktoScope protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) on protocols.io, in a new tab. It needs internet. The link goes to the French address of the site (`/fr/`); the protocol itself is in English. |
 | **Reboot** | Restarts the PlanktoScope. |
 | **Shutdown** | Shuts the PlanktoScope down. Always do this before you unplug it. |
 
 ## Home
+
+![The home page of the dashboard](images/dashboard/home.png)
 
 | Element | What it shows or does |
 | --- | --- |
@@ -65,6 +76,8 @@ The live image of the camera, and the manual controls. Guide: [Preview](first-ac
 
 What you know about the sample. Every change is saved at once. Guide: [Metadata](first-acquisition.md#3-metadata-describe-your-sample).
 
+![The Metadata page, with the Horizontal Net gear selected](images/dashboard/metadata.png)
+
 | Block | Fields |
 | --- | --- |
 | **Sample Information** | **Name of the project**, **Sample ID**, **Operator name**, **Sampling Gear** (Horizontal Net, Vertical Net, Niskin bottle, Lab culture, Demo / Test). |
@@ -94,8 +107,11 @@ The live image, and what is needed to take the images. Guide: [Acquisition](firs
 
 The acquisitions stored on the PlanktoScope. Guide: [Segmentation](first-acquisition.md#5-segmentation-find-the-objects).
 
+![The Segmentation page, with one acquisition done and one to segment](images/dashboard/segmentation.png)
+
 | Element | What it does |
 | --- | --- |
+| **Informations** | What the segmenter is doing: the **Progress** bar and the name of the image being segmented, a message, or an error. |
 | Folder icon | Opens the raw images of the acquisition in a new tab. |
 | **Segment** | Opens a window with the **Minimal area-equivalent diameter (µm)**, then starts the segmentation, or adds it to the queue. The button then reads **Queued**, and **Done** at the end. |
 | **Open segmentation queue** | Shows the acquisition being segmented and those waiting, with **Stop current** and **Stop queue**. |
@@ -104,6 +120,8 @@ The acquisitions stored on the PlanktoScope. Guide: [Segmentation](first-acquisi
 ## Validation
 
 The segmented acquisitions. Guides: [Validation](first-acquisition.md#6-validation-check-the-quality-then-export) and [Check the quality](quality-control.md).
+
+![The Validation page, with one segmented acquisition](images/dashboard/validation.png)
 
 | Element | What it does |
 | --- | --- |
@@ -114,7 +132,9 @@ The segmented acquisitions. Guides: [Validation](first-acquisition.md#6-validati
 
 ## Calibration
 
-Four manual tools: **White Balance**, **Lightness**, **Pixel Size** and **Pump Calibration**. The page is not in the menu: add `/ps/node-red-v2/dashboard/calibration` to the address of your PlanktoScope. See [The Calibration page](calibration.md#the-calibration-page).
+At the top, under **Calibration steps**, the live image and a **START SEQUENCE** button, which runs three steps: **Initialization**, **Desaturation** and **Exposure**.
+Below, four manual tools: **White Balance**, **Lightness**, **Pixel Size** and **Pump Calibration**.
+The page is not in the menu: add `/ps/node-red-v2/dashboard/calibration` to the address of your PlanktoScope. See [The Calibration page](calibration.md#the-calibration-page).
 
 ## Pages outside the dashboard
 

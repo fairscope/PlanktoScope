@@ -12,7 +12,7 @@
 
 This page takes you from a water sample to images, objects and an EcoTaxa file, with the dashboard of the 2026 software. It assumes your PlanktoScope is switched on and that you have opened its dashboard (see [Connect to your PlanktoScope](connect.md)).
 
-The bar at the top of the dashboard has one button per step, in this order: **Preview**, **Metadata**, **Acquisition**, **Segmentation** and **Validation**.
+Each step has its page. On these five pages, a bar under the top bar has one button per step, in this order: **Preview**, **Metadata**, **Acquisition**, **Segmentation** and **Validation**.
 
 ```mermaid
 flowchart LR
@@ -42,6 +42,8 @@ On a PlanktoScope v3.0, **Bubbler** blows air into the sample container to keep 
 ## 3. Metadata: describe your sample
 
 Open **Metadata**. What you enter here is written into every file of the acquisition and into the EcoTaxa export, so take the time to fill it in. The page saves each change by itself; there is no save button.
+
+![The top of the Metadata page: the bar of the five steps, the sample fields and the sampling gears](images/dashboard/metadata-sample.png)
 
 1. Fill in **Name of the project**, **Sample ID** and **Operator name**.
 2. Choose the **Sampling Gear**. It decides which fields follow:
@@ -114,6 +116,8 @@ How an image is taken is explained in [Sample imaging](../reference/software/fun
 
 Open **Segmentation**. Its table lists the acquisitions on the PlanktoScope, with their date, project, sample, acquisition ID, magnification, operator and number of images.
 
+![The Segmentation page: the Progress bar, then the list of acquisitions with the Segment button](images/dashboard/segmentation.png)
+
 1. The folder icon opens the raw images in a new tab, if you want to look at them first.
 2. Press **Segment** on your acquisition. A window recalls its project, sample, operator and number of images.
 3. Check the **Minimal area-equivalent diameter (µm)**: objects smaller than this are left out. It is 20 µm by default.
@@ -126,6 +130,8 @@ What the segmentation does to the images is explained in [Image segmentation](..
 ## 6. Validation: check the quality, then export
 
 Open **Validation**. Its table lists the segmented acquisitions, with their number of images and of objects.
+
+![The Validation page: Open, download and bin icons at the end of the line](images/dashboard/validation.png)
 
 1. Press **Open** on your acquisition. The page shows its metadata, nine **Quality Control** panels and the **Gallery** of the objects found.
 2. Read the panels: each one gives a verdict. [Check the quality](quality-control.md) explains each panel and what to do when it warns.

@@ -11,7 +11,7 @@
 The 2026 software has two kinds of calibration:
 
 - the **camera calibration**, which you run from **Preview** before an acquisition, and which runs again by itself when you change the magnification;
-- the **Calibration page**, with four manual tools: White Balance, Lightness, Pixel Size and Pump.
+- the **Calibration page**, with the same three steps behind a **START SEQUENCE** button, and four manual tools: White Balance, Lightness, Pixel Size and Pump.
 
 Most operators only need the camera calibration.
 
@@ -38,6 +38,14 @@ The same window opens by itself on the Acquisition page when you change the magn
 ## The Calibration page
 
 The Calibration page is not in the menu. Open it by adding `/ps/node-red-v2/dashboard/calibration` to the address of your PlanktoScope, for example `http://192.168.4.1/ps/node-red-v2/dashboard/calibration`. Its tools are meant for setting up an instrument, not for every acquisition.
+
+At the top of the page, under **Calibration steps**, the live image comes with a **START SEQUENCE** button.
+It runs the same three steps as the [camera calibration](#camera-calibration): Initialization, Desaturation and Exposure.
+While it runs, the button reads **EMERGENCY STOP**; at the end, it reads **SUCCESS (RESTART)**.
+Its rules are not exactly those of **Preview**, so the two can save different values.
+It does not check at the end that the brightness reached its target: look at the live image before you go on.
+
+Below it are four manual tools:
 
 | Tool | Use it to | When |
 | --- | --- | --- |
