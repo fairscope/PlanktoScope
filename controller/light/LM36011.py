@@ -22,6 +22,22 @@ class i2c_led:
     DEVICE_ADDRESS = 0x64
     # This constant defines the current (mA) sent to the LED, 10 allows the use of the full ISO scale and results in a voltage of 2.77v
     DEFAULT_CURRENT = 10
+    # HARDWARE LIMIT: the v2.6 LED must never receive more than 20 mA, even though the
+    # chip can deliver 376 mA in torch mode and 1.5 A in flash mode.
+    #
+    # LM36011 data sheet (TI SNVSAN5A, 7.6.4 and figure 8): the torch current is a
+    # straight line from 2.4 mA at code 0 to 376 mA at code 127, about 2.94 mA per code,
+    # with a tolerance of +/-10 % (given at code 127 only).
+    #   code 5: 17.1 mA, at most 18.8 mA with the tolerance
+    #   code 6: 20.05 mA, at most 22.1 mA with the tolerance: too much
+    # `_write_byte` applies both limits below, so no caller can go past them.
+    # tests/test_led_current.py fails if they allow more than 20 mA.
+    MAX_TORCH_CODE = 5
+    # The flash register also sets the current of the IR mode. Code 0 is 11 mA and
+    # code 1 is already about 22.7 mA. The flash and IR modes are not used.
+    MAX_FLASH_CODE = 0
+    # The torch brightness register is 7 bits wide, bit 7 is reserved.
+    TORCH_MASK = 0b1111111
 
     def __init__(self):
         with open("/home/pi/PlanktoScope/hardware.json", "r") as file:
@@ -83,19 +99,19 @@ class i2c_led:
         return flags
 
     def set_torch_current(self, current):
-        # From 3 to 376mA
-        # Curve is not linear for some reason, but this is close enough
-        if current > 376:
-            raise ValueError("the chosen current is too high, max value is 376mA")
-        value = int(current * 0.34)
-        self._write_byte(self.Register.torch, value)
+        # `current` is in mA and the conversion is approximate. `_write_byte` holds the
+        # result at MAX_TORCH_CODE.
+        self._write_byte(self.Register.torch, int(current * 0.34))
+
+    def get_torch_code(self) -> int:
+        # Mask the reserved bit so it can never read as brightness.
+        return int(self._read_byte(self.Register.torch)) & self.TORCH_MASK
 
     def get_torch_current(self):
         return self._read_byte(self.Register.torch)
 
     def set_flash_current(self, current):
-        # From 11 to 1500mA
-        # Curve is not linear for some reason, but this is close enough
+        # `_write_byte` holds the result at MAX_FLASH_CODE (11 mA).
         value = int(current * 0.085)
         self._write_byte(self.Register.flash, value)
 
@@ -108,6 +124,11 @@ class i2c_led:
         self.on = False
 
     def _write_byte(self, address, data):
+        # Every write to the chip goes through here: this is where the 20 mA limit holds.
+        if address == self.Register.torch:
+            data = max(0, min(int(data), self.MAX_TORCH_CODE))
+        elif address == self.Register.flash:
+            data = max(0, min(int(data), self.MAX_FLASH_CODE))
         with smbus.SMBus(1) as bus:
             bus.write_byte_data(self.DEVICE_ADDRESS, address, data)
 
@@ -152,9 +173,16 @@ def deinit() -> None:
 
 
 def get_value() -> float:
-    return int(round(led.get_torch_current() / 20))
+    # The level from 0 to 1 that gives the current torch code in `set_value`. The top
+    # code reads 0.74: every level above it gives the same light. This used to divide
+    # the code by 20 and round to an integer, so it reported 0 for every level.
+    return led.get_torch_code() / (20 * 0.34)
 
 
 def set_value(value: float) -> None:
-    led.set_torch_current(int(round(value * 20)))
+    # `value` is a level from 0 to 1. It gives the same torch code as in the 2026.0
+    # releases, so a stored level keeps its meaning (0.4 is code 2), except that levels
+    # of 0.88 and above gave code 6, which can pass 20 mA, and now give code 5.
+    level = max(0.0, min(float(value), 1.0))
+    led.set_torch_current(int(round(level * 20)))
     return
