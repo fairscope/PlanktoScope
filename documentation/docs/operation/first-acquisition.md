@@ -26,7 +26,10 @@ flowchart LR
 
 1. Sieve your sample with the sieve of the optic line you use, so that no object is larger than the flow cell can take (see [Collect a sample](sample-collection.md#before-the-acquisition)).
 2. Check that the flow cell and the flow cell holder of the same optic line are mounted, and that the tubing goes from the sample, through the flow cell, to the pump and a waste container. The instruction manual of your PlanktoScope shows how.
-3. Put the inlet tube in the sample.
+3. Mix the sample gently, then put the inlet tube in the sample.
+
+Keep the sample mixed until the end of the acquisition, with the bubbler or by stirring by hand.
+Organisms that settle are counted wrong, and they clog the tubing.
 
 ## 2. Preview: light, sample, focus, calibration
 
@@ -34,10 +37,19 @@ Open **Preview**. It shows the live image of the camera, with the current magnif
 
 1. **Light**: press **On**.
 2. **Pump**: set the **Flowrate** and the **Volume**, then press **Forward** until the sample fills the flow cell. **Stop** stops the pump; **Backward** pumps the other way.
+   If the sample waited in the tubing, pump about 1 mL at a high flow rate first, to flush what has settled.
 3. **Focus**: set the **Distance** of one move, in µm, then press **Near** or **Far** until the objects in the flow cell are sharp. Start with large moves, then smaller ones. **Stop** stops the move.
+   The flow cell has two walls. Droplets, dust and bubbles stuck on a wall are sharp at the near wall or at the far wall: the right focus is halfway between the two.
+   If one side of the image is sharp and the other is blurry, the flow cell is tilted: seat it again in its holder.
 4. **Calibration**: press **Calibrate**, then **Start calibration** in the **Camera Calibration** window. The PlanktoScope adjusts the colour balance of the camera, then the intensity of the light. Do it with sample or clean water in the flow cell, not air. See [Calibrate](calibration.md#camera-calibration).
 
 On a PlanktoScope v3.0, **Bubbler** blows air into the sample container to keep the organisms in suspension. Choose **25%**, **50%**, **75%** or **100%**, or **Off**.
+Use the lowest setting that keeps the sample mixed, and keep the air away from the inlet tube: a bubble in the flow cell spoils the images.
+
+Before you go on, look at the image:
+
+- the background is even, with no dark edge. If not, seat the flow cell again;
+- there are a few tens of objects, and they do not touch. If they touch or overlap, [dilute the sample](sample-collection.md#before-the-acquisition).
 
 ## 3. Metadata: describe your sample
 
@@ -46,6 +58,7 @@ Open **Metadata**. What you enter here is written into every file of the acquisi
 ![The top of the Metadata page: the bar of the five steps, the sample fields and the sampling gears](images/dashboard/metadata-sample.png)
 
 1. Fill in **Name of the project**, **Sample ID** and **Operator name**.
+   Choose a Sample ID that tells this sample from every other one: the station, the date for a time series, a number for a replicate. Do not use `/`.
 2. Choose the **Sampling Gear**. It decides which fields follow:
 
     | Sampling gear | Ending point | Net specificity | Filtered volume | Depth, sieve, collected volume, concentration factor |
@@ -65,6 +78,8 @@ Open **Metadata**. What you enter here is written into every file of the acquisi
 6. Give the **Min depth** and **Max depth of the Sample** in m, the **Sieve Mesh Size** in µm, and a **Sample Comment** if you wish.
 
 The small **i** next to each field explains it.
+
+The page keeps what you entered for the previous sample: check every field for each new sample.
 
 ## 4. Acquisition: take the images
 
@@ -90,9 +105,14 @@ When you press another setting, a **Hardware Setup** window shows what it will c
 
 1. Check the **Acquisition ID**. It must be new for this sample and this sampling date. The dashboard adds 1 to it after each acquisition, for example `001`, then `002`.
 2. Add an **Acquisition comment** if you wish.
-3. Set the **Number of Images**.
+3. Set the **Number of Images**. The 10 images set by default are enough for a test only.
+   For counts you can trust, the [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) aims at 1,000 to 2,000 objects or more in an acquisition: divide this number by the number of objects in one image. With 30 objects in an image, the number that the [quality check](quality-control.md) counts as good, that is about 35 to 70 images.
+   Check in **Advanced Parameters** that the **Total Volume Pumped** is less than the sample you have, or the pump will draw air.
 4. Press **Start**. Between two images, the pump moves the sample so that each image shows new water.
 5. **Pause Acquisition** and **Resume Acquisition** hold and restart it. **Stop** ends it and keeps the images already taken.
+
+Before a long acquisition, take one of 3 images and open them with the folder icon of the **Segmentation** page, to check the focus on real images.
+Stay near the PlanktoScope while it runs, to see an air bubble or an object stuck in the flow cell.
 
 ### Advanced parameters
 
@@ -121,6 +141,7 @@ Open **Segmentation**. Its table lists the acquisitions on the PlanktoScope, wit
 1. The folder icon opens the raw images in a new tab, if you want to look at them first.
 2. Press **Segment** on your acquisition. A window recalls its project, sample, operator and number of images.
 3. Check the **Minimal area-equivalent diameter (µm)**: objects smaller than this are left out. It is 20 µm by default.
+   For a net sample, the [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) advises the mesh of your net, or more: the net does not keep smaller objects reliably.
 4. Press **Segment**. The progress is shown at the top of the page. When it is done, the button of the acquisition reads **Done** and the acquisition appears on **Validation**.
 
 You can press **Segment** on several acquisitions: they wait in a queue, and their button reads **Queued**. **Open segmentation queue** shows the queue, where you can change the order of the pending acquisitions, remove one, **Stop current** or **Stop queue**.
@@ -152,4 +173,4 @@ Neither can be undone: [copy what you want to keep](your-data.md#copy-your-data-
 1. Rinse the fluidic path with distilled water. See [Clean after each use](maintenance.md).
 2. Shut the PlanktoScope down: open the menu with the name of your PlanktoScope (top right) and choose **Shutdown**. Wait before you unplug it; on a PlanktoScope v3.0, wait until the screen shows `OFF`.
 
-For a full field protocol, see the [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5).
+For a full field protocol, see [Protocol](index.md#protocol).

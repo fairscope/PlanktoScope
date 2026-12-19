@@ -78,6 +78,9 @@ Run the camera calibration: on **Preview**, press **Calibrate**, then **Start ca
 
 Focus again on **Preview** with **Near** and **Far**, using smaller moves as you get closer. Check that the flow cell sits properly in its holder.
 
+If one side of the image is sharp and the other is blurry, the flow cell is tilted: seat it again.
+If the objects are sharp at two different focus positions, you are looking at the two walls of the flow cell: set the focus halfway between them.
+
 ### The sizes in my data look wrong
 
 Check the magnification setting of the Acquisition page against the lenses and the flow cell that are mounted: see [Choose the magnification](../operation/first-acquisition.md#choose-the-magnification-of-the-parts-you-mounted). A wrong setting scales every size, and the acquisition must be taken again.
@@ -97,6 +100,37 @@ See [Check the quality](../operation/quality-control.md#what-to-do-when-a-panel-
 ### The storage is full
 
 The **Storage** card of the home page turns red above 90%. [Copy your data](../operation/your-data.md#copy-your-data-to-your-computer) to your computer, then delete what you no longer need: see [Free space](../operation/your-data.md#free-space). A deletion cannot be undone.
+
+### I made a mistake in the metadata
+
+**The acquisition is on the PlanktoScope, not yet in EcoTaxa.**
+The values are in the `metadata.json` file of the acquisition, in `img/` (see [Where the data are](../operation/your-data.md#where-the-data-are)).
+
+1. Copy `metadata.json` to your computer with an [SFTP program](../operation/your-data.md#copy-your-data-to-your-computer), and keep a copy of it as it was.
+2. Correct the value in a plain text editor, and change nothing else.
+   Keep the kind of each value: a number stays a number without quotes, a text stays between quotes.
+   The EcoTaxa file gets its column types from it.
+3. Check that the file is still valid JSON: the same braces, quotes and commas as before.
+   If it is not, the acquisition disappears from the list of the Segmentation page: put your copy back and it returns.
+4. Put the file back at the same place with the SFTP program.
+5. If the acquisition is already segmented, press **Delete segmentation** on **Validation**.
+   This erases its objects and its EcoTaxa zip for good: the next step makes them again.
+6. Press **Segment** on the Segmentation page, with the same minimal diameter as before if you segment again: the EcoTaxa file takes the corrected value.
+
+Do not change the sample id, the acquisition id or the date this way: they are also the names of the folders.
+Afterwards, `integrity.check` no longer matches `metadata.json`.
+
+**You have the zip, not yet in EcoTaxa.**
+Work on a copy.
+Correct the column in every line of the `.tsv` file, keep its two header lines, and zip the files again with no folder inside.
+In a spreadsheet, set the `object_date` and `object_time` columns to text first.
+Otherwise a date such as `2026-06-12` can be rewritten in another format, and a time such as `0930` becomes `930`.
+
+**The acquisition is already in EcoTaxa.**
+Use **Batch edit metadata** in EcoTaxa.
+It cannot be undone, and it cannot change the sample id or the acquisition id.
+
+The [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) details the three cases (step 17).
 
 ### I cannot find the EcoTaxa file of an acquisition
 

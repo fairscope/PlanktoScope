@@ -17,6 +17,9 @@ This page says where your PlanktoScope keeps its data, how to copy them to your 
 
 Large copies are much faster over a cable than over the Wi-Fi of the PlanktoScope (see [Connect to your PlanktoScope](connect.md)).
 
+**Many files at once.** An SFTP program copies whole folders and can resume a copy that stopped.
+Connect it to the address of your PlanktoScope with the protocol SFTP, port 22 and the [system login](../reference/software/architecture.md#log-in-to-the-system), then open `/home/pi/data`.
+
 ## Where the data are
 
 Everything is under `/home/pi/data/` on the PlanktoScope, which is what the file browser shows:
@@ -72,6 +75,19 @@ Neither can be undone.
 1. Download the EcoTaxa zip of the acquisition, as above.
 2. Import it into your EcoTaxa project. EcoTaxa's own help explains accounts, projects and imports: see [About EcoTaxa](https://ecotaxa.obs-vlfr.fr/gui/about/) and the help pages inside the application. The [PlanktoScope protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) also has a chapter on EcoTaxa.
 3. When the import is done, check that the number of objects is the number shown on **Validation**, and that the sample is the right one.
+
+If EcoTaxa refuses the import, the [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) lists three causes:
+
+| Cause | What to do |
+| --- | --- |
+| The acquisition was already imported | Nothing, it is already there |
+| The zip has no `.tsv` file: the segmentation did not finish | Segment the acquisition again |
+| The zip holds several zips | Import one acquisition at a time, with the zip as the PlanktoScope made it |
+
+When you ask EcoTaxa to predict the categories, untick the columns that say where the object was in the image, not what it is: `bx`, `by`, `bw`, `bh`, `x`, `y`, `label`, `local_centroid_col`, `local_centroid_row`.
+These are the names that EcoTaxa shows; in the `.tsv` file, each one starts with `object_`.
+The [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) explains the settings of the project, the prediction and the validation (steps 15 and 16).
+It also gives the calculation that turns the counts into concentrations, from the volumes you entered on the Metadata page (step 18).
 
 ### Samples and acquisitions in EcoTaxa
 
