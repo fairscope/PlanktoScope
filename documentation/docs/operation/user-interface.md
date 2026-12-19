@@ -64,6 +64,8 @@ Shown once, the first time you open the dashboard: **Region** (Wi-Fi frequencies
 
 The live image of the camera, and the manual controls. Guide: [Preview](first-acquisition.md#2-preview-light-sample-focus-calibration).
 
+![The Preview page with the light on: the live image on the left, the controls on the right](images/dashboard/preview.webp)
+
 | Block | Controls |
 | --- | --- |
 | **Light** | **Off**, **On**. |
@@ -91,6 +93,8 @@ The sampling gear decides which blocks and fields can be filled in: see the [tab
 ## Acquisition
 
 The live image, and what is needed to take the images. Guide: [Acquisition](first-acquisition.md#4-acquisition-take-the-images).
+
+![The Acquisition page before the start: the live image, the banner and the settings](images/dashboard/acquisition.webp)
 
 | Element | What it does |
 | --- | --- |
@@ -133,8 +137,11 @@ The segmented acquisitions. Guides: [Validation](first-acquisition.md#6-validati
 ## Calibration
 
 At the top, under **Calibration steps**, the live image and a **START SEQUENCE** button, which runs three steps: **Initialization**, **Desaturation** and **Exposure**.
+The **LED** label reads **ON** only while the sequence runs, even if the light is already on.
 Below, four manual tools: **White Balance**, **Lightness**, **Pixel Size** and **Pump Calibration**.
 The page is not in the menu: add `/ps/node-red-v2/dashboard/calibration` to the address of your PlanktoScope. See [The Calibration page](calibration.md#the-calibration-page).
+
+![The Calibration page: the live image, the sequence and the four manual tools](images/dashboard/calibration.webp)
 
 ## Pages outside the dashboard
 
