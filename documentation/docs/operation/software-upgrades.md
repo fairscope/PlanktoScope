@@ -25,6 +25,8 @@ Since 2026, the PlanktoScope keeps two copies of its system. An update is writte
 
 Open the menu with the name of your PlanktoScope (top right of the dashboard) and choose **Update your PlanktoScope**. The **Software update** page opens. Its address is `http://192.168.4.1/update`.
 
+![The Software update page before a check: Status, Actions, Online update and Offline update](images/dashboard/software-update.png){ width="560" }
+
 ### With internet
 
 The PlanktoScope must be connected to the internet, for example [by a cable to a router](connect.md#cable-to-a-router).
