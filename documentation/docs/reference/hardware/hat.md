@@ -21,7 +21,7 @@ Address 0x3c
 #### LED control: LM36011
 
 Address 0x64
-Control through specific software, current range from 0 to 376mA in normal mode, up to 1.5A in flash mode.
+Control through specific software. The chip can deliver 2.4 to 376mA in normal mode and up to 1.5A in flash mode, but the LED must never receive more than 20mA: the light controller does not go above code 5 of 127 (about 17mA).
 
 ### SPI0 Bus
 
