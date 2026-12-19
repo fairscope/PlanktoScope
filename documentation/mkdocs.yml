@@ -42,6 +42,7 @@ nav:
           - Trainings: community/trainings.md
           - Code of Conduct: community/code-of-conduct.md
           - License: community/license.md
+          - Acknowledgements: community/acknowledgements.md
   - Reference:
       - reference/index.md
       - How the software is organised: reference/software/architecture.md
