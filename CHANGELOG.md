@@ -39,7 +39,7 @@ A brand new dashboard has been developed. It's made to be much more user friendl
 
 **High Quality preview**
 
-Thanks to a brew new architecture; the camera preview is now much better quality and allows to zoom in to see finer details.
+Thanks to a brand new architecture. The camera preview is now much better quality and allows to zoom in to see finer details.
 
 The resolution of the preview was increased from 800x600 to
 
@@ -141,7 +141,7 @@ We have changed this behavior to be configurable and more accurate. On every seg
 - (System) Support for use of the setup scripts (and PlanktoScope software components) on ARMv7 (32-bit OSes) is removed, following a deprecation in v2024.0.0-beta.0.
 - (Application: GUI) GPS support for `planktoscopehat` is removed
 - (Application) The setting to invert pump and focus is removed
-- (Application: backed) Remove deprecated uuid module
+- (Application: backend) Remove deprecated uuid module
 - (System) Remove unsupported and broken RTC support
 - (System) Stop building desktop images
 - (System: backend) Remove unused display module for `planktoscopehat`
@@ -281,7 +281,7 @@ We have changed this behavior to be configurable and more accurate. On every seg
 - (System: administration) The Cockpit configuration can now be customized by adding configuration snippets as drop-in files in `/etc/cockpit/cockpit.conf.d`, and adding origins to allow in `/etc/cockpit/origins.d`, and adding templated origins (with string interpolation for the machine name, the hostname, and the custom domain) to allow in `/etc/cockpit/origins-templates.d`.
 - (System: administration) The dnsmasq configuration can now be customized by adding templated drop-in configuration files (with string interpolation for the machine name, the hostname, and the custom domain) in `/etc/dnsmasq-templates.d`, and by modifying the custom domain (which defaults to `pkscope`) in `/etc/custom-domain`.
 - (System: administration) The hostapd configuration can now be customized by adding configuration snippets as drop-in files in `/etc/hostapd/hostapd.conf.d`, and adding templated drop-in files (with string interpolation for the machine name, the hostname, and the custom domain) in `/etc/hostapd/hostapd.conf-templates.d`.
-- (System: administration) The hosts file can now be customized can now be customized by adding snippets as drop-in files at `/etc/hosts.d`, and and adding templated snippets (with string interpolation for the machine name, the hostname, and the custom domain) in `/etc/hosts-templates.d`.
+- (System: administration) The hosts file can now be customized by adding snippets as drop-in files at `/etc/hosts.d`, and adding templated snippets (with string interpolation for the machine name, the hostname, and the custom domain) in `/etc/hosts-templates.d`.
 - (System: administration) SSH host keys for the SSH server are now automatically generated (if deleted or otherwise missing) during every boot, not just during the first boot.
 
 ### Changed
@@ -291,8 +291,8 @@ We have changed this behavior to be configurable and more accurate. On every seg
 - (Breaking change; Application: GUI) The default settings configuration file for the `planktoscopehat` SD card image is now for the v2.6 PlanktoScope hardware; previously, it was still for the v2.5 hardware.
 - (Breaking change; System: administration) The minimum supported Forklift version for Forklift pallets has increased from v0.4.0 to v0.7.0, due to new integration between Forklift and the filesystem.
 - (System: administration) Forklift has been upgraded to v0.7.0, so that pallets are staged before being applied (and with automatic fallback to the last successfully-applied staged pallet), and so that systemd services, `/etc` config files, and some scripts in `/usr` are now managed by Forklift.
-- (System: administration) `/etc` is now a overlay filesystem with all manually-edited files saved at `/var/lib/overlays/overrides/etc`.
-- (System: administration) `/usr` is now a overlay filesystem with all manually-edited files saved at `/var/lib/overlays/overrides/usr`.
+- (System: administration) `/etc` is now an overlay filesystem with all manually-edited files saved at `/var/lib/overlays/overrides/etc`.
+- (System: administration) `/usr` is now an overlay filesystem with all manually-edited files saved at `/var/lib/overlays/overrides/usr`.
 
 ### Deprecated
 
@@ -304,7 +304,7 @@ We have changed this behavior to be configurable and more accurate. On every seg
 
 - (Application: GUI) The white balance input validation, which previously only allowed gains between 1.0 and 8.0, now allows gains in the full range allowed by the camera (i.e. between 0.0 and 32.0).
 - (Application: hardware controller, GUI) The incorrect scaling factor for converting between ISO settings (in the Node-RED dashboard) and image gains in the new picamera2-based imager is fixed.
-- (System: networking) Some uncommon edge cases for packet forwarding (e.g. accessing a one of the PlanktoScope's static IP addresses on a network interface not associated with that static IP address) should work now.
+- (System: networking) Some uncommon edge cases for packet forwarding (e.g. accessing one of the PlanktoScope's static IP addresses on a network interface not associated with that static IP address) should work now.
 
 ## v2024.0.0-alpha.1 - 2024-03-26
 
@@ -316,7 +316,7 @@ We have changed this behavior to be configurable and more accurate. On every seg
 
 ### Deprecated
 
-- (Application: GUI) The current Node-RED dashboard (both the version for the Adafruit HAT and the version for the PlanktoScope HAT) is transitioning to maintenance mode: no new features will be added, and any bugs will be only be fixed if someone volunteers to fix them. The current Node-RED dashboard will be completely replaced by a fully-rewritten Node-RED dashboard, though there is no timeline for completion of that new dashboard. Currently, our plan for deprecating and eventually removing the current Node-RED dashboard is as follows: maintenance mode (no new features, only some bugfixes), then deprecation (no maintenance; not enabled by default, but still installed), then removal (not installed by default, but anyone is free to install it and see if it still works); deprecation will not occur before the rewritten Node-RED dashboard is stable for general-purpose usage. If you have concerns, please share your feedback on GitHub, in an email, or on the PlanktoScope Slack.
+- (Application: GUI) The current Node-RED dashboard (both the version for the Adafruit HAT and the version for the PlanktoScope HAT) is transitioning to maintenance mode: no new features will be added, and any bugs will only be fixed if someone volunteers to fix them. The current Node-RED dashboard will be completely replaced by a fully-rewritten Node-RED dashboard, though there is no timeline for completion of that new dashboard. Currently, our plan for deprecating and eventually removing the current Node-RED dashboard is as follows: maintenance mode (no new features, only some bugfixes), then deprecation (no maintenance; not enabled by default, but still installed), then removal (not installed by default, but anyone is free to install it and see if it still works); deprecation will not occur before the rewritten Node-RED dashboard is stable for general-purpose usage. If you have concerns, please share your feedback on GitHub, in an email, or on the PlanktoScope Slack.
 
 ### Fixed
 
@@ -388,7 +388,7 @@ We have changed this behavior to be configurable and more accurate. On every seg
 ### Fixed
 
 - (Application: GUI) The white balance gains are now only validated and sent to the backend _after_ the user changes focus away from the input field, instead of being validated and sent 300 ms after the user pauses while editing the value in the input field. This prevents the input validation from being run while the user is still editing the value.
-- (Application) The default brightness of the illumination LED for the pscopehat version of the backend (for the custom PlanktoScope HAT) has been reduced; this a temporary workaround to a bug with raspimjpeg where saved images are overexposed even on the default brightness settings with minimum shutter speed and ISO, despite the brightness of raspimjpeg's camera preview looking reasonable (see https://github.com/fairscope/PlanktoScope/issues/259 for details).
+- (Application) The default brightness of the illumination LED for the pscopehat version of the backend (for the custom PlanktoScope HAT) has been reduced; this is a temporary workaround to a bug with raspimjpeg where saved images are overexposed even on the default brightness settings with minimum shutter speed and ISO, despite the brightness of raspimjpeg's camera preview looking reasonable (see https://github.com/fairscope/PlanktoScope/issues/259 for details).
 - (Application: GUI) In the "Sample" page, when the minimal & maximal fraction size fields and min & max sampling depth fields are both displayed simultaneously, now the adafruithat version of the Node-RED dashboard shows the fraction size fields on one row and the sampling depth fields on another row, rather than showing them in adjacent columns. This way, the adafruithat version of the Node-RED dashboard now matches the layout in the pscopehat version of the Node-RED dashboard.
 - (Application: GUI) The "System Monitoring" page now correctly displays the PlanktoScope hardware version in the "Information" panel's "Instrument Type" field.
 - (Application: GUI) The "System Monitoring" and "Fluidic Acquisition" pages now display a software version string which is either a tagged version (e.g. `v2023.9.0-beta.1`) when the version is tagged, or else a pseudoversion (e.g. `v2023.9.0-beta.1-36-gf276e84`) which contains an abbreviated commit SHA and a list of the number of commits since the last tagged version. This version string is now also used for the `acq_software` metadata field.
@@ -415,7 +415,7 @@ We have changed this behavior to be configurable and more accurate. On every seg
 - (User-facing change; Application: backend) The Python backend now uses the new machine naming scheme everywhere.
 - (System: networking) The default hostname and SSID (used only in certain unexpected situations when a machine name cannot be determined) have both been shortened from `planktoscope` to `pkscope`.
 - (System: networking) The SSID format is now specified in `/home/pi/.local/etc/hostapd/ssid.snippet`, instead of `/home/pi/.local/bin/update-ssid-machine-name.sh`.
-- (Application: backend) The backend now also uses the machine name in the new scheme, by loading the name from from a file (currently at `/home/pi/.local/etc/machine-name`) which is automatically generated by the operating system.
+- (Application: backend) The backend now also uses the machine name in the new scheme, by loading the name from a file (currently at `/home/pi/.local/etc/machine-name`) which is automatically generated by the operating system.
 
 ### Deprecated
 
@@ -491,7 +491,7 @@ We have changed this behavior to be configurable and more accurate. On every seg
 
 - (User-facing removal; Application: GUI) The Node-RED dashboard no longer allows selection of "PlanktoScope v1.0" or "PlanktoScope v2.2 (waveshare HAT)" as the hardware version. Those hardware versions are no longer supported by the software.
 - (User-facing removal; System: networking) Now `planktoscope.local` only works for devices connected directly to the PlanktoScope, either via an Ethernet cable or over Wi-Fi when the PlanktoScope is running in wireless AP mode. `planktoscope.local` no longer works on other networks, such as LANs or mesh VPNs, which the PlanktoScope might be connected to. On such networks, the machine-specific mDNS name (of format `planktoscope-<machine-name>.local`) should be used instead.
-- (System: administration) The Git-based software update system (exposed in the Node-RED dashboard's "Adminisration" page) has been removed, since it was reported to behave problematically anyways. In the future, we will use a system based on Docker for safer and easier software updates.
+- (System: administration) The Git-based software update system (exposed in the Node-RED dashboard's "Administration" page) has been removed, since it was reported to behave problematically anyways. In the future, we will use a system based on Docker for safer and easier software updates.
 
 ### Fixed
 

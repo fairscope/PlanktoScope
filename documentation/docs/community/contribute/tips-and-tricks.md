@@ -26,7 +26,7 @@ Then boot into Raspberry Pi OS and type the following commands using SSH
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/FairScope/PlanktoScope/HEAD/os/setup.sh)"
-# After the script ran succesfully
+# After the script ran successfully
 sudo reboot
 ```
 
@@ -45,7 +45,7 @@ just update
 # cp default-configs/v3.0.hardware.json hardware.json
 # cp default-configs/v3.0.config.json config.json
 
-# After the script ran succesfully
+# After the script ran successfully
 sudo reboot
 ```
 
@@ -115,7 +115,7 @@ just developer-mode
 
 </details>
 
-We recommend developping directly from the PlanktoScope using [Visual Studio Code and the Remote - SSH extension](https://code.visualstudio.com/docs/remote/ssh) or [Zed - Remote Development](https://zed.dev/docs/remote-development). Use `$planktoscope` as the host to connect to and open the `/opt/PlanktoScope` directory.
+We recommend developing directly from the PlanktoScope using [Visual Studio Code and the Remote - SSH extension](https://code.visualstudio.com/docs/remote/ssh) or [Zed - Remote Development](https://zed.dev/docs/remote-development). Use `$planktoscope` as the host to connect to and open the `/opt/PlanktoScope` directory.
 
 ## Connect to router
 
@@ -181,7 +181,7 @@ Install dependencies:
 
 Start by [installing WSL (Ubuntu)](https://learn.microsoft.com/en-us/windows/wsl/install#install-wsl-command)
 
-Because of a small incompatibilty between Windows and Linux; we recommend cloning the repo "in WSL" but if you prefer keeping your git clone "in Windows", here are other options:
+Because of a small incompatibility between Windows and Linux; we recommend cloning the repo "in WSL" but if you prefer keeping your git clone "in Windows", here are other options:
 
 - [Git line endings](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git#git-line-endings)
 - [Visual Studio Code WSL extension](https://code.visualstudio.com/docs/remote/wsl)
