@@ -72,7 +72,7 @@ Other internal electronics:
     - Memory: 4 GB RAM
     - Storage: 128 GB capacity (micro-SD card, UHS speed class 3)
 
-- Control board: [PlanktoScope HAT](./hat.md) v1.2
+- Control board: [PlanktoScope HAT](./hat.md) v1.3
 
 External interfaces & connectivity:
 
