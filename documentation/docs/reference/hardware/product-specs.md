@@ -131,7 +131,7 @@ Optics:
 
 - Imaging characteristics:
 
-    - Field of view: 3670 µm x 2675 µm
+    - Field of view: 3569 µm x 2675 µm
     - Optical pixel size: 0.88 µm
 
 - Internal camera: [Raspberry Pi High Quality Camera](https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/)
