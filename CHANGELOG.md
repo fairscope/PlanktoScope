@@ -39,7 +39,7 @@ A brand new dashboard has been developed. It's made to be much more user friendl
 
 **High Quality preview**
 
-Thanks to a brand new architecture. The camera preview is now much better quality and allows to zoom in to see finer details.
+Thanks to a brand new architecture, the camera preview is now much better quality and allows to zoom in to see finer details.
 
 The resolution of the preview was increased from 800x600 to
 
