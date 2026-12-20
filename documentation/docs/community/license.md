@@ -1,6 +1,6 @@
 # License
 
-The PlanktoScope is fully open source. You may use, copy, change and share all of it, under these licenses:
+The PlanktoScope software is open source. You may use, copy, change and share the contents of its repository under these licenses:
 
 | What | License | Where |
 | --- | --- | --- |
