@@ -12,7 +12,7 @@ Address 0x52
 
 !!! note
 
-    The schematic does include the RTC RV-3028 but due to a lack of software support; it was removed in production at Fairscope. Some PlanktoScope hat units may have it but that is currently unsupported. The PlanktoScope v3 will have complete RTC support.
+    The schematic does include the RTC RV-3028 but due to a lack of software support; it was removed in production at Fairscope. Some PlanktoScope hat units may have it but that is currently unsupported. The PlanktoScope v3.0 uses the real-time clock of its Raspberry Pi 5, with a backup battery.
 
 #### OLED Display
 
