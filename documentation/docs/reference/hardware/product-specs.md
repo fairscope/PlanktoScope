@@ -101,7 +101,7 @@ Samples:
 
 - Object size range:
 
-    - Minimum for taxonomy: ~20 µm diameter for round objects
+    - Minimum for taxonomy: ~50 µm diameter for round objects
     - Maximum: ~200 µm diameter for round objects (larger objects will clog the flow cell)
 
 ## v2.5
