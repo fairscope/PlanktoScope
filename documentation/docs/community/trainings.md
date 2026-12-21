@@ -20,11 +20,11 @@ Choosing the right production site for preparing and manufacturing the PlanktoSc
 
 1. **Check the Manufacturing and Assembly Guides**: Before choosing a production site, make sure to review the PlanktoScope Kit Manufacturing Guide and the Device Assembly Guide. These guides will provide detailed information on the necessary tools and equipment required for the production of the PlanktoScope Kits.
 1. **Visit [Fablab](https://fablabs.io/labs) and [Hackspaces](https://wiki.hackerspaces.org/List_of_Hacker_Spaces)**: Consider visiting Fablabs or Hackspaces in your region. These organizations often have a culture of openness and may be willing to support you with your project. They may have the necessary tools and equipment to produce the PlanktoScope Kits, as well as the knowledge and expertise to guide you through the production process.
-1. **Commercial Manufacturing**: Look for a facility that has the capability to handle small scale production runs, a good quality control process and a logistic plan to ship the product to the final destination. Many
+1. **Commercial Manufacturing**: Look for a facility that has the capability to handle small scale production runs, a good quality control process and a logistic plan to ship the product to the final destination.
 
 !!! tip
 
-    For the PlanktoScope case, for example, you can look for woodworking companies. They often have a CNC machine and are familiar with the process of ditigal production.
+    For the PlanktoScope case, for example, you can look for woodworking companies. They often have a CNC machine and are familiar with the process of digital production.
 
 #### Material procurement
 
@@ -217,8 +217,8 @@ When announcing the event, it is important to include the following information:
 7. **Implementation method**: Describe the form of the workshop, such as a step-by-step guide.
 8. **Documentation**: Consider sharing the documentation beforehand, so they can familiarize themselves with the process.
 9. **Cost**: Clearly communicate the cost of the workshop.
-10. **Schedule**: Provide a clear and detailed schedule of the workshop, including the duration of the workshop, for example, one day of building and one day of using the plankoscope.
-11. **Location**: Provide the location of the workshop, including information on how to get there with public transportation or Arrival by car and parking. Also, provide a link to a map service
+10. **Schedule**: Provide a clear and detailed schedule of the workshop, including the duration of the workshop, for example, one day of building and one day of using the PlanktoScope.
+11. **Location**: Provide the location of the workshop, including information on how to get there with public transportation or arrival by car and parking. Also, provide a link to a map service
 12. **Registration**: Details of the registration process, including information on where to obtain a ticket and any deadlines for registration.
 13. **Contact details**: Additionally, it may be helpful to include contact information for any questions.
 14. **Images**: Include some visually appealing images, such as from a previous workshop or field trip, to show what attendees can expect from the event. This can additionally be a great way to build anticipation and excitement, thus motivating more people to attend the workshop.
@@ -241,7 +241,7 @@ Preparing a presentation for a build workshop is an important step in the prepar
 Here are some topics that should be covered in a presentation:
 
 1. **Event**: Provide an overview of the event, including the goal of the workshop.
-2. **Schedule**: Provide an timetable for the event, including breaks, start and end times, and any planned activities for the next day.
+2. **Schedule**: Provide a timetable for the event, including breaks, start and end times, and any planned activities for the next day.
 3. **Venue**: Provide information about the venue, including where to find restrooms and where to buy food.
 4. **Instructor**: Provide information about the instructor, including his or her background, and how to get in touch with him or her
 5. **Digital tools**: Provide information about the digital tools that will be used during the workshop, such as the platform for collaboration, the survey tool and the chat channel, and how to access them
@@ -251,7 +251,7 @@ Here are some topics that should be covered in a presentation:
 9. **Introduction round**: A round of introductions at the beginning of a workshop helps to create a sense of community and connection among the participants, allows the instructor to tailor the workshop to the group's needs, addresses potential language barriers, creates a sense of accountability, and helps participants to be more focused and relaxed.
 10. **About the project**: Provide details about the project, including the working materials such as the kit, the documentation, and the git repository.
 
-### Send an final Reminder
+### Send a final reminder
 
 Make sure participants are well informed and can find their way to you by sending a final reminder before the start so everything is well prepared.
 

@@ -3,7 +3,7 @@
 Since PlanktoScope OS v2026, we use [RAUC](../../os/rauc) to create and install software updates.
 The PlanktoScope contains 2 slots; A and B; each able to host the entirety of the operating system.
 
-This document list all the steps to create a PlanktoScope OS disk and image from scratch. You can skip stages depending on what you have available and what whish to achieve.
+This document lists all the steps to create a PlanktoScope OS disk and image from scratch. You can skip stages depending on what you have available and what you wish to achieve.
 
 - [Stage 0 - Create disk](#stage-0---create-disk)
 - [Stage 1 - Create Raspberry Pi OS bundle](#stage-1---create-raspberry-pi-os-bundle)
@@ -14,7 +14,7 @@ This document list all the steps to create a PlanktoScope OS disk and image from
 
 ## Stage 0 - Create disk
 
-This stage formats a disk with the correct partition layout and install Raspberry Pi OS on A and B slots.
+This stage formats a disk with the correct partition layout and installs Raspberry Pi OS on A and B slots.
 This is only needed if you don't have a disk with the right partition layout.
 
 You will need to run this from a Raspberry Pi with the disk connected.
