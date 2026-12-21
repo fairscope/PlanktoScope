@@ -6,7 +6,7 @@ hide:
 
 # PlanktoScope documentation
 
-The PlanktoScope is an open-source, portable microscope for plankton. It pumps a water sample through a flow cell, takes images of it, then cuts out each organism and measures it, so that you can count and identify what lives in the water.
+The PlanktoScope is a portable microscope for plankton, with open-source software. It pumps a water sample through a flow cell, takes images of it, then cuts out each organism and measures it, so that you can count and identify what lives in the water.
 
 This site covers the PlanktoScope software, version 2026: the dashboard you open in your web browser, the data it produces and how to keep it up to date. The instruction manuals of the instrument are on [fairscope.com](https://www.fairscope.com/resource-links).
 
