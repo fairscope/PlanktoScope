@@ -72,20 +72,20 @@ Other internal electronics:
     - Memory: 4 GB RAM
     - Storage: 128 GB capacity (micro-SD card, UHS speed class 3)
 
-- Control board: [PlanktoScope HAT](./hat.md) v1.2
+- Control board: [PlanktoScope HAT](./hat.md) v1.3
 
 External interfaces & connectivity:
 
 - Expansion: 2 USB 3.0 ports, 2 USB 2.0 ports
 - Wired networking: Gigabit Ethernet
 - Wireless networking: 2.4 GHz and 5.0 GHz 802.11ac Wi-Fi
-- Power input: 12 V DC, up to 4 A of current draw (5.1 x 2.2 mm DC barrel jack, center positive)
+- Power input: 12 V DC, up to 4 A of current draw (5.5 x 2.1 mm DC barrel jack, center positive)
 - Latching push-button switch to toggle power
 
 External AC-to-DC power adapter:
 
 - Input: 100-240 V AC, 50-60 Hz (IEC 60320 C8 socket)
-- Output: 12 V DC, up to 4 A of current output (5.1 x 2.2 mm DC barrel jack, center positive)
+- Output: 12 V DC, up to 4 A of current output (5.5 x 2.1 mm DC barrel jack, center positive)
 - Dimensions: 126 mm (length) x 52 mm (width) x 35.5 mm (height)
 - Weight: 0.25 kg
 
@@ -101,7 +101,7 @@ Samples:
 
 - Object size range:
 
-    - Minimum for taxonomy: ~20 µm diameter for round objects
+    - Minimum for taxonomy: ~50 µm diameter for round objects
     - Maximum: ~200 µm diameter for round objects (larger objects will clog the flow cell)
 
 ## v2.5
@@ -131,7 +131,7 @@ Optics:
 
 - Imaging characteristics:
 
-    - Field of view: 3670 µm x 2675 µm
+    - Field of view: 3569 µm x 2675 µm
     - Optical pixel size: 0.88 µm
 
 - Internal camera: [Raspberry Pi High Quality Camera](https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/)
@@ -178,13 +178,13 @@ External interfaces & connectivity:
 - Expansion: 2 USB 3.0 ports, 2 USB 2.0 ports
 - Wired networking: Gigabit Ethernet
 - Wireless networking: 2.4 GHz and 5.0 GHz 802.11ac Wi-Fi
-- Power input: 12 V DC, up to 4 A of current draw (5.1 x 2.2 mm DC barrel jack, center positive)
+- Power input: 12 V DC, up to 4 A of current draw (5.5 x 2.1 mm DC barrel jack, center positive)
 - Latching push-button switch to toggle power
 
 External AC-to-DC power adapter:
 
 - Input: 100-240 V AC, 50-60 Hz (IEC 60320 C8 socket)
-- Output: 12 V DC, up to 4 A of current output (5.1 x 2.2 mm DC barrel jack, center positive)
+- Output: 12 V DC, up to 4 A of current output (5.5 x 2.1 mm DC barrel jack, center positive)
 - Dimensions: 126 mm (length) x 52 mm (width) x 35.5 mm (height)
 - Weight: 0.25 kg
 
@@ -280,4 +280,4 @@ External interfaces & connectivity:
 - Wired networking: Gigabit Ethernet
 - Wireless networking: 2.4 GHz and 5.0 GHz 802.11ac Wi-Fi
 - Power input for embedded computer: 5 V DC, up to 3 A of current draw (USB-C)
-- Power input for motors: 5 - 12 V DC, depending on pump motor (5.1 x 2.2 mm DC barrel jack, center positive)
+- Power input for motors: 5 - 12 V DC, depending on pump motor (5.5 x 2.1 mm DC barrel jack, center positive)
