@@ -13,7 +13,18 @@ All dates in this file are given in the [UTC time zone](https://en.wikipedia.org
 
 - (Breaking change; Application: segmenter) In the EcoTaxa TSV, `sample_id` now holds the sample as typed instead of `<sample>_<acquisition>`, so that EcoTaxa groups the acquisitions of one sample. `acq_id` is unchanged. A new column, `process_export_version`, is `2` in these archives and absent from older ones.
 
-## v2026.0.0 - UNRELEASED
+## v2026.0.1 - 2026-11-19
+
+### Changed
+
+- (Application: dashboard) The Node-RED dashboard of `v2026.0.0-beta.1` is used again.
+- (Application) The PDF report customization ([#982](https://github.com/fairscope/PlanktoScope/pull/982)) was reverted.
+
+### Added
+
+- (System) A script creates the full disk image ([#985](https://github.com/fairscope/PlanktoScope/pull/985)).
+
+## v2026.0.0 - 2026-10-26
 
 Support for PlanktoScope 2.1 was removed. [More info](https://github.com/fairscope/PlanktoScope/pull/821)
 
