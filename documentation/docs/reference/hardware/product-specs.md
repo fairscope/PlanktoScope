@@ -108,9 +108,14 @@ Samples:
 
 Overview:
 
+![PlanktoScope v2.5 with its length, width and height](../../images/hardware/v2.5/size.webp)
+
+_Size of the case with the pump, without the tube holder and the syringe. Without the pump, the height is 10.5 cm. Sizes are rounded to the nearest 0.5 cm._
+
 - Enclosure:
 
-    - Dimensions: 27.5 cm (length) x 12.5 cm (width) x 10.5 cm (height)
+    - Dimensions: 27.5 cm (length) x 12.5 cm (width) x 13.5 cm (height with the pump, or 10.5 cm without it)
+    - Source: [v2.5 case cutting file](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/case/PlanktoScope-Case.dxf); FairScope assembly model for the height with the pump
     - Material: bamboo plywood
     - Fabrication process: CNC milling
 
@@ -118,16 +123,21 @@ Overview:
 
 - Automated image acquisition, with a motorized pump and an embedded computer
 - Precise focus adjustment, with motorized linear actuators
-- Continuous mixing of input sample to prevent sedimentation of heavier particles, with a USB-powered bubbler
 - On-board image processing, with the embedded computer
 - Local Wi-Fi network hotspot for local operation from a connected phone, tablet or laptop, with the embedded computer
 - Internet connectivity via Wi-Fi or Ethernet for remote operation, with the embedded computer
 
 ### Subsystems
 
-![planktoscope_hero](../../images/project_description/planktoscope_architecture.png)
-
 Optics:
+
+![LED, flow cell, objective lens, tube lens and camera, spread out on one line](../../images/hardware/v2.5/optical-path.webp)
+
+_The optical path, spread out. The light goes from the LED to the camera._
+
+![The field of view on the flow cell and enlarged, with circles of 20, 100, 200 and 500 µm](../../images/hardware/v2.5/field-of-view.webp)
+
+_What one image shows, on the flow cell and enlarged. Its long side runs along the flow cell. The glass is drawn with its walls; the channel inside is 3 mm wide. The circles are to scale._
 
 - Imaging characteristics:
 
@@ -149,9 +159,13 @@ Optics:
 
 Fluidics:
 
+![Syringe, flow cell, pump and waste tube in blue](../../images/hardware/v2.5/sample-path.webp)
+
+_The path of the sample, in blue._
+
 - Flow cell: capillary with rectangular cross-section
 
-    - Thickness: 300 µm
+    - Channel: 300 µm thick, 3 mm wide ([v2.5 bill of materials](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/bom.csv), line 3)
     - Material: glass
 
 - Internal tubing:
@@ -165,6 +179,10 @@ Fluidics:
 
 Other internal electronics:
 
+![The two boards, lifted one above the other](../../images/hardware/v2.5/boards.webp)
+
+_The two boards, lifted one above the other._
+
 - Embedded computer: [Raspberry Pi 4 Model B](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/specifications/)
 
     - Processor: Broadcom BCM2711, Quad core Cortex-A72 (ARM v8) 64-bit SoC @ 1.8 GHz
@@ -175,11 +193,14 @@ Other internal electronics:
 
 External interfaces & connectivity:
 
+![USB 2.0, USB 3.0, Ethernet and 12 V connectors](../../images/hardware/v2.5/ports-top.webp)
+
+_On the top of the case, without the small cover._
+
 - Expansion: 2 USB 3.0 ports, 2 USB 2.0 ports
 - Wired networking: Gigabit Ethernet
 - Wireless networking: 2.4 GHz and 5.0 GHz 802.11ac Wi-Fi
 - Power input: 12 V DC, up to 4 A of current draw (5.5 x 2.1 mm DC barrel jack, center positive)
-- Latching push-button switch to toggle power
 
 External AC-to-DC power adapter:
 
