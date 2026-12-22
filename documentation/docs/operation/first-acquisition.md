@@ -72,7 +72,7 @@ Keep the sample mixed until the end. Organisms that settle are counted wrong, an
 **Blurry.** Focus again.
 </div>
 <div markdown>
-![The same image, with many organisms that overlap](images/first-acquisition/image-dense.webp)
+![An image with many organisms that overlap](images/first-acquisition/image-dense.webp)
 **Too dense.** [Dilute the sample](sample-collection.md#before-the-acquisition).
 </div>
 <div markdown>
@@ -81,7 +81,7 @@ Keep the sample mixed until the end. Organisms that settle are counted wrong, an
 </div>
 </div>
 
-The last three are the first image, modified to show each fault.
+The blurry and dark-edge images are the good image, edited to show each fault. The dense image is a montage of organisms from the same acquisition.
 
 ??? tip "The focus is hard to find"
 
@@ -275,4 +275,4 @@ Green is good, orange is to review, red needs an action. [Check the quality](qua
 </div>
 </div>
 
-For a full field protocol, see [Protocol](index.md#protocol).
+For the whole protocol in short, see [Image a plankton sample](image-a-plankton-sample.md).
