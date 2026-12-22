@@ -59,6 +59,8 @@ Everything is on port 80. Replace `192.168.4.1` by the address you use; see [Con
 | `/ps/node-red-v2/dashboard/` | The dashboard. `/dashboard` redirects here |
 | `/ps/node-red-v2/dashboard/calibration` | The Calibration page of the dashboard, which is not in the menu |
 | `/update` | Software update |
+| `/ps/node-red-v2/dashboard/setup` | The first-start page: region and time zone |
+| `/factory` | Hardware version. Only for a [reinstallation](../../setup/software/standard-install.md#2-set-the-hardware-version) |
 | `/bookmarks` | Links to all the tools below |
 | `/ps/data/browse/` | File browser on `/home/pi/data` |
 | `/api/files/…` | Direct download of one file of `/home/pi/data`, by its path under that folder |
@@ -80,9 +82,10 @@ Everything is on port 80. Replace `192.168.4.1` by the address you use; see [Con
 | `/home/pi/data/clean/` | Working images of the segmenter: background, corrected images, masks | Yes |
 | `/home/pi/data/export/ecotaxa/` | One zip per segmented acquisition, ready for EcoTaxa | Yes |
 | `/home/pi/data/captures/` | Still images taken outside an acquisition | Yes |
-| `/home/pi/PlanktoScope/hardware.json` | Description of the hardware of this machine: version of the HAT, pump and focus steps, speed limits, white-balance gains | Yes |
-| `/home/pi/PlanktoScope/config.json` | Settings of the dashboard: last metadata, acquisition settings, first-start answers | Yes |
-| `/home/pi/PlanktoScope/calibration.json` | Size of a pixel for each magnification: factory value and your own calibration | Yes |
+| `/home/pi/PlanktoScope/hardware.json` | Description of the hardware of this machine: version of the HAT, pump calibration, focus steps, speed limits, default white-balance gains | Yes |
+| `/home/pi/PlanktoScope/config.json` | Hardware version, first-start answers | Yes, but the region and the time zone are set in the system, and are [to choose again](../../operation/software-upgrades.md#after-an-update) |
+| `/home/pi/PlanktoScope/calibration.json` | Default size of a pixel for each magnification | Yes |
+| `/opt/PlanktoScope/node-red/context/` | Memory of the dashboard: colour gains, light, pixel size, last values typed | No: each copy of the system has its own |
 | `/opt/PlanktoScope/` | The software | Replaced |
 
 The folders under `/home/pi/data/` are detailed in [Get your data out](../../operation/your-data.md#where-the-data-are).

@@ -10,7 +10,7 @@ Yes. The designs are open. The [Hardware](setup/hardware/index.md) section lists
 
 ## Which software version should I use?
 
-It depends on the model. A PlanktoScope v3.0 runs PlanktoScope OS 2026 and updates itself from the dashboard. A v2.6 or older runs v2025.0.0. See [Which version to install](setup/software/standard-install.md#which-version-to-install).
+It depends on the model. A PlanktoScope v3.0 runs PlanktoScope OS 2026 and updates itself from the dashboard. A v2.6 or older runs v2025.0.0. See [Which software for which PlanktoScope](setup/index.md#which-software-for-which-planktoscope).
 
 ## What is the Wi-Fi password?
 

@@ -1,25 +1,29 @@
 # Set up your PlanktoScope
 
-From the box to the dashboard open in your web browser. Start with your model.
+From the box to the dashboard open in your web browser.
+
+## Which PlanktoScope do you have?
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
 ![PlanktoScope v3.0](images/models/v30.webp)
-**v3.0**<br/>A screen and a power button, USB-C power<br/><br/>[First start](v3.0-first-start.md)
+**v3.0**<br/>A screen and a power button, USB-C power<br/><br/>[First start](v3.0-first-start.md)<br/>[Its manual](https://www.fairscope.com/docs/planktoscope-v3)
 </div>
 <div markdown>
 ![PlanktoScope v2.6](images/models/v26.webp)
-**v2.6**<br/>No screen, power button on the top<br/><br/>[Its manual](https://drive.google.com/file/d/1Fws-w_plW2jeCOc11278F0fweiJt8WUe/view)
+**v2.6**<br/>No screen, power button on the top<br/><br/>[Its manual](https://www.fairscope.com/docs/planktoscope-v2-6)<br/>[Its software](https://www.fairscope.com/docs/planktoscope-v2-6/software)
 </div>
 <div markdown>
 ![PlanktoScope v2.5](images/models/v25.webp)
-**v2.5**<br/>No screen, no power button<br/><br/>[Install the software](software/standard-install.md)
+**v2.5**<br/>No screen, no power button<br/><br/>[Its manual](https://www.fairscope.com/docs/planktoscope-v2-5)<br/>[Its software](https://www.fairscope.com/docs/planktoscope-v2-5/software)
 </div>
 <div markdown>
 ![PlanktoScope v2.1](images/models/v21.webp)
-**v2.1**<br/>Upright case, often self-built<br/><br/>[Install the software](software/standard-install.md)
+**v2.1**<br/>Upright case, often self-built<br/><br/>[Its manual](https://www.fairscope.com/docs/planktoscope-v2-1)<br/>[Its software](https://www.fairscope.com/docs/planktoscope-v2-1/software)
 </div>
 </div>
+
+Not sure? [Hardware versions](../reference/hardware/changelog.md) compares them.
 
 ## The steps
 
@@ -30,21 +34,20 @@ From the box to the dashboard open in your web browser. Start with your model.
 
 You can then do [your first acquisition](../operation/first-acquisition.md).
 
-## Which software each model runs
+## Which software for which PlanktoScope
 
-| Model | Software |
-| --- | --- |
-| **v3.0**, sold assembled by FairScope since 2026 | The 2026 software (v2026.0.1), installed on an internal SSD and calibrated. |
-| **v2.6**, sold by FairScope assembled or as a kit | v2025.0.0, installed on a micro-SD card. |
-| **v2.5 and older**, often self-built | v2025.0.0, to install yourself. See [which version to install](software/standard-install.md#which-version-to-install). |
+| PlanktoScope | Newest software for it | Image file | Documentation |
+| --- | --- | --- | --- |
+| **v3.0** | v2026.0.1 | Installed on its SSD. To change version, [update from the dashboard](../operation/software-upgrades.md#update-from-the-dashboard) | This site |
+| **v2.6** | v2025.0.0 | [fairscope-latest](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Bfairscope-latest.img.xz) | [Software of the v2.6](https://www.fairscope.com/docs/planktoscope-v2-6/software) |
+| **v2.5**, PlanktoScope HAT | v2025.0.0 | [planktoscopehat](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Bplanktoscopehat.img.xz) | [Software of the v2.5](https://www.fairscope.com/docs/planktoscope-v2-5/software) |
+| **v2.1**, Adafruit HAT | v2025.0.0 | [adafruithat](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Badafruithat.img.xz) | [Software of the v2.1](https://www.fairscope.com/docs/planktoscope-v2-1/software) |
 
-This documentation describes the 2026 software, which runs on the PlanktoScope v3.0.
+Do not install v2026.0.1 on a v2.6 or older. Its [release notes](https://github.com/fairscope/PlanktoScope/releases/tag/v2026.0.1) announce the support of the v2.6 for a later release, and version 2026 no longer supports the v2.1.
 
-??? info "You have a v2.6 or older: where is its documentation?"
+The pages of v2025.0.0 are also kept with that release: [documentation of v2025.0.0](https://github.com/fairscope/PlanktoScope/blob/documentation/v2025.0.0/documentation/docs/index.md). All of FairScope's instruction manuals are listed on [fairscope.com/resource-links](https://www.fairscope.com/resource-links).
 
-    The release notes of v2026.0.1 announce the support of the v2.6 for a later release; until then, a v2.6 keeps v2025.0.0, whose pages are kept with that release: see the [documentation of v2025.0.0](https://github.com/fairscope/PlanktoScope/blob/documentation/v2025.0.0/documentation/docs/index.md).
-
-    All of FairScope's instruction manuals are listed on [fairscope.com/resource-links](https://www.fairscope.com/resource-links).
+To write an image to a card, see [Install the software](software/standard-install.md).
 
 ## Get a PlanktoScope
 

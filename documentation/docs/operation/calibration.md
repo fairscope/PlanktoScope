@@ -6,7 +6,24 @@ A calibration sets the light and the colours of the camera, so that your images 
 
     Another model? Open the software pages of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6/software), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5/software) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1/software).
 
-Run it before your first acquisition, after you change the optic line, and when the Lightness or Saturation panel of Validation warns.
+## When to calibrate
+
+| What happened | What to run |
+| --- | --- |
+| Your PlanktoScope is new, from FairScope | [Camera calibration](#camera-calibration), before your first acquisition |
+| You assembled or repaired it yourself | Camera calibration, then [Pixel Size](#pixel-size) and [Pump](#pump) |
+| You swapped the optic line for another one, without opening it | Camera calibration |
+| You took the optics apart, or replaced a lens | Camera calibration, then [Pixel Size](#pixel-size) |
+| You replaced the flow cell or the LED | Camera calibration |
+| You replaced the pump tube | [Pump](#pump) |
+| You [updated the software](software-upgrades.md#after-an-update) | Camera calibration, then check the [Pixel Size](#pixel-size) |
+| The Lightness or Saturation panel of [Validation](quality-control.md) warns | Camera calibration |
+
+??? info "Why these ones"
+
+    - The **camera calibration** sets the light and the colour gains from the live image. Run it when something the light goes through has changed.
+    - The **pixel size** depends on the lenses, not on the light.
+    - The **pump** calibration depends on the tube.
 
 ## Camera calibration
 

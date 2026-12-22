@@ -48,6 +48,17 @@ A brand new dashboard has been developed. It's made to be much more user friendl
   * Pump Calibration
 
 
+**Software updates from the dashboard**
+
+PlanktoScope OS can now be updated in place. You no longer have to write a new SD card to change version. Open the menu of the dashboard, then "Update your PlanktoScope" (`/update`), and either
+
+* check for an update online, or
+* upload an update file (`.raucb`) from the release page
+
+The disk holds two copies of the system. The update is written to the copy that is not running, and used after a restart. `/home/pi`, with your acquisitions, is on a partition of its own and is kept. The region and the time zone are to choose again after an update.
+
+v2025.0.0 and older cannot be updated this way.
+
 **High Quality preview**
 
 Thanks to a brand new architecture, the camera preview is now much better quality and allows to zoom in to see finer details.
