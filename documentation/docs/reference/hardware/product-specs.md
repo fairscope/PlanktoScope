@@ -207,11 +207,11 @@ Overview:
 
 ![PlanktoScope v2.1 with its length, height and width](../../images/hardware/v2.1/size.webp)
 
-_Size without the syringes. The length includes the pump._
+_Size of the case, without the syringes and the pump. With the pump, the length is 32 cm._
 
 - Enclosure:
 
-    - Dimensions: ~32 cm (length, with the pump) x ~5.5 cm (width) x ~15 cm (height)
+    - Dimensions: ~31 cm (length, or 32 cm with the pump) x ~5.5 cm (width) x ~15 cm (height)
     - Material: acrylic, plywood, or fiberboard
     - Fabrication process: laser cutting
 
@@ -238,7 +238,7 @@ _What one image shows, on the flow cell and enlarged. The circles are to scale._
 - Imaging characteristics:
 
     - Field of view: 2300 µm x 1730 µm
-    - Optical pixel size: 0.70 µm (2300 µm over 3280 pixels). The software uses 0.75 µm
+    - Optical pixel size: 0.75 µm
 
 - Internal camera: [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/)
 
@@ -250,7 +250,7 @@ _What one image shows, on the flow cell and enlarged. The circles are to scale._
     - Objective lens: 16 mm focal length, M12
     - Tube lens: 25 mm focal length, M12
     - Lens mount: M12x0.5
-    - Source: [Pollina et al., 2022](https://www.frontiersin.org/articles/10.3389/fmars.2022.949428/full), section 3.1.2
+    - Source: [Pollina et al., 2022](https://www.frontiersin.org/articles/10.3389/fmars.2022.949428/full), section 3.1.2, and the [v2.1 hardware configuration](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/device-backend/default-configs/v2.1.hardware.json)
 
 - Illumination: [white LED](https://www.adafruit.com/product/754)
 
