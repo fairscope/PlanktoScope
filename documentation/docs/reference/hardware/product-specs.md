@@ -211,7 +211,7 @@ _Size without the syringes. The length includes the pump._
 
 - Enclosure:
 
-    - Dimensions: ~32 cm (length) x ~5.5 cm (width) x ~15 cm (height)
+    - Dimensions: ~32 cm (length, with the pump) x ~5.5 cm (width) x ~15 cm (height)
     - Material: acrylic, plywood, or fiberboard
     - Fabrication process: laser cutting
 
@@ -238,7 +238,7 @@ _What one image shows, on the flow cell and enlarged. The circles are to scale._
 - Imaging characteristics:
 
     - Field of view: 2300 µm x 1730 µm
-    - Optical pixel size: 0.75 µm
+    - Optical pixel size: 0.70 µm (2300 µm over 3280 pixels). The software uses 0.75 µm
 
 - Internal camera: [Raspberry Pi Camera Module 2](https://www.raspberrypi.com/products/camera-module-v2/)
 
@@ -250,6 +250,7 @@ _What one image shows, on the flow cell and enlarged. The circles are to scale._
     - Objective lens: 16 mm focal length, M12
     - Tube lens: 25 mm focal length, M12
     - Lens mount: M12x0.5
+    - Source: [Pollina et al., 2022](https://www.frontiersin.org/articles/10.3389/fmars.2022.949428/full), section 3.1.2
 
 - Illumination: [white LED](https://www.adafruit.com/product/754)
 
@@ -293,6 +294,7 @@ _The boards, lifted one above the other._
         - Output current: up to 1.2 A continuous, 3 A peak
 
     - [Adafruit Ultimate GPS HAT](https://www.adafruit.com/product/2324)
+    - Yahboom Cooling Fan HAT
 
 External interfaces & connectivity:
 
