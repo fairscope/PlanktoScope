@@ -65,7 +65,7 @@ Kit preparation for the workshop is an important step in the preparation process
 5. **Label materials**: Label the packages as described in Device Assembly Guide so that they are easy to find and distribute during the workshop.
 6. **Preparation of the housing parts**: Prepare the housing parts by applying the surface sealant and insert the nuts to screw the housing as described in the Kit Manufacturing Guide.
 7. **Cutting and soldering of electronic cables**: Cut and solder the electronic cables for the PlanktoScope. This will save time during the workshop and ensure that the participants have all the necessary cables to complete the assembly.
-8. **Setting up the embedded development environment**: Set up the embedded development environment and flash the eeprom of the PlanktoScope hat. This will ensure that the PlanktoScope hat is ready to be used during the workshop.
+8. **PlanktoScope HAT**: [Buy the assembled HATs in the FairScope shop](https://www.fairscope.com/shop/201-003-planktoscope-hat-1-3-v2-6-assembled-168), one for each kit. They come tested, with their motor drivers and their fan: there is nothing to solder on them and nothing to program.
 9. **Download the Raspberry Pi image**: Download the Raspberry Pi image and flash it to the SD card. This will ensure that the participants have a ready to use image for the PlanktoScope.
 10. **Test the kits**: Test the kits before the workshop to ensure that all components are working correctly and that the instructions are clear and easy to follow. This will help to ensure that the participants have a positive and productive experience during the workshop.
 
@@ -166,7 +166,7 @@ Defining the goals of a workshop is an essential step in the planning process. T
 
 1. **Number of participants**: The workshop should be designed for a specific number of participants. Depending on the available resources, the number of participants can range from small groups of 4-8 people to larger groups of 8-12 people.
 1. **Number of microscopes**: The goal of the workshop is to build a specific number of PlanktoScope Microscopes. It is important to have the necessary materials and tools for each participant to build their own microscope.
-1. **Content**: The workshop will include both theoretical and practical content. The theoretical content will cover the principles of open-source hardware and software and the specific design of the PlanktoScope Microscope. The practical content will focus on the assembly and usage of the microscope, including hands-on experience with soldering and other techniques.
+1. **Content**: The workshop will include both theoretical and practical content. The theoretical content will cover the principles of open-source hardware and software and the specific design of the PlanktoScope Microscope. The practical content will focus on the assembly and usage of the microscope, including hands-on work on its parts.
 
 !!! tip
 
@@ -210,10 +210,10 @@ When announcing the event, it is important to include the following information:
 
 1. **Date**: Provide a specific date, start and end time for the workshop, and ensure there is enough lead time for preparation, including ordering or manufacturing materials and coordinating with suppliers. Allow ample time between announcing the workshop and the actual event.
 2. **Goal**: Clearly communicate the specific goal of the workshop, such as to build a fully functional planktoscope and learn how to use it.
-3. **What attendees will learn in the workshop**: Clearly outline the specific skills or knowledge that will be covered in the workshop, such as how to assemble the kit, soldering the through-hole components of the controller, and working with the software.
+3. **What attendees will learn in the workshop**: Clearly outline the specific skills or knowledge that will be covered in the workshop, such as how to assemble the kit and working with the software.
 4. **Instructor's background**: Provide some notes about the instructor's qualifications or experience that make them well-suited to lead the workshop, such as experience working with planktoscope.
 5. **Target audience**: Clearly indicate the target group of the workshop, such as researchers, engineers or designers.
-6. **Previous knowledge**: Specify any previous knowledge required for the workshop, such as soldering skills or experience working with open-source hardware and software.
+6. **Previous knowledge**: Specify any previous knowledge required for the workshop, such as experience working with open-source hardware and software.
 7. **Implementation method**: Describe the form of the workshop, such as a step-by-step guide.
 8. **Documentation**: Consider sharing the documentation beforehand, so they can familiarize themselves with the process.
 9. **Cost**: Clearly communicate the cost of the workshop.
