@@ -29,7 +29,7 @@ The **segmenter** finds the objects in the raw images of an acquisition, measure
 </div>
 </div>
 
-These pictures come from a real acquisition on a PlanktoScope v3.0 (300 µm flow cell), with the segmenter and its default settings. They show part of one image; the small cut-outs are enlarged. The segmenter found five objects here. Two are organisms, one is cut by the edge of the image, and the two smallest are only dust on the glass: check your objects before you count them.
+These pictures come from a real acquisition on a PlanktoScope v3.0 (300 µm flow cell), with the segmenter and its default settings. They show part of one image; the small cut-outs are enlarged. The segmenter found five objects here. The copepod and the small organism beside it are easy to see. The third is cut by the edge of the image. The two smallest are blurred specks that cannot be identified, and one of them is at the same place on another image, as dust stuck to the glass would be: check your objects before you count them.
 
 ## Steps
 

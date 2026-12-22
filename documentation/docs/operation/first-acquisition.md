@@ -24,7 +24,7 @@ From a water sample to images, measured objects and an EcoTaxa file, in five pag
 **[Segmentation](#segmentation)**<br/>Find the objects
 </div>
 <div markdown>
-![Six objects, each cut out of its image](images/first-acquisition/step-validation.webp)
+![Three of the objects, each cut out of the image](images/first-acquisition/step-validation.webp)
 **[Validation](#validation)**<br/>Check, then export
 </div>
 </div>
