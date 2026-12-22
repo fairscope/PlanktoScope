@@ -24,12 +24,12 @@ One sample, from the net to EcoTaxa, on a PlanktoScope v3.0 with its 2026 softwa
 | --- | --- |
 | Date and time of the start, in UTC |   |
 | Latitude and longitude of the start |   |
-| Net: mouth, length, mesh |   |
-| Minimum and maximum depth |   |
+| Net: mouth in cm, length in cm, mesh in µm |   |
+| Minimum and maximum depth, in m |   |
 | Filtered volume, in L |   |
 | Collected volume, in mL, before the sieve |   |
 | Sieve used, in µm (step 2) |   |
-| Concentration Factor: 1, or 0.5 if you dilute (step 3) |   |
+| Concentration Factor: 1, halved at each dilution (step 3) |   |
 
 For a horizontal tow, add the time and the position of the end. For a culture, the date is enough.
 
@@ -69,7 +69,7 @@ Then compare your image with these.
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
 ![Sharp organisms, well apart, on an even background](images/first-acquisition/image-good.webp)
-**Good.** Sharp, well apart, on an even background.
+**Good.** Sharp, well apart, on an even background. It shows sharpness and spacing, not the number of objects to aim at.
 </div>
 <div markdown>
 ![The same image, blurry](images/first-acquisition/image-blurry.webp)
@@ -83,7 +83,7 @@ Then compare your image with these.
 
 The blurry image is the good image, edited. The dense image is a montage of organisms from the same acquisition.
 
-To dilute, mix one volume of sample with one volume of filtered water, load it again, and write a **Concentration Factor** of 0.5.
+To dilute, mix one volume of sample with one volume of filtered water, load it again, and write a **Concentration Factor** of 0.5. If you dilute again, halve it again: 0.25.
 
 **Go on when** the objects are sharp and do not touch.
 
@@ -93,15 +93,14 @@ To dilute, mix one volume of sample with one volume of filtered water, load it a
 2. Open **Acquisition** and check the magnification once more. If you change it now, calibrate again.
 3. Set the **Number of Images** to 3, press **Start**, and open the images with the folder icon of the **Segmentation** page. Focus again if they are not sharp.
 4. Count the objects in one of the three images, then set the real **Number of Images**.
-5. Press **Start** and stay near the instrument, to see a bubble or a clog.
+5. Open **Advanced Parameters**: the **Total Volume Pumped** must be less than the sample in the syringe. The pump must not draw air.
+6. Press **Start** and stay near the instrument, to see a bubble or a clog.
 
 `number of images = 1000 ÷ objects in one image`, rounded up
 
 ![The Acquisition page: 1 magnification, 2 Acquisition ID, 3 Number of Images, 4 Start](images/first-acquisition/acquisition.webp)
 
 Aim at 1,000 to 2,000 objects. With 20 objects in an image, 1,000 objects take 50 images. With 30, they take 34.
-
-Before you press **Start**, open **Advanced Parameters**: the **Total Volume Pumped** must be less than the sample in the syringe. The pump must not draw air.
 
 **Go on when** all the images are taken.
 
