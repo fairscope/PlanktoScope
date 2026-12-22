@@ -1,6 +1,6 @@
 # Hardware development
 
-The hardware of the PlanktoScope is open: the case, the electronics and the parts list are published for anyone to build and improve.
+The hardware of the PlanktoScope is open. Its design files are in the repository, for anyone to study and improve.
 
 ## Where the files are
 
@@ -9,15 +9,17 @@ The design files of the v2.1, v2.5 and v2.6 are in the [`hardware` folder](https
 | Folder | Content |
 | --- | --- |
 | [`v2.1/`](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware/v2.1) | Laser-cut case (`.dxf`) |
-| [`v2.5/`](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware/v2.5) | Parts list, CNC-milled case (`.dxf`), PlanktoScope HAT (gerbers, assembly files) |
+| [`v2.5/`](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware/v2.5) | Parts list, CNC-milled case (`.dxf`) |
 | [`v2.6/`](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware/v2.6) | Parts list |
+
+The design files of the PlanktoScope HAT of the v2.5 stay in the `v2.5/` folder. Those of the HAT 1.3 are not in the repository.
 
 How to make and assemble each version is in the [Hardware](../../setup/hardware/index.md) section.
 
 ## Tools
 
 - The case is designed with [Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview).
-- The PlanktoScope HAT is designed with Autodesk Eagle. The board is described in [PlanktoScope HAT](../../reference/hardware/hat.md).
+- The PlanktoScope HAT is designed with Autodesk Eagle. Its pins and addresses are in [PlanktoScope HAT](../../reference/hardware/hat.md). To get a board, [buy it assembled in the FairScope shop](https://www.fairscope.com/shop/201-003-planktoscope-hat-1-3-v2-6-assembled-168).
 
 ## Propose a change
 

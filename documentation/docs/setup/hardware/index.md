@@ -36,11 +36,11 @@ Our documentation site provides manufacturing documentation to make assembly kit
 
 ### Choosing a version
 
-We recommend building a PlanktoScope of the latest available hardware version (currently v2.5). However, if you are making your own assembly kit and the following limitations apply to you, you may need to choose an older hardware version such as v2.1:
+We recommend building a PlanktoScope of the latest available hardware version (currently v2.5). However, if you are making your own assembly kit and the following limitation applies to you, you may need to choose an older hardware version such as v2.1:
 
 - You do not have access to a CNC mill, or to a commercial fabrication service with a CNC mill.
 
-- You do not have access to manufacturing capabilities for assembling a custom printed circuit board, and you cannot buy a pre-assembled HAT from FairScope.
+The v2.5 also needs the PlanktoScope HAT. [Buy it assembled in the FairScope shop](https://www.fairscope.com/shop/201-003-planktoscope-hat-1-3-v2-6-assembled-168).
 
 ## Building a PlanktoScope
 
