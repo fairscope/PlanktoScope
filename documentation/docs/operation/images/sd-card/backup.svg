@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="210" viewBox="0 0 720 210" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>text{font-family:Poppins,sans-serif;fill:#212529}</style>
+<rect width="720" height="210" fill="#fff"/>
+<g transform="translate(50 35) scale(1)">
+<path d="M0 10Q0 0 10 0L62 0L82 20L82 40L90 48L90 120Q90 130 80 130L10 130Q0 130 0 120Z" stroke="#212529" stroke-width="2.5" fill="#076ECA" />
+<text x="45" y="80" font-size="14" text-anchor="middle" style="fill:#fff;font-weight:500">microSD</text></g>
+<path d="M165 100L247.3 100.0" stroke="#076ECA" stroke-width="3" />
+<path d="M255 100L245.1 104.8L245.1 95.2Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<text x="210" y="86" font-size="14" text-anchor="middle" style="fill:#212529;font-weight:500">copy</text>
+<rect x="275" y="40" width="150" height="120" rx="10" stroke="#212529" stroke-width="2.5" fill="#fff"/>
+<text x="350" y="98" font-size="17" text-anchor="middle" style="fill:#212529;font-weight:500">.img.xz</text>
+<text x="350" y="122" font-size="12.5" text-anchor="middle" style="fill:#565C67;font-weight:500">on your computer</text>
+<path d="M445 100L527.3 100.0" stroke="#076ECA" stroke-width="3" />
+<path d="M535 100L525.1 104.8L525.1 95.2Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<text x="490" y="86" font-size="14" text-anchor="middle" style="fill:#212529;font-weight:500">restore</text>
+<g transform="translate(565 35) scale(1)">
+<path d="M0 10Q0 0 10 0L62 0L82 20L82 40L90 48L90 120Q90 130 80 130L10 130Q0 130 0 120Z" stroke="#212529" stroke-width="2.5" fill="#076ECA" />
+<text x="45" y="80" font-size="14" text-anchor="middle" style="fill:#fff;font-weight:500">microSD</text></g>
+<text x="95" y="195" font-size="14" text-anchor="middle" style="fill:#212529;font-weight:500">The card you have</text>
+<text x="610" y="195" font-size="14" text-anchor="middle" style="fill:#212529;font-weight:500">A new card</text></svg>

@@ -1,14 +1,29 @@
 # Sample imaging
 
-!!! tip "In short"
+The PlanktoScope takes its images with the sample **stopped**. This is called stop-flow imaging.
 
-    The PlanktoScope takes its images with the sample **stopped**. For each image, it:
+!!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
-    1. pumps a small volume, to bring new sample in front of the camera,
-    2. waits for the flow to stop,
-    3. takes one image.
+    Another model? Open the guides of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1).
 
-    This is called stop-flow imaging. It repeats until the number of images you asked for is reached.
+For each image, the PlanktoScope repeats three steps:
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The tube around the rollers of the pump](../images/cycle-pump.webp)
+**1. Pump** a small volume, to bring new sample in front of the camera.
+</div>
+<div markdown>
+![Objects that move are stretched on the image](../images/cycle-wait.webp)
+**2. Wait** for the flow to stop. An image taken now would be blurred, like this one.
+</div>
+<div markdown>
+![The same objects, sharp](../images/cycle-image.webp)
+**3. Take** one image.
+</div>
+</div>
+
+The blur of the second image was added to a real image.
 
 ## Why stop the flow
 
@@ -28,6 +43,8 @@ The settings are on the [Acquisition page](../../../operation/user-interface.md#
 ## Choose the volume between images
 
 Each image shows a fixed volume of sample: the field of view of the camera multiplied by the depth of the flow cell.
+
+![Three cases: the images overlap, the images follow one another, or gaps stay between the images](../images/volume-between.webp)
 
 - If the volume pumped between two images is **smaller** than this volume, part of the sample is seen twice, and the same object can be counted twice.
 - If it is **larger**, part of the sample passes without being seen. Nothing is counted twice, and the acquisition goes through the sample faster.

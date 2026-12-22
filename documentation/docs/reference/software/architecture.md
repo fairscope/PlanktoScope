@@ -1,5 +1,9 @@
 # How the software is organised
 
+!!! info "For the PlanktoScope v3.0 (software v2026.0)"
+
+    Another model? Open the guides of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1).
+
 !!! tip "In short"
 
     - The PlanktoScope is a Raspberry Pi that runs **PlanktoScope OS**: Raspberry Pi OS plus the programs listed here.
@@ -7,41 +11,41 @@
     - The programs talk to each other with **MQTT** messages. You can send the same messages from your own program: see the [MQTT API](interfaces/mqtt.md).
     - Your data is in `/home/pi/data`. It survives software updates.
 
-This page describes PlanktoScope OS 2026.
+This page describes PlanktoScope OS v2026.0.
 
 ## The parts
 
-```mermaid
-flowchart LR
-    browser([Your browser]) -->|port 80| caddy[Web server]
-    caddy --> dashboard[Dashboard]
-    caddy --> pages[Other pages]
-    caddy --> backend[Backend]
-    caddy --> files[File browser]
-    dashboard <--> mqtt{{MQTT broker}}
-    pages <--> mqtt
-    backend <--> mqtt
-    mqtt <--> controller[Hardware controller]
-    mqtt <--> segmenter[Segmenter]
-    controller --> hw[Pump, focus, light, camera]
-    controller -->|images| data[(/home/pi/data)]
-    segmenter <-->|images, objects| data
-    files --> data
-```
+![The browser talks to the web server, which sends each address to the dashboard, the other pages, the backend or the file browser. They exchange messages with the hardware controller and the segmenter through the MQTT broker. The images and the objects are kept in the data folder.](images/architecture.webp)
 
-| Part | What it does | Source folder | Service | Port |
-| --- | --- | --- | --- | --- |
-| Web server | Receives every request from the browser and sends it to the right program ([Caddy](https://caddyserver.com/)) | `os/caddy/` | `caddy` | 80 |
-| Dashboard | The pages you use to image a sample: Preview, Metadata, Acquisition, Segmentation, Validation. Built with [Node-RED](https://nodered.org/) and [FlowFuse Dashboard](https://dashboard.flowfuse.com/) | `node-red/`, flows in [fairscope/dashboard](https://github.com/fairscope/dashboard) | `nodered` | 1880 |
-| Other pages | Software update, bookmarks, live video and a few tools. Built with [SolidJS](https://www.solidjs.com/) | `frontend/` | Files served by the web server | 80 |
-| Backend | Software update, Wi-Fi, first-start setup and still capture, for the web pages | `backend/`, `lib/` | `planktoscope-org.backend` | 4000 |
-| Hardware controller | Drives the pump, the focus, the light and the camera, and runs the acquisitions. One program per device, in Python | `controller/` | `planktoscope-org.controller.pump`, `.focus`, `.light`, `.imager`, `.bubbler`, `.display` | |
-| Segmenter | Finds and measures the objects in the images, and writes the EcoTaxa file. In Python | `segmenter/` | `planktoscope-org.segmenter` | |
-| MQTT broker | Carries the messages between all the parts ([Mosquitto](https://mosquitto.org/)) | `os/mosquitto/` | `mosquitto` | 1883 (MQTT), 9001 (MQTT over WebSocket) |
-| Video server | Sends the live image of the camera to the browser ([MediaMTX](https://mediamtx.org/)) | `os/mediamtx/` | `mediamtx` | 8554 (RTSP, on the machine only), 8889 (WebRTC) |
-| File browser | Lets you browse and download the data folder ([File Browser](https://filebrowser.org/)) | `os/filebrowser/` | `filebrowser` | 8080 |
-| System administration | Logs, terminal and system state in the browser ([Cockpit](https://cockpit-project.org/)) | `os/cockpit/` | `cockpit.socket` | 9090 |
-| Updater | Installs a new version of the whole system on a second partition ([RAUC](https://rauc.io/)) | `os/rauc/` | `rauc` | |
+| Part | What it does |
+| --- | --- |
+| **Web server** | Receives every request from the browser and sends it to the right program ([Caddy](https://caddyserver.com/)) |
+| **Dashboard** | The pages you use to image a sample: Preview, Metadata, Acquisition, Segmentation, Validation. Built with [Node-RED](https://nodered.org/) and [FlowFuse Dashboard](https://dashboard.flowfuse.com/) |
+| **Other pages** | Software update, bookmarks, live video and a few tools. Built with [SolidJS](https://www.solidjs.com/) |
+| **Backend** | Software update, Wi-Fi, first-start setup and still capture, for the web pages |
+| **Hardware controller** | Drives the pump, the focus, the light and the camera, and runs the acquisitions. One program per device, in Python |
+| **Segmenter** | Finds and measures the objects in the images, and writes the EcoTaxa file. In Python |
+| **MQTT broker** | Carries the messages between all the parts ([Mosquitto](https://mosquitto.org/)) |
+| **Video server** | Sends the live image of the camera to the browser ([MediaMTX](https://mediamtx.org/)) |
+| **File browser** | Lets you browse and download the data folder ([File Browser](https://filebrowser.org/)) |
+| **System administration** | Logs, terminal and system state in the browser ([Cockpit](https://cockpit-project.org/)) |
+| **Updater** | Installs a new version of the whole system on a second partition ([RAUC](https://rauc.io/)) |
+
+??? info "Source folder, service and port of each part"
+
+    | Part | Source folder | Service | Port |
+    | --- | --- | --- | --- |
+    | Web server | `os/caddy/` | `caddy` | 80 |
+    | Dashboard | `node-red/`, flows in [fairscope/dashboard](https://github.com/fairscope/dashboard) | `nodered` | 1880 |
+    | Other pages | `frontend/` | Files served by the web server | 80 |
+    | Backend | `backend/`, `lib/` | `planktoscope-org.backend` | 4000 |
+    | Hardware controller | `controller/` | `planktoscope-org.controller.pump`, `.focus`, `.light`, `.imager`, `.bubbler`, `.display` |  |
+    | Segmenter | `segmenter/` | `planktoscope-org.segmenter` |  |
+    | MQTT broker | `os/mosquitto/` | `mosquitto` | 1883 (MQTT), 9001 (MQTT over WebSocket) |
+    | Video server | `os/mediamtx/` | `mediamtx` | 8554 (RTSP, on the machine only), 8889 (WebRTC) |
+    | File browser | `os/filebrowser/` | `filebrowser` | 8080 |
+    | System administration | `os/cockpit/` | `cockpit.socket` | 9090 |
+    | Updater | `os/rauc/` | `rauc` |  |
 
 The software is installed in `/opt/PlanktoScope`.
 
