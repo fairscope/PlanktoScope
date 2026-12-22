@@ -207,16 +207,16 @@ The software finds each object in the images, cuts it out and measures it.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
-![An image from a lake, with colonies and cells](images/first-acquisition/segment-1-image.webp)
-**The image** as it was taken
+![A copepod, a small cell and part of a third object on an even, light background](images/first-acquisition/segment-1-image.webp)
+**The image** as it was taken (part of it)
 </div>
 <div markdown>
 ![The same image, with a blue box around each object](images/first-acquisition/segment-2-objects.webp)
 **The objects** found in it
 </div>
 <div markdown>
-![Six objects, each in its own frame](images/first-acquisition/segment-3-cutouts.webp)
-**One picture per object**, to measure and identify
+![Three pictures, each cut close to its object](images/first-acquisition/segment-3-cutouts.webp)
+**One picture per object**, cut close to it. The small ones are enlarged here
 </div>
 </div>
 

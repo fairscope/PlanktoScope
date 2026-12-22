@@ -24,12 +24,12 @@ The **segmenter** finds the objects in the raw images of an acquisition, measure
 **[Objects](#4-objects)**<br/>20 µm or more, by default
 </div>
 <div markdown>
-![Six objects, each cut out](../images/seg-5-export.webp)
+![Five objects, each cut out](../images/seg-5-export.webp)
 **[Results](#5-results)**<br/>One image each, and a table
 </div>
 </div>
 
-These pictures come from one image of Lake Geneva, with the operations of the segmenter. Only the background was estimated from that single image.
+These pictures come from a real acquisition on a PlanktoScope v3.0 (300 µm flow cell), with the segmenter and its default settings. They show part of one image; the small cut-outs are enlarged. The segmenter found five objects here. Two are organisms, one is cut by the edge of the image, and the two smallest are only dust on the glass: check your objects before you count them.
 
 ## Steps
 
@@ -97,7 +97,7 @@ Lengths are in µm and areas in µm², converted with the size of a pixel (`proc
 
 The values come from the [region properties of scikit-image](https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.regionprops).
 
-![A tintinnid with its outline, the disc of the same area, the ellipse that fits it best and its bounding box](../images/measures.webp)
+![A small organism with its outline, the disc of the same area, the ellipse that fits it best and its bounding box](../images/measures.webp)
 
 The four shapes behind most measurements.
 
