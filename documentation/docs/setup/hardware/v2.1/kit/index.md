@@ -63,7 +63,7 @@ Below is a comprehensive list of components required to build the PlanktoScope V
 |----------|------|---------|---------|---------|
 | 1 | LED white 5mm | Intensity: 23,000 mcd, Forward Voltage: 3.5V, Current: 20mA, Beam Angle: 15° | [DigiKey US](https://www.digikey.com/en/products/detail/lite-on-inc/LTW-2S3D8/2666499) | [Gotronic FR](https://www.gotronic.fr/art-led-5-mm-ltw2s-25985.htm) |
 | 1 kit | Arducam M12 Lens Kit | Includes 10 M12 Lenses for various angles of view | [Amazon US](https://www.amazon.com/Arducam-Distortion-Lenses-Arduino-Raspberry/dp/B07L92S9MT/ref=sr_1_4?dchild=1&keywords=arducam%2Bm12&qid=1586921063&sr=8-4&th=1) | |
-| 1 | M12 Lens 25mm IR 1/2" 5MP | Additional essential 25mm M12 lens | [Amazon US](https://www.amazon.com/Zerone-Million-Security-Firefly-Cameras/dp/B07MNT1ZK2/ref=sr_1_2?dchild=1&keywords=m12+25mm&qid=1586921129&s=electronics&sr=1-2) | [AliExpress](https://aliexpress.com/item/5Megapixel-M12-Fixed-1-2-inch-25mm-CCTV-Lens-Long-Distance-View-For-1080P-4MP-5MP/32463065187.html?spm=a2g0s.9042311.0.0.3c246c37P1OzlZ) |
+| 1 | M12 Lens 25mm IR 1/2" 5MP | Additional essential 25mm M12 lens, used as the tube lens | [Amazon US](https://www.amazon.com/Zerone-Million-Security-Firefly-Cameras/dp/B07MNT1ZK2/ref=sr_1_2?dchild=1&keywords=m12+25mm&qid=1586921129&s=electronics&sr=1-2) | [AliExpress](https://aliexpress.com/item/5Megapixel-M12-Fixed-1-2-inch-25mm-CCTV-Lens-Long-Distance-View-For-1080P-4MP-5MP/32463065187.html?spm=a2g0s.9042311.0.0.3c246c37P1OzlZ) |
 | 1 | Pi Camera v2.1 | | [Amazon US](https://www.amazon.com/Raspberry-Pi-Camera-Module-Megapixel/dp/B01ER2SKFS/ref=sr_1_4?dchild=1&keywords=pi+camera&qid=1586918212&sr=8-4) | |
 
 ### Hardware Components

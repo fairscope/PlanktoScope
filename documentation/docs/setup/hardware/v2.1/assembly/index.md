@@ -79,7 +79,7 @@ You now need to tap the holes for the M12 lenses in stage and mount **M** and **
 
 ![step-6-2](images/render/step-6-2.webp)
 
-You can now screw the objective lens (the 25mm one) in part **D**.
+You can now screw the tube lens (25 mm) in part **D**, and the objective lens (16 mm) in part **M**.
 ![step-14](images/pictures/step-15.webp)
 
 ## Step 7: Camera preparation
