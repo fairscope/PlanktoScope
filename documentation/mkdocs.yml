@@ -27,6 +27,8 @@ nav:
       - Check the quality: operation/quality-control.md
       - The dashboard, page by page: operation/user-interface.md
       - Clean after each use: operation/maintenance.md
+  - Protocols:
+      - Image a plankton sample: operation/image-a-plankton-sample.md
   - Data and updates:
       - Get your data out: operation/your-data.md
       - Update or reset the software: operation/software-upgrades.md
