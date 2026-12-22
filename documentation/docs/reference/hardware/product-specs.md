@@ -205,6 +205,10 @@ Samples:
 
 Overview:
 
+![PlanktoScope v2.1 with its length, height and width](../../images/hardware/v2.1/size.webp)
+
+_Size without the syringes. The length includes the pump._
+
 - Enclosure:
 
     - Dimensions: ~32 cm (length) x ~5.5 cm (width) x ~15 cm (height)
@@ -223,6 +227,14 @@ Overview:
 
 Optics:
 
+![LED, flow cell, objective lens, tube lens and camera, spread out on one line](../../images/hardware/v2.1/optical-path.webp)
+
+_The optical path, spread out. The light goes from the LED to the camera._
+
+![The field of view on the flow cell and enlarged, with circles of 20, 100, 200 and 500 µm](../../images/hardware/v2.1/field-of-view.webp)
+
+_What one image shows, on the flow cell and enlarged. The circles are to scale._
+
 - Imaging characteristics:
 
     - Field of view: 2300 µm x 1730 µm
@@ -235,13 +247,17 @@ Optics:
 
 - Lenses:
 
-    - Objective lens: 12 mm focal length, M12
+    - Objective lens: 16 mm focal length, M12
     - Tube lens: 25 mm focal length, M12
     - Lens mount: M12x0.5
 
 - Illumination: [white LED](https://www.adafruit.com/product/754)
 
 Fluidics:
+
+![Syringes, tubes, flow cell and pump in blue](../../images/hardware/v2.1/sample-path.webp)
+
+_The path of the sample, in blue._
 
 - Flow cell: [ibidi µ-Slide I Luer channel slide](https://ibidi.com/channel-slides/50-141--slide-i-luer.html)
 
@@ -259,6 +275,10 @@ Fluidics:
 
 Other internal electronics:
 
+![The boards, lifted one above the other](../../images/hardware/v2.1/boards.webp)
+
+_The boards, lifted one above the other._
+
 - Embedded computer: [Raspberry Pi 4 Model B](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/specifications/)
 
     - Processor: Broadcom BCM2711, Quad core Cortex-A72 (ARM v8) 64-bit SoC @ 1.8 GHz
@@ -275,6 +295,14 @@ Other internal electronics:
     - [Adafruit Ultimate GPS HAT](https://www.adafruit.com/product/2324)
 
 External interfaces & connectivity:
+
+![USB-C, micro-HDMI, motor power and GPS antenna connectors](../../images/hardware/v2.1/ports-top.webp)
+
+_On the top of the case._
+
+![USB 2.0, USB 3.0 and Ethernet ports](../../images/hardware/v2.1/ports-end.webp)
+
+_On the end of the case, next to the Raspberry Pi._
 
 - Expansion: 2 USB 3.0 ports, 2 USB 2.0 ports, 2 micro-HDMI ports
 - Wired networking: Gigabit Ethernet
