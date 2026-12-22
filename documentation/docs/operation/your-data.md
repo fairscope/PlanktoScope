@@ -47,7 +47,7 @@ In `img/`, each acquisition has its folder: sampling date, then sample, then acq
     │   └── 2026-06-12/            sampling date, from the Metadata page
     │       └── <sample>/          sample id, spaces become _
     │           └── <acquisition>/ acquisition id, spaces become _
-    │               ├── 2026-06-12_09-41-07-123456.jpg   one image, named by its UTC time
+    │               ├── 2026-06-12_09-41-07-318204.jpg   one image, named by its UTC time
     │               ├── metadata.json
     │               ├── integrity.check
     │               └── done.txt   present once the acquisition is segmented
