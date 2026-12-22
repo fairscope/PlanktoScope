@@ -113,6 +113,32 @@ def export_ids_hash(sample: str, acquisition: str) -> str:
     return hashlib.sha256(ids).hexdigest()[:8]
 
 
+# Rows corrected at a time by divide_by_flat().
+_FLAT_ROWS = 128
+
+
+def divide_by_flat(image, flat):
+    """Divide an image by the flat and bring the result back to 8 bits.
+
+    The division gives 64-bit floats, eight times the size of the image, and the
+    rescale makes several copies of them. On a whole 12-megapixel frame that took
+    more than 1 GB and could stop the segmentation on an instrument with little
+    free memory (#269). Each pixel depends only on itself, so the same operations
+    are done on a few rows at a time: the result is the same, byte for byte.
+    """
+    corrected = np.empty(image.shape, dtype=np.uint8)
+    for start in range(0, image.shape[0], _FLAT_ROWS):
+        rows = slice(start, start + _FLAT_ROWS)
+        ratio = image[rows] / flat[rows]
+        if start == 0:
+            # adding one black pixel top left
+            ratio[0][0] = [0, 0, 0]
+        corrected[rows] = skimage.exposure.rescale_intensity(
+            ratio, in_range=(0, 1.04), out_range="uint8"
+        )
+    return corrected
+
+
 ################################################################################
 # Main Segmenter class
 ################################################################################
@@ -182,7 +208,9 @@ class SegmenterProcess(multiprocessing.Process):
 
     def _manual_median(self, images_array):
         images_array.sort(axis=0)
-        return images_array[int(len(images_array) / 2)]
+        # A copy, so that the other images are freed: a view would keep all of them
+        # in memory for the whole run (#269).
+        return images_array[int(len(images_array) / 2)].copy()
 
     def _save_image(self, image, path):
         PIL.Image.fromarray(cv2.cvtColor(image, cv2.COLOR_BGR2RGB)).save(path)
@@ -215,14 +243,13 @@ class SegmenterProcess(multiprocessing.Process):
         logger.debug(f"Opening {images_number} images: {images_list[:images_number]}")
         # start = time.monotonic()
         # Read images and build array
-        images_array = np.array(
-            [
-                cv2.imread(
-                    os.path.join(images_root_path, images_list[i]),
-                )
-                for i in range(images_number)
-            ]
-        )
+        # One image at a time into the final array: building it from a list of
+        # images would hold every image twice (#269).
+        first_image = cv2.imread(os.path.join(images_root_path, images_list[0]))
+        images_array = np.empty((images_number, *first_image.shape), dtype=first_image.dtype)
+        images_array[0] = first_image
+        for i in range(1, images_number):
+            images_array[i] = cv2.imread(os.path.join(images_root_path, images_list[i]))
 
         # logger.debug(time.monotonic() - start)
         logger.success("Opening images")
@@ -259,15 +286,7 @@ class SegmenterProcess(multiprocessing.Process):
         # logger.debug(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
         # Correct image
-        image = image / self.__flat
-
-        # adding one black pixel top left
-        image[0][0] = [0, 0, 0]
-
-        # logger.debug(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
-        # logger.debug(time.monotonic() - start)
-
-        image = skimage.exposure.rescale_intensity(image, in_range=(0, 1.04), out_range="uint8")
+        image = divide_by_flat(image, self.__flat)
         # logger.debug(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
         logger.debug(time.monotonic() - start)
         logger.success("Flat calc")
