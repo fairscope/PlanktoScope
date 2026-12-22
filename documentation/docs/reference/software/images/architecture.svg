@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>text{font-family:Poppins,sans-serif;fill:#212529}</style>
+<rect width="900" height="640" fill="#fff"/>
+<rect x="330" y="10" width="240" height="56" rx="10" stroke="#212529" stroke-width="2" fill="#076ECA"/>
+<text x="450.0" y="35.0" font-size="16" text-anchor="middle" style="fill:#fff;font-weight:500">Your web browser</text>
+<text x="450.0" y="55.0" font-size="12" text-anchor="middle" style="fill:#fff;font-weight:500">http://192.168.4.1</text>
+<rect x="14" y="92" width="872" height="536" rx="14" stroke="#adb5bd" stroke-width="1.6" fill="#fafbfc"/>
+<text x="34" y="118" font-size="14" text-anchor="start" style="fill:#565C67;font-weight:500">PlanktoScope OS</text>
+<path d="M450 68L450.0 103.7" stroke="#212529" stroke-width="1.8" />
+<path d="M450 110L446.1 101.9L453.9 101.9Z" fill="#212529" stroke="#212529" stroke-width="1"/>
+<rect x="330" y="112" width="240" height="56" rx="10" stroke="#212529" stroke-width="2" fill="#fff"/>
+<text x="450.0" y="137.0" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Web server</text>
+<text x="450.0" y="157.0" font-size="12" text-anchor="middle" style="fill:#565C67;font-weight:500">sends each address to a program</text>
+<rect x="40" y="222" width="190" height="62" rx="10" stroke="#212529" stroke-width="2" fill="#fff"/>
+<text x="135.0" y="250.0" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Dashboard</text>
+<text x="135.0" y="270.0" font-size="12" text-anchor="middle" style="fill:#565C67;font-weight:500">the five pages</text>
+<rect x="250" y="222" width="190" height="62" rx="10" stroke="#212529" stroke-width="2" fill="#fff"/>
+<text x="345.0" y="250.0" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Other pages</text>
+<text x="345.0" y="270.0" font-size="12" text-anchor="middle" style="fill:#565C67;font-weight:500">update, bookmarks</text>
+<rect x="460" y="222" width="190" height="62" rx="10" stroke="#212529" stroke-width="2" fill="#fff"/>
+<text x="555.0" y="250.0" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Backend</text>
+<text x="555.0" y="270.0" font-size="12" text-anchor="middle" style="fill:#565C67;font-weight:500">update, Wi-Fi, setup</text>
+<rect x="670" y="222" width="190" height="62" rx="10" stroke="#212529" stroke-width="2" fill="#fff"/>
+<text x="765.0" y="250.0" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">File browser</text>
+<text x="765.0" y="270.0" font-size="12" text-anchor="middle" style="fill:#565C67;font-weight:500">your files</text>
+<path d="M450 170L450 196M135 196L765 196" stroke="#212529" stroke-width="1.8" fill="none" />
+<path d="M135 196L135.0 213.7" stroke="#212529" stroke-width="1.8" />
+<path d="M135 220L131.1 211.9L138.9 211.9Z" fill="#212529" stroke="#212529" stroke-width="1"/>
+<path d="M345 196L345.0 213.7" stroke="#212529" stroke-width="1.8" />
+<path d="M345 220L341.1 211.9L348.9 211.9Z" fill="#212529" stroke="#212529" stroke-width="1"/>
+<path d="M555 196L555.0 213.7" stroke="#212529" stroke-width="1.8" />
+<path d="M555 220L551.1 211.9L558.9 211.9Z" fill="#212529" stroke="#212529" stroke-width="1"/>
+<path d="M765 196L765.0 213.7" stroke="#212529" stroke-width="1.8" />
+<path d="M765 220L761.1 211.9L768.9 211.9Z" fill="#212529" stroke="#212529" stroke-width="1"/>
+<rect x="40" y="336" width="610" height="50" rx="10" stroke="#076ECA" stroke-width="2" fill="#F3F6FA"/>
+<text x="345.0" y="358.0" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">MQTT broker</text>
+<text x="345.0" y="378.0" font-size="12" text-anchor="middle" style="fill:#565C67;font-weight:500">carries the messages between the programs</text>
+<path d="M135.0 293.3L135.0 326.7" stroke="#076ECA" stroke-width="1.8" />
+<path d="M135 333L131.1 324.9L138.9 324.9Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<path d="M135 287L138.9 295.1L131.1 295.1Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<path d="M345.0 293.3L345.0 326.7" stroke="#076ECA" stroke-width="1.8" />
+<path d="M345 333L341.1 324.9L348.9 324.9Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<path d="M345 287L348.9 295.1L341.1 295.1Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<path d="M555.0 293.3L555.0 326.7" stroke="#076ECA" stroke-width="1.8" />
+<path d="M555 333L551.1 324.9L558.9 324.9Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<path d="M555 287L558.9 295.1L551.1 295.1Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<rect x="40" y="438" width="290" height="62" rx="10" stroke="#212529" stroke-width="2" fill="#fff"/>
+<text x="185.0" y="466.0" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Hardware controller</text>
+<text x="185.0" y="486.0" font-size="12" text-anchor="middle" style="fill:#565C67;font-weight:500">one program per device</text>
+<rect x="360" y="438" width="290" height="62" rx="10" stroke="#212529" stroke-width="2" fill="#fff"/>
+<text x="505.0" y="466.0" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Segmenter</text>
+<text x="505.0" y="486.0" font-size="12" text-anchor="middle" style="fill:#565C67;font-weight:500">finds and measures the objects</text>
+<path d="M185.0 395.3L185.0 428.7" stroke="#076ECA" stroke-width="1.8" />
+<path d="M185 435L181.1 426.9L188.9 426.9Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<path d="M185 389L188.9 397.1L181.1 397.1Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<path d="M505.0 395.3L505.0 428.7" stroke="#076ECA" stroke-width="1.8" />
+<path d="M505 435L501.1 426.9L508.9 426.9Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<path d="M505 389L508.9 397.1L501.1 397.1Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<rect x="40" y="552" width="290" height="56" rx="10" stroke="#212529" stroke-width="2" fill="#fff"/>
+<text x="185.0" y="586.0" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Pump, focus, light, camera</text>
+<path d="M185 502L185.0 543.7" stroke="#212529" stroke-width="1.8" />
+<path d="M185 550L181.1 541.9L188.9 541.9Z" fill="#212529" stroke="#212529" stroke-width="1"/>
+<rect x="700" y="438" width="160" height="170" rx="10" stroke="#212529" stroke-width="2" fill="#fff"/>
+<text x="780" y="505" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Your data</text>
+<text x="780" y="528" font-size="12.5" text-anchor="middle" style="fill:#565C67;font-weight:500">/home/pi/data</text>
+<path d="M765 287L765.0 428.7" stroke="#212529" stroke-width="1.8" />
+<path d="M765 435L761.1 426.9L768.9 426.9Z" fill="#212529" stroke="#212529" stroke-width="1"/>
+<path d="M659.3 469.0L690.7 469.0" stroke="#212529" stroke-width="1.8" />
+<path d="M697 469L688.9 472.9L688.9 465.1Z" fill="#212529" stroke="#212529" stroke-width="1"/>
+<path d="M653 469L661.1 465.1L661.1 472.9Z" fill="#212529" stroke="#212529" stroke-width="1"/>
+<path d="M300 502L300 526L698 526" stroke="#212529" stroke-width="1.8" fill="none" />
+<path d="M660 526L691.7 526.0" stroke="#212529" stroke-width="1.8" />
+<path d="M698 526L689.9 529.9L689.9 522.1Z" fill="#212529" stroke="#212529" stroke-width="1"/>
+<text x="470" y="546" font-size="12.5" text-anchor="middle" style="fill:#565C67;font-weight:500">images</text></svg>

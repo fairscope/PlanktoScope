@@ -1,5 +1,7 @@
 # Back up the SD card
 
+![A card is copied to a file on your computer, and the file is written to a new card](images/sd-card/backup.webp)
+
 A copy of the whole micro-SD card keeps the system, your settings, your calibration and your acquisitions in one file. If the card fails, you write the copy to a new card and the PlanktoScope is back as it was.
 
 This page is for PlanktoScopes that run from a micro-SD card. A PlanktoScope v3.0 keeps its system on an internal SSD.
@@ -11,6 +13,19 @@ Use a copy for the PlanktoScope it comes from. To set up another PlanktoScope, [
 ## Make a copy
 
 You need a computer with macOS or Linux, a card reader, and free space at least as large as the card.
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The slot of the microSD card, next to the label under the instrument](images/sd-card/insert.webp)
+**On a v2.6**, the slot is under the instrument, next to the label. Use tweezers to take the card out and to put it back.
+</div>
+<div markdown>
+![The gold contacts face the label](images/sd-card/right-way.webp)
+**On a v2.6**, put it back with its gold contacts towards the label.
+</div>
+</div>
+
+The slot is not in the same place on the other models: see the guides of the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1).
 
 1. [Shut the PlanktoScope down](user-interface.md#menu), unplug it, take the card out and put it in your computer.
 2. Find the device name of the card: `diskutil list` on macOS, `sudo fdisk --list` on Linux. Pick the disk whose size matches the card, for example `/dev/disk4` on macOS or `/dev/sdb` on Linux. Check it twice: the next step reads the whole disk you name.
