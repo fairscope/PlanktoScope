@@ -239,8 +239,8 @@ l-.3 -1 M322.6 425.7 l-.6 -2.1 M324.2 424.2 l-.2 -1.1 M322 423.6 l-.4 -2.3 M321.
 <path stroke="#212529" stroke-width="2" d="M1066.8 552.8 l0 110"/>
 <text x="1066.8" y="701.2" font-family="Poppins" font-weight="500" font-size="34" text-anchor="middle" fill="#212529" stroke="#fff" stroke-opacity=".92" stroke-width="10" paint-order="stroke">White LED</text>
 <path stroke="#212529" stroke-width="2" d="M700.7 637.6 l0 50"/>
-<text x="700.7" y="726.0" font-family="Poppins" font-weight="500" font-size="34" text-anchor="middle" fill="#212529" stroke="#fff" stroke-opacity=".92" stroke-width="10" paint-order="stroke">Flow cell</text>
-<text x="700.7" y="765.1" font-family="Poppins" font-weight="500" font-size="34" text-anchor="middle" fill="#212529" stroke="#fff" stroke-opacity=".92" stroke-width="10" paint-order="stroke">glass, 300 µm</text>
+<text x="700.7" y="726.0" font-family="Poppins" font-weight="500" font-size="34" text-anchor="middle" fill="#212529" stroke="#fff" stroke-opacity=".92" stroke-width="10" paint-order="stroke">Flow cell, glass</text>
+<text x="700.7" y="765.1" font-family="Poppins" font-weight="500" font-size="34" text-anchor="middle" fill="#212529" stroke="#fff" stroke-opacity=".92" stroke-width="10" paint-order="stroke">300 µm thick inside</text>
 <path stroke="#212529" stroke-width="2" d="M541.1 412.4 l0 -85"/>
 <text x="541.1" y="282.6" font-family="Poppins" font-weight="500" font-size="34" text-anchor="middle" fill="#212529" stroke="#fff" stroke-opacity=".92" stroke-width="10" paint-order="stroke">Objective lens</text>
 <text x="541.1" y="321.7" font-family="Poppins" font-weight="500" font-size="34" text-anchor="middle" fill="#212529" stroke="#fff" stroke-opacity=".92" stroke-width="10" paint-order="stroke">12 mm, M12</text>

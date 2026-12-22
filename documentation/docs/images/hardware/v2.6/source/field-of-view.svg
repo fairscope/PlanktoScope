@@ -39,5 +39,5 @@ l-4.3 -.2 M789.8 175.5 l4.3 -.1 M794.1 141.2 l8.5 .3 M709 173.4 l0 3.6 M709 173.
 <path fill="#076ECA" stroke="none" d="M968 779.7 l-8 -20 16 0 z"/>
 <path fill="#076ECA" stroke="none" d="M968 285 l8 20 -16 0 z"/>
 <text x="988.0" y="545.6" font-family="Poppins" font-weight="500" font-size="38" text-anchor="start" fill="#076ECA" stroke="#fff" stroke-opacity=".92" stroke-width="12" paint-order="stroke">2295 µm</text>
-<text x="192.2" y="110.3" font-family="Poppins" font-weight="500" font-size="32" text-anchor="middle" fill="#212529" stroke="#fff" stroke-opacity=".92" stroke-width="10" paint-order="stroke">Flow cell, 300 µm</text>
+<text x="56.0" y="110.3" font-family="Poppins" font-weight="500" font-size="32" text-anchor="start" fill="#212529" stroke="#fff" stroke-opacity=".92" stroke-width="10" paint-order="stroke">Flow cell, 300 µm thick inside</text>
 </svg>

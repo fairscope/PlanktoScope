@@ -14,6 +14,7 @@ _Outer size with the pump and the feet, without the syringe and the tube holder,
 - Enclosure:
 
     - Dimensions: 26 cm (length) x 12.5 cm (width) x 13.5 cm (height with the pump and the feet, or 10.5 cm for the case alone)
+    - Source: FairScope assembly model of the v2.6
     - Material: bamboo plywood
     - Fabrication process: CNC milling
 
@@ -36,7 +37,7 @@ _The optical path, spread out. The light goes from the LED to the camera._
 
 ![The field of view on the flow cell and enlarged, with circles of 20, 50, 100 and 200 µm](../../images/hardware/v2.6/field-of-view.webp)
 
-_What one image shows, on the flow cell and enlarged. Its long side runs along the flow cell. The outline of the flow cell is the outside of the glass. The circles are to scale._
+_What one image shows, on the flow cell and enlarged. The position and the direction of the image on the flow cell are indicative. The outline of the flow cell is the outside of the glass. The circles are to scale._
 
 - Imaging characteristics:
 
@@ -55,7 +56,7 @@ _What one image shows, on the flow cell and enlarged. Its long side runs along t
     - Objective lens: 12 mm focal length, M12
     - Tube lens: 25 mm focal length, M12
     - Lens mount: M12x0.5
-    - Source of the pixel size and of the objective lens: [v2.6 hardware configuration](https://github.com/fairscope/PlanktoScope/blob/main/default-configs/v2.6.hardware.json)
+    - Source of the pixel size and of the objective lens: [v2.6 hardware configuration](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/device-backend/default-configs/v2.6.hardware.json)
 
 - Illumination: [white LED](https://www.adafruit.com/product/754)
 
