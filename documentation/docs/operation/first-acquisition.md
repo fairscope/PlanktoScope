@@ -72,7 +72,7 @@ Keep the sample mixed until the end. Organisms that settle are counted wrong, an
 **Blurry.** Focus again.
 </div>
 <div markdown>
-![The same image, with many organisms that overlap](images/first-acquisition/image-dense.webp)
+![An image with many organisms that overlap](images/first-acquisition/image-dense.webp)
 **Too dense.** [Dilute the sample](sample-collection.md#before-the-acquisition).
 </div>
 <div markdown>
@@ -80,6 +80,8 @@ Keep the sample mixed until the end. Organisms that settle are counted wrong, an
 **Dark edge.** Seat the flow cell again in its holder.
 </div>
 </div>
+
+The blurry, dense and dark-edge images were made from real images.
 
 The last three are the first image, modified to show each fault.
 
