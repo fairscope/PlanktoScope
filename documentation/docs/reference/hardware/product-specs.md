@@ -14,7 +14,7 @@ _Outer size with the pump and the feet, without the syringe and the tube holder,
 - Enclosure:
 
     - Dimensions: 26 cm (length) x 12.5 cm (width) x 13.5 cm (height with the pump and the feet, or 10.5 cm for the case alone)
-    - Source: FairScope assembly model of the v2.6
+    - Source: FairScope assembly model of the v2.6. The case is shorter than that of the v2.5.
     - Material: bamboo plywood
     - Fabrication process: CNC milling
 
@@ -41,7 +41,7 @@ _What one image shows, on the flow cell and enlarged. The position and the direc
 
 - Imaging characteristics:
 
-    - Optical magnification: 2.08 (focal length of the tube lens divided by that of the objective lens)
+    - Optical magnification: 2.08 nominal (focal length of the tube lens divided by that of the objective lens)
     - Field of view: 3062 µm x 2295 µm
     - Optical pixel size: 0.75 µm
     - Depth of field: 95 µm
@@ -56,7 +56,7 @@ _What one image shows, on the flow cell and enlarged. The position and the direc
     - Objective lens: 12 mm focal length, M12
     - Tube lens: 25 mm focal length, M12
     - Lens mount: M12x0.5
-    - Source of the pixel size and of the objective lens: [v2.6 hardware configuration](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/device-backend/default-configs/v2.6.hardware.json)
+    - Source: [v2.6 hardware configuration](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/device-backend/default-configs/v2.6.hardware.json), where `acq_fnumber_objective` is the focal length of the objective lens in mm and `process_pixel_fixed` the pixel size in µm
 
 - Illumination: [white LED](https://www.adafruit.com/product/754)
 
