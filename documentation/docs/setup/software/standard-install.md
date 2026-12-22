@@ -2,7 +2,7 @@
 
 If your PlanktoScope came from FairScope, its software is already installed: go to [Connect to your PlanktoScope](../../operation/connect.md).
 
-For any other, you write the PlanktoScope OS to a micro-SD card, from your computer.
+For any other, you write the PlanktoScope OS to a micro-SD card, from your computer. A v3.0 keeps its software on an internal SSD: see [Reinstall a v3.0](#reinstall-a-planktoscope-v30).
 
 ## Which version to install
 
@@ -38,6 +38,8 @@ You do not need to unzip the image.
     | v2.6 from FairScope | `PlanktoScope-OS-v2025.0.0+fairscope-latest.img.xz` |
     | v2.5, and other PlanktoScopes with the PlanktoScope HAT | `PlanktoScope-OS-v2025.0.0+planktoscopehat.img.xz` |
     | v2.1, and other PlanktoScopes with the Adafruit HAT | `PlanktoScope-OS-v2025.0.0+adafruithat.img.xz` |
+
+    The same table with the documentation of each model: [Which software for which PlanktoScope](../index.md#which-software-for-which-planktoscope).
 
     The rest of this documentation describes the 2026 software. The pages for v2025.0.0 are kept with that release: see the [documentation of v2025.0.0](https://github.com/fairscope/PlanktoScope/blob/documentation/v2025.0.0/documentation/docs/index.md).
 
@@ -100,11 +102,90 @@ You cannot use the PlanktoScope by plugging a screen into the Raspberry Pi: the 
 
 Click **Save Configuration**. The dashboard then opens its home page. This page is shown once.
 
+??? info "How the region works, and how to change it"
+
+    Each country has its own rules for Wi-Fi: which channels may be used, and how strong the signal may be.
+    The PlanktoScope applies the rules of the region you chose at once, then at each start. Until you choose, it uses none in particular.
+
+    To change the region or the time zone, open [http://192.168.4.1/ps/node-red-v2/dashboard/setup](http://192.168.4.1/ps/node-red-v2/dashboard/setup), or add `/ps/node-red-v2/dashboard/setup` to the address of your PlanktoScope. Do it:
+
+    - when you take the PlanktoScope to another country;
+    - after a [software update](../../operation/software-upgrades.md#after-an-update), which loses the region.
+
+    The time zone changes the local time only: the names of the images stay in UTC. See [Times in your data](../../operation/your-data.md#times-in-your-data).
+
 **With v2025.0.0.** Choose your hardware version.
 
 ![The home page of v2025.0.0 asks for the hardware version](../images/install/first-start-v2025.webp){ width="480" }
 
 The image for the PlanktoScope HAT asks for the hardware version (v2.3, v2.5 or v2.6) on the home page of its dashboard. The `fairscope-latest` image is already set to v2.6.
+
+## Reinstall a PlanktoScope v3.0
+
+You rarely need this: to change version, [update from the dashboard](../../operation/software-upgrades.md#update-from-the-dashboard). Reinstall only if the PlanktoScope no longer starts, or if you replaced its SSD.
+
+!!! warning "Everything on the SSD is erased"
+
+    [Back up your data and settings](../../operation/software-upgrades.md#back-up-your-data-and-settings) first, if the PlanktoScope still starts.
+
+You need [PlanktoScopeOS-2026.0.1.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-2026.0.1.img.xz) (1.6 GB) and an SSD of 32 GB or more. The image takes 27.4 GB once written, and your data take the rest of the disk.
+
+### 1. Write the image to the SSD
+
+There are two ways. Opening the PlanktoScope is not described here: ask FairScope first.
+
+**With a USB adapter for NVMe SSD.** Take the SSD out, plug it into your computer with the adapter, and follow [Write the image to the card](#write-the-image-to-the-card), choosing the SSD in step 5.
+
+**From a micro-SD card**, without taking the SSD out. The Raspberry Pi starts from the card when there is one, and writes the image to the SSD.
+
+??? info "The steps from a micro-SD card"
+
+    This uses the command line.
+
+    1. With Raspberry Pi Imager, write **Raspberry Pi OS Lite (64-bit)** to a card of 8 GB or more. This time, use the customisation settings: set a user name and a password, and turn on SSH.
+
+        Do not use a card that holds the PlanktoScope OS: its partitions have the same identifiers as those of the SSD, and the Raspberry Pi could mix them up.
+
+    2. With the PlanktoScope switched off and unplugged, insert the card. Plug an Ethernet cable to a router with internet, and switch on.
+    3. Open a session with `ssh`, at the address that the router gave to the Raspberry Pi.
+    4. Check the name of the SSD, normally `nvme0n1`:
+
+        ```sh
+        lsblk -d -o NAME,SIZE,MODEL
+        ```
+
+    5. Download the image and check it. The second command must answer `OK`:
+
+        ```sh
+        curl -LO https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-2026.0.1.img.xz
+        echo "cc68b82b8add33b0180e48fa72e34668fef61287efe8623e2a088946518a6182  PlanktoScopeOS-2026.0.1.img.xz" | sha256sum -c
+        ```
+
+    6. Write it to the SSD. This erases the SSD:
+
+        ```sh
+        xzcat PlanktoScopeOS-2026.0.1.img.xz | sudo dd of=/dev/nvme0n1 bs=4M status=progress conv=fsync
+        ```
+
+    7. Type `sudo poweroff`, unplug the PlanktoScope and remove the card.
+
+### 2. Set the hardware version
+
+The image is the same for every instrument and holds no hardware settings. The first-start page does not ask for the version: until you set it, the pump and the focus do not work.
+
+1. Switch the PlanktoScope on and [connect to it](../../operation/connect.md).
+2. Open [http://192.168.4.1/factory](http://192.168.4.1/factory), before you answer the first-start questions.
+3. Check that **hardware_version** reads `v3.0`. Leave the other fields as they are.
+4. Click **Save**.
+5. Open [http://192.168.4.1](http://192.168.4.1) and [answer the first-start questions](#answer-the-first-start-questions).
+
+!!! warning "Do not click Save on a PlanktoScope that works"
+
+    It puts the hardware settings back to the defaults of the version, the pump calibration included, and asks the first-start questions again.
+
+### 3. Put your settings back
+
+[Restore](../../operation/software-upgrades.md#restore) your backup if you have one, then run the [camera calibration](../../operation/calibration.md#camera-calibration). Without a backup, [calibrate the pump](../../operation/calibration.md#pump) too.
 
 ## Next
 

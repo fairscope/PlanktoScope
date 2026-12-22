@@ -1,8 +1,8 @@
 # Update or reset the software
 
-| Your PlanktoScope | How to change the version | Your data and settings |
+| Your PlanktoScope | How to change the version | Your data |
 | --- | --- | --- |
-| **v3.0**, 2026 software | [Update from the dashboard](#update-from-the-dashboard) | Kept |
+| **v3.0**, 2026 software | [Update from the dashboard](#update-from-the-dashboard) | Kept. [A few settings](#after-an-update) are to check |
 | **v2.6 and older**, v2025.0.0 | [Rewrite the micro-SD card](#planktoscope-v26-and-older) | Erased, unless you copy them first |
 
 To see which version you have, look at the **Software Version** card on the home page of the dashboard. The latest release is on the [releases page](https://github.com/fairscope/PlanktoScope/releases/latest).
@@ -36,13 +36,30 @@ On a computer with internet, first download the update file of the release: [Pla
 2. Under **Actions**, click **Install** and wait until the progress reaches 100%.
 3. Click **Restart**.
 
-After the restart, check the version on the **Software Version** card of the home page.
+### After an update
+
+1. Check the version on the **Software Version** card of the home page.
+2. Open [http://192.168.4.1/ps/node-red-v2/dashboard/setup](http://192.168.4.1/ps/node-red-v2/dashboard/setup), choose your **Region** again, check the **Timezone**, and click **Save Configuration**.
+3. Before your next acquisition, run the [camera calibration](calibration.md#camera-calibration), check the magnification, and check the fields of the Metadata page.
 
 ### Your data are safe
 
-![Before, during and after an update: the new version is written to the system that is not running, and your data and settings do not move](images/update/two-systems.webp)
+![Before, during and after an update: the new version is written to the system that is not running, and your data do not move](images/update/two-systems.webp)
 
-The PlanktoScope keeps two copies of its system. The update is written to the copy that is not running, and the PlanktoScope switches to it when it restarts. Your acquisitions, your settings and your calibration are stored apart and are kept.
+The PlanktoScope keeps two copies of its system. The update is written to the copy that is not running, and the PlanktoScope switches to it when it restarts. Your acquisitions are stored apart and are kept.
+
+??? info "What an update keeps, and what it does not"
+
+    | | After an update |
+    | --- | --- |
+    | Acquisitions, segmentations, EcoTaxa zips | Kept |
+    | Hardware version and pump calibration | Kept |
+    | Name of the PlanktoScope and of its Wi-Fi | The same: they come from the Raspberry Pi |
+    | Region | Lost: choose it again |
+    | Time zone, camera calibration, pixel size, last values typed on the dashboard | To check |
+    | Anything you installed or changed in the system | Gone |
+
+    An update replaces the whole system. The data partition, which holds `/home/pi/`, stays.
 
 If an installation fails, the PlanktoScope keeps running the version it had. An update file is only accepted if it is signed by the PlanktoScope project.
 
@@ -54,6 +71,32 @@ If an installation fails, the PlanktoScope keeps running the version it had. An 
     | **Last Error** | The reason why the last installation failed, or `none`. |
     | **Progress** | The progress of the installation. **Restart** becomes available when it ends. |
     | **version**, **build id**, **compatible** | The version found online or in the file you chose. |
+
+## Back up your data and settings
+
+An update does not need it. Do it before you [reinstall a v3.0](../setup/software/standard-install.md#reinstall-a-planktoscope-v30), and from time to time: a disk can fail.
+
+This is for the 2026 software. For a micro-SD card, see [Back up the SD card](clone-sd.md).
+
+**Your data.** Open the file browser, [http://192.168.4.1/ps/data/browse/](http://192.168.4.1/ps/data/browse/), and download the folders `img`, `objects` and `export`. See [Get your data out](your-data.md#copy-your-data-to-your-computer).
+
+**Your hardware settings**, the pump calibration included:
+
+1. Open [http://192.168.4.1/admin/cockpit/files](http://192.168.4.1/admin/cockpit/files) and log in with the [system login](../reference/software/architecture.md#log-in-to-the-system).
+2. Open the folder `PlanktoScope`, in `/home/pi`.
+3. Right-click `hardware.json` and choose **Download**.
+
+**Your camera calibration** is quicker to run again than to copy: do it after a reinstallation. Write down your pixel size if you measured it.
+
+### Restore
+
+Restore a backup only on the PlanktoScope it comes from: the pump calibration belongs to one instrument. If you reinstalled the software, first [set the hardware version](../setup/software/standard-install.md#2-set-the-hardware-version).
+
+1. In [http://192.168.4.1/admin/cockpit/files](http://192.168.4.1/admin/cockpit/files), open the folder `PlanktoScope`, click **Upload** and choose your `hardware.json`. Confirm with **Replace**.
+2. In the [file browser](http://192.168.4.1/ps/data/browse/), upload the content of your folders `img`, `objects` and `export` to the folders of the same name. For many files, use an [SFTP program](your-data.md#copy-your-data-to-your-computer).
+3. Restart: menu with the name of your PlanktoScope, **Reboot**.
+
+Your acquisitions are back on the **Segmentation** and **Validation** pages.
 
 ## PlanktoScope v2.6 and older
 

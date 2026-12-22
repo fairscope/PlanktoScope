@@ -10,7 +10,7 @@
 <text x="206" y="102" font-size="15" text-anchor="middle" style="fill:#212529;font-weight:500">older</text>
 <text x="206" y="130" font-size="12.5" text-anchor="middle" style="fill:#565C67;font-weight:500">waiting</text>
 <rect x="10" y="160" width="258" height="54" rx="10" stroke="#212529" stroke-width="2" fill="#fff"/>
-<text x="139" y="193" font-size="15" text-anchor="middle" style="fill:#212529;font-weight:500">Your data and settings</text>
+<text x="139" y="193" font-size="15" text-anchor="middle" style="fill:#212529;font-weight:500">Your data</text>
 <text x="451" y="28" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Install</text>
 <rect x="321" y="48" width="124" height="100" rx="10" stroke="#076ECA" stroke-width="3" fill="#F3F6FA"/>
 <text x="383" y="78" font-size="15" text-anchor="middle" style="fill:#212529;font-weight:500">System A</text>
@@ -21,7 +21,7 @@
 <text x="517" y="102" font-size="15" text-anchor="middle" style="fill:#076ECA;font-weight:500">new version</text>
 <text x="517" y="130" font-size="12.5" text-anchor="middle" style="fill:#565C67;font-weight:500">waiting</text>
 <rect x="321" y="160" width="258" height="54" rx="10" stroke="#212529" stroke-width="2" fill="#fff"/>
-<text x="450" y="193" font-size="15" text-anchor="middle" style="fill:#212529;font-weight:500">Your data and settings</text>
+<text x="450" y="193" font-size="15" text-anchor="middle" style="fill:#212529;font-weight:500">Your data</text>
 <text x="762" y="28" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Restart</text>
 <rect x="632" y="48" width="124" height="100" rx="10" stroke="#adb5bd" stroke-width="1.6" fill="#fff"/>
 <text x="694" y="78" font-size="15" text-anchor="middle" style="fill:#212529;font-weight:500">System A</text>
@@ -32,7 +32,7 @@
 <text x="828" y="102" font-size="15" text-anchor="middle" style="fill:#076ECA;font-weight:500">new version</text>
 <text x="828" y="130" font-size="12.5" text-anchor="middle" style="fill:#565C67;font-weight:500">running</text>
 <rect x="632" y="160" width="258" height="54" rx="10" stroke="#212529" stroke-width="2" fill="#fff"/>
-<text x="761" y="193" font-size="15" text-anchor="middle" style="fill:#212529;font-weight:500">Your data and settings</text>
+<text x="761" y="193" font-size="15" text-anchor="middle" style="fill:#212529;font-weight:500">Your data</text>
 <path d="M276 105L304.3 105.0" stroke="#076ECA" stroke-width="3" />
 <path d="M312 105L302.1 109.8L302.1 100.2Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
 <path d="M587 105L615.3 105.0" stroke="#076ECA" stroke-width="3" />

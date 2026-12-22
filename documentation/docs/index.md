@@ -14,6 +14,8 @@ The PlanktoScope is a portable microscope for plankton, with open-source softwar
 
 This site covers the PlanktoScope software, version 2026: the dashboard you open in your web browser, the data it produces and how to keep it up to date. The instruction manuals of the instrument are on [fairscope.com](https://www.fairscope.com/resource-links).
 
+Not sure which software you need? See [Which software for which PlanktoScope](setup/index.md#which-software-for-which-planktoscope).
+
 !!! tip "In short"
 
     1. Switch the PlanktoScope on and wait two minutes.
