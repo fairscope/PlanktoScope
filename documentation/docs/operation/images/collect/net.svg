@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>text{font-family:Poppins,sans-serif;fill:#212529}</style>
+<rect width="720" height="520" fill="#fff"/>
+<path d="M195 150L288 410M405 150L312 410" stroke="#212529" stroke-width="2" fill="none" />
+<path d="M205 179A95 25 0 0 0 395 179" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M216 208A84 22 0 0 0 384 208" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M226 237A74 19 0 0 0 374 237" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M236 266A64 17 0 0 0 364 266" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M247 294A53 14 0 0 0 353 294" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M257 323A43 11 0 0 0 343 323" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M267 352A33 8 0 0 0 333 352" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M278 381A22 6 0 0 0 322 381" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M216 166L290 410" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M237 172L293 410" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M258 175L295 410" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M279 177L298 410" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M300 177L300 410" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M321 177L302 410" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M342 175L305 410" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M363 172L307 410" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M384 166L310 410" stroke="#adb5bd" stroke-width="1" fill="none" />
+<ellipse cx="300" cy="150" rx="105" ry="27" stroke="#212529" stroke-width="4" fill="#fff"/>
+<path d="M195 150L300 40" stroke="#212529" stroke-width="1.6" fill="none" />
+<path d="M405 150L300 40" stroke="#212529" stroke-width="1.6" fill="none" />
+<path d="M316 177L300 40" stroke="#212529" stroke-width="1.6" fill="none" />
+<circle cx="300" cy="40" r="5" fill="#fff" stroke="#212529" stroke-width="2"/>
+<path d="M300 34.75L300 -5.25" stroke="#212529" stroke-width="2" />
+<rect x="286" y="408" width="28" height="10" rx="2" stroke="#212529" stroke-width="2" fill="#fff"/>
+<rect x="288" y="418" width="24" height="34" rx="5" stroke="#212529" stroke-width="2" fill="#076ECA"/>
+<path d="M202.0 190.0L398.0 190.0" stroke="#076ECA" stroke-width="2.5" />
+<path d="M405 190L396.0 194.3L396.0 185.7Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<path d="M195 190L204.0 185.7L204.0 194.3Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<path d="M405 190L470 120" stroke="#565C67" stroke-width="1.4" />
+<text x="478" y="112" font-size="18" text-anchor="start" style="fill:#212529;font-weight:500">Mouth</text>
+<text x="478" y="134" font-size="14" text-anchor="start" style="fill:#565C67;font-weight:500">its diameter, in cm</text>
+<path d="M352 265L470 240" stroke="#565C67" stroke-width="1.4" />
+<text x="478" y="240" font-size="18" text-anchor="start" style="fill:#212529;font-weight:500">Mesh</text>
+<text x="478" y="262" font-size="14" text-anchor="start" style="fill:#565C67;font-weight:500">20 µm: the size of its holes</text>
+<path d="M316 438L470 420" stroke="#565C67" stroke-width="1.4" />
+<text x="478" y="420" font-size="18" text-anchor="start" style="fill:#212529;font-weight:500">Cod end</text>
+<text x="478" y="442" font-size="14" text-anchor="start" style="fill:#565C67;font-weight:500">the plankton collects here</text>
+<path d="M140.0 157.0L140.0 403.0" stroke="#076ECA" stroke-width="2.5" />
+<path d="M140 410L135.7 401.0L144.3 401.0Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<path d="M140 150L144.3 159.0L135.7 159.0Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<text x="124" y="276" font-size="18" text-anchor="end" style="fill:#212529;font-weight:500">Length</text>
+<text x="124" y="298" font-size="14" text-anchor="end" style="fill:#565C67;font-weight:500">in cm</text></svg>

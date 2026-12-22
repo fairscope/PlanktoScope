@@ -2,16 +2,34 @@
 
 The dashboard is the web page you use to drive the PlanktoScope. To open it, see [Connect to your PlanktoScope](connect.md). This page lists every page of the dashboard of the 2026 software, with its buttons and fields. For the steps of an acquisition in order, see [Your first acquisition](first-acquisition.md).
 
-!!! tip "In short"
+!!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
-    | You want to | Go to |
-    | --- | --- |
-    | See the camera, pump, focus | **Preview** |
-    | Describe the sample | **Metadata** |
-    | Take the images | **Acquisition** |
-    | Find the objects | **Segmentation** |
-    | Check the quality, download for EcoTaxa | **Validation** |
-    | Update, reboot, shut down | The menu with the name of your PlanktoScope, top right |
+    Another model? Open the guides of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1).
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;font-size:15px;line-height:1.4;margin:0 0 16px" markdown>
+<div markdown>
+![Sharp organisms](images/first-acquisition/step-preview.webp)
+**[Preview](#preview)**<br/>Light, pump, focus
+</div>
+<div markdown>
+![The sampling gears](images/first-acquisition/step-metadata.webp)
+**[Metadata](#metadata)**<br/>Describe the sample
+</div>
+<div markdown>
+![A stack of images](images/first-acquisition/step-acquisition.webp)
+**[Acquisition](#acquisition)**<br/>Take the images
+</div>
+<div markdown>
+![Boxes around the objects](images/first-acquisition/step-segmentation.webp)
+**[Segmentation](#segmentation)**<br/>Find the objects
+</div>
+<div markdown>
+![Objects cut out of the image](images/first-acquisition/step-validation.webp)
+**[Validation](#validation)**<br/>Quality, export
+</div>
+</div>
+
+To update, reboot or shut down, open [the menu](#menu) with the name of your PlanktoScope, at the top right.
 
 ## The bar at the top
 
@@ -23,7 +41,7 @@ The dashboard is the web page you use to drive the PlanktoScope. To open it, see
 
 ## The bar of the five steps
 
-![The bar of the five steps, with Segmentation selected](images/dashboard/steps-bar.png)
+![The bar of the five steps, with Segmentation selected](images/dashboard/steps-bar.webp)
 
 **Preview**, **Metadata**, **Acquisition**, **Segmentation** and **Validation** are the five steps of an acquisition, in order.
 This second bar sits under the bar at the top, on these five pages only.
@@ -31,7 +49,7 @@ The Home, Setup and Calibration pages do not have it: use the menu from there.
 
 ## Menu
 
-![The menu of the dashboard](images/dashboard/menu.png){ width="260" }
+![The menu of the dashboard](images/dashboard/menu.webp){ width="260" }
 
 | Item | What it does |
 | --- | --- |
@@ -44,17 +62,17 @@ The Home, Setup and Calibration pages do not have it: use the menu from there.
 
 ## Home
 
-![The home page of the dashboard](images/dashboard/home.png)
+![The home page of the dashboard, with its elements numbered from 1 to 7](images/dashboard/home-numbered.webp)
 
 | Element | What it shows or does |
 | --- | --- |
-| **Launch the Preview** | Opens **Preview**. |
-| **Validate your data** | Opens **Validation**. |
-| **Learn the Basics** | Opens the protocol on protocols.io. |
-| **Software Version** | The version of the PlanktoScope OS that is running. |
-| **Images Acquired** | The number of raw images stored on the PlanktoScope. |
-| **Objects Segmented** | The number of object images stored on the PlanktoScope. |
-| **Storage** | How full the storage is. It turns orange above 70% and red above 90%. To free space, see [Free space](your-data.md#free-space). |
+| 1. **Launch the Preview** | Opens **Preview**. |
+| 2. **Validate your data** | Opens **Validation**. |
+| 3. **Learn the Basics** | Opens the protocol on protocols.io. |
+| 4. **Software Version** | The version of the PlanktoScope OS that is running. |
+| 5. **Images Acquired** | The number of raw images stored on the PlanktoScope. |
+| 6. **Objects Segmented** | The number of object images stored on the PlanktoScope. |
+| 7. **Storage** | How full the storage is. It turns orange above 70% and red above 90%. To free space, see [Free space](your-data.md#free-space). |
 
 ## Setup
 
@@ -62,7 +80,7 @@ Shown once, the first time you open the dashboard: **Region** (Wi-Fi frequencies
 
 ## Preview
 
-The live image of the camera, and the manual controls. Guide: [Preview](first-acquisition.md#2-preview-light-sample-focus-calibration).
+The live image of the camera, and the manual controls. Guide: [Preview](first-acquisition.md#preview).
 
 ![The Preview page with the light on: the live image on the left, the controls on the right](images/dashboard/preview.webp)
 
@@ -76,9 +94,9 @@ The live image of the camera, and the manual controls. Guide: [Preview](first-ac
 
 ## Metadata
 
-What you know about the sample. Every change is saved at once. Guide: [Metadata](first-acquisition.md#3-metadata-describe-your-sample).
+What you know about the sample. Every change is saved at once. Guide: [Metadata](first-acquisition.md#metadata).
 
-![The Metadata page, with the Horizontal Net gear selected](images/dashboard/metadata.png)
+![The Metadata page, with the Horizontal Net gear selected](images/dashboard/metadata.webp)
 
 | Block | Fields |
 | --- | --- |
@@ -88,13 +106,15 @@ What you know about the sample. Every change is saved at once. Guide: [Metadata]
 | **Net Specificity** | **Mouth Opening Diameter** (cm), **Length of the Net** (cm), **Net Mesh Size** (µm). |
 | **Sample information** | **Filtered volume** (L), **Collected Volume** (mL), **Concentration Factor**, **Min depth** and **Max depth of the Sample** (m), **Sieve Mesh Size** (µm), **Sample Comment**. |
 
-The sampling gear decides which blocks and fields can be filled in: see the [table of the guide](first-acquisition.md#3-metadata-describe-your-sample).
+The sampling gear decides which blocks and fields can be filled in: see the [table of the guide](first-acquisition.md#metadata).
 
 ## Acquisition
 
-The live image, and what is needed to take the images. Guide: [Acquisition](first-acquisition.md#4-acquisition-take-the-images).
+The live image, and what is needed to take the images. Guide: [Acquisition](first-acquisition.md#acquisition).
 
 ![The Acquisition page before the start: the live image, the banner and the settings](images/dashboard/acquisition.webp)
+
+**Stop** is the button in blue as long as no acquisition runs.
 
 | Element | What it does |
 | --- | --- |
@@ -103,15 +123,15 @@ The live image, and what is needed to take the images. Guide: [Acquisition](firs
 | **Acquisition comment** | Free text, written in the data. |
 | **High Mag (100µm)**, **Medium Mag (300µm)**, **Low Mag (500µm)** | The magnification setting: the lenses and the flow cell that are mounted. It sets the pixel size. |
 | **Number of Images** | How many images to take. |
-| **Advanced Parameters** | **Flowcell Thickness**, **Flowrate between images**, **Stabilization Delay**, **Volume between images**, and the computed **Volume Imaged** and **Total Volume Pumped**. See [Advanced parameters](first-acquisition.md#advanced-parameters). |
+| **Advanced Parameters** | **Flowcell Thickness**, **Flowrate between images**, **Stabilization Delay**, **Volume between images**, and the computed **Volume Imaged** and **Total Volume Pumped**. See [Advanced Parameters](first-acquisition.md#advanced-parameters). |
 | **Start**, **Stop** | Start and end the acquisition. |
 | **Pause Acquisition**, **Resume Acquisition** | Hold and restart it. |
 
 ## Segmentation
 
-The acquisitions stored on the PlanktoScope. Guide: [Segmentation](first-acquisition.md#5-segmentation-find-the-objects).
+The acquisitions stored on the PlanktoScope. Guide: [Segmentation](first-acquisition.md#segmentation).
 
-![The Segmentation page, with one acquisition done and one to segment](images/dashboard/segmentation.png)
+![The Segmentation page, with one acquisition done and one to segment](images/dashboard/segmentation.webp)
 
 | Element | What it does |
 | --- | --- |
@@ -123,9 +143,9 @@ The acquisitions stored on the PlanktoScope. Guide: [Segmentation](first-acquisi
 
 ## Validation
 
-The segmented acquisitions. Guides: [Validation](first-acquisition.md#6-validation-check-the-quality-then-export) and [Check the quality](quality-control.md).
+The segmented acquisitions. Guides: [Validation](first-acquisition.md#validation) and [Check the quality](quality-control.md).
 
-![The Validation page, with one segmented acquisition](images/dashboard/validation.png)
+![The Validation page, with one segmented acquisition](images/dashboard/validation.webp)
 
 | Element | What it does |
 | --- | --- |
@@ -138,10 +158,10 @@ The segmented acquisitions. Guides: [Validation](first-acquisition.md#6-validati
 
 At the top, under **Calibration steps**, the live image and a **START SEQUENCE** button, which runs three steps: **Initialization**, **Desaturation** and **Exposure**.
 The **LED** label reads **ON** only while the sequence runs, even if the light is already on.
-Below, four manual tools: **White Balance**, **Lightness**, **Pixel Size** and **Pump Calibration**.
+Below, four tools to use by hand: **White Balance**, **Lightness**, **Pixel Size** and **Pump Calibration**.
 The page is not in the menu: add `/ps/node-red-v2/dashboard/calibration` to the address of your PlanktoScope. See [The Calibration page](calibration.md#the-calibration-page).
 
-![The Calibration page: the live image, the sequence and the four manual tools](images/dashboard/calibration.webp)
+![The Calibration page: 1 the START SEQUENCE button, 2 White Balance, 3 Lightness, 4 Pixel Size, 5 Pump Calibration](images/calibrate/page.webp)
 
 ## Pages outside the dashboard
 

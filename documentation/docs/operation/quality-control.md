@@ -1,14 +1,16 @@
 # Check the quality of an acquisition
 
-!!! tip "In short"
+On **Validation**, press **Open** on the acquisition. Nine panels tell you whether it is good enough to keep.
 
-    1. On **Validation**, press **Open** on the acquisition.
-    2. Read the nine **Quality Control** panels: green is good, orange is to review, red needs an action.
-    3. Fix the cause of each red panel with the table below, then take a new acquisition.
+!!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
-The **Validation** page of the dashboard checks each segmented acquisition with nine panels. Each panel shows one measurement and a verdict. The **View details** button of a panel opens its details, with the advice of the dashboard.
+    Another model? Open the guides of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1).
 
-Panels 1 to 4 look at the background of the images, with no objects: the segmenter computes it from the first images of the acquisition (nine of the first ten). Panels 5 to 9 look at the objects found.
+![The nine Quality Control panels, numbered from 1 to 9, some green, some orange, some red](images/quality/panels.webp)
+
+**Green** is good. **Orange** is to review. **Red** needs an action: fix the cause with the table below, then take a new acquisition. This example has a problem of light, of cleanliness and of flow.
+
+The **i** button of a panel opens its details, with the advice of the dashboard.
 
 ## What to do when a panel warns
 
@@ -24,39 +26,62 @@ Panels 1 to 4 look at the background of the images, with no objects: the segment
 | 8. Flow Stability | The number of objects is steady from one image to the next. | Look for air bubbles, clogs and leaks in the tubing; mix the sample. |
 | 9. Spatial Distribution | The objects are spread across the width of the flow cell. | Check the tubing for a partial clog and the seating of the flow cell. |
 
-## Thresholds
+### What the faults look like
 
-The verdict of each panel comes from these limits.
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![An image that is dark and yellow](../troubleshooting/images/coloured.webp)
+**Panels 1 and 2.** Dark, coloured background: calibrate.
+</div>
+<div markdown>
+![An image with a black left edge](images/first-acquisition/image-dark-edge.webp)
+**Panel 4.** Dark edge: seat the flow cell again.
+</div>
+<div markdown>
+![A blurry image](images/first-acquisition/image-blurry.webp)
+**Panel 5.** Blurry objects: focus again.
+</div>
+</div>
 
-| Panel | Measurement | Good | To review | Needs an action |
-| --- | --- | --- | --- | --- |
-| 1. Lightness calibration | Mean brightness of the background, from 0 to 255. The target is 230. | 220 to 240 | 200 to 220, or above 240 | Below 200 |
-| 2. Saturation calibration | Colour saturation of the background | 5% or less | 5% to 10% | Above 10% |
-| 3. Cleanness of optical trail | Number of dark spots in the background. The top and bottom 5% of the image are ignored. | 0 | 1 or 2 | 3 or more |
-| 4. Flowcell Alignment | Illumination quality score | 85% or more | 70% to 85% | Below 70% |
-| 5. Object Focus Quality | Share of objects that the dashboard counts as sharp, from the focus score of each object | 70% or more | 50% to 70% | Below 50% |
-| 6. Flowcell Clogging | Share of objects that stay at the same place for 8 images or more | Below 5% | 5% to 10% | 10% or more |
-| 7. Sample Concentration | Mean number of objects per image | 30 or more | 10 to 30 | Below 10 |
-| 8. Flow Stability | Variation of the number of objects per image (coefficient of variation) | Below 30% | 30% to 60% | 60% or more |
-| 9. Spatial Distribution | Largest gap between the share of objects in one third of the image width and an even 33.3% | 9 points or less | 9 to 18 points | Above 18 points |
+These three are a good image, modified to show each fault.
 
-Panel 4 also names a fault when it finds one: an edge of the image that reaches the limit of the sensor (above 250), an edge much brighter than the centre, or a dark edge where the side of the flow cell is in the image.
+!!! warning "The panels do not check the magnification"
 
-The panels do not check that the [magnification setting](first-acquisition.md#choose-the-magnification-of-the-parts-you-mounted) matches the parts mounted. Check it yourself: nothing in the images shows a wrong setting.
+    Check yourself that the [magnification setting](first-acquisition.md#magnification) matches the parts mounted: nothing in the images shows a wrong setting.
 
 ## The gallery
 
-Below the panels, the **Gallery** shows the objects found, with a scale bar.
+Below the panels, the **Gallery** shows the objects found, each with a scale bar.
 
-| Control | What it does |
-| --- | --- |
-| **Image zoom** | Changes the size of the thumbnails. |
-| **Filter by ID** | Shows the objects whose ID contains what you type. |
-| **Sort by metric** | Sorts the objects by a measurement, for example **Equivalent Diameter** or **Sharpness**. The **Metrics Glossary** explains each measurement. |
-| **Per page** | Sets the number of objects on a page. |
-| Click on an object | Opens its measurements, in pixels and in µm. |
+![The controls of the gallery, numbered: 1 Image zoom, 2 Filter by ID, 3 Sort by metric, 4 Per page, 5 an object](images/quality/gallery.webp)
+
+1. **Image zoom**: the size of the thumbnails.
+2. **Filter by ID**: only the objects whose ID contains what you type.
+3. **Sort by metric**: by a measurement, for example **Equivalent Diameter** or **Sharpness**. The book icon opens the **Metrics Glossary**, which explains each one.
+4. **Per page**: the number of objects on a page.
+5. **An object**: click on it to open its measurements, in pixels and in µm.
 
 For a very large acquisition, the gallery only shows the largest objects, and says so above the thumbnails. The EcoTaxa file always holds all the objects.
+
+## Thresholds
+
+??? info "The limits of each panel"
+
+    | Panel | Measurement | Good | To review | Needs an action |
+    | --- | --- | --- | --- | --- |
+    | 1. Lightness calibration | Mean brightness of the background, from 0 to 255. The target is 230. | 220 to 240 | 200 to 220, or above 240 | Below 200 |
+    | 2. Saturation calibration | Colour saturation of the background | 5% or less | 5% to 10% | Above 10% |
+    | 3. Cleanness of optical trail | Number of dark spots in the background. The top and bottom 5% of the image are ignored. | 0 | 1 or 2 | 3 or more |
+    | 4. Flowcell Alignment | Illumination quality score | 85% or more | 70% to 85% | Below 70% |
+    | 5. Object Focus Quality | Share of objects that the dashboard counts as sharp, from the focus score of each object | 70% or more | 50% to 70% | Below 50% |
+    | 6. Flowcell Clogging | Share of objects that stay at the same place for 8 images or more | Below 5% | 5% to 10% | 10% or more |
+    | 7. Sample Concentration | Mean number of objects per image | 30 or more | 10 to 30 | Below 10 |
+    | 8. Flow Stability | Variation of the number of objects per image (coefficient of variation) | Below 30% | 30% to 60% | 60% or more |
+    | 9. Spatial Distribution | Largest gap between the share of objects in one third of the image width and an even 33.3% | 9 points or less | 9 to 18 points | Above 18 points |
+
+    Panels 1 to 4 look at the background of the images, with no objects: the segmenter computes it from the first images of the acquisition (nine of the first ten). Panels 5 to 9 look at the objects found.
+
+    Panel 4 also names a fault when it finds one: an edge of the image that reaches the limit of the sensor (above 250), an edge much brighter than the centre, or a dark edge where the side of the flow cell is in the image.
 
 ## Next
 

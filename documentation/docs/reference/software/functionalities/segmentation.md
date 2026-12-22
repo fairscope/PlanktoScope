@@ -1,28 +1,37 @@
 # Image segmentation
 
-!!! tip "In short"
+The **segmenter** finds the objects in the raw images of an acquisition, measures them, and writes one zip file for [EcoTaxa](https://ecotaxa.obs-vlfr.fr/). You start it from the [Segmentation page](../../../operation/first-acquisition.md#segmentation) of the dashboard.
 
-    The **segmenter** takes the raw images of an acquisition and, for each one:
+!!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
-    1. removes the background,
-    2. finds what is darker than the background,
-    3. keeps the objects larger than the minimum size (20 µm by default),
-    4. saves one small image per object, with its measurements.
+    Another model? Open the guides of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1).
 
-    It then writes one zip file for [EcoTaxa](https://ecotaxa.obs-vlfr.fr/). You start it from the [Segmentation page](../../../operation/first-acquisition.md#5-segmentation-find-the-objects) of the dashboard.
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;font-size:15px;line-height:1.4;margin:0 0 16px" markdown>
+<div markdown>
+![An even, light background](../images/seg-1-background.webp)
+**[Background](#1-background)**<br/>What does not move
+</div>
+<div markdown>
+![The image divided by the background](../images/seg-2-corrected.webp)
+**[Corrected](#2-corrected-image)**<br/>Only the objects are left
+</div>
+<div markdown>
+![White objects on black](../images/seg-3-mask.webp)
+**[Mask](#3-mask)**<br/>What is darker
+</div>
+<div markdown>
+![A blue box around each object](../images/seg-4-objects.webp)
+**[Objects](#4-objects)**<br/>20 µm or more, by default
+</div>
+<div markdown>
+![Six objects, each cut out](../images/seg-5-export.webp)
+**[Results](#5-results)**<br/>One image each, and a table
+</div>
+</div>
 
-This page describes each step precisely, and lists the measurements of each object.
+These pictures come from one image of Lake Geneva, with the operations of the segmenter. Only the background was estimated from that single image.
 
 ## Steps
-
-```mermaid
-flowchart LR
-    raw[Raw images] --> flat[1. Background]
-    flat --> corrected[2. Corrected image]
-    corrected --> mask[3. Mask]
-    mask --> objects[4. Objects]
-    objects --> zip[5. EcoTaxa zip]
-```
 
 The segmenter works on one acquisition at a time, image after image, in the order of their names.
 
@@ -87,6 +96,10 @@ Each measurement is a column of the EcoTaxa table, with the prefix `object_`: `a
 Lengths are in µm and areas in µm², converted with the size of a pixel (`process_pixel`). Positions in the image are in pixels. If the acquisition has no valid pixel size, everything is in pixels.
 
 The values come from the [region properties of scikit-image](https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.regionprops).
+
+![A tintinnid with its outline, the disc of the same area, the ellipse that fits it best and its bounding box](../images/measures.webp)
+
+The four shapes behind most measurements.
 
 ### Size
 

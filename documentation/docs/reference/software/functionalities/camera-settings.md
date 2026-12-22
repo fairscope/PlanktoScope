@@ -1,5 +1,9 @@
 # Camera settings
 
+!!! info "For the PlanktoScope v3.0 (software v2026.0)"
+
+    Another model? Open the guides of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1).
+
 !!! tip "In short"
 
     You do not set the camera by hand. The **camera calibration** of the Preview page sets the light and the white balance for you. Run it at the start of each session: see [Calibrate](../../../operation/calibration.md).

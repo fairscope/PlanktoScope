@@ -2,19 +2,38 @@
 
 Find your problem below. If it is not listed, or the steps do not help, [ask for help](#ask-for-help).
 
+!!! info "For the PlanktoScope v3.0 (software v2026.0)"
+
+    Another model? Open the guides of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1).
+
 !!! tip "In short"
 
     1. Reload the page in your web browser.
     2. Restart the PlanktoScope: menu with its name (top right), then **Reboot**. Wait two minutes.
     3. Still stuck? [Ask for help](#ask-for-help) with your model, your software version and a screenshot.
 
-| Where is the problem? | Go to |
-| --- | --- |
-| I cannot reach the PlanktoScope | [Connection](#connection) |
-| It does not start, or the dashboard does not react | [Power and dashboard](#power-and-dashboard) |
-| The images or the results look wrong | [Acquisition and segmentation](#acquisition-and-segmentation) |
-| Storage, download, EcoTaxa | [Data](#data) |
-| The update does not work | [Update](#update) |
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;font-size:15px;line-height:1.4;margin:0 0 16px" markdown>
+<div markdown>
+![The Wi-Fi of the PlanktoScope in a list](images/connection.webp)
+**[Connection](#connection)**<br/>I cannot reach the PlanktoScope
+</div>
+<div markdown>
+![A red light: plugged in, but off](images/button-red.webp)
+**[Power and dashboard](#power-and-dashboard)**<br/>It does not start or react
+</div>
+<div markdown>
+![A blurry image](images/images.webp)
+**[Images and results](#acquisition-and-segmentation)**<br/>They look wrong
+</div>
+<div markdown>
+![The Storage card of the home page](images/data.webp)
+**[Data](#data)**<br/>Storage, download, EcoTaxa
+</div>
+<div markdown>
+![The Software update page](images/update.webp)
+**[Update](#update)**<br/>It does not work
+</div>
+</div>
 
 ## Connection
 
@@ -52,7 +71,18 @@ For example, on Fedora and Ubuntu, the setting is called "Use this connection on
 
 ### My PlanktoScope v3.0 does not start after a shutdown
 
-After each shutdown, it stays off until you press the power button at the back again, even if the power supply stays plugged in.
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Red light: plugged in, but off](images/button-red.webp)
+**Red**: plugged in, but off. Press the power button at the back.
+</div>
+<div markdown>
+![Green light: on](images/button-green.webp)
+**Green**: it is on. Wait two minutes for its Wi-Fi.
+</div>
+</div>
+
+After each shutdown, it stays off until you press the power button again, even if the power supply stays plugged in.
 
 ### The dashboard does not respond, or the preview stays black
 
@@ -72,18 +102,31 @@ The **Acquisition ID** is probably already used for this sample and this samplin
 
 ### The images are too dark, too bright or coloured
 
+![An image that is dark and yellow](images/coloured.webp){ width="320" }
+
 Run the camera calibration: on **Preview**, press **Calibrate**, then **Start calibration**, with sample or clean water in the flow cell. See [Camera calibration](../operation/calibration.md#camera-calibration).
 
 ### The objects are blurry
 
 Focus again on **Preview** with **Near** and **Far**, using smaller moves as you get closer. Check that the flow cell sits properly in its holder.
 
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The whole image is blurry](images/images.webp)
+**Blurry everywhere**: focus again.
+</div>
+<div markdown>
+![The left is sharp, the right is blurry](images/tilted.webp)
+**Sharp on one side only**: the flow cell is tilted.
+</div>
+</div>
+
 If one side of the image is sharp and the other is blurry, the flow cell is tilted: seat it again.
 If the objects are sharp at two different focus positions, you are looking at the two walls of the flow cell: set the focus halfway between them.
 
 ### The sizes in my data look wrong
 
-Check the magnification setting of the Acquisition page against the lenses and the flow cell that are mounted: see [Choose the magnification](../operation/first-acquisition.md#choose-the-magnification-of-the-parts-you-mounted). A wrong setting scales every size, and the acquisition must be taken again.
+Check the magnification setting of the Acquisition page against the lenses and the flow cell that are mounted: see [Check the magnification twice](../operation/first-acquisition.md#magnification). A wrong setting scales every size, and the acquisition must be taken again.
 
 ### The segmentation finds few objects, or none
 
@@ -103,32 +146,37 @@ The **Storage** card of the home page turns red above 90%. [Copy your data](../o
 
 ### I made a mistake in the metadata
 
-**The acquisition is on the PlanktoScope, not yet in EcoTaxa.**
-The values are in the `metadata.json` file of the acquisition, in `img/` (see [Where the data are](../operation/your-data.md#where-the-data-are)).
+Open the case that fits.
 
-1. Copy `metadata.json` to your computer with an [SFTP program](../operation/your-data.md#copy-your-data-to-your-computer), and keep a copy of it as it was.
-2. Correct the value in a plain text editor, and change nothing else.
-   Keep the kind of each value: a number stays a number without quotes, a text stays between quotes.
-   The EcoTaxa file gets its column types from it.
-3. Check that the file is still valid JSON: the same braces, quotes and commas as before.
-   If it is not, the acquisition disappears from the list of the Segmentation page: put your copy back and it returns.
-4. Put the file back at the same place with the SFTP program.
-5. If the acquisition is already segmented, press **Delete segmentation** on **Validation**.
-   This erases its objects and its EcoTaxa zip for good: the next step makes them again.
-6. Press **Segment** on the Segmentation page, with the same minimal diameter as before if you segment again: the EcoTaxa file takes the corrected value.
+??? question "The acquisition is on the PlanktoScope, not yet in EcoTaxa"
 
-Do not change the sample id, the acquisition id or the date this way: they are also the names of the folders.
-Afterwards, `integrity.check` no longer matches `metadata.json`.
+    The values are in the `metadata.json` file of the acquisition, in `img/` (see [Where the data are](../operation/your-data.md#where-the-data-are)).
 
-**You have the zip, not yet in EcoTaxa.**
-Work on a copy.
-Correct the column in every line of the `.tsv` file, keep its two header lines, and zip the files again with no folder inside.
-In a spreadsheet, set the `object_date` and `object_time` columns to text first.
-Otherwise a date such as `2026-06-12` can be rewritten in another format, and a time such as `0930` becomes `930`.
+    1. Copy `metadata.json` to your computer with an [SFTP program](../operation/your-data.md#copy-your-data-to-your-computer), and keep a copy of it as it was.
+    2. Correct the value in a plain text editor, and change nothing else.
+       Keep the kind of each value: a number stays a number without quotes, a text stays between quotes.
+       The EcoTaxa file gets its column types from it.
+    3. Check that the file is still valid JSON: the same braces, quotes and commas as before.
+       If it is not, the acquisition disappears from the list of the Segmentation page: put your copy back and it returns.
+    4. Put the file back at the same place with the SFTP program.
+    5. If the acquisition is already segmented, press **Delete segmentation** on **Validation**.
+       This erases its objects and its EcoTaxa zip for good: the next step makes them again.
+    6. Press **Segment** on the Segmentation page, with the same minimal diameter as before if you segment again: the EcoTaxa file takes the corrected value.
 
-**The acquisition is already in EcoTaxa.**
-Use **Batch edit metadata** in EcoTaxa.
-It cannot be undone, and it cannot change the sample id or the acquisition id.
+    Do not change the sample id, the acquisition id or the date this way: they are also the names of the folders.
+    Afterwards, `integrity.check` no longer matches `metadata.json`.
+
+??? question "You have the zip, not yet in EcoTaxa"
+
+    Work on a copy.
+    Correct the column in every line of the `.tsv` file, keep its two header lines, and zip the files again with no folder inside.
+    In a spreadsheet, set the `object_date` and `object_time` columns to text first.
+    Otherwise a date such as `2026-06-12` can be rewritten in another format, and a time such as `0930` becomes `930`.
+
+??? question "The acquisition is already in EcoTaxa"
+
+    Use **Batch edit metadata** in EcoTaxa.
+    It cannot be undone, and it cannot change the sample id or the acquisition id.
 
 The [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) details the three cases (step 17).
 
