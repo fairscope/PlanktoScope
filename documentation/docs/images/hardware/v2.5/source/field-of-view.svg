@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Export: rsvg-convert -w 1600 -b white field-of-view.svg -o field-of-view.png && cwebp -lossless field-of-view.png -o field-of-view.webp (font: Poppins Medium, from Google Fonts) -->
+<path fill="#fff" fill-rule="evenodd" d="M292.5 74 l0 707 50.5 0 0 -707 z"/>
+<path stroke="#212529" stroke-width="2.8" d="M292.1 781.2 l0 -707.6 M292.1 781.2 l51.2 0 M292.1 73.6 l51.2 0 M343.3 781.2 l0 -707.6 M292.1 781.2 l0 -707.6 M292.1 781.2 l51.2 0 M292.1 73.6 l51.2 0 M343.3 781.2 l0 -707.6"/>
+<path stroke="#96A4B0" stroke-width="1.8" d="M295.1 73.6 l0 707.6"/>
+<path stroke="#96A4B0" stroke-width="1.8" d="M340.3 73.6 l0 707.6"/>
+<path stroke="#96A4B0" stroke-width="1.8" d="M337.9 400.6 l102.1 -250.6"/>
+<path stroke="#96A4B0" stroke-width="1.8" d="M337.9 454.3 l102.1 295.7"/>
+<rect x="297.6" y="400.6" width="40.3" height="53.7" fill="#076ECA" stroke="#076ECA" stroke-width="2"/>
+<rect x="440" y="150" width="449.7" height="600" fill="#fff" stroke="#076ECA" stroke-width="6"/>
+<circle cx="601.9" cy="220" r="1.68" fill="#212529" stroke="none"/>
+<text x="675.9" y="231.0" font-family="Poppins" font-weight="500" font-size="32" text-anchor="start" fill="#212529">20 µm</text>
+<circle cx="601.9" cy="315" r="7.01" fill="#fff" stroke="#212529" stroke-width="2.8"/>
+<text x="675.9" y="326.0" font-family="Poppins" font-weight="500" font-size="32" text-anchor="start" fill="#212529">100 µm</text>
+<circle cx="601.9" cy="435" r="15.41" fill="#fff" stroke="#212529" stroke-width="2.8"/>
+<text x="675.9" y="446.0" font-family="Poppins" font-weight="500" font-size="32" text-anchor="start" fill="#212529">200 µm</text>
+<circle cx="601.9" cy="600" r="40.63" fill="#fff" stroke="#212529" stroke-width="2.8"/>
+<text x="675.9" y="611.0" font-family="Poppins" font-weight="500" font-size="32" text-anchor="start" fill="#212529">500 µm</text>
+<path stroke="#96A4B0" stroke-width="1.8" d="M440 142 l0 -52"/>
+<path stroke="#96A4B0" stroke-width="1.8" d="M889.7 142 l0 -52"/>
+<path stroke="#076ECA" stroke-width="4" d="M454 100 l421.7 0"/>
+<path fill="#076ECA" stroke="none" d="M889.7 100 l-20 8 0 -16 z"/>
+<path fill="#076ECA" stroke="none" d="M440 100 l20 -8 0 16 z"/>
+<text x="664.9" y="73.3" font-family="Poppins" font-weight="500" font-size="38" text-anchor="middle" fill="#076ECA" stroke="#fff" stroke-opacity=".92" stroke-width="12" paint-order="stroke">2675 µm</text>
+<path stroke="#96A4B0" stroke-width="1.8" d="M897.7 150 l44 0"/>
+<path stroke="#96A4B0" stroke-width="1.8" d="M897.7 750 l44 0"/>
+<path stroke="#076ECA" stroke-width="4" d="M931.7 164 l0 572"/>
+<path fill="#076ECA" stroke="none" d="M931.7 750 l-8 -20 16 0 z"/>
+<path fill="#076ECA" stroke="none" d="M931.7 150 l8 20 -16 0 z"/>
+<text x="951.7" y="463.3" font-family="Poppins" font-weight="500" font-size="38" text-anchor="start" fill="#076ECA" stroke="#fff" stroke-opacity=".92" stroke-width="12" paint-order="stroke">3569 µm</text>
+<text x="317.7" y="866.0" font-family="Poppins" font-weight="500" font-size="34" text-anchor="middle" fill="#212529" stroke="#fff" stroke-opacity=".92" stroke-width="10" paint-order="stroke">Flow cell</text>
+</svg>
