@@ -1,5 +1,9 @@
 # MQTT API
 
+!!! info "For the PlanktoScope v3.0 (software v2026.0)"
+
+    Another model? Open the guides of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1).
+
 !!! tip "In short"
 
     Every part of the PlanktoScope is driven by [MQTT](https://mqtt.org/) messages: the dashboard uses them, and your own program can send the same ones.

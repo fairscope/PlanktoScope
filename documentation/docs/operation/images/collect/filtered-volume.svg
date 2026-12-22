@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="330" viewBox="0 0 400 330" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>text{font-family:Poppins,sans-serif;fill:#212529}</style>
+<rect width="400" height="330" fill="#fff"/>
+<path d="M90 90L300 90A22 62 0 0 1 300 214L90 214Z" fill="#F3F6FA" stroke="none"/>
+<path d="M90 90L300 90M90 214L300 214" stroke="#212529" stroke-width="2" fill="none" stroke-dasharray='6 6'/>
+<ellipse cx="300" cy="152" rx="22" ry="62" stroke="#212529" stroke-width="2" stroke-dasharray="6 6"/>
+<ellipse cx="90" cy="152" rx="22" ry="62" fill="#076ECA" stroke="#212529" stroke-width="2.5"/>
+<path d="M97.7 250.0L292.3 250.0" stroke="#076ECA" stroke-width="3" />
+<path d="M300 250L290.1 254.8L290.1 245.2Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<path d="M90 250L99.9 245.2L99.9 254.8Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<text x="195" y="276" font-size="17" text-anchor="middle" style="fill:#212529;font-weight:500">Distance</text>
+<text x="90" y="70" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Area of the mouth</text>
+<text x="200" y="158" font-size="18" text-anchor="middle" style="fill:#212529;font-weight:500">Filtered volume</text></svg>

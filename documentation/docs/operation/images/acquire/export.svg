@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>text{font-family:Poppins,sans-serif;fill:#212529}</style>
+<rect width="400" height="300" fill="#fff"/>
+<rect x="70" y="80" width="110" height="140" rx="10" stroke="#212529" stroke-width="2.5" fill="#fff"/>
+<path d="M131 92L137 92" stroke="#212529" stroke-width="3" />
+<path d="M119 102L125 102" stroke="#212529" stroke-width="3" />
+<path d="M131 112L137 112" stroke="#212529" stroke-width="3" />
+<path d="M119 122L125 122" stroke="#212529" stroke-width="3" />
+<path d="M131 132L137 132" stroke="#212529" stroke-width="3" />
+<path d="M119 142L125 142" stroke="#212529" stroke-width="3" />
+<path d="M131 152L137 152" stroke="#212529" stroke-width="3" />
+<text x="125" y="196" font-size="22" text-anchor="middle" style="fill:#076ECA;font-weight:500">.zip</text>
+<path d="M205 150L257.3 150.0" stroke="#076ECA" stroke-width="3" />
+<path d="M265 150L255.1 154.8L255.1 145.2Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<text x="325" y="146" font-size="19" text-anchor="middle" style="fill:#212529;font-weight:500">EcoTaxa</text>
+<text x="325" y="168" font-size="12.5" text-anchor="middle" style="fill:#565C67;font-weight:500">sort and identify</text>
+<circle cx="46" cy="46" r="34" fill="#076ECA" stroke="#fff" stroke-width="3"/>
+<text x="46" y="60.28" font-size="40.1" text-anchor="middle" style="fill:#fff">4</text></svg>

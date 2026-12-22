@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="320" viewBox="0 0 590 320" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>text{font-family:Poppins,sans-serif;fill:#212529}</style>
+<rect width="590" height="320" fill="#fff"/>
+<rect x="12" y="156.0" width="106.75" height="80.0" rx="1" stroke="#076ECA" stroke-width="2.5" fill="#fff"/>
+<text x="65.375" y="146.0" font-size="13" text-anchor="middle" style="fill:#076ECA;font-weight:500">2135 × 1600 µm</text>
+<text x="65.375" y="260" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">High</text>
+<text x="65.375" y="280" font-size="13" text-anchor="middle" style="fill:#565C67;font-weight:500">100 µm cell</text>
+<circle cx="41.375" cy="196.0" r="12.5" stroke="#212529" stroke-width="1.4"/>
+<circle cx="68.375" cy="196.0" r="5" stroke="#212529" stroke-width="1.4"/>
+<circle cx="84.375" cy="196.0" r="2.5" stroke="#212529" stroke-width="1.4"/>
+<rect x="136" y="121.0" width="153.5" height="115.0" rx="1" stroke="#076ECA" stroke-width="2.5" fill="#fff"/>
+<text x="212.75" y="111.0" font-size="13" text-anchor="middle" style="fill:#076ECA;font-weight:500">3070 × 2300 µm</text>
+<text x="212.75" y="260" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Medium</text>
+<text x="212.75" y="280" font-size="13" text-anchor="middle" style="fill:#565C67;font-weight:500">300 µm cell</text>
+<circle cx="188.75" cy="178.5" r="12.5" stroke="#212529" stroke-width="1.4"/>
+<circle cx="215.75" cy="178.5" r="5" stroke="#212529" stroke-width="1.4"/>
+<circle cx="231.75" cy="178.5" r="2.5" stroke="#212529" stroke-width="1.4"/>
+<rect x="307" y="32.5" width="271.5" height="203.5" rx="1" stroke="#076ECA" stroke-width="2.5" fill="#fff"/>
+<text x="442.75" y="22.5" font-size="13" text-anchor="middle" style="fill:#076ECA;font-weight:500">5430 × 4070 µm</text>
+<text x="442.75" y="260" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Low</text>
+<text x="442.75" y="280" font-size="13" text-anchor="middle" style="fill:#565C67;font-weight:500">500 µm cell</text>
+<circle cx="418.75" cy="134.25" r="12.5" stroke="#212529" stroke-width="1.4"/>
+<circle cx="445.75" cy="134.25" r="5" stroke="#212529" stroke-width="1.4"/>
+<circle cx="461.75" cy="134.25" r="2.5" stroke="#212529" stroke-width="1.4"/>
+<path d="M12 306L62 306" stroke="#212529" stroke-width="2.5" />
+<text x="70" y="311" font-size="14" text-anchor="start" style="fill:#212529;font-weight:500">1 mm</text></svg>

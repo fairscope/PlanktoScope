@@ -1,5 +1,9 @@
 # Exported metadata
 
+!!! info "For the PlanktoScope v3.0 (software v2026.0)"
+
+    Another model? Open the guides of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1).
+
 !!! tip "In short"
 
     The **Download .zip** button of the Validation page gives one zip file per acquisition, ready to load into [EcoTaxa](https://ecotaxa.obs-vlfr.fr/). It holds one image per object and one table with one line per object. To load it, see [Get your data out](../../../operation/your-data.md#load-an-acquisition-into-ecotaxa).
@@ -58,6 +62,6 @@ Positions in the image (`object_bx`, `object_by`, `object_bw`, `object_bh`, `obj
 | `sample_id` | The same value as `acq_id` | The sample id as typed: `Station 4` |
 | `process_export_version` | Absent | `2` |
 
-What this changes in EcoTaxa is explained in [Get your data out](../../../operation/your-data.md#samples-and-acquisitions-in-ecotaxa).
+What this changes in EcoTaxa is explained in [Get your data out](../../../operation/your-data.md#load-an-acquisition-into-ecotaxa).
 
 The outline of each object is not in the table: EcoTaxa rejects text fields longer than 250 characters.

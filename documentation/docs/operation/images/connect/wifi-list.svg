@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 30 1140 847.5" width="640" height="476" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>text{font-family:Poppins,sans-serif;font-weight:500}</style>
+<rect x="40" y="40" width="1120" height="820" rx="18" fill="#fff" stroke="#212529" stroke-width="2.8"/>
+<path stroke="#212529" stroke-width="2.4" d="M40 140H1160"/>
+<circle cx="80" cy="90" r="9" stroke="#ADB5BD" stroke-width="2.4"/>
+<circle cx="112" cy="90" r="9" stroke="#ADB5BD" stroke-width="2.4"/>
+<circle cx="144" cy="90" r="9" stroke="#ADB5BD" stroke-width="2.4"/>
+<text x="603" y="103" font-size="35" text-anchor="middle" fill="#212529">Wi-Fi</text>
+<g transform="translate(600 490) scale(1.27) translate(-600 -423)">
+<rect x="190" y="195" width="820" height="88" rx="10" fill="#076ECA" stroke="#076ECA" stroke-width="2.4"/>
+<path d="M235.2 247.2A14 14 0 0 1 254.8 247.2" stroke="#fff" stroke-width="7"/>
+<path d="M225.4 237.4A28 28 0 0 1 264.6 237.4" stroke="#fff" stroke-width="7"/>
+<path d="M215.6 227.6A42 42 0 0 1 274.4 227.6" stroke="#fff" stroke-width="7"/>
+<circle cx="245" cy="257" r="5" fill="#fff"/>
+<text x="300" y="250" font-size="33" text-anchor="start" fill="#fff">PlanktoScope chain-list</text>
+<rect x="950" y="233" width="26" height="21" rx="4" fill="#fff"/>
+<path d="M955 233V226a8 8 0 0 1 16 0V233" stroke="#fff" stroke-width="4"/>
+<rect x="190" y="300" width="820" height="88" rx="10" fill="#fff" stroke="#DEE2E6" stroke-width="2.4"/>
+<path d="M235.2 352.2A14 14 0 0 1 254.8 352.2" stroke="#212529" stroke-width="7"/>
+<path d="M225.4 342.4A28 28 0 0 1 264.6 342.4" stroke="#212529" stroke-width="7"/>
+<path d="M215.6 332.6A42 42 0 0 1 274.4 332.6" stroke="#212529" stroke-width="7"/>
+<circle cx="245" cy="362" r="5" fill="#212529"/>
+<text x="300" y="355" font-size="33" text-anchor="start" fill="#212529">Office</text>
+<rect x="950" y="338" width="26" height="21" rx="4" fill="#212529"/>
+<path d="M955 338V331a8 8 0 0 1 16 0V338" stroke="#212529" stroke-width="4"/>
+<rect x="190" y="405" width="820" height="88" rx="10" fill="#fff" stroke="#DEE2E6" stroke-width="2.4"/>
+<path d="M235.2 457.2A14 14 0 0 1 254.8 457.2" stroke="#212529" stroke-width="7"/>
+<path d="M225.4 447.4A28 28 0 0 1 264.6 447.4" stroke="#212529" stroke-width="7"/>
+<path d="M215.6 437.6A42 42 0 0 1 274.4 437.6" stroke="#212529" stroke-width="7"/>
+<circle cx="245" cy="467" r="5" fill="#212529"/>
+<text x="300" y="460" font-size="33" text-anchor="start" fill="#212529">Guest</text>
+<rect x="950" y="443" width="26" height="21" rx="4" fill="#212529"/>
+<path d="M955 443V436a8 8 0 0 1 16 0V443" stroke="#212529" stroke-width="4"/>
+<text x="205" y="560" font-size="27" text-anchor="start" fill="#565c67">Password</text>
+<rect x="190" y="580" width="560" height="72" rx="8" fill="#fff" stroke="#076ECA" stroke-width="4"/>
+<text x="215" y="627" font-size="34" text-anchor="start" fill="#076ECA">copepode</text>
+<rect x="780" y="580" width="230" height="72" rx="8" fill="#076ECA" stroke="#076ECA" stroke-width="2.4"/>
+<text x="895" y="626" font-size="30" text-anchor="middle" fill="#fff">Join</text></g></svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="330" viewBox="0 0 400 330" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>text{font-family:Poppins,sans-serif;fill:#212529}</style>
+<rect width="400" height="330" fill="#fff"/>
+<path d="M10 72q10 -8 20 0t20 0q10 -8 20 0t20 0q10 -8 20 0t20 0q10 -8 20 0t20 0q10 -8 20 0t20 0q10 -8 20 0t20 0q10 -8 20 0t20 0q10 -8 20 0t20 0q10 -8 20 0t20 0" stroke="#076ECA" stroke-width="2.5" fill="none" />
+<path d="M215 45L350 45L330 72L232 72Z" stroke="#212529" stroke-width="2" fill="#fff" />
+<path d="M262 45L262 22L305 22L318 45" stroke="#212529" stroke-width="2" fill="#fff" />
+<path d="M218 58L150 158" stroke="#212529" stroke-width="1.6" fill="none" />
+<g transform="translate(116 162) rotate(90) scale(.42)"></g>
+<g transform="rotate(68 134 172) translate(134 172) scale(.4)">
+<path d="M-105 0L-12 230M105 0L12 230" stroke="#212529" stroke-width="2" fill="none" />
+<path d="M-95 26A95 25 0 0 0 95 26" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M-84 51A84 22 0 0 0 84 51" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M-74 77A74 19 0 0 0 74 77" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M-64 102A64 17 0 0 0 64 102" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M-53 128A53 14 0 0 0 53 128" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M-43 153A43 11 0 0 0 43 153" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M-33 179A33 8 0 0 0 33 179" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M-22 204A22 6 0 0 0 22 204" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M-84 16L-10 230" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M-63 22L-7 230" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M-42 25L-5 230" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M-21 27L-2 230" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M0 27L0 230" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M21 27L2 230" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M42 25L5 230" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M63 22L7 230" stroke="#adb5bd" stroke-width="1" fill="none" />
+<path d="M84 16L10 230" stroke="#adb5bd" stroke-width="1" fill="none" />
+<ellipse cx="0" cy="0" rx="105" ry="27" stroke="#212529" stroke-width="4" fill="#fff"/>
+<path d="M-105 0L0 -110" stroke="#212529" stroke-width="1.6" fill="none" />
+<path d="M105 0L0 -110" stroke="#212529" stroke-width="1.6" fill="none" />
+<path d="M16 27L0 -110" stroke="#212529" stroke-width="1.6" fill="none" />
+<circle cx="0" cy="-110" r="5" fill="#fff" stroke="#212529" stroke-width="2"/>
+<path d="M0 -115.25L0 -155.25" stroke="#212529" stroke-width="2" />
+<rect x="-14" y="228" width="28" height="10" rx="2" stroke="#212529" stroke-width="2" fill="#fff"/>
+<rect x="-12" y="238" width="24" height="34" rx="5" stroke="#212529" stroke-width="2" fill="#076ECA"/></g>
+<path d="M60 290L342.3 290.0" stroke="#076ECA" stroke-width="3" />
+<path d="M350 290L340.1 294.8L340.1 285.2Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<text x="205" y="275" font-size="16" text-anchor="middle" style="fill:#212529;font-weight:500">Distance: speed × duration</text>
+<text x="205" y="316" font-size="14" text-anchor="middle" style="fill:#565C67;font-weight:500">less than 2 knots</text></svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>text{font-family:Poppins,sans-serif;fill:#212529}</style>
+<rect width="720" height="250" fill="#fff"/>
+<path d="M60 138.0L170 138.0L170 182Q170 190 162 190L68 190Q60 190 60 182Z" fill="#076ECA"/>
+<path d="M50 54Q60 56 60 68L60 182Q60 190 68 190L162 190Q170 190 170 182L170 60" stroke="#212529" stroke-width="2" fill="none" />
+<text x="212" y="140" font-size="34" text-anchor="middle" style="fill:#212529;font-weight:500">+</text>
+<path d="M265 138.0L375 138.0L375 182Q375 190 367 190L273 190Q265 190 265 182Z" fill="#D7E7F6"/>
+<path d="M255 54Q265 56 265 68L265 182Q265 190 273 190L367 190Q375 190 375 182L375 60" stroke="#212529" stroke-width="2" fill="none" />
+<path d="M410 130L462.3 130.0" stroke="#076ECA" stroke-width="3" />
+<path d="M470 130L460.1 134.8L460.1 125.2Z" fill="#076ECA" stroke="#076ECA" stroke-width="1"/>
+<path d="M510 86.0L620 86.0L620 182Q620 190 612 190L518 190Q510 190 510 182Z" fill="#076ECA"/>
+<path d="M500 54Q510 56 510 68L510 182Q510 190 518 190L612 190Q620 190 620 182L620 60" stroke="#212529" stroke-width="2" fill="none" />
+<text x="115" y="222" font-size="15" text-anchor="middle" style="fill:#212529;font-weight:500">1 volume of sample</text>
+<text x="320" y="222" font-size="15" text-anchor="middle" style="fill:#212529;font-weight:500">1 volume of filtered water</text>
+<text x="565" y="222" font-size="15" text-anchor="middle" style="fill:#212529;font-weight:500">Concentration Factor: 0.5</text></svg>

@@ -47,3 +47,11 @@ a.headerlink {
 .md-typeset h2 {
   margin-top: 2.4em;
 }
+
+/* Numbers of the steps, in the same blue as the numbers on the pictures.
+   A list that goes on after a picture has both start="4", read here, and
+   style="counter-reset:psd 3", read by the copy of these pages on fairscope.com. */
+.md-typeset ol > li::marker {
+  color: #076eca;
+  font-weight: 700;
+}

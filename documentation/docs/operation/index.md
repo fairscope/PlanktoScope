@@ -1,42 +1,47 @@
 # Acquire
 
-This section follows a sample from the water to EcoTaxa, with the dashboard of the 2026 software.
+Follow a sample from the water to EcoTaxa.
 
-!!! tip "In short"
+!!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
-    1. [Collect a sample](sample-collection.md) and sieve it.
-    2. On the dashboard: **Preview**, **Metadata**, **Acquisition**, **Segmentation**, **Validation**. See [Your first acquisition](first-acquisition.md).
-    3. On **Validation**, check the quality panels, then click **Download .zip** for EcoTaxa.
-    4. Rinse the fluidic path with distilled water.
+    Another model? Open the guides of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1).
 
-```mermaid
-flowchart LR
-    A["Collect<br/>a sample"] --> B["Image it<br/>on the dashboard"]
-    B --> C["Check<br/>the quality"]
-    C --> D["Load it<br/>into EcoTaxa"]
-    B -.-> E["Rinse the<br/>fluidic path"]
-```
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;font-size:15px;line-height:1.4;margin:0 0 16px" markdown>
+<div markdown>
+![A plankton net](images/acquire/collect.webp)
+**[Collect](sample-collection.md)**<br/>Tow a net, sieve
+</div>
+<div markdown>
+![Sharp organisms on a light background](images/acquire/image.webp)
+**[Image](first-acquisition.md)**<br/>The five pages of the dashboard
+</div>
+<div markdown>
+![Coloured gauges of the quality panels](images/acquire/quality.webp)
+**[Check](quality-control.md)**<br/>Read the quality panels
+</div>
+<div markdown>
+![A zip file goes to EcoTaxa](images/acquire/export.webp)
+**[Export](your-data.md)**<br/>Load it into EcoTaxa
+</div>
+<div markdown>
+![Distilled water poured into the syringe](images/acquire/rinse.webp)
+**[Rinse](maintenance.md)**<br/>Distilled water, after each use
+</div>
+</div>
 
-| Step | Page |
-| --- | --- |
-| Get water with plankton in it | [Collect a sample](sample-collection.md) |
-| Fill the flow cell, focus, describe the sample, take the images, find the objects | [Your first acquisition](first-acquisition.md) |
-| Decide whether the acquisition is good enough to keep | [Check the quality](quality-control.md) |
-| Find a button or a field | [The dashboard, page by page](user-interface.md) |
-| Rinse and store the flow cell | [Clean after each use](maintenance.md) |
-| Copy the images and load them into EcoTaxa | [Get your data out](your-data.md) |
+Looking for a button or a field? See [the dashboard, page by page](user-interface.md).
 
-These pages describe the dashboard of the 2026 software, which runs on the PlanktoScope v3.0. A PlanktoScope on v2025.0.0 has another dashboard: see the [documentation of v2025.0.0](https://github.com/fairscope/PlanktoScope/blob/documentation/v2025.0.0/documentation/docs/operation/index.md).
+The software v2025.0.0, for the older models, has [its own documentation](https://github.com/fairscope/PlanktoScope/blob/documentation/v2025.0.0/documentation/docs/operation/index.md).
 
 ## Protocol
 
-For quantitative imaging, follow a protocol: a fixed way to sample, image and count, so that your results can be compared.
-The community protocol is the [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) on protocols.io, from the net to the counts in EcoTaxa.
+To compare your results with others, follow a protocol: a fixed way to sample, image and count.
+The community uses the [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) on protocols.io, from the net to the counts in EcoTaxa.
 The **Learn the basics** item of the dashboard's menu opens it.
 
 This documentation does not copy the protocol: it explains the instrument and its software, and other protocols can exist.
 
-!!! note "The protocol was written for another model"
+??? note "The protocol was written for another model"
 
     Version 5 of the protocol is written for the PlanktoScope v2.6 with the software v2025.0.0, and for organisms of 20 to 200 µm with the 25 mm tube lens and the 12 mm objective lens (the **Medium Mag** setting).
     Its method applies to every PlanktoScope, but the screens of the 2026 software are different:
