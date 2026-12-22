@@ -12,11 +12,11 @@ A calibration sets the light and the colours of the camera, so that your images 
 | --- | --- |
 | Your PlanktoScope is new, from FairScope | [Camera calibration](#camera-calibration), before your first acquisition |
 | You assembled or repaired it yourself | Camera calibration, then [Pixel Size](#pixel-size) and [Pump](#pump) |
-| You changed the optic line | Camera calibration |
+| You swapped the optic line for another one, without opening it | Camera calibration |
 | You took the optics apart, or replaced a lens | Camera calibration, then [Pixel Size](#pixel-size) |
 | You replaced the flow cell or the LED | Camera calibration |
 | You replaced the pump tube | [Pump](#pump) |
-| You [updated the software](software-upgrades.md#after-an-update) | Camera calibration |
+| You [updated the software](software-upgrades.md#after-an-update) | Camera calibration, then check the [Pixel Size](#pixel-size) |
 | The Lightness or Saturation panel of [Validation](quality-control.md) warns | Camera calibration |
 
 ??? info "Why these ones"

@@ -2,7 +2,7 @@
 
 | Your PlanktoScope | How to change the version | Your data |
 | --- | --- | --- |
-| **v3.0**, 2026 software | [Update from the dashboard](#update-from-the-dashboard) | Kept. [A few settings](#after-an-update) are to check |
+| **v3.0**, 2026 software | [Update from the dashboard](#update-from-the-dashboard) | Kept. [A few settings](#after-an-update) are to set again |
 | **v2.6 and older**, v2025.0.0 | [Rewrite the micro-SD card](#planktoscope-v26-and-older) | Erased, unless you copy them first |
 
 To see which version you have, look at the **Software Version** card on the home page of the dashboard. The latest release is on the [releases page](https://github.com/fairscope/PlanktoScope/releases/latest).
@@ -39,8 +39,8 @@ On a computer with internet, first download the update file of the release: [Pla
 ### After an update
 
 1. Check the version on the **Software Version** card of the home page.
-2. Open [http://192.168.4.1/ps/node-red-v2/dashboard/setup](http://192.168.4.1/ps/node-red-v2/dashboard/setup), choose your **Region** again, check the **Timezone**, and click **Save Configuration**.
-3. Before your next acquisition, run the [camera calibration](calibration.md#camera-calibration), check the magnification, and check the fields of the Metadata page.
+2. Open [http://192.168.4.1/ps/node-red-v2/dashboard/setup](http://192.168.4.1/ps/node-red-v2/dashboard/setup), choose your **Region** and your **Timezone** again, and click **Save Configuration**.
+3. Before your next acquisition, run the [camera calibration](calibration.md#camera-calibration), check the magnification and the [pixel size](calibration.md#pixel-size), and check the fields of the Metadata page.
 
 ### Your data are safe
 
@@ -56,7 +56,8 @@ The PlanktoScope keeps two copies of its system. The update is written to the co
     | Hardware version and pump calibration | Kept |
     | Name of the PlanktoScope and of its Wi-Fi | The same: they come from the Raspberry Pi |
     | Region | Lost: choose it again |
-    | Time zone, camera calibration, pixel size, last values typed on the dashboard | To check |
+    | Time zone | Back to UTC: choose it again |
+    | Camera calibration, pixel size, last values typed on the dashboard | To check |
     | Anything you installed or changed in the system | Gone |
 
     An update replaces the whole system. The data partition, which holds `/home/pi/`, stays.
@@ -78,7 +79,7 @@ An update does not need it. Do it before you [reinstall a v3.0](../setup/softwar
 
 This is for the 2026 software. For a micro-SD card, see [Back up the SD card](clone-sd.md).
 
-**Your data.** Open the file browser, [http://192.168.4.1/ps/data/browse/](http://192.168.4.1/ps/data/browse/), and download the folders `img`, `objects` and `export`. See [Get your data out](your-data.md#copy-your-data-to-your-computer).
+**Your data.** Open the file browser, [http://192.168.4.1/ps/data/browse/](http://192.168.4.1/ps/data/browse/), and download the folders `img`, `objects`, `clean` and `export`. Take `captures` too if you see it: it holds the still images taken outside an acquisition. See [Get your data out](your-data.md#copy-your-data-to-your-computer).
 
 **Your hardware settings**, the pump calibration included:
 
@@ -93,7 +94,7 @@ This is for the 2026 software. For a micro-SD card, see [Back up the SD card](cl
 Restore a backup only on the PlanktoScope it comes from: the pump calibration belongs to one instrument. If you reinstalled the software, first [set the hardware version](../setup/software/standard-install.md#2-set-the-hardware-version).
 
 1. In [http://192.168.4.1/admin/cockpit/files](http://192.168.4.1/admin/cockpit/files), open the folder `PlanktoScope`, click **Upload** and choose your `hardware.json`. Confirm with **Replace**.
-2. In the [file browser](http://192.168.4.1/ps/data/browse/), upload the content of your folders `img`, `objects` and `export` to the folders of the same name. For many files, use an [SFTP program](your-data.md#copy-your-data-to-your-computer).
+2. In the [file browser](http://192.168.4.1/ps/data/browse/), upload the content of the folders you saved (`img`, `objects`, `clean`, `export`, `captures`) to the folders of the same name. Create the ones that are missing. For many files, use an [SFTP program](your-data.md#copy-your-data-to-your-computer).
 3. Restart: menu with the name of your PlanktoScope, **Reboot**.
 
 Your acquisitions are back on the **Segmentation** and **Validation** pages.

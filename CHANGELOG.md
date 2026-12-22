@@ -55,9 +55,9 @@ PlanktoScope OS can now be updated in place. You no longer have to write a new S
 * check for an update online, or
 * upload an update file (`.raucb`) from the release page
 
-The disk holds two copies of the system. The update is written to the copy that is not running, and used after a restart. `/home/pi`, with your acquisitions, is on a partition of its own and is kept.
+The disk holds two copies of the system. The update is written to the copy that is not running, and used after a restart. `/home/pi`, with your acquisitions, is on a partition of its own and is kept. The region and the time zone are to choose again after an update.
 
-An instrument that runs v2025.0.0 or older cannot be updated this way: it needs the full image once.
+v2025.0.0 and older cannot be updated this way.
 
 **High Quality preview**
 

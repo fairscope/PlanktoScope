@@ -83,7 +83,7 @@ Everything is on port 80. Replace `192.168.4.1` by the address you use; see [Con
 | `/home/pi/data/export/ecotaxa/` | One zip per segmented acquisition, ready for EcoTaxa | Yes |
 | `/home/pi/data/captures/` | Still images taken outside an acquisition | Yes |
 | `/home/pi/PlanktoScope/hardware.json` | Description of the hardware of this machine: version of the HAT, pump calibration, focus steps, speed limits, default white-balance gains | Yes |
-| `/home/pi/PlanktoScope/config.json` | Hardware version, first-start answers | Yes, but the region is [to choose again](../../operation/software-upgrades.md#after-an-update) |
+| `/home/pi/PlanktoScope/config.json` | Hardware version, first-start answers | Yes, but the region and the time zone are set in the system, and are [to choose again](../../operation/software-upgrades.md#after-an-update) |
 | `/home/pi/PlanktoScope/calibration.json` | Default size of a pixel for each magnification | Yes |
 | `/opt/PlanktoScope/node-red/context/` | Memory of the dashboard: colour gains, light, pixel size, last values typed | No: each copy of the system has its own |
 | `/opt/PlanktoScope/` | The software | Replaced |

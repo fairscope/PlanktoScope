@@ -154,14 +154,16 @@ There are two ways. Opening the PlanktoScope is not described here: ask FairScop
         lsblk -d -o NAME,SIZE,MODEL
         ```
 
-    5. Download the image and check it. The second command must answer `OK`:
+        If yours has another name, use that name in step 6.
+
+    5. Download the image and check it. The second command must answer `OK`. It uses the SHA-256 checksum that the [release page](https://github.com/fairscope/PlanktoScope/releases/tag/v2026.0.1) gives for this file:
 
         ```sh
         curl -LO https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-2026.0.1.img.xz
         echo "cc68b82b8add33b0180e48fa72e34668fef61287efe8623e2a088946518a6182  PlanktoScopeOS-2026.0.1.img.xz" | sha256sum -c
         ```
 
-    6. Write it to the SSD. This erases the SSD:
+    6. Write it to the SSD. This erases the disk named after `of=/dev/`: check that it is the one of step 4.
 
         ```sh
         xzcat PlanktoScopeOS-2026.0.1.img.xz | sudo dd of=/dev/nvme0n1 bs=4M status=progress conv=fsync
@@ -181,7 +183,7 @@ The image is the same for every instrument and holds no hardware settings. The f
 
 !!! warning "Do not click Save on a PlanktoScope that works"
 
-    It puts the hardware settings back to the defaults of the version, the pump calibration included, and asks the first-start questions again.
+    It puts the hardware settings back to the defaults of the version, the pump calibration included, and asks the first-start questions again. It also writes the memory chip of the HAT and saves the light and the bubbler as switched off.
 
 ### 3. Put your settings back
 

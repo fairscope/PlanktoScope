@@ -45,6 +45,8 @@ You can then do [your first acquisition](../operation/first-acquisition.md).
 
 Do not install v2026.0.1 on a v2.6 or older. Its [release notes](https://github.com/fairscope/PlanktoScope/releases/tag/v2026.0.1) announce the support of the v2.6 for a later release, and version 2026 no longer supports the v2.1.
 
+The pages of v2025.0.0 are also kept with that release: [documentation of v2025.0.0](https://github.com/fairscope/PlanktoScope/blob/documentation/v2025.0.0/documentation/docs/index.md). All of FairScope's instruction manuals are listed on [fairscope.com/resource-links](https://www.fairscope.com/resource-links).
+
 To write an image to a card, see [Install the software](software/standard-install.md).
 
 ## Get a PlanktoScope
