@@ -4,7 +4,7 @@ The PlanktoScope takes its images with the sample **stopped**. This is called st
 
 !!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
-    Another model? Open the guides of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1).
+    Another model? Open the software pages of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6/software), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5/software) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1/software).
 
 For each image, the PlanktoScope repeats three steps:
 

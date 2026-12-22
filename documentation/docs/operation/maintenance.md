@@ -17,7 +17,7 @@ Use the pump from the **Preview** page, or a syringe on the inlet tube.
 
 ## Store the flow cell wet
 
-1. Leave distilled water in the flow cell and close the top with a Luer plug. Leave the bottom open, so that pressure does not build up.
+1. Leave distilled water in the flow cell and close the bottom, on the side of the pump, with one Luer plug. Leave the top, on the side of the syringe, open, so that pressure does not build up.
 2. For a long storage, add 1% bleach to the distilled water. It stops bacteria and biofilm.
 
 ## Clean the optics

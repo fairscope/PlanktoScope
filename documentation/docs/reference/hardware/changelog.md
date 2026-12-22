@@ -35,11 +35,15 @@ Each version of the PlanktoScope fixed problems of the one before and improved i
 
 This is the current version, sold assembled by FairScope since 2026.
 
-- **Three optic lines**, for flow cells of 100, 300 and 500 µm.
+- **Three optic lines**, for flow cells of 100, 300 and 500 µm. They clip on with magnets and cover organisms from 10 to 400 µm.
 - **A screen** that shows the name of the PlanktoScope and the address to open.
 - **A faster computer**: Raspberry Pi 5 with 8 GB of memory and a 256 GB SSD.
 - **USB-C power**, which also works with a power bank, and a power button.
 - **A clock** that keeps the time when the instrument is unplugged.
+- **A built-in bubbler** that keeps the sample mixed.
+- **Weight**: 930 g.
+
+More on the [PlanktoScope v3.0 page](https://www.fairscope.com/planktoscope-v3), and in its [specifications](https://www.fairscope.com/docs/planktoscope-v3/specifications).
 
 ## v2.6
 
