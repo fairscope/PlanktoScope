@@ -6,10 +6,14 @@ Product specifications for the PlanktoScope hardware are listed below for each h
 
 Overview:
 
+![PlanktoScope v2.6 with its length, width and height](../../images/hardware/v2.6/size.webp)
+
+_Outer size with the pump and the feet, without the syringe and the tube holder, rounded to 0.5 cm._
+
 - Weight: 3.5 kg
 - Enclosure:
 
-    - Dimensions: 27.5 cm (length) x 12.5 cm (width) x 10.5 cm (height)
+    - Dimensions: 26 cm (length) x 12.5 cm (width) x 13.5 cm (height with the pump and the feet, or 10.5 cm for the case alone)
     - Material: bamboo plywood
     - Fabrication process: CNC milling
 
@@ -24,13 +28,19 @@ Overview:
 
 ### Subsystems
 
-![planktoscope_hero](../../images/project_description/planktoscope_architecture.png)
-
 Optics:
+
+![LED, flow cell, objective lens, tube lens and camera, spread out on one line](../../images/hardware/v2.6/optical-path.webp)
+
+_The optical path, spread out. The light goes from the LED to the camera._
+
+![The field of view on the flow cell and enlarged, with circles of 20, 50, 100 and 200 µm](../../images/hardware/v2.6/field-of-view.webp)
+
+_What one image shows, on the flow cell and enlarged. Its long side runs along the flow cell. The outline of the flow cell is the outside of the glass. The circles are to scale._
 
 - Imaging characteristics:
 
-    - Optical magnification: 1.33
+    - Optical magnification: 2.08 (focal length of the tube lens divided by that of the objective lens)
     - Field of view: 3062 µm x 2295 µm
     - Optical pixel size: 0.75 µm
     - Depth of field: 95 µm
@@ -45,10 +55,15 @@ Optics:
     - Objective lens: 12 mm focal length, M12
     - Tube lens: 25 mm focal length, M12
     - Lens mount: M12x0.5
+    - Source of the pixel size and of the objective lens: [v2.6 hardware configuration](https://github.com/fairscope/PlanktoScope/blob/main/default-configs/v2.6.hardware.json)
 
 - Illumination: [white LED](https://www.adafruit.com/product/754)
 
 Fluidics:
+
+![Syringe, flow cell, tubes, pump and waste tube in blue](../../images/hardware/v2.6/sample-path.webp)
+
+_The path of the sample, in blue._
 
 - Flow cell: capillary with rectangular cross-section
 
@@ -66,6 +81,10 @@ Fluidics:
 
 Other internal electronics:
 
+![The PlanktoScope HAT lifted above the Raspberry Pi](../../images/hardware/v2.6/boards.webp)
+
+_The two boards, the HAT lifted above the Raspberry Pi._
+
 - Embedded computer: [Raspberry Pi 4 Model B](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/specifications/)
 
     - Processor: Broadcom BCM2711, Quad core Cortex-A72 (ARM v8) 64-bit SoC @ 1.8 GHz
@@ -75,6 +94,14 @@ Other internal electronics:
 - Control board: [PlanktoScope HAT](./hat.md) v1.3
 
 External interfaces & connectivity:
+
+![USB and Ethernet ports, and the on/off button](../../images/hardware/v2.6/ports-top.webp)
+
+_On the top of the case, without the small cover._
+
+![12 V power input near the base](../../images/hardware/v2.6/ports-side.webp)
+
+_On the side of the case: the 12 V power input, the only one._
 
 - Expansion: 2 USB 3.0 ports, 2 USB 2.0 ports
 - Wired networking: Gigabit Ethernet
