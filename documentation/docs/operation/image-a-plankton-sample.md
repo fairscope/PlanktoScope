@@ -28,10 +28,12 @@ One sample, from the net to EcoTaxa, on a PlanktoScope v3.0 with its 2026 softwa
 | Minimum and maximum depth |   |
 | Filtered volume, in L |   |
 | Collected volume, in mL, before the sieve |   |
+| Sieve used, in µm (step 2) |   |
+| Concentration Factor: 1, or 0.5 if you dilute (step 3) |   |
 
 For a horizontal tow, add the time and the position of the end. For a culture, the date is enough.
 
-**Go on when** the sheet is full. Image the sample as soon as you can.
+**Go on when** the sheet is full, except the last two rows. Image the sample as soon as you can.
 
 ## 2. Prepare the sample
 
@@ -50,7 +52,9 @@ For a horizontal tow, add the time and the position of the end. For a culture, t
 
 ## 3. Focus and calibrate
 
-Open **Preview** and use the controls in this order.
+First open **Acquisition** and check that the magnification is the one of the optic line that is mounted. Nothing in the images shows a wrong choice, and the calibration depends on it: the light changes with the lenses. If you change it, press **Confirm & Update** and run the calibration that opens.
+
+Then open **Preview** and use the controls in this order.
 
 ![The controls of the Preview page: 1 Light, 2 Pump, 3 Focus, 4 Bubbler, 5 Calibration](images/first-acquisition/preview.webp)
 
@@ -77,7 +81,7 @@ Then compare your image with these.
 </div>
 </div>
 
-The blurry and dense images were made from real images.
+The blurry image is the good image, edited. The dense image is a montage of organisms from the same acquisition.
 
 To dilute, mix one volume of sample with one volume of filtered water, load it again, and write a **Concentration Factor** of 0.5.
 
@@ -86,16 +90,16 @@ To dilute, mix one volume of sample with one volume of filtered water, load it a
 ## 4. Acquire
 
 1. Open **Metadata** and copy your sheet into it. The page keeps the values of the last sample: check each field.
-2. Open **Acquisition** and choose the magnification of the optic line that is mounted. Nothing in the images shows a wrong choice.
+2. Open **Acquisition** and check the magnification once more. If you change it now, calibrate again.
 3. Set the **Number of Images** to 3, press **Start**, and open the images with the folder icon of the **Segmentation** page. Focus again if they are not sharp.
 4. Count the objects in one of the three images, then set the real **Number of Images**.
 5. Press **Start** and stay near the instrument, to see a bubble or a clog.
 
-`number of images = 1000 ÷ objects in one image`
+`number of images = 1000 ÷ objects in one image`, rounded up
 
 ![The Acquisition page: 1 magnification, 2 Acquisition ID, 3 Number of Images, 4 Start](images/first-acquisition/acquisition.webp)
 
-Aim at 1,000 to 2,000 objects. With 20 objects in an image, 1,000 objects take 50 images.
+Aim at 1,000 to 2,000 objects. With 20 objects in an image, 1,000 objects take 50 images. With 30, they take 34.
 
 Before you press **Start**, open **Advanced Parameters**: the **Total Volume Pumped** must be less than the sample in the syringe. The pump must not draw air.
 
@@ -124,8 +128,8 @@ Each object becomes a small image with its measurements.
 </div>
 </div>
 
-1. On **Segmentation**, press **Segment** on the real run, not on the test.
-2. Set the **Minimal area-equivalent diameter** to the mesh of your net, or more. The net does not keep smaller objects reliably.
+1. On **Segmentation**, press **Segment** on the real run, not on the test. A window opens.
+2. In it, set the **Minimal area-equivalent diameter** to the mesh of your net, or more, then press **Segment**. The net does not keep smaller objects reliably.
 3. When it is done, press **Open** on **Validation** and read the nine [quality panels](quality-control.md). If one is red, fix the cause and take the run again.
 4. Look at the gallery: are they organisms, and are they whole?
 5. Download the zip of the run and [import it into EcoTaxa](your-data.md#load-an-acquisition-into-ecotaxa).
@@ -141,11 +145,11 @@ Each object becomes a small image with its measurements.
 <div markdown>
 Fill the syringe with distilled water and pump it at a high flow rate.
 
-| Optic line | Flow rate |
+| Flow cell | Flow rate |
 | --- | --- |
-| 100 | 5 mL/min |
-| 300 | 15 mL/min |
-| 500 | 20 mL/min |
+| 100 µm | 5 mL/min |
+| 300 µm | 15 mL/min |
+| 500 µm | 20 mL/min |
 </div>
 </div>
 
@@ -157,4 +161,6 @@ Fill the syringe with distilled water and pump it at a high flow rate.
 
 ??? note "Where the numbers come from"
 
-    The aim of 1,000 to 2,000 objects, the mesh of the net as minimal diameter and the 1 mL to flush the line come from the [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) of Adélaïde Perruchon, Hugo Zaccomer and Fabien Lombard. The sieves and the flow rates to rinse are those of the v3.0 [guides](https://www.fairscope.com/docs/planktoscope-v3).
+    The aim of 1,000 to 2,000 objects, the mesh of the net as minimal diameter and the 1 mL to flush the line come from the [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) of Adélaïde Perruchon, Hugo Zaccomer and Fabien Lombard.
+
+    The sieves come from [Sample collection](sample-collection.md). The flow rates to rinse come from the v3.0 guide [Clean and store](https://www.fairscope.com/docs/planktoscope-v3/clean-and-store).

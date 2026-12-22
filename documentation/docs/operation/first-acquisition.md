@@ -81,9 +81,7 @@ Keep the sample mixed until the end. Organisms that settle are counted wrong, an
 </div>
 </div>
 
-The blurry, dense and dark-edge images were made from real images.
-
-The last three are the first image, modified to show each fault.
+The blurry and dark-edge images are the good image, edited to show each fault. The dense image is a montage of organisms from the same acquisition.
 
 ??? tip "The focus is hard to find"
 
@@ -277,4 +275,4 @@ Green is good, orange is to review, red needs an action. [Check the quality](qua
 </div>
 </div>
 
-For a full field protocol, see [Protocol](index.md#protocol).
+For the whole protocol in short, see [Image a plankton sample](image-a-plankton-sample.md).

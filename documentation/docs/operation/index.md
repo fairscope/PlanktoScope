@@ -39,7 +39,7 @@ To compare your results with others, follow a protocol: a fixed way to sample, i
 The community uses the [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) on protocols.io, from the net to the counts in EcoTaxa.
 The **Learn the basics** item of the dashboard's menu opens it.
 
-This documentation does not copy the protocol: it explains the instrument and its software, and other protocols can exist.
+This documentation does not copy the protocol: it explains the instrument and its software, and other protocols can exist. For a v3.0, [Image a plankton sample](image-a-plankton-sample.md) gives the steps in short.
 
 ??? note "The protocol was written for another model"
 
