@@ -64,7 +64,7 @@ stroke-width="2.80" fill="#fff" />
 <circle cx="-76.17" cy="17.15" r="4.10" fill="#212529"/>
 <circle cx="0" cy="-222.08" r="6.83" fill="#fff" stroke="#212529" stroke-width="2.38"/>
 </g>
-<path d="M430 64.75V20" stroke="#212529" stroke-width="2.8" fill="none" />
+<path d="M430 70.75V20" stroke="#212529" stroke-width="2.8" fill="none" />
 <path stroke="#076ECA" stroke-width="3.5" d="M430.0 350.0L345.2 350.0"/>
 <path fill="#076ECA" stroke="#076ECA" stroke-width="2.0999999999999996" d="M327.0 350.0L345.2 340.9L345.2 359.1Z"/>
 <path stroke="#076ECA" stroke-width="3.5" d="M430.0 350.0L514.8 350.0"/>
