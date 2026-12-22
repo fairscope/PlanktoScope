@@ -109,7 +109,7 @@ The four shapes behind most measurements.
 | `area_exc` | µm² | Area of the object, holes excluded |
 | `%area` | 0 to 1 | Share of the object made of holes: `1 - area_exc / area`. Despite its name, it is not a percentage |
 | `equivalent_diameter` | µm | Diameter of the disc with the same area as `area_exc` |
-| `perim.` | µm | Length of the outline |
+| `perim.` | µm | Length of the outline, plus the edges of the holes |
 | `convex_area` | µm² | Area of the convex hull: the smallest shape without hollows that contains the object |
 | `width`, `height` | µm | Size of the bounding box: the smallest upright rectangle that contains the object |
 | `bounding_box_area` | µm² | Area of the bounding box |
