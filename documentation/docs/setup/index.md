@@ -30,7 +30,7 @@ Not sure? [Hardware versions](../reference/hardware/changelog.md) compares them.
 1. **Switch it on.** A PlanktoScope from FairScope comes with its software installed. For any other, [install the software](software/standard-install.md) first.
 2. **Connect.** [Join its Wi-Fi](../operation/connect.md) from a computer, tablet or phone, and open its dashboard.
 3. **Answer the two first-start questions.** The dashboard asks for your [region and time zone](software/standard-install.md#answer-the-first-start-questions) once.
-4. **Calibrate, if you built or repaired it.** A PlanktoScope from FairScope is calibrated. After an assembly, a repair or a change of optics, [calibrate](../operation/calibration.md) it.
+4. **[Calibrate the camera](../operation/calibration.md#camera-calibration)** before your first acquisition. The pump and the pixel size of a PlanktoScope from FairScope are already set. After an assembly, a repair or a change of optics, see [when to calibrate](../operation/calibration.md#when-to-calibrate).
 
 You can then do [your first acquisition](../operation/first-acquisition.md).
 
@@ -45,7 +45,7 @@ You can then do [your first acquisition](../operation/first-acquisition.md).
 
 Do not install v2026.0.1 on a v2.6 or older. Its [release notes](https://github.com/fairscope/PlanktoScope/releases/tag/v2026.0.1) announce the support of the v2.6 for a later release, and version 2026 no longer supports the v2.1.
 
-The pages of v2025.0.0 are also kept with that release: [documentation of v2025.0.0](https://github.com/fairscope/PlanktoScope/blob/documentation/v2025.0.0/documentation/docs/index.md). All of FairScope's instruction manuals are listed on [fairscope.com/resource-links](https://www.fairscope.com/resource-links).
+The pages of v2025.0.0 are also kept with that release: [documentation of v2025.0.0](https://github.com/fairscope/PlanktoScope/blob/documentation/v2025.0.0/documentation/docs/index.md). All the manuals are on the [documentation page](https://www.fairscope.com/docs).
 
 To write an image to a card, see [Install the software](software/standard-install.md).
 
@@ -54,5 +54,5 @@ To write an image to a card, see [Install the software](software/standard-instal
 | Way | For whom | What to expect |
 | --- | --- | --- |
 | **Buy it assembled** from [FairScope](https://www.fairscope.com/planktoscope-v3) | You want to spend your time on samples | Tested and calibrated, software installed. Its data can be compared with data from other calibrated PlanktoScopes. |
-| **Buy a kit** from [FairScope](https://www.fairscope.com/) and assemble it | Limited budget, or you want to know how it works | You assemble and troubleshoot it, then [calibrate](../operation/calibration.md) it. |
+| **Buy the parts and build a v2.6**: [FairScope](https://www.fairscope.com/planktoscope-v2-6#build) sells the main ones | Limited budget, or you want to know how it works | Start with [Gather the kit of parts](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit). You assemble and troubleshoot it, then [calibrate](../operation/calibration.md) it. |
 | **Make your own** from the open designs | More time than budget, hardware experience | You source every part, mill the case and assemble the electronics. See [Hardware](hardware/index.md). |
