@@ -4,7 +4,7 @@ Thank you for helping the PlanktoScope. You can report a problem, improve the do
 
 ## Talk first
 
-- Ask questions and share your builds on the [PlanktoScope Slack](https://www.planktoscope.org/join).
+- Ask questions and share your builds on the [PlanktoScope Slack](https://www.fairscope.com/slack).
 - Report a bug or propose a change in the [issues](https://github.com/fairscope/PlanktoScope/issues) of the repository. Before you start work on something, find or open an issue for it and say there that you take it.
 - Looking for a first task? See the issues labelled [good first issue](https://github.com/fairscope/PlanktoScope/labels/good%20first%20issue).
 

@@ -4,7 +4,7 @@ The PlanktoScope is an open project. Its designs, software and documentation are
 
 | I want to | Go to |
 | --- | --- |
-| Ask a question, show my results | [PlanktoScope Slack](https://www.planktoscope.org/join) |
+| Ask a question, show my results | [PlanktoScope Slack](https://www.fairscope.com/slack) or the [forum](https://www.fairscope.com/forum/planktoscope-q-a-1) |
 | Report a problem | [GitHub issues](https://github.com/fairscope/PlanktoScope/issues) |
 | Propose a change | [Contribute](contribute/index.md) |
 | Sort and identify my objects | [EcoTaxa](https://ecotaxa.obs-vlfr.fr/) |
@@ -12,11 +12,11 @@ The PlanktoScope is an open project. Its designs, software and documentation are
 
 ## Chat on Slack
 
-The [PlanktoScope Slack](https://www.planktoscope.org/join) is where users and developers talk: ask for help, share your results and your builds, and hear about new releases.
+The [PlanktoScope Slack](https://www.fairscope.com/slack) is where users and developers talk: ask for help, share your results and your builds, and hear about new releases.
 
 ## Follow and contribute on GitHub
 
-The software and this documentation are on [GitHub](https://github.com/fairscope/PlanktoScope). Report a problem in the [issues](https://github.com/fairscope/PlanktoScope/issues), ask in the [discussions](https://github.com/fairscope/PlanktoScope/discussions), or [contribute](contribute/index.md) a change.
+The software and this documentation are on [GitHub](https://github.com/fairscope/PlanktoScope). Report a problem in the [issues](https://github.com/fairscope/PlanktoScope/issues) or [contribute](contribute/index.md) a change.
 
 ## Classify on EcoTaxa
 

@@ -24,7 +24,7 @@ How to make and assemble each version is in the [Hardware](../../setup/hardware/
 ## Propose a change
 
 1. Describe the problem or the idea in an [issue](https://github.com/fairscope/PlanktoScope/issues), with photos or drawings.
-2. Discuss it on the [PlanktoScope Slack](https://www.planktoscope.org/join): others may have solved it already.
+2. Discuss it on the [PlanktoScope Slack](https://www.fairscope.com/slack): others may have solved it already.
 3. Share your modified files in the issue.
 
 The hardware files are under the [CERN-OHL-S-2.0 license](../license.md): if you distribute a modified design, you publish its sources under the same license.
