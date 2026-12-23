@@ -2,7 +2,10 @@
 
 This section of the PlanktoScope documentation will help you to build the hardware of a PlanktoScope. Our documentation splits this PlanktoScope production process into two phases: making a kit of parts, and assembling a PlanktoScope from that kit of parts.
 
-If you do not already have a kit of parts, you will need to either purchase a kit or make a kit yourself. You will need to choose a PlanktoScope hardware version and obtain the hardware components necessary for that hardware version; your assembly kit will consist of those components. [FairScope](https://www.fairscope.com), a small business started by the inventor of the PlanktoScope, sells the main parts of the v2.6; the others come from the suppliers in the [list of parts](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit). Once you have selected a hardware version, you can proceed to our instructions for making your kit.
+If you do not already have a kit of parts, you will need to either purchase a kit or make a kit yourself.
+You will need to choose a PlanktoScope hardware version and obtain the hardware components necessary for that hardware version; your assembly kit will consist of those components.
+[FairScope](https://www.fairscope.com), a small business started by the inventor of the PlanktoScope, sells the main parts of the v2.6; the others come from the suppliers in the [list of parts](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit).
+Once you have selected a hardware version, you can proceed to our instructions for making your kit.
 
 If you do already have a kit of parts, you can proceed to our instructions for assembling your kit into a PlanktoScope. However, you will first need to determine the PlanktoScope hardware version which your kit is made for, so that you can choose the correct assembly guide for your kit.
 
