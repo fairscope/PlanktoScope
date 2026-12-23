@@ -38,7 +38,7 @@ Each folder has a `README.md` that explains how to set it up and test it. The pa
 
 The pages are Markdown files in [`documentation/docs/`](https://github.com/fairscope/PlanktoScope/tree/main/documentation/docs), built with [MkDocs](https://www.mkdocs.org/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/). How to preview a change and check it is described in [`documentation/README.md`](https://github.com/fairscope/PlanktoScope/blob/main/documentation/README.md).
 
-For a small fix, the pencil icon at the top of each page opens it for editing on GitHub.
+For a small fix, open the page on GitHub and edit it there: use the link **View or suggest a change on GitHub** at the foot of the page on fairscope.com, or the pencil icon at the top of the page on [docs.planktoscope.community](https://docs.planktoscope.community).
 
 ## Hardware
 

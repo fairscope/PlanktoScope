@@ -75,9 +75,9 @@ Make sure to replace `$planktoscope` with your PlanktoScope hostname, eg. `plank
 
 ```sh
 # Create an SSH key for the PlanktoScope specifically
-ssh-keygen -t ed25519 -C "pi@$planktoscope" -f ~/.ssh/$planktoscope
+ssh-keygen -t ed25519 -C "pi@$planktoscope" -f ~/.ssh/planktoscope
 # Make the SSH key accepted by the PlanktoScope
-ssh-copy-id -i ~/.ssh/$planktoscope.pub pi@$planktoscope
+ssh-copy-id -i ~/.ssh/planktoscope.pub pi@$planktoscope
 # Add your keys to your SSH agent
 ssh-add -k
 ```
