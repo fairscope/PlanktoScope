@@ -122,7 +122,7 @@ External AC-to-DC power adapter:
 Image acquisition throughput:
 
 - Volume of sample measured: 2.1 µL per acquired image
-- Volume of sample pumped: ~15 µL per acquired image
+- Volume of sample pumped: 10 µL per acquired image, by default
 - Maximum image acquisition rate: ~60 images/min
 
 Samples:
@@ -241,7 +241,7 @@ External AC-to-DC power adapter:
 
 Image acquisition throughput:
 
-- Volume of sample pumped: ~15 µL per acquired image
+- Volume of sample pumped: 10 µL per acquired image, by default
 - Maximum image acquisition rate: ~60 images/min
 
 Samples:

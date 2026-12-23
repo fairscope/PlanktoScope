@@ -6,7 +6,7 @@
 
 ## Can I build one myself?
 
-Yes. The designs are open. The [Hardware](setup/hardware/index.md) section lists the parts and the assembly steps of the v2.1 and v2.5. A [fablab](https://fablabs.io/labs) or a [hackerspace](https://wiki.hackerspaces.org/List_of_Hacker_Spaces) near you may have the tools and people to help.
+Yes. The designs are open. The guides list the parts and the assembly steps of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) and the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-kit). FairScope sells the main parts of the v2.6. A [fablab](https://fablabs.io/labs) or a [hackerspace](https://wiki.hackerspaces.org/List_of_Hacker_Spaces) near you may have the tools and people to help.
 
 ## Which software version should I use?
 
@@ -14,7 +14,7 @@ It depends on the model. A PlanktoScope v3.0 runs PlanktoScope OS 2026 and updat
 
 ## What is the Wi-Fi password?
 
-`copepode`. The network is named `PlanktoScope` followed by the name of your machine. See [Connect](operation/connect.md).
+`copepode`. The network is named `PlanktoScope` followed by the name of your machine. On a v2.6 or older, it starts with `pkscope-`. See [Connect](operation/connect.md).
 
 ## Do I need an internet connection?
 
@@ -30,4 +30,4 @@ Yes. Every part of the machine answers to MQTT messages. See the [MQTT API](refe
 
 ## Something does not work. Who can help?
 
-See [Troubleshooting](troubleshooting/index.md), then ask the community on [Slack](https://www.planktoscope.org/join) or [GitHub](https://github.com/fairscope/PlanktoScope/discussions/categories/help-support).
+See [Troubleshooting](troubleshooting/index.md), then ask the community on [Slack](https://www.fairscope.com/slack) or on the [forum](https://www.fairscope.com/forum/planktoscope-q-a-1), or open a ticket: [Technical support](https://www.fairscope.com/customer-service).

@@ -153,7 +153,7 @@ The green banner recalls the sample you described. Check it first.
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
 ![The field of view of the three magnifications, to the same scale](images/first-acquisition/fields-of-view.webp)
-What one image shows with each magnification, to the same scale. The circles are 500, 200 and 100 µm wide. The [table of the optic lines](../setup/v3.0-first-start.md) gives the sizes, and says why the dashboard can show a value up to 2% different.
+What one image shows with each magnification, to the same scale. The circles are 500, 200 and 100 µm wide. The [specifications](https://www.fairscope.com/docs/planktoscope-v3/specifications#optics) give the sizes. The dashboard computes its values from the pixel size, so they can be up to 2% different.
 </div>
 <div markdown>
 ![The Hardware Setup window, with the Confirm & Update button](images/first-acquisition/hardware-setup.webp)

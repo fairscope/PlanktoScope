@@ -31,7 +31,7 @@ lsblk -d -o +path,ID,model
 sudo NODE_DEBUG=execa ./make-disk.js <DEVICEPATH>
 ```
 
-See [os/image]([../../os/image) for details.
+See [os/image](../../os/image) for details.
 
 You can now install the disk in a PlanktoScope.
 
@@ -175,4 +175,4 @@ Create a GitHub release and attach the 4 files to it.
 
 Copy the download link to the `PlanktoScopeOS-"$version".raucb` file and update [backend](https://github.com/fairscope/backend/blob/main/server.js) with it. 
 
-On push, our [coolify backend instance](https://coolify.backend.eplankton.org/project/tyhdrab66bj0s4kzj78lhkbz/environment/yk2pftegwdcdlhlpibefvzzr/application/xxrfxrlhxsxzxxamipdd1zbw/deployment) will automatically re-deploy and PlanktoScopes will be able to update with the new bundle.
+On push, the backend is redeployed and PlanktoScopes can update to the new bundle.
