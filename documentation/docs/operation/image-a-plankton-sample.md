@@ -39,7 +39,7 @@ For a horizontal tow, add the time and the position of the end. For a culture, t
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
-![The sample poured through the sieve into a beaker](images/first-acquisition/sieve.webp)
+![The sample poured through the sieve into a beaker (here the 200 µm sieve, for the optic line 300)](images/first-acquisition/sieve.webp)
 **Sieve it.** 85 µm for the optic line 100, 200 µm for the 300, 400 µm for the 500.
 </div>
 <div markdown>

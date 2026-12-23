@@ -35,7 +35,7 @@ Before you start: the PlanktoScope is on, and [its dashboard is open](connect.md
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
-![A beaker poured through the sieve into another beaker](images/first-acquisition/sieve.webp)
+![A beaker poured through the sieve into another beaker (here the 200 µm sieve, for the optic line 300)](images/first-acquisition/sieve.webp)
 **Sieve it** with the sieve of the optic line you use, so that no object is too large for the flow cell. [Which sieve?](sample-collection.md#before-the-acquisition)
 </div>
 <div markdown>
