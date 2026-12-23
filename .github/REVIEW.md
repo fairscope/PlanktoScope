@@ -53,6 +53,28 @@ Within the exemption, the upstream source code is out of scope: do not mark corr
 
 A hash the gate facts report as MISMATCH is blocking. A hash they could not check (registry unreachable) is not verified. A major version bump, or a breaking change named in the description or the changelog, is a should-fix finding that names what may break in this repository. A registry match only proves the package is the one published; say so in `Risk:`.
 
+## Documentation pictures
+
+This section covers a pull request that only adds, replaces, renames or deletes raster pictures under `documentation/`, with the lower-case extension `.webp`, `.png`, `.jpg` or `.jpeg`, and at most changes the picture paths in the files that show them: the pages under `documentation/`, `README.md` and `documentation/mkdocs.yml`.
+Any other file or change, including an SVG, a symlink, an alternative text or a caption, follows the normal checklist.
+
+A picture has a source in the repository when a file with the same base name and another extension sits in the same folder or in its `source/` subfolder, at its old or its new path.
+Such a picture must come with its updated source, a moved picture must move its source with it, and both follow the normal checklist.
+Any other picture is a drawing whose source is kept outside the repository, or a photograph or screenshot, which has none; the description says which.
+
+For these pictures, this section takes precedence over item 3 and over the verdict list for two things only: the "binary file without its source" item, and a number drawn in a picture.
+You cannot check either, so a maintainer must: the verdict is NEEDS HUMAN at best, and a pull request at door 1 goes to door 2 as for any NEEDS HUMAN.
+Everything else in the checklist and the verdict list still applies. Check and report:
+
+- every added or renamed picture is used, in the checkout, by a page under `documentation/`, by `README.md` or by `documentation/mkdocs.yml`;
+- none of these files still uses a deleted path or the old path of a renamed picture;
+- the description names, for each drawing, the external source a person can open, and says which pictures are photographs or screenshots;
+- each picture's pixel size and file size, if your tools can read them, against the description;
+- every number drawn in a picture, as far as you can read it, named for the maintainer to check against its source.
+
+REQUEST CHANGES for any defect you can point to: a missing source name, a picture none of these files uses, a file using a deleted path, a size that contradicts the description, or a change outside this section.
+Otherwise NEEDS HUMAN, saying what you verified and what the maintainer must check: the source, the numbers drawn, and any embedded metadata your tools cannot read.
+
 ## Checklist
 
 Complete every item. Do not skip one, and do not stop at the first finding.
@@ -73,7 +95,7 @@ Complete every item. Do not skip one, and do not stop at the first finding.
 There are three verdicts:
 
 - **APPROVE**: you verified every item and found nothing blocking.
-- **REQUEST CHANGES**: you found a defect, which is any blocking finding. Use it only for a problem you can point to. The PR goes back to its author, and the maintainer cannot override it. Anything you cannot read because of how the PR is built is a defect, because the author can fix it: a truncated or oversized diff (split the PR), a minified, binary, generated or obfuscated file without its source, lines over 500 characters, an unreadable file, a symlink pointing outside the repository, a submodule change, a number without derivation, source or reference test. This list takes precedence over "not verified".
+- **REQUEST CHANGES**: you found a defect, which is any blocking finding. Use it only for a problem you can point to. The PR goes back to its author, and the maintainer cannot override it. Anything you cannot read because of how the PR is built is a defect, because the author can fix it: a truncated or oversized diff (split the PR), a minified, binary, generated or obfuscated file without its source (except a picture covered by Documentation pictures), lines over 500 characters, an unreadable file, a symlink pointing outside the repository, a submodule change, a number without derivation, source or reference test (except a number drawn in such a picture). This list takes precedence over "not verified".
 - **NEEDS HUMAN**: you found no defect, but something that only a person can settle remains: a hash the gate could not check, a cited source you cannot reach, a change to the reviewer's own rules, a justified test removal, a dependency change outside the exemption, or behaviour that can only be checked on an instrument (name it). Say what you verified, what you could not verify, and why a person must decide. If the door you were given is 1, the gate moves the PR to door 2.
 
 ## Output
@@ -84,4 +106,4 @@ Then the findings, one per line: `- [blocking|should-fix|nit] path:line — what
 
 Then end your answer with exactly six lines, in English, as plain text (no code fence, no bold), and nothing after them. They start, in this order, with `Door:` (the door you were given, and why in a few words), `What changes:`, `Risk:`, `How I checked:` and `To undo:` (one line each), and the last line is the verdict.
 
-The verdict line is exactly `Verdict: APPROVE`, `Verdict: REQUEST CHANGES` or `Verdict: NEEDS HUMAN`, and appears once in your whole answer. Any blocking finding, or any item from the REQUEST CHANGES list above, means REQUEST CHANGES. Otherwise any "not verified" item means NEEDS HUMAN. If your findings and your verdict disagree, the gate takes the stricter one.
+The verdict line is exactly `Verdict: APPROVE`, `Verdict: REQUEST CHANGES` or `Verdict: NEEDS HUMAN`, and appears once in your whole answer. Any blocking finding, or any item from the REQUEST CHANGES list above (with its two exceptions for Documentation pictures), means REQUEST CHANGES. Otherwise any "not verified" item means NEEDS HUMAN. If your findings and your verdict disagree, the gate takes the stricter one.
