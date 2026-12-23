@@ -56,7 +56,7 @@ If you took the optics apart or replaced a lens, [calibrate](calibration.md) aga
 
 ## Hours of use of the LED
 
-The software counts the time the LED has been on, in seconds. No page of the dashboard shows it: read the topic `status/led-operating-time` of the [MQTT API](../reference/software/interfaces/mqtt.md#topics-used-by-the-web-pages).
+The software counts the time the LED has been on, in seconds. The dashboard does not show it on the pages of everyday use: read the topic `status/led-operating-time` of the [MQTT API](../reference/software/interfaces/mqtt.md#topics-used-by-the-web-pages).
 
 ## Keep the software up to date
 

@@ -365,7 +365,7 @@ Commands, with their answer on the response topic. The answer is `{"result": …
 | `config/wifis/connect` | `{"path": …}` | Meant to join a Wi-Fi network. Not ready for use: see [Connect](../../../operation/connect.md#what-is-not-possible-yet) |
 | `factory/init`, `factory/update` | | Reserved for the setup of a new machine. Do not use them on a PlanktoScope that works |
 
-Messages the backend publishes:
+Messages the PlanktoScope publishes:
 
 | Topic | Message | Retained |
 | --- | --- | --- |
