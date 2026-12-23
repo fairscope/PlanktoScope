@@ -55,7 +55,7 @@ Positions in the image (`object_bx`, `object_by`, `object_bw`, `object_bh`, `obj
 
 ## The columns in pictures
 
-The objects in the pictures of position, size, shape, colour and sharpness come from one real PlanktoScope image. The small organisms in the drawings come from other PlanktoScope images. The numbers under the pictures are examples, to compare one object with another. The picture that the software saves for each object is cut closer: its box, plus 10 pixels on each side.
+The objects in the pictures of position, size, shape, colour and sharpness come from one real PlanktoScope image. The small organisms in the volumes, dilution and sieve drawings were imaged by FairScope with a PlanktoScope V2.6, in a sample of the Calanque d'En-Vau (France, 22 October 2024); those in the other drawings come from other PlanktoScope images. The numbers under the pictures are examples, to compare one object with another. The picture that the software saves for each object is cut closer: its box, plus 10 pixels on each side.
 
 ### Sample
 
