@@ -45,8 +45,8 @@ In `img/`, each acquisition has its folder: sampling date, then sample, then acq
     /home/pi/data/
     ├── img/                       raw images, one folder per acquisition
     │   └── 2026-06-12/            sampling date, from the Metadata page
-    │       └── <sample>/          sample id, spaces become _
-    │           └── <acquisition>/ acquisition id, spaces become _
+    │       └── <sample>/          project and sample id, spaces become _
+    │           └── <acquisition>/ project, sample and acquisition id
     │               ├── 2026-06-12_09-41-07-318204.jpg   one image, named by its UTC time
     │               ├── metadata.json
     │               ├── integrity.check
@@ -101,8 +101,8 @@ In `img/`, each acquisition has its folder: sampling date, then sample, then acq
 
     | Column of the table | With v2026.0.1 | From the next release |
     | --- | --- | --- |
-    | `sample_id` | The sample and the acquisition, joined by `_`: `Station_4_net_1` | The sample id as typed: `Station 4` |
-    | `acq_id` | The sample and the acquisition, joined by `_`: `Station_4_net_1` | The same |
+    | `sample_id` | The project, the sample and the acquisition: `Bay_survey_Station_4_net_1` | The project and the sample: `Bay_survey_Station_4` |
+    | `acq_id` | The project, the sample and the acquisition: `Bay_survey_Station_4_net_1` | The same |
     | `process_export_version` | Absent | `2` |
 
     With v2026.0.1, each acquisition is therefore a sample of its own in EcoTaxa. From the next release, several acquisitions of the same sample land in one EcoTaxa sample: use a different sample id for each real sample, so that two samples do not merge.

@@ -2,13 +2,20 @@
 
 This section of the PlanktoScope documentation will help you to build the hardware of a PlanktoScope. Our documentation splits this PlanktoScope production process into two phases: making a kit of parts, and assembling a PlanktoScope from that kit of parts.
 
-If you do not already have a kit of parts, you will need to either purchase a kit or make a kit yourself. You will need to choose a PlanktoScope hardware version and obtain the hardware components necessary for that hardware version; your assembly kit will consist of those components. You can purchase a kit from [FairScope](https://www.fairscope.com), a small business started by the inventor of the PlanktoScope in order to make it easier for people to obtain PlanktoScopes. Once you have selected a hardware version, you can proceed to our instructions for making your kit.
+If you do not already have a kit of parts, you will need to either purchase a kit or make a kit yourself. You will need to choose a PlanktoScope hardware version and obtain the hardware components necessary for that hardware version; your assembly kit will consist of those components. [FairScope](https://www.fairscope.com), a small business started by the inventor of the PlanktoScope, sells the main parts of the v2.6; the others come from the suppliers in the [list of parts](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit). Once you have selected a hardware version, you can proceed to our instructions for making your kit.
 
 If you do already have a kit of parts, you can proceed to our instructions for assembling your kit into a PlanktoScope. However, you will first need to determine the PlanktoScope hardware version which your kit is made for, so that you can choose the correct assembly guide for your kit.
 
 ## Hardware versions
 
-The design of the PlanktoScope's hardware has been evolving to fix usability issues and improve the quality of images captured by the PlanktoScope. Thus, multiple versions of the hardware have been developed. This page only describes hardware versions for which documentation has been published  for anyone to manufacture the hardware, and here we only describe aspects of each hardware version relevant to choosing a version to manufacture. Due to a lack of time by the people developing the PlanktoScope hardware, documentation for other versions of the PlanktoScope hardware has not yet been created; for information on these other versions of the PlanktoScope hardware, please refer to the [technical reference](../../reference/hardware/changelog.md) section of our documentation site.
+| Version | How to get it | Newest software for it | Guides |
+| --- | --- | --- | --- |
+| **v3.0** | Ready to use, from [FairScope](https://www.fairscope.com/planktoscope-v3) | v2026.0.1 | [Manual](https://www.fairscope.com/docs/planktoscope-v3) |
+| **v2.6** | Ready to use or as main parts to assemble, from [FairScope](https://www.fairscope.com/planktoscope-v2-6) | v2025.0.0 | [Parts](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit), [assembly](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-assembly) |
+| **v2.5** | No longer sold. Make it yourself | v2025.0.0 | [Kit](v2.5/kit/index.md), [assembly](v2.5/assembly/index.md) |
+| **v2.1** | No longer sold. Make it yourself | v2025.0.0 | [Kit](v2.1/kit/index.md), [assembly](v2.1/assembly/index.md) |
+
+For the image file of each version, see [Which software for which PlanktoScope](../index.md#which-software-for-which-planktoscope). To compare the versions, see [Hardware versions](../../reference/hardware/changelog.md).
 
 ### Hardware v2.1
 
@@ -36,17 +43,17 @@ Our documentation site provides manufacturing documentation to make assembly kit
 
 ### Choosing a version
 
-We recommend building a PlanktoScope of the latest available hardware version (currently v2.5). However, if you are making your own assembly kit and the following limitation applies to you, you may need to choose an older hardware version such as v2.1:
+To build a PlanktoScope today, choose the v2.6: its parts are on sale, and FairScope still supports it. You do not need a CNC mill: the plates of the case are [sold cut](https://www.fairscope.com/shop/201-026-bamboo-plate-set-v2-6-with-magnets-and-inserts-170).
 
-- You do not have access to a CNC mill, or to a commercial fabrication service with a CNC mill.
-
-The v2.5 also needs the PlanktoScope HAT. [Buy it assembled in the FairScope shop](https://www.fairscope.com/shop/201-003-planktoscope-hat-1-3-v2-6-assembled-168).
+The v2.5 needs a CNC mill, or a workshop that has one, and the PlanktoScope HAT. [Buy it assembled in the FairScope shop](https://www.fairscope.com/shop/201-003-planktoscope-hat-1-3-v2-6-assembled-168). The v2.1 needs a laser cutter or a CNC mill.
 
 ## Building a PlanktoScope
 
 If you received a PlanktoScope hardware assembly kit from someone but you are not sure what hardware version the kit is for, you should check with the person who gave the kit to you.
 
 Once you have figured out what hardware version of the PlanktoScope you will build, you can proceed to our version-specific hardware setup guides:
+
+- If you are building a PlanktoScope with the v2.6 hardware, follow the [guides of the v2.6](https://www.fairscope.com/docs/planktoscope-v2-6) on fairscope.com.
 
 - If you are building a PlanktoScope with the v2.5 hardware, please proceed to our page for [Hardware v2.5](./v2.5/index.md) to find instructions for making an assembly kit, as well as instructions for building a PlanktoScope from an assembly kit for v2.5 of the hardware.
 

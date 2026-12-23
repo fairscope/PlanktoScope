@@ -86,9 +86,10 @@ After each shutdown, it stays off until you press the power button again, even i
 
 ### The dashboard does not respond, or the preview stays black
 
-1. Reload the page in your web browser.
-2. Restart the PlanktoScope: open the menu with the name of your PlanktoScope (top right) and choose **Reboot**. Wait two minutes and open the dashboard again.
-3. If the problem comes back, [ask for help](#ask-for-help).
+1. Check that the light is on, on the **Preview** page.
+2. Reload the page in your web browser.
+3. Restart the PlanktoScope: open the menu with the name of your PlanktoScope (top right) and choose **Reboot**. Wait two minutes and open the dashboard again.
+4. If the problem comes back, [ask for help](#ask-for-help).
 
 ### The dashboard shows "Welcome to the PlanktoScope GUI" and asks for a region
 
@@ -201,8 +202,15 @@ The download icon of the Validation page only appears once the acquisition is se
 
 ## Ask for help
 
-Ask on the [PlanktoScope Slack](https://www.fairscope.com/slack), in the `#3-start-testing` channel, or on the [forum](https://www.fairscope.com/forum/planktoscope-q-a-1), or open a ticket: [Technical support](https://www.fairscope.com/customer-service). Say:
+| Your need | Where |
+| --- | --- |
+| Your PlanktoScope comes from FairScope | A ticket to [Technical support](https://www.fairscope.com/customer-service) |
+| Ask other users | [PlanktoScope Slack](https://www.fairscope.com/slack), in the `#3-start-testing` channel, or the [forum](https://www.fairscope.com/forum/planktoscope-q-a-1) |
+| Report a bug of the software | [GitHub issues](https://github.com/fairscope/PlanktoScope/issues) |
 
-- which PlanktoScope you have (v3.0, v2.6, other);
+Say:
+
+- which PlanktoScope you have (v3.0, v2.6, other), and its machine name;
 - the software version, from the **Software Version** card of the home page;
-- what you did, what you expected, and what happened instead, with a screenshot if you can.
+- what you did, what you expected, and what happened instead, with a screenshot if you can;
+- for a problem of the software v2026.0, what the logs say at that time. Open [http://192.168.4.1/admin/cockpit/system/logs](http://192.168.4.1/admin/cockpit/system/logs) and log in with the [system login](../reference/software/architecture.md#log-in-to-the-system).

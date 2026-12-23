@@ -44,7 +44,7 @@ By following this process, you can ensure that all materials are procured and or
 
 !!! note
 
-    If you have difficulty finding the components you need, [contact us](https://planktoscope.slack.com/) and we will be happy to help you find the right alternative.
+    If you have difficulty finding the components you need, [contact us](https://www.fairscope.com/slack) and we will be happy to help you find the right alternative.
 
 !!! warning
 
@@ -132,7 +132,7 @@ Choosing the right communication channels is an important step in the planning p
 
 !!! tip
 
-    If you need assistance with creating a Chat for your workshop, please let us know. We can easily set up new subchannels within our [PlanktoScope Slack channel](https://planktoscope.slack.com/) to support communication and collaboration during your workshop. This will also help facilitate the exchange of information within the community.
+    If you need assistance with creating a Chat for your workshop, please let us know. We can easily set up new subchannels within our [PlanktoScope Slack channel](https://www.fairscope.com/slack) to support communication and collaboration during your workshop. This will also help facilitate the exchange of information within the community.
 
 ### Selecting digital tools
 
@@ -149,7 +149,7 @@ If you already have an audience for your workshop, that's fantastic. But it's al
 
 !!! tip
 
-    One way to get in touch with others who are interested in PlanktoScope is to join our [Slack Channel](https://planktoscope.slack.com/). We can support you by sharing contacts of individuals and organizations who have expressed an interest in PlanktoScope.
+    One way to get in touch with others who are interested in PlanktoScope is to join our [Slack Channel](https://www.fairscope.com/slack). We can support you by sharing contacts of individuals and organizations who have expressed an interest in PlanktoScope.
 
 ### Determining the need
 

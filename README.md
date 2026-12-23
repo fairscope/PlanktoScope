@@ -66,7 +66,7 @@ This repository contains various types of materials that are covered by differen
 
 ### Hardware Files
 
-All hardware files and documentation located in the `hardware` directory are released under the [CERN-OHL-S-2.0](https://ohwr.org/cern_ohl_s_v2.txt) license.
+The hardware files of the v2.1, v2.5 and v2.6 are no longer on the `main` branch. They are in the [`hardware` directory](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware) at the tag `software/v2025.0.0`. All files in that directory are released under the [CERN-OHL-S-2.0](https://ohwr.org/cern_ohl_s_v2.txt) license.
 
 ### Software Source Code
 
@@ -76,7 +76,7 @@ The source code is released under the [GPL-3.0](https://www.gnu.org/licenses/gpl
 
 All other materials, including documentation and pictures, are released under the [Creative Commons CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.
 
-If you wish to use any of the materials in this repository for a project that cannot be open-sourced, please contact us using Slack so we can discuss potential solutions.
+If you wish to use any of the materials in this repository for a project that cannot be open-sourced, please contact us through the [GitHub discussions](https://github.com/fairscope/PlanktoScope/discussions) or [Slack](https://www.planktoscope.org/join) so we can discuss potential solutions.
 
 We encourage you to fork this repository and publish any improvements you make. Doing so helps others and allows us to potentially integrate your changes into this repository.
 

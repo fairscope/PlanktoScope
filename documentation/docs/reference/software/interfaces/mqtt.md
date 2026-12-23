@@ -52,7 +52,7 @@ A **status** is a message the device publishes on its `status/…` topic. Most c
 
 Some status topics are **retained**: the broker keeps the last message and gives it to you as soon as you subscribe, so you know the current state at once.
 
-A message that is not a valid JSON object is ignored: no status and no answer.
+A message that is not a valid JSON object is ignored by the devices: no status and no answer.
 A message without `action`, or with a wrong parameter, gets no status, unless an error status is listed below.
 When a message with a response topic has no `action`, or an `action` they do not know, the pump, the focus, the light, the bubbler and the screen still send their [answer](#get-an-answer-to-one-command), although they did nothing.
 With a wrong parameter, do not count on an answer from any of them, and check what you send: a value of the wrong type can stop the program of that device.
@@ -190,7 +190,7 @@ At start, the imager publishes `{"status": "Starting up"}`, then `{"status": "Re
 
 | Field of `settings` | Value | Range |
 | --- | --- | --- |
-| `shutter_speed` | Exposure time, in µs | 125 by default |
+| `shutter_speed` | Exposure time, in µs. It must stay within the frame duration limits of the camera | 125 by default |
 | `iso` | Sensitivity. The analogue gain of the sensor is `iso` / 43.24 | 0 to 691, 150 by default |
 | `image_gain` | `{"analog": gain}`: the analogue gain itself, instead of `iso` | 0 to 16 |
 | `white_balance` | `"off"` for fixed gains, `"auto"` for automatic white balance | Use `"off"` for data you want to compare |
@@ -346,7 +346,7 @@ Two more topics follow the objects as they are found:
 | Topic | Message |
 | --- | --- |
 | `status/segmenter/object_id` | `{"object_id": "112"}`: number of the object in the acquisition. It keeps counting from one image to the next |
-| `status/segmenter/metric` | `{"name": "2026-05-12_09-30-02-123456_3", "metadata": {…}}`: the name of the object (its image, then its number in this image, from 0) and its measurements, as in [Image segmentation](../functionalities/segmentation.md#measurements) |
+| `status/segmenter/metric` | `{"name": "2026-05-12_09-30-02-123456_3", "metadata": {…}}`: the name of the object (its image, then its number in this image, from 0) and its measurements, as in [Image segmentation](../functionalities/segmentation.md#measurements). It also has `contour`, the outline of the object: a text that holds a JSON list of `[x, y]` points, in pixels of the raw image |
 
 What the segmenter does and where it writes its results is explained in [Image segmentation](../functionalities/segmentation.md).
 
@@ -354,9 +354,23 @@ What the segmenter does and where it writes its results is explained in [Image s
 
 The backend answers on these topics, in the request-response way. The web pages of the PlanktoScope use them. They are listed for information and may change between versions.
 
-| Topic | Use |
-| --- | --- |
-| `software-updater`, `software-updater/status`, `software-updater/update-available` | Software update |
-| `config/wifis`, `config/wifis/scan`, `config/wifis/connect` | Wi-Fi networks seen by the PlanktoScope |
-| `led-operating-time`, `status/led-operating-time` | Time the LED has been on |
-| `factory/init`, `factory/update` | Setup of a new machine |
+Commands, with their answer on the response topic. The answer is `{"result": …}`, or `{"error": {"message": …}}` if the command failed. A command with nothing to say answers `{}`.
+
+| Topic | Payload | Effect and answer |
+| --- | --- | --- |
+| `software-updater` | | Reserved for the **Update your PlanktoScope** page |
+| `led-operating-time` | `{"action": "get"}` | Answers with the time the LED has been on, in seconds |
+| | `{"action": "increment", "seconds": …}`, `{"action": "reset"}` | Used by the light program and for a new LED |
+| `config/wifis/scan` | | Looks for Wi-Fi networks |
+| `config/wifis/connect` | `{"path": …}` | Meant to join a Wi-Fi network. Not ready for use: see [Connect](../../../operation/connect.md#what-is-not-possible-yet) |
+| `factory/init`, `factory/update` | | Reserved for the setup of a new machine. Do not use them on a PlanktoScope that works |
+
+Messages the backend publishes:
+
+| Topic | Message | Retained |
+| --- | --- | --- |
+| `software-updater/status` | `{"Operation": …, "LastError": …, "Progress": …}` | Yes |
+| `software-updater/update-available` | A list: `true` or `false`, then the description of the update | Yes |
+| `status/led-operating-time` | `{"seconds": …}` | Yes |
+| `config/wifis` | The Wi-Fi networks seen by the PlanktoScope | Yes |
+| `setup/ready` | `{}`, when the first-start questions are answered | No |

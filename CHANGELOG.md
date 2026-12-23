@@ -11,7 +11,7 @@ All dates in this file are given in the [UTC time zone](https://en.wikipedia.org
 
 ### Changed
 
-- (Breaking change; Application: segmenter) In the EcoTaxa TSV, `sample_id` now holds the sample as typed instead of `<sample>_<acquisition>`, so that EcoTaxa groups the acquisitions of one sample. `acq_id` is unchanged. A new column, `process_export_version`, is `2` in these archives and absent from older ones.
+- (Breaking change; Application: segmenter) In the EcoTaxa TSV, `sample_id` now holds the project and the sample, `<project>_<sample>`, instead of `<sample>_<acquisition>`, so that EcoTaxa groups the acquisitions of one sample. `acq_id` is unchanged. A new column, `process_export_version`, is `2` in these archives and absent from older ones.
 
 ## v2026.0.1 - 2026-11-19
 
@@ -46,6 +46,7 @@ A brand new dashboard has been developed. It's made to be much more user friendl
   * Lightness
   * Pixel Size
   * Pump Calibration
+* Validation page to check a segmentation: quality control panels, gallery of the objects, and download of the EcoTaxa zip
 
 
 **Software updates from the dashboard**
@@ -58,6 +59,8 @@ PlanktoScope OS can now be updated in place. You no longer have to write a new S
 The disk holds two copies of the system. The update is written to the copy that is not running, and used after a restart. `/home/pi`, with your acquisitions, is on a partition of its own and is kept. The region and the time zone are to choose again after an update.
 
 v2025.0.0 and older cannot be updated this way.
+
+v2025.0.0 runs on the PlanktoScope v2.6 and older. Keep it there: v2026.0.1 is for the PlanktoScope v3.0. See [Which software for which PlanktoScope](https://docs.planktoscope.community/setup/#which-software-for-which-planktoscope).
 
 **High Quality preview**
 
@@ -84,7 +87,15 @@ e.g.:
 
 The PlanktoScope access point now uses Wi-Fi 5GHz providing faster and more reliable wireless connection.
 
-The PlanktoScope can now connect to a WiFi access point.
+To give internet access to the PlanktoScope, plug it into a router with an Ethernet cable, or into a computer that shares its connection. Joining an existing Wi-Fi network from the dashboard is not possible yet ([#886](https://github.com/fairscope/PlanktoScope/issues/886)).
+
+(Breaking change) The addresses `planktoscope.local`, `pkscope.local` and `home.pkscope` no longer exist. Use `http://192.168.4.1` on the Wi-Fi of the PlanktoScope, or the address shown on its screen. See [Connect to your PlanktoScope](https://docs.planktoscope.community/operation/connect/).
+
+### Changes to your data
+
+* (Breaking change) When the acquisition has a pixel size (`process_pixel`), the segmenter writes lengths in µm and areas in µm². The columns have the same names as in v2025.0.0, where they were in pixels. The new column `process_pixel_applied` is `True` in these tables: do not convert them again. See [Exported metadata](https://docs.planktoscope.community/reference/software/interfaces/exported-metadata/) ([#916](https://github.com/fairscope/PlanktoScope/pull/916)).
+* New columns for each object: `object_bw` and `object_bh` (width and height of its box, in pixels), `object_blur_laplacian` (sharpness) and `object_threshold` (threshold of the mask).
+* The columns `sample_id` and `acq_id` both hold `<sample>_<acquisition>`, and the zip and its table are named `ecotaxa_<sample>_<acquisition>` instead of `ecotaxa_<acquisition>` ([#946](https://github.com/fairscope/PlanktoScope/pull/946)).
 
 ### Changes
 
@@ -106,6 +117,10 @@ Previously, we built and provided different OS images for each PlanktoScope conf
 
 Previously the PlanktoScope was automatically configured to use US WiFi frequencies. We now prompt the user for their location to choose the correct frequencies.
 
+**Time zone**
+
+The first-start page also asks for the time zone.
+
 #### Controller
 
 Occasionally the hardware controller would take too long to start. This is fixed.
@@ -125,6 +140,19 @@ Until now the segmenter removed the previous mask. This behavior was problematic
 Previously the PlanktoScope would use the `acq_minimum_mesh` metadata and compare it with the detected objects' "filled area" (area of the region with all the holes filled in).
 
 We have changed this behavior to be configurable and more accurate. On every segmentation you will be able to choose a minimum object size in μm. The segmenter will compare it with the detected objects' [area-equivalent diameter](https://www.bettersizeinstruments.com/learn/bettersize-wiki/what-is-equivalent-spherical-diameter/) (the diameter of a circle with the same area as the region).
+
+### Removed
+
+| Removed | What to do instead |
+| --- | --- |
+| Forklift, Docker and Portainer | The programs now run as system services. Manage them in Cockpit (`/admin/cockpit/`) |
+| Grafana | See the state of the system in Cockpit |
+| Log files in `/home/pi/device-backend-logs` | Read the logs in Cockpit (`/admin/cockpit/system/logs`) or with `journalctl` |
+| Automatic Wi-Fi hotspot on a USB Wi-Fi adapter | Use the Wi-Fi of the PlanktoScope, or an Ethernet cable |
+| Direct cable to a computer that does not share its connection | [Turn on connection sharing](https://docs.planktoscope.community/operation/connect/#cable-to-your-computer) on the computer |
+| Question about the hardware version at the first start | A PlanktoScope v3.0 comes with it set. After a reinstallation, choose it at `/factory` |
+| Copy of the documentation on the PlanktoScope (`/ps/docs/`) | Read it at <https://docs.planktoscope.community> ([#960](https://github.com/fairscope/PlanktoScope/pull/960)) |
+| Default settings of the v2.3 and v2.5 | Stay on v2025.0.0, as for the v2.1 and the v2.6 ([#805](https://github.com/fairscope/PlanktoScope/pull/805)) |
 
 ## v2025.0.0 - 2025-07-21
 

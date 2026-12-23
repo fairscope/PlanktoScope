@@ -51,9 +51,24 @@ Each image shows a fixed volume of sample: the field of view of the camera multi
 
 The dashboard computes both totals for you, under Advanced Parameters: **Volume Imaged** and **Total Volume Pumped**.
 
+| Total | How it is computed |
+| --- | --- |
+| Volume Imaged | Width × height of the image × thickness of the flow cell × number of images |
+| Total Volume Pumped | Volume between images × number of images |
+
+Both are for the number of images you ask for, even if you stop the acquisition early.
+
 ## Choose the stabilization delay
 
 If the delay is too short, the objects still move when the image is taken: they look stretched or tilted. If it is longer than needed, the acquisition only takes more time. Heavy objects keep sinking in the flow cell during the wait, so a very long delay does not help either.
+
+## Pause, resume, stop
+
+**Pause Acquisition** waits for the end of the current image; **Resume Acquisition** goes on with the next one. **Stop** ends the acquisition: the images already taken are kept.
+
+## Where the images go
+
+Each image is saved as soon as it is taken, in the folder of the acquisition, and named by its date and time in UTC: `2026-06-12_09-41-07-318204.jpg`. See [Where the data are](../../../operation/your-data.md#where-the-data-are).
 
 ## For developers
 
