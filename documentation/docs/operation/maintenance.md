@@ -51,7 +51,7 @@ If you took the optics apart or replaced a lens, [calibrate](calibration.md) aga
 ## Look after the pump
 
 - Now and then, put a thin layer of silicone grease on the outside of the pump tube. It keeps the pump from stalling.
-- Replace the tube when it leaks, when the flow gets weak or when it looks flat. The supplier rates it for 200 hours of pumping.
+- Replace the tube when it leaks, when the flow gets weak or when it looks flat. The supplier rates it for 200 hours of pumping, as said in [Look after the pump](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-pump-care).
 - Before you store a v3.0, take the tube out of the pump, so that the rollers do not flatten it.
 
 ## Hours of use of the LED

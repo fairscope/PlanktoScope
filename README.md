@@ -76,7 +76,7 @@ The source code is released under the [GPL-3.0](https://www.gnu.org/licenses/gpl
 
 All other materials, including documentation and pictures, are released under the [Creative Commons CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.
 
-If you wish to use any of the materials in this repository for a project that cannot be open-sourced, please contact us through the [GitHub discussions](https://github.com/fairscope/PlanktoScope/discussions) or [Slack](https://www.planktoscope.org/join) so we can discuss potential solutions.
+If you wish to use any of the materials in this repository for a project that cannot be open-sourced, please contact us through the [GitHub discussions](https://github.com/fairscope/PlanktoScope/discussions) or [Slack](https://www.fairscope.com/slack) so we can discuss potential solutions.
 
 We encourage you to fork this repository and publish any improvements you make. Doing so helps others and allows us to potentially integrate your changes into this repository.
 

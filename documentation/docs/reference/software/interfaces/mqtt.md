@@ -354,7 +354,7 @@ What the segmenter does and where it writes its results is explained in [Image s
 
 The backend answers on these topics, in the request-response way. The web pages of the PlanktoScope use them. They are listed for information and may change between versions.
 
-Commands, with their answer on the response topic. The answer is `{"result": …}`, or `{"error": {"message": …}}` if the command failed. A command with nothing to say answers `{}`.
+Commands, with their answer on the response topic. The answer is `{"result": …}`, or `{"error": {"message": …}}` if the command failed. A command with nothing to say answers `{}`. After an error, a second answer, `{}`, can follow: ignore it. A message that is not valid JSON is answered with the text alone, `{"error": "…"}`.
 
 | Topic | Payload | Effect and answer |
 | --- | --- | --- |

@@ -33,7 +33,7 @@ The hardware has its own version numbers (v2.5, v2.6, v3.0), which are independe
 
 Each version is a tag of the repository, named like the version: `v2026.0.1`. The tags from `software/v2023.9.0` to `software/v2026.0.0-beta.0` start with `software/`.
 
-To get the code of a version, use its tag. The branches `software/beta` and `software/stable` no longer move: they stay at `v2026.0.0-beta.0` and just before `v2025.0.0`.
+To get the code of a version, use its tag. The branches `software/beta` and `software/stable` no longer move: they stay at `software/v2026.0.0-beta.0` and `software/v2025.0.0`.
 
 Release dates cannot be promised: a version becomes stable when its tests are good, and the tests of a beta depend on volunteers. The aim is at least one stable release in the first half of each year, and at least one in the second half. Testing a beta on your PlanktoScope, and [reporting what you find](https://github.com/fairscope/PlanktoScope/issues), is one of the most useful ways to help.
 

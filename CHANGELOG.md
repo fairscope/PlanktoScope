@@ -11,7 +11,7 @@ All dates in this file are given in the [UTC time zone](https://en.wikipedia.org
 
 ### Changed
 
-- (Breaking change; Application: segmenter) In the EcoTaxa TSV, `sample_id` now holds the project and the sample, `<project>_<sample>`, instead of `<sample>_<acquisition>`, so that EcoTaxa groups the acquisitions of one sample. `acq_id` is unchanged. A new column, `process_export_version`, is `2` in these archives and absent from older ones.
+- (Breaking change; Application: segmenter) In the EcoTaxa TSV, `sample_id` now holds the sample ID as the segmenter receives it, instead of `<sample>_<acquisition>`. The dashboard sends `<project>_<sample>`, with the spaces replaced by `_`, so EcoTaxa groups the acquisitions of one sample. `acq_id` is unchanged. A new column, `process_export_version`, is `2` in these archives and absent from older ones.
 
 ## v2026.0.1 - 2026-11-19
 

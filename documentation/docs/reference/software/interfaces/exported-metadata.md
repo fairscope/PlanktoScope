@@ -366,7 +366,7 @@ The unit and the exact formula of each measurement are in [Measurements](../func
 | `sample_id` | The same value as `acq_id` | The project and the sample: `Bay_survey_Station_4` |
 | `process_export_version` | Absent | `2` |
 
-These examples are for the project `Bay survey`, the sample `Station 4` and the acquisition `net 1`. The dashboard adds the project in front of the sample, and the sample in front of the acquisition, unless you typed them there yourself. If your own program sends the metadata by [MQTT](mqtt.md#run-an-acquisition), nothing is added in front of the sample.
+These examples are for the project `Bay survey`, the sample `Station 4` and the acquisition `net 1`. The dashboard adds the project in front of the sample, and the sample in front of the acquisition, unless you typed them there yourself. If your own program sends the metadata by [MQTT](mqtt.md#run-an-acquisition), nothing is added in front of the sample, and `sample_id` is written as you sent it, spaces included.
 
 What this changes in EcoTaxa is explained in [Get your data out](../../../operation/your-data.md#load-an-acquisition-into-ecotaxa).
 
