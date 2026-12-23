@@ -6,9 +6,11 @@ This page provides useful snippets and how-tos while developing software for the
 
     This document is meant for PlanktoScope developers. Proceed with care.
 
+See also [How the software is organised](../../reference/software/architecture.md), the [MQTT API](../../reference/software/interfaces/mqtt.md) and the [Release process](../../reference/software/release-process.md).
+
 ## Building the OS
 
-You will have to flash [2026-06-18-raspios-trixie-arm64-lite.img.xz](https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-06-19/2026-06-18-raspios-trixie-arm64-lite.img.xz).
+You will have to flash [2026-10-06-raspios-trixie-arm64-lite.img.xz](https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-10-06/2026-10-06-raspios-trixie-arm64-lite.img.xz). This is the version named in [`os/RPIOS.env`](https://github.com/fairscope/PlanktoScope/blob/main/os/RPIOS.env): if that file names a newer one, take the newer one.
 
 ⚠️ No other version is supported. ⚠️
 
@@ -36,14 +38,16 @@ PlanktoScope OS is ready.
 
 ## Updating the OS
 
+This is for a system built from source, as above. A released image has neither `just` nor the git history: [update it from the dashboard](../../operation/software-upgrades.md#update-from-the-dashboard), or set up the [development environment](#development-environment) first.
+
 Type the following commands
 
 ```sh
 cd /opt/PlanktoScope
 just update
 # don't forget to copy default configs if needed/wanted
-# cp default-configs/v3.0.hardware.json hardware.json
-# cp default-configs/v3.0.config.json config.json
+# cp default-configs/v3.0.hardware.json /home/pi/PlanktoScope/hardware.json
+# cp default-configs/v3.0.config.json /home/pi/PlanktoScope/config.json
 
 # After the script ran successfully
 sudo reboot
@@ -102,6 +106,9 @@ You can now SSH into your PlanktoScope without username / password (using `ssh $
     <summary>On the PlanktoScope</summary>
 
 ```sh
+# A released image does not have just
+sudo apt update
+sudo apt install -y git just
 sudo rm -rf /opt/PlanktoScope
 cd /data/tmp
 git clone --recursive git@github.com:fairscope/PlanktoScope.git
@@ -149,7 +156,9 @@ When network is not available you have several options for debugging
 
 Plug the SD card into your computer.
 
-`/dev/device` refers to the path of the SD card device/disk. You will need to adjust it. Use `diskutil list` on macOS and `fdisk --list` on Linux.
+`/dev/device` refers to the path of the SD card device/disk. You will need to adjust it. Find it with `sudo fdisk --list`.
+
+These commands are for Linux. For macOS, see [Back up the SD card](../../operation/clone-sd.md).
 
 ```sh
 # backup whole SD card onto an image file on your computer
@@ -161,12 +170,6 @@ sudo dd bs=1M if=/dev/device status=progress conv=fdatasync | xz > sdcard.img.xz
 xzcat sdcard.img.xz | sudo dd bs=1M of=/dev/device status=progress conv=fdatasync
 ```
 
-See also [Back up the SD card](../../operation/clone-sd.md).
-
-## Working with GPIOs on the CLI
-
-https://lloydrochester.com/post/hardware/libgpiod-intro-rpi/
-
 ## Documentation quick setup
 
 This is a quick setup guide. See also
@@ -174,44 +177,23 @@ This is a quick setup guide. See also
 - [documentation README](https://github.com/fairscope/PlanktoScope/blob/main/documentation/README.md)
 - [Improve the documentation](./index.md#improve-the-documentation)
 
-Install dependencies:
-
-<details>
-    <summary>Windows</summary>
-
-Start by [installing WSL (Ubuntu)](https://learn.microsoft.com/en-us/windows/wsl/install#install-wsl-command)
-
-Because of a small incompatibility between Windows and Linux; we recommend cloning the repo "in WSL" but if you prefer keeping your git clone "in Windows", here are other options:
-
-- [Git line endings](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git#git-line-endings)
-- [Visual Studio Code WSL extension](https://code.visualstudio.com/docs/remote/wsl)
-
-Then follow the Ubuntu instructions below.
-
-</details>
-
-<details>
-    <summary>Ubuntu</summary>
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then the dependencies:
 
 ```shell
-sudo apt update
-sudo apt install uv
 cd documentation
 uv sync
 ```
 
-</details>
+??? info "On Windows"
 
-<details>
-    <summary>Fedora</summary>
+    Start by [installing WSL (Ubuntu)](https://learn.microsoft.com/en-us/windows/wsl/install#install-wsl-command)
 
-```shell
-sudo dnf install uv
-cd documentation
-uv sync
-```
+    Because of a small incompatibility between Windows and Linux; we recommend cloning the repo "in WSL" but if you prefer keeping your git clone "in Windows", here are other options:
 
-</details>
+    - [Git line endings](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git#git-line-endings)
+    - [Visual Studio Code WSL extension](https://code.visualstudio.com/docs/remote/wsl)
+
+    Then follow the steps above in Ubuntu.
 
 Run live previewer:
 

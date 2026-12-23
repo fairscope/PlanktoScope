@@ -31,7 +31,9 @@ The hardware has its own version numbers (v2.5, v2.6, v3.0), which are independe
 | Beta | An alpha judged good enough to be tried by all users. From there on, only fixes of serious problems are added | Users who want to help test |
 | Stable | A beta that passed its tests. It is the version to use for scientific work | Everyone |
 
-The `software/beta` and `software/stable` branches of the repository point to the latest beta and stable versions.
+Each version is a tag of the repository, named like the version: `v2026.0.1`. The tags from `software/v2023.9.0` to `software/v2026.0.0-beta.0` start with `software/`.
+
+To get the code of a version, use its tag. The branches `software/beta` and `software/stable` no longer move: they stay at `software/v2026.0.0-beta.0` and `software/v2025.0.0`.
 
 Release dates cannot be promised: a version becomes stable when its tests are good, and the tests of a beta depend on volunteers. The aim is at least one stable release in the first half of each year, and at least one in the second half. Testing a beta on your PlanktoScope, and [reporting what you find](https://github.com/fairscope/PlanktoScope/issues), is one of the most useful ways to help.
 
@@ -44,7 +46,18 @@ Each release on GitHub comes with its notes and these files:
 | `PlanktoScopeOS-<version>.img.xz` | The full system, to write on a card or a disk for a new installation |
 | `PlanktoScopeOS-<version>.img.bmap` | The block map of the image. Optional: [bmaptool](https://github.com/yoctoproject/bmaptool) uses it to write the image faster |
 | `PlanktoScopeOS-<version>.raucb` | The update bundle, to update a PlanktoScope from its **Update your PlanktoScope** page without losing its data |
+| `PlanktoScopeOS-rpios-<date>.raucb` | Raspberry Pi OS alone, from which the version was built. For developers |
 
 Releases up to v2025.0.0 only have images, one per kind of electronics: see [Install the software](../../setup/software/standard-install.md#which-version-to-install).
 
 What changed in each release is in the [changelog](./changelog.md).
+
+## How a release is made
+
+The files of a release are made by hand, on a PlanktoScope. The commands of each step are in [Image](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md).
+
+1. Install Raspberry Pi OS on the second system copy, restart on it, then install the PlanktoScope software there.
+2. Make the update bundle (`.raucb`) with [`pkos`](https://github.com/fairscope/PlanktoScope/blob/main/os/pkos/README.md). It is signed with a private key that is not in the repository.
+3. Install this bundle on both system copies of a disk, then make the full image (`.img.xz` and `.img.bmap`) from the disk.
+4. Test the version with the [test checklist](https://github.com/fairscope/PlanktoScope/blob/main/.github/ISSUE_TEMPLATE/test-suite-run.md). To report a test, [open an issue](https://github.com/fairscope/PlanktoScope/issues/new/choose) and choose **Test Suite Run**.
+5. Publish the files in a GitHub release, then give the link of the `.raucb` file to the update server, so that the PlanktoScopes find the update.

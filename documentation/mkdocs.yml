@@ -176,7 +176,7 @@ extra:
     - icon: fontawesome/brands/github-alt
       link: https://github.com/fairscope/PlanktoScope
     - icon: fontawesome/brands/slack
-      link: https://planktoscope.slack.com
+      link: https://www.fairscope.com/slack
 
 extra_css:
   - stylesheets/extra.css

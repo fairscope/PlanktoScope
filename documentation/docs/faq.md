@@ -2,11 +2,15 @@
 
 ## Where can I buy a PlanktoScope?
 
-[FairScope](https://www.fairscope.com/), the company started by the inventor of the PlanktoScope, sells it. See [Get a PlanktoScope](setup/index.md#get-a-planktoscope).
+[FairScope](https://www.fairscope.com/), the company started by the inventor of the PlanktoScope, sells the v3.0 ready to use, and the v2.6 ready to use or as main parts to assemble. The v2.6 stays on sale [throughout 2027](https://www.fairscope.com/planktoscope-v2-6). See [Get a PlanktoScope](setup/index.md#get-a-planktoscope).
 
 ## Can I build one myself?
 
 Yes. The designs are open. The guides list the parts and the assembly steps of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) and the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-kit). FairScope sells the main parts of the v2.6. A [fablab](https://fablabs.io/labs) or a [hackerspace](https://wiki.hackerspaces.org/List_of_Hacker_Spaces) near you may have the tools and people to help.
+
+## v3.0 or v2.6?
+
+The v3.0 has a screen, runs on USB-C and takes flow cells of 100, 300 and 500 µm. The v2.6 has one flow cell, of 300 µm, and you can assemble it yourself. FairScope [compares the two](https://www.fairscope.com/planktoscope#compare).
 
 ## Which software version should I use?
 
@@ -24,10 +28,14 @@ No. The PlanktoScope makes its own Wi-Fi network and everything runs on the mach
 
 On the PlanktoScope, until you copy them. See [Get your data out](operation/your-data.md).
 
+## How do I update the software?
+
+On a v3.0, open the menu of the dashboard, then **Update your PlanktoScope**. See [Update or reset the software](operation/software-upgrades.md).
+
 ## Can I drive the PlanktoScope from my own program?
 
 Yes. Every part of the machine answers to MQTT messages. See the [MQTT API](reference/software/interfaces/mqtt.md).
 
 ## Something does not work. Who can help?
 
-See [Troubleshooting](troubleshooting/index.md), then ask the community on [Slack](https://www.fairscope.com/slack) or on the [forum](https://www.fairscope.com/forum/planktoscope-q-a-1), or open a ticket: [Technical support](https://www.fairscope.com/customer-service).
+See [Troubleshooting](troubleshooting/index.md). It ends with [where to ask for help](troubleshooting/index.md#ask-for-help) and what to send.

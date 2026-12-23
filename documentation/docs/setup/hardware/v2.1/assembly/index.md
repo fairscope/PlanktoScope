@@ -1,10 +1,16 @@
 # Assembly guide of the PlanktoScope
+
+!!! info "The PlanktoScope v2.1 is no longer sold"
+
+    Its newest software is v2025.0.0: download the [adafruithat image](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Badafruithat.img.xz). Do not install v2026.0.1. The work to support this version again is followed in [issue #1102](https://github.com/fairscope/PlanktoScope/issues/1102).
+
+    FairScope has newer guides with drawings: [parts](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-kit), [case](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-cut-case), [assembly](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-assembly).
+
 ![Complete](images/pictures/complete.webp)
 
-You can also use CAD renders and photos from the following links as a supplementary material for this assembly guide:
+You can also use the CAD renders of this link as a supplementary material for this assembly guide:
 
 - [CAD renders for the assembly guide](https://docs.google.com/presentation/d/13zDOGUVqgMvG0O11IOMVPIQBnWrfpkxs6CpLTylAv8o/present?slide=id.g8352987986_0_674)
-- [Photos for the assembly guide](https://docs.google.com/presentation/d/1JmmHwUz2F7l3kgRt4qVyNRQew6Ls7BI28o6T2OHM_GE/present?slide=id.g87b4a2be3a_2_106)
 
 For the assembly guide below, the pieces of the laser-cut structure are referred to by single-letter labels (A, J, L, K, H, F, E, C, B, N, M, D, G, I) according to the following assignments:
 
@@ -144,7 +150,6 @@ You will now want to wire the steppers and pump to the terminals on the motor dr
 !!! info
     The PlanktoScope **uses only bipolar stepper motors** (with 4 wires coming out, and two coils inside), so you need to identify the two wires working together for each coil. The [RepRap Wiki has great information](https://reprap.org/wiki/Stepper_wiring#.22pair.22_wires_on_4_wire_motors) on how to do this, either with a multimeter or without.
     
-    You can find more information about stepper motors and how they work in this [document](http://resources.linengineering.com/acton/attachment/3791/f-00ca/1/-/-/-/-/Stepper%20Motor%20Basics.pdf).
 
 
 !!! tip
@@ -156,7 +161,7 @@ You will now want to wire the steppers and pump to the terminals on the motor dr
 ## Step 14: Raspberry Pi setup and installation
 ![step-24](images/pictures/step-24.webp)
 
-At this point, you can insert your flashed SD card into your Raspberry Pi. If you did not already flash your SD card with the PlanktoScope OS, [refer to our guide for doing so](../../../software/standard-install.md). The heat sink can also be added to the processor.
+At this point, you can insert your flashed SD card into your Raspberry Pi. If you did not already flash your SD card with the PlanktoScope OS, [refer to our guide for doing so](../../../software/standard-install.md#which-version-to-install). The heat sink can also be added to the processor.
 
 ![step-16](images/render/step-16.webp)
 
@@ -311,4 +316,4 @@ Congratulations on a job well done. You can have some rest, get a tea and some b
 
 ## Next steps
 
-Once your PlanktoScope fully works, you can proceed to our [operation guide](../../../../operation/index.md) to learn how to operate your PlanktoScope.
+Once your PlanktoScope fully works, follow [Start and connect](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-start) to learn how to operate your PlanktoScope.

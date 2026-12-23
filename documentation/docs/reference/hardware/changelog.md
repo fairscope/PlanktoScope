@@ -28,6 +28,7 @@ Each version of the PlanktoScope fixed problems of the one before and improved i
 | Storage | micro-SD card | micro-SD card | micro-SD card | 256 GB SSD |
 | Lenses (tube, objective) | 25 mm, 16 mm | 25 mm, 16 mm | 25 mm, 12 mm | Three optic lines |
 | Screen | No | No | No | Yes |
+| Newest software | v2025.0.0 | v2025.0.0 | v2025.0.0 | v2026.0.1 |
 
 ## v3.0
 
@@ -50,6 +51,8 @@ More on the [PlanktoScope v3.0 page](https://www.fairscope.com/planktoscope-v3),
 ![PlanktoScope v2.6](../../setup/images/models/v26.webp){ width="320" }
 
 It replaced the optical components of the v2.5 so that the PlanktoScope produces higher-quality images.
+
+FairScope still sells it, ready to use or as main parts to assemble, [throughout 2027](https://www.fairscope.com/planktoscope-v2-6), and will keep providing support and spare parts after that.
 
 ## v2.5
 

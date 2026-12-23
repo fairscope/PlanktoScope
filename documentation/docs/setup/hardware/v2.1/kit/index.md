@@ -1,5 +1,11 @@
 # Kit Production
 
+!!! info "The PlanktoScope v2.1 is no longer sold"
+
+    Its newest software is v2025.0.0: download the [adafruithat image](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Badafruithat.img.xz). Do not install v2026.0.1. The work to support this version again is followed in [issue #1102](https://github.com/fairscope/PlanktoScope/issues/1102).
+
+    FairScope has newer guides with drawings: [parts](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-kit), [case](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-cut-case), [assembly](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-assembly).
+
 ## Required Tools
 
 Building the PlanktoScope involves components that can be sourced from various vendors, both online and locally. The assembly process is straightforward and can be completed within a few hours. Our website offers detailed guides for both hardware and software assembly, and the PlanktoScope community is ready to assist you with any questions or issues.
@@ -29,7 +35,7 @@ Below is a comprehensive list of components required to build the PlanktoScope V
 |----------|------|---------|---------|---------|
 | 1 | Raspberry Pi 4 B (4GB) | The single board computer from Raspberry Pi with 4GB of memory | [Amazon US](https://www.amazon.com/gp/product/B07TC2BK1X/ref=ppx_yo_dt_b_asin_title_o01_s03?ie=UTF8&psc=1) | [DigiKey FR](https://www.digikey.fr/product-detail/fr/raspberry-pi/RASPBERRY-PI-4B-4GB/1690-RASPBERRYPI4B-4GB-ND/10258781) |
 | 1 | Adafruit Stepper Motor HAT | Controls 2 steppers: focus and pump stepper motors | [Amazon US](https://www.amazon.com/Adafruit-Stepper-Motor-HAT-Raspberry/dp/B00TIY5JM8/ref=sr_1_5?dchild=1&keywords=Adafruit+Stepper+Motor+HAT&qid=1587251009&sr=8-5) | [Amazon FR](https://www.amazon.fr/Adafruit-Stepper-Motor-HAT-Raspberry/dp/B00TIY5JM8/ref=sr_1_1_sspa?__mk_fr_FR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&keywords=Adafruit+DC+%26+Stepper+Motor+HAT&qid=1576835640&sr=8-1-spons&psc=1&spLa=ZW5jcnlwdGVkUXVhbGlmaWVyPUExSlAwNVpCT0s3QzA5JmVuY3J5cHRlZElkPUEwNDMxNDcxMTM5S0NZTUUyMDNRNiZlbmNyeXB0ZWRBZElkPUEwOTA4NDE2MzVSWFdENFJGTTBQJndpZGdldE5hbWU9c3BfYXRmJmFjdGlvbj1jbGlja1JlZGlyZWN0JmRvTm90TG9nQ2xpY2s9dHJ1ZQ==) |
-| 1 | Adafruit Ultimate GPS HAT | Stores date & time and logs GPS coordinates | [Amazon US](https://www.amazon.com/Adafruit-Ultimate-GPS-Raspberry-Mini/dp/B00S7FAJC4/ref=sr_1_3?dchild=1&keywords=Adafruit+Ultimate+GPS+HAT&qid=1586918850&s=electronics&sr=1-3) | [DigiKey FR](https://www.digikey.fr/product-detail/fr/adafruit-industries-llc/1272/1528-1045-ND/5011061) |
+| 1 | Adafruit Ultimate GPS HAT | Stores date & time and logs GPS coordinates |  | [DigiKey FR](https://www.digikey.fr/product-detail/fr/adafruit-industries-llc/1272/1528-1045-ND/5011061) |
 | 1 | Yahboom Cooling Fan HAT | Cools and provides visual feedback with LEDs | [Amazon US](https://www.amazon.com/Yahboom-Intelligent-Temperature-Programmable-Light%EF%BC%88Quiet%EF%BC%89/dp/B085RMLFCL/ref=sr_1_1?dchild=1&keywords=Yahboom+Cooling+Fan+Hat&qid=1586919054&s=electronics&sr=1-1) | [Kubii FR](https://www.kubii.fr/cartes-extension-cameras-raspberry-pi/2935-hat-de-refroidissement-raspberry-pi-avec-ventilateur-et-ecran-oled-3272496301313.html) |
 | 1 | Hammer Header Male 2x20 | Only one needed | [Amazon US](https://www.amazon.com/Adafruit-Break-away-2x20-pin-Header-ADA2822/dp/B01BT4MZ8U/ref=sr_1_1?dchild=1&keywords=Adafruit+Hammer+Header+Male&qid=1586922098&s=electronics&sr=1-1) | [Mouser FR](https://www.mouser.fr/ProductDetail/TE-Connectivity/7-146256-0?qs=%2FDIRsAb2rQVdgdelqxc%2FCQ%3D%3D) |
 | 1 | Stacking Header 2x20 | Only one needed | [Amazon US](https://www.amazon.com/ELEDIY-20%EF%BC%8840-Stacking-Header-Raspberry/dp/B071XCHZNB/ref=sr_1_4?dchild=1&keywords=Adafruit+GPIO+Stacking+Header&qid=1586921849&s=electronics&sr=1-4) | [Mouser FR](https://www.mouser.fr/ProductDetail/485-1979) |

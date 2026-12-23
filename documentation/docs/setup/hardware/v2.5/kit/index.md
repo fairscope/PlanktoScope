@@ -1,5 +1,11 @@
 # Kit Production
 
+!!! info "The PlanktoScope v2.5 is no longer sold"
+
+    Its newest software is v2025.0.0: download the [planktoscopehat image](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Bplanktoscopehat.img.xz). Do not install v2026.0.1. The work to support this version again is followed in [issue #1102](https://github.com/fairscope/PlanktoScope/issues/1102).
+
+    FairScope has newer guides with drawings: [parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit), [case](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-cut-case), [assembly](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-assembly).
+
 ![manufacturing guide](images/IMG_1516.jpg)
 
 ## Mechanical Structure
@@ -96,6 +102,8 @@ By following these steps, you can properly configure the feed rate and the diame
 
 ### Finish of the case parts
 
+FairScope's guides explain each step below: [oil the case parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-oil-case), [fit the square nuts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-square-nuts) and [fit the magnets](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-magnets), with the direction of the magnets.
+
 #### Requirements for case parts
 
 ##### Case tools
@@ -134,7 +142,7 @@ By following these steps, you can properly configure the feed rate and the diame
 
 ![](images/IMG_20230205_141852_172.jpg)
 
-#### Inserting the screws
+#### Inserting the square nuts
 
 ![](images/IMG_20230206_182410_394.jpg)
 ![](images/IMG_20230206_194436_007.jpg)
@@ -222,4 +230,8 @@ Now insert the foam edge in to the case and glue it to the outer wall.
 
 <!-- ![all kit parts](images/XXXXX.jpg) -->
 
-Now divide all the components for the kit, and pack it in the hard case. You can find the full list of components for the kit in the v2.5 hardware [BOM (Bill of Materials)](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/bom.csv). However, this BOM does not include ordering links, since such links will need to be different for each country. If you've customized the v2.5 hardware BOM for your own v2.5 PlanktoScope kit (e.g. by finding and adding part ordering links from suppliers in your country for each component), please share your custom BOM to our GitHub Discussions thread for [v2.5 Localized Hardware BOMs](https://github.com/fairscope/PlanktoScope/discussions/297), so that other members of our community can learn from your work!
+Now divide all the components for the kit, and pack it in the hard case.
+You can find the full list of components for the kit in the v2.5 hardware [BOM (Bill of Materials)](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/bom.csv).
+This BOM counts 7 screws M2.5 x 10 mm: take 11, because the 4 screws of the focus motors are missing from it.
+This BOM does not include ordering links, since such links will need to be different for each country.
+If you've customized the v2.5 hardware BOM for your own v2.5 PlanktoScope kit (e.g. by finding and adding part ordering links from suppliers in your country for each component), please share your custom BOM to our GitHub Discussions thread for [v2.5 Localized Hardware BOMs](https://github.com/fairscope/PlanktoScope/discussions/297), so that other members of our community can learn from your work!

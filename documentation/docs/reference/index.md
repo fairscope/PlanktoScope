@@ -16,4 +16,11 @@ Precise information on how the PlanktoScope software works, for users who want t
 
 For the thresholds of the quality control panels, see [Check the quality](../operation/quality-control.md#thresholds). For each control of the dashboard, see [The dashboard, page by page](../operation/user-interface.md).
 
-For the hardware, see the [Hardware](../setup/hardware/index.md) section.
+For the hardware:
+
+| I want to know | Page |
+| --- | --- |
+| Size, optics, fluidics and electronics of each version | [Product specifications](hardware/product-specs.md) |
+| Pins and addresses of the electronics board | [PlanktoScope HAT](hardware/hat.md) |
+| What changed in each version | [Hardware versions](hardware/changelog.md) |
+| Which design files are published, and where | [Hardware development](../community/contribute/hardware.md#where-the-files-are) |

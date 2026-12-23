@@ -1,5 +1,11 @@
 # Assembly of the PlanktoScope kit
 
+!!! info "The PlanktoScope v2.5 is no longer sold"
+
+    Its newest software is v2025.0.0: download the [planktoscopehat image](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Bplanktoscopehat.img.xz). Do not install v2026.0.1. The work to support this version again is followed in [issue #1102](https://github.com/fairscope/PlanktoScope/issues/1102).
+
+    FairScope has newer guides with drawings: [parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit), [case](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-cut-case), [assembly](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-assembly).
+
 ![planktoscope-assembly-workshop.jpg](images/BWS01548.JPG)
 
 ## Content of the Kit
@@ -703,7 +709,7 @@ Locate the Stepper Motors
 
 - 🔴 Lay the **Part E** down and make sure the pockets in these holes are
   facing upwards.
-- 🟣 Locate the four holes on **Part E** and place four M2 Screws in the holes.
+- 🟣 Locate the four holes on **Part E** and place four **A5** screws (**M2.5X10mm**) in the holes, two for each motor.
 
 ---
 
@@ -1003,11 +1009,11 @@ Then insert the cylindrical parts of the Stepper Motor into the slots.
 
 ---
 
-## Chapter 16: Connecting the **Raspberry Pi Camera** to the **Raspberry Pi HAT**
+## Chapter 16: Connecting the **Raspberry Pi Camera** to the **PlanktoScope HAT**
 
 ![planktoscope-assembly-141.jpg](images/planktoscope-assembly-141.jpg)
 
-- We will need the **Raspberry Pi HAT** with housing and Ribbon Cable along \
+- We will need the **PlanktoScope HAT** with housing and Ribbon Cable along \
   with the **Raspberry Pi Camera** with Stepper Motors and housing.
 - We will be connecting the 🟢**Ribbon Cable**to the 🟡black **Raspberry Pi Camera** connector that we removed it from earlier.
 
@@ -1035,8 +1041,8 @@ Gently feed the **Ribbon Cable** into the port of the **Camera**.
 
 ![planktoscope-assembly-145.jpg](images/planktoscope-assembly-145.jpg)
 
-- Now we will plug in the **Stepper Mounts** to the **HAT**.
-- 🔴The cables for the **Stepper Mounts** will be plugged into the **HAT** 🟣here.
+- Now we will plug in the **Stepper Mounts** to the **PlanktoScope HAT**.
+- 🔴The cables for the **Stepper Mounts** will be plugged into the **PlanktoScope HAT** 🟣here.
 
 !!! warning
 
@@ -1060,11 +1066,11 @@ Repeat this process with the order pictured here from left to right: 🔴 Red�
 
 ---
 
-## Chapter 17: Connect the **LED** and **Peristaltic Pump** to the **Raspberry Pi**
+## Chapter 17: Connect the **LED** and **Peristaltic Pump** to the **PlanktoScope HAT**
 
 ![planktoscope-assembly-149.jpg](images/planktoscope-assembly-149.jpg)
 
-We will now be connecting the **LED** and **Peristaltic Pump** with the **Raspberry Pi** **HAT** and **Camera**.
+We will now be connecting the **LED** and **Peristaltic Pump** with the **PlanktoScope HAT**.
 
 ---
 
@@ -1088,7 +1094,7 @@ Place the LED housing onto the Stepper Mounts.
 
 ![planktoscope-assembly-152.jpg](images/planktoscope-assembly-152.jpg)
 
-Now we will plug in the **LED** and **Stepper Mount** cables to the **Raspberry Pi**.
+Now we will plug in the **LED** and **Peristaltic Pump** cables to the **PlanktoScope HAT**.
 
 ---
 
@@ -1106,13 +1112,13 @@ We will now plug the cables into the correct ports.
 
 ![planktoscope-assembly-155.jpg](images/planktoscope-assembly-155.jpg)
 
-🟣 The four wires (🔴 Red 🔵 Blue 🟢 Green ⚫ Black) enter the side port on the Raspberry Pi HAT.
+🟣 The four wires (🔴 Red 🔵 Blue 🟢 Green ⚫ Black) enter the side port on the PlanktoScope HAT.
 
 ---
 
 ![planktoscope-assembly-156.jpg](images/planktoscope-assembly-156.jpg)
 
-🔴 The two wires (LED) enter on the port on top of the Raspberry Pi HAT.
+🔴 The two wires (LED) enter on the port on top of the PlanktoScope HAT.
 
 ---
 
@@ -1126,12 +1132,12 @@ The result should be similar to the picture.
 
 ---
 
-## Chapter 18: Connect the **DC Power Jack** to the **Raspberry Pi**
+## Chapter 18: Connect the **DC Power Jack** to the **PlanktoScope HAT**
 
 ![planktoscope-assembly-159.jpg](images/planktoscope-assembly-159.jpg)
 
 - 🟢 Locate the **DC Power Jack**
-- We will plug the DC Power Jack into the Raspberry Pi via the 🔵 blue port.
+- We will plug the DC Power Jack into the PlanktoScope HAT via the 🔵 blue port.
 
 ---
 
@@ -1825,4 +1831,4 @@ The result should look the same as the pictures.
 
 ## Next steps
 
-Next, you will need to [set up the PlanktoScope software](../../../software/standard-install.md) on the micro-SD card of your PlanktoScope's Raspberry Pi.
+Next, you will need to [set up the PlanktoScope software](../../../software/standard-install.md#which-version-to-install) on the micro-SD card of your PlanktoScope's Raspberry Pi.

@@ -74,6 +74,12 @@ You choose it for each run in the **Minimal area-equivalent diameter (µm)** fie
 It is converted to pixels with the size of a pixel, `process_pixel`, which comes from the magnification chosen on the Acquisition page.
 If the acquisition has no valid `process_pixel`, the minimum size is read as a number of pixels.
 
+| Magnification | Size of a pixel, by default | 20 µm is |
+| --- | --- | --- |
+| High Mag | 0.53 µm | 37.7 pixels |
+| Medium Mag | 0.75 µm | 26.7 pixels |
+| Low Mag | 1.34 µm | 14.9 pixels |
+
 For each object kept, the segmenter:
 
 - measures it (see [Measurements](#measurements)),

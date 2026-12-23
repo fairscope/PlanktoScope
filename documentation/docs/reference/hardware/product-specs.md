@@ -2,6 +2,10 @@
 
 Product specifications for the PlanktoScope hardware are listed below for each hardware version. For more information on each hardware version, refer to the [hardware changelog](./changelog.md).
 
+## v3.0
+
+See the [specifications of the PlanktoScope v3.0](https://www.fairscope.com/docs/planktoscope-v3/specifications) on fairscope.com. They have one column for each flow cell: 100, 300 and 500 µm.
+
 ## v2.6
 
 Overview:
@@ -134,6 +138,8 @@ Samples:
 
 ## v2.5
 
+No longer produced.
+
 Overview:
 
 ![PlanktoScope v2.5 with its length, width and height](../../images/hardware/v2.5/size.webp)
@@ -251,6 +257,8 @@ Samples:
     - Maximum: ~200 µm diameter for round objects (larger objects will clog the flow cell)
 
 ## v2.1
+
+No longer produced.
 
 Overview:
 

@@ -18,6 +18,7 @@ This page describes the table.
 | `ecotaxa_<sample>_<acquisition>.tsv` | The table: one line per object |
 
 The zip itself is named `ecotaxa_<sample>_<acquisition>.zip`, with spaces replaced by `_`. When the acquisition name starts with the sample name, the sample name is written only once.
+On this page, `<sample>` is the sample id that the dashboard sends: the project, `_`, then the **Sample ID** you typed, as in `Bay_survey_Station_4`. See [Identifiers](#identifiers).
 
 | | Name of the zip |
 | --- | --- |
@@ -52,6 +53,86 @@ The sample and acquisition columns are what you typed on the [Metadata](../../..
 The measurements of each object are prefixed with `object_`: the area is the column `object_area`.
 Lengths are in µm and areas in µm² when the acquisition has a valid pixel size (`process_pixel`); without it, they are in pixels and pixels².
 Positions in the image (`object_bx`, `object_by`, `object_bw`, `object_bh`, `object_x`, `object_y`, `object_local_centroid_col`, `object_local_centroid_row`) are always in pixels.
+
+### Is my table in µm or in pixels?
+
+Look at the column `process_pixel_applied`.
+
+| `process_pixel_applied` | Written by | Lengths and areas |
+| --- | --- | --- |
+| `True` | v2026.0.0 or newer | Already in µm and µm². Do not convert them again |
+| Absent | v2025.0.0 or older | In pixels and pixels², even when `process_pixel` is filled |
+| Absent | v2026.0.0 or newer, without a valid pixel size | In pixels and pixels² |
+
+The columns have the same names in both cases. Do not mix the two kinds of tables in one analysis.
+
+### All the columns of the sample, the acquisition and the processing
+
+The type is the one of line 2 of the table. The measurements of the objects are in [Image segmentation](../functionalities/segmentation.md#measurements).
+
+??? info "Place and time"
+
+    | Column | Type | Unit or format | Filled for |
+    | --- | --- | --- | --- |
+    | `object_date` | `[t]` | `2026-06-12`, UTC | Every sampling gear |
+    | `object_time` | `[t]` | `0941`: hours and minutes, UTC | Every sampling gear |
+    | `object_lat`, `object_lon` | `[f]` | Decimal degrees. South and west are negative | Every sampling gear |
+    | `object_date_end`, `object_time_end`, `object_lat_end`, `object_lon_end` | As above | As above | Horizontal net |
+
+    For **Lab culture** and **Demo / Test**, the dashboard fills the date, the time and the position by itself: do not use the position unless you typed it.
+
+??? info "Sample"
+
+    | Column | Type | Unit or content | Filled for |
+    | --- | --- | --- | --- |
+    | `sample_project`, `sample_operator`, `sample_gear`, `sample_comment` | `[t]` | What you typed. With the gear **Demo / Test**, the project is always `TEST_DEBUG` | Every sampling gear |
+    | `sample_id` | `[t]` | See [Identifiers](#identifiers) | Every sampling gear |
+    | `sample_net_mouth_diameter`, `sample_net_length` | `[f]` | cm | Nets |
+    | `sample_net_mesh_size` | `[f]` | µm | Nets. Also written for a Niskin bottle, where it has no meaning |
+    | `sample_filtered_volume` | `[f]` | L | Nets |
+    | `sample_depth_min`, `sample_depth_max` | `[f]` | m | Nets and Niskin bottle |
+    | `sample_collected_volume` | `[f]` | mL | Nets and Niskin bottle |
+    | `sample_concentration_factor` | `[f]` | No unit | Nets and Niskin bottle |
+    | `sample_sieve_mesh_size` | `[f]` | µm | Nets and Niskin bottle |
+    | `sample_uuid` | `[t]` | Random identifier, new for each acquisition | Every sampling gear |
+
+    For **Lab culture** and **Demo / Test**, the collected volume, the concentration factor and the sieve can hold values left from an earlier sample: ignore them.
+
+??? info "Acquisition"
+
+    | Column | Type | Unit or content | Written by |
+    | --- | --- | --- | --- |
+    | `acq_id` | `[t]` | See [Identifiers](#identifiers) | Dashboard |
+    | `acq_comment` | `[t]` | What you typed | Dashboard |
+    | `acq_magnification` | `[t]` | `high`, `medium` or `low` | Dashboard |
+    | `acq_tube_lens_reference`, `acq_objective_lens_reference` | `[t]` | Lenses of this magnification | Dashboard |
+    | `acq_flowcell_thickness` | `[f]` | µm | Dashboard |
+    | `acq_interframe_volume` | `[f]` | mL. The page shows µL: 6 µL is written `0.006` | Dashboard |
+    | `acq_interframe_flowrate` | `[f]` | mL/min, as set on the Acquisition page | Dashboard |
+    | `acq_stabilization_delay` | `[f]` | s | Dashboard |
+    | `acq_imaged_volume`, `acq_pumped_volume` | `[f]` | mL, for the number of images asked for | Dashboard |
+    | `acq_led_intensity` | `[f]` | Light, from 0 to 1 | Dashboard |
+    | `acq_instrument` | `[t]` | Model, for example `PlanktoScope v3.0` | Settings of the machine |
+    | `acq_volume`, `acq_minimum_mesh`, `acq_maximum_mesh` | `[f]` | Fixed values of the settings, not measured: ignore them | Settings of the machine |
+    | `acq_status` | `[t]` | State of the page, only with a vertical net: ignore it | Dashboard |
+    | `acq_nb_frame` | `[f]` | Images really taken | Imager |
+    | `acq_local_datetime` | `[t]` | `2026-06-12T11:41:07`, in the time zone of the PlanktoScope | Imager |
+    | `acq_camera_resolution` | `[t]` | `4056x3040`, in pixels | Imager |
+    | `acq_camera_iso` | `[f]` | Sensitivity | Imager |
+    | `acq_camera_shutter_speed` | `[f]` | µs | Imager |
+    | `acq_uuid` | `[t]` | Random identifier | Imager |
+    | `acq_instrument_serial_number` | `[t]` | Absent when the machine has none | Imager |
+
+??? info "Processing"
+
+    | Column | Type | Unit or content | Written by |
+    | --- | --- | --- | --- |
+    | `process_pixel`, `process_pixel_size` | `[f]` | Size of a pixel, in µm. The sizes are computed with `process_pixel` | Dashboard |
+    | `process_min_ESD` | `[f]` | µm. The minimum size of the last segmentation started **before** this acquisition, not of this one: do not rely on it | Dashboard |
+    | `process_pixel_applied` | `[t]` | `True` when the sizes are in µm | Segmenter |
+    | `process_datetime` | `[t]` | `2026-06-12T10:02:31.686697`, UTC | Segmenter |
+    | `process_id`, `process_uuid` | `[t]` | Identifiers of the segmentation | Segmenter |
+    | `process_1st_operation` to `process_7th_operation` | `[t]` | Each step, with its settings | Segmenter |
 
 ## The columns in pictures
 
@@ -281,9 +362,11 @@ The unit and the exact formula of each measurement are in [Measurements](../func
 | Column | With v2026.0.1 | From the next release |
 | --- | --- | --- |
 | `object_id` | The raw image and the number of the object in this image, from 0: `<image>_<n>`. Unique in the acquisition | The same |
-| `acq_id` | The sample and the acquisition, joined by `_`, spaces replaced by `_`: `Station_4_net_1`. Unique in an EcoTaxa project | The same |
-| `sample_id` | The same value as `acq_id` | The sample id as typed: `Station 4` |
+| `acq_id` | The project, the sample and the acquisition, joined by `_`, spaces replaced by `_`: `Bay_survey_Station_4_net_1`. Unique in an EcoTaxa project | The same |
+| `sample_id` | The same value as `acq_id` | The project and the sample: `Bay_survey_Station_4` |
 | `process_export_version` | Absent | `2` |
+
+These examples are for the project `Bay survey`, the sample `Station 4` and the acquisition `net 1`. The dashboard adds the project in front of the sample, and the sample in front of the acquisition, unless you typed them there yourself. If your own program sends the metadata by [MQTT](mqtt.md#run-an-acquisition), nothing is added in front of the sample, and `sample_id` is written as you sent it, spaces included.
 
 What this changes in EcoTaxa is explained in [Get your data out](../../../operation/your-data.md#load-an-acquisition-into-ecotaxa).
 

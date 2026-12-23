@@ -11,3 +11,13 @@ The PlanktoScope software is open source. You may use, copy, change and share th
 The three licenses are "share alike": if you distribute a changed version, you publish your changes under the same license.
 
 The full texts are in the repository: [`LICENSE-GPL-3.0`](https://github.com/fairscope/PlanktoScope/blob/main/LICENSE-GPL-3.0) and [`LICENSE-CC-BY-SA-4.0`](https://github.com/fairscope/PlanktoScope/blob/main/LICENSE-CC-BY-SA-4.0).
+
+Some files come from other projects and keep their own license:
+
+| Files | What they are | License |
+| --- | --- | --- |
+| `controller/display/e-paper/lib/waveshare_epd/` | Driver of the screen, by Waveshare | [MIT](https://opensource.org/license/mit), in the header of the files |
+| `controller/display/e-paper/pic/Font.ttc` | WenQuanYi Micro Hei font | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| `frontend/public/plotly-2.27.0.min.js` | [Plotly.js](https://github.com/plotly/plotly.js) 2.27.0 | MIT |
+| `frontend/public/html2canvas.min.js` | [html2canvas](https://github.com/niklasvh/html2canvas) 1.4.1 | MIT |
+| `reporter/fonts/` | [IBM Plex](https://github.com/IBM/plex) fonts | [SIL OFL 1.1](https://github.com/fairscope/PlanktoScope/blob/main/reporter/fonts/LICENSE-IBMPlex.txt) |
