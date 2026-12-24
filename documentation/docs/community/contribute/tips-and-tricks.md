@@ -44,7 +44,7 @@ PlanktoScope OS is ready.
 
     `just update` and `just developer-mode` need a system built from source, as in [Building the OS](#building-the-os).
     A released PlanktoScope OS image has neither `just` nor the git history of `/opt/PlanktoScope`: both are removed when the image is made.
-    To update a released image, see [Update or reset the software](../../operation/software-upgrades.md).
+    To update a released image, see [Update or reset the software](../../operation/software-upgrades.md). To develop on one, set up the [development environment](#development-environment) first: it installs `just` and clones the code again.
 
 On a system built from source, type the following commands
 
@@ -59,10 +59,10 @@ PlanktoScope OS is updated.
 
 `just update` does not replace the settings.
 They are read from `/home/pi/PlanktoScope/`, among them `config.json`, `hardware.json` and `calibration.json`.
-Their defaults are in `/opt/PlanktoScope/default-configs/`: `<version>.config.json` and `<version>.hardware.json` for each hardware version, for example `v3.0.config.json`, and `calibration.json`.
+Their defaults are in `/opt/PlanktoScope/default-configs/`: `v2.6.config.json` and `v2.6.hardware.json` for the v2.6, `v3.0.config.json` and `v3.0.hardware.json` for the v3.0, and `calibration.json`.
 When the hardware version is set, by the Setup page or the Factory page, the defaults of that version are copied over `config.json` and `hardware.json`.
 That copy never replaces an existing `calibration.json`.
-Which other values it keeps depends on the software version: keep a copy of the two files before you set the hardware version again.
+It can replace every value set in the two other files: keep a copy of them before you set the hardware version again.
 
 To copy the defaults by hand, for example for a v3.0:
 
@@ -116,17 +116,17 @@ Host planktoscope-* raspberrypi* 192.168.4.1
   UserKnownHostsFile /dev/null
 ```
 
+</details>
+
 !!! warning
 
-    `StrictHostKeyChecking no` and `UserKnownHostsFile /dev/null` turn off the check of the PlanktoScope's identity.
+    In `~/.ssh/config`, `StrictHostKeyChecking no` and `UserKnownHostsFile /dev/null` turn off the check of the PlanktoScope's identity.
     SSH will not warn you if another machine answers in its place.
     That machine would receive what you type, and with `ForwardAgent yes` it could use the keys in your SSH agent, your GitHub key included, while you are connected.
     The two lines are there because a PlanktoScope gets new host keys each time it is flashed, and many PlanktoScopes share the names `raspberrypi` and `192.168.4.1`.
     On a network you do not trust, remove them.
     SSH then asks you to accept each PlanktoScope once, and refuses to connect if its identity changes.
     After you flash a PlanktoScope again, or reach another one at the same name or address, forget the old identity with `ssh-keygen -R <name or address>`.
-
-</details>
 
 You can now SSH into your PlanktoScope without username / password (using `ssh $planktoscope`).
 
@@ -183,7 +183,7 @@ When network is not available you have several options for debugging
 ## Backup and Restore SD Card
 
 See [Back up the SD card](../../operation/clone-sd.md).
-It gives the commands to make a copy and to restore it, on macOS and on Linux.
+It gives the commands to make a copy, on macOS and on Linux. To restore a copy, write it to a card with Raspberry Pi Imager, as that page explains.
 
 ## Working with GPIOs on the CLI
 

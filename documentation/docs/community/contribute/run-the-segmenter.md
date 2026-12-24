@@ -6,7 +6,7 @@ This page takes you from nothing to a segmented folder.
 
 !!! info
 
-    These steps were run on Ubuntu 20.04 (x86-64) with Mosquitto 1.6.9, in December 2026, except the install commands, the clone from GitHub, stopping the Mosquitto service and Ctrl+C. They were not tried on macOS.
+    These steps were run on Ubuntu 20.04 (x86-64) with Mosquitto 1.6.9, in December 2026, except the install commands, the clone from GitHub, stopping the Mosquitto service and Ctrl+C. On macOS, only `uv sync` was tried.
 
 ## What you need
 
@@ -37,10 +37,10 @@ sudo systemctl stop mosquitto
 ```sh
 git clone https://github.com/fairscope/PlanktoScope.git
 cd PlanktoScope/segmenter
-uv sync --python 3.13
+uv sync --python ">=3.13.5,<3.14"
 ```
 
-Keep `--python 3.13`. The segmenter needs Python 3.13.5 or later. Without this option, uv may choose a newer Python for which some libraries have no ready-made package. The install then fails while it builds Pillow.
+Keep the `--python` option. The PlanktoScope runs the segmenter with Python 3.13. Without this option, uv may choose Python 3.15, for which Pillow has no ready-made package: the install then fails while it builds Pillow.
 
 ## 2. Start a broker
 
@@ -179,7 +179,7 @@ Everything is written in the data folder. `<acquisition>` stands for the path of
 | Where | What |
 | --- | --- |
 | `data/objects/<acquisition>/` | One image per object, and the table `ecotaxa_<…>.tsv` with the measurements |
-| `data/export/ecotaxa/` | The zip for EcoTaxa: the object images and the table, named `ecotaxa_<sample>_<acquisition>.zip` |
+| `data/export/ecotaxa/` | The zip for EcoTaxa: the object images and the table, named after the sample and the acquisition, here `ecotaxa_TEST-made-up_1.zip` |
 | `data/clean/<acquisition>/` | Control images: the background (`flat_color.jpg`), and one folder per image with its masks. Only when the setting `keep` is `true`, the default |
 | `data/img/<acquisition>/done.txt` | Marks the acquisition as segmented. |
 
@@ -193,9 +193,9 @@ To stop a segmentation and keep the segmenter running:
 mosquitto_pub -t segmenter/segment -m '{"action": "stop"}'
 ```
 
-It stops after the current image. The acquisition is not marked as segmented. The EcoTaxa zip may still be written, with the objects found so far.
+It stops after the current image, and answers `Interrupted`. The acquisition is not marked as segmented. The EcoTaxa zip may still be written, with the objects found so far.
 
-To stop the segmenter, press Ctrl+C in its terminal. It sends `{"status":"Dead"}`. Then stop the broker the same way.
+To stop the segmenter, press Ctrl+C in its terminal. On Linux, it should send `{"status":"Dead"}` before it ends. Then stop the broker the same way.
 
 ## Change the code
 
@@ -215,5 +215,5 @@ The first command formats the code. The second checks the format and the code, a
 | `ConnectionRefusedError` in the log, then `Segmenter is READY!`, and the commands do nothing | The broker started after the segmenter. Restart the segmenter |
 | `An exception was raised during the segmentation: 'acq_camera_resolution'.` | Add this field to `metadata.json`. The text gives the name of the missing field |
 | `Started`, then nothing | The command has no `settings`. Add `"settings": {}` |
-| `Done` at once, and no new files | The acquisition is already segmented. Add `"force": true` to `settings` |
-| In the log: `The image number can't be bigger than the length of the provided list!` | Harmless. It appears when the acquisition has fewer than 10 images |
+| `Done` at once, and no new files | The acquisition is already segmented: add `"force": true` to `settings`. Or there is no `metadata.json` at this path: check how it is written |
+| `An exception was raised during the segmentation: list index out of range.` | The path is not written the same way as the data folder. Use the path that `realpath` gives |
