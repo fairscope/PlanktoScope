@@ -40,6 +40,7 @@ nav:
           - community/index.md
           - Contribute: community/contribute/index.md
           - Developer tips: community/contribute/tips-and-tricks.md
+          - Run the segmenter on your computer: community/contribute/run-the-segmenter.md
           - Hardware development: community/contribute/hardware.md
           - Trainings: community/trainings.md
           - Code of Conduct: community/code-of-conduct.md
