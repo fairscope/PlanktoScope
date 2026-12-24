@@ -6,7 +6,7 @@ This page takes you from nothing to a segmented folder.
 
 !!! info
 
-    These steps were run on Ubuntu 20.04 (x86-64) with Mosquitto 1.6.9, in December 2026, except the install commands, the clone from GitHub, stopping the Mosquitto service and Ctrl+C. On macOS, only `uv sync` was tried.
+    These steps were run from the first to the last on Debian 13 (arm64), in December 2026, except stopping the Mosquitto service. On macOS, only `uv sync` was tried.
 
 ## What you need
 
@@ -31,6 +31,8 @@ On Debian and Ubuntu, the package also starts a Mosquitto service. It holds port
 ```sh
 sudo systemctl stop mosquitto
 ```
+
+The service starts again with the computer: stop it again after a restart.
 
 ## 1. Get the code
 
@@ -66,7 +68,7 @@ Start the broker in its own terminal, and leave it running:
 mosquitto -c mosquitto.conf
 ```
 
-On macOS, Homebrew may put `mosquitto` in `$(brew --prefix)/sbin/`, which is not always on your path.
+If the terminal answers `command not found`, give the full path. On Debian it is `/usr/sbin/mosquitto`. On macOS, Homebrew may put it in `$(brew --prefix)/sbin/`.
 
 Start the broker before the segmenter. The segmenter connects once, when it starts. If no broker answers then, it stays deaf until you restart it.
 
@@ -166,8 +168,8 @@ status/segmenter {"status":"Done"}
 Follow these rules in every `segment` command:
 
 - `path` is a list, even for one folder. Give the full path. Write it the same way as the data folder: the segmenter finds the sub-folders by cutting the start of the path as text.
-- Never leave `path` out, and never give it as plain text. In both cases the segmenter walks through the whole disk, from `/`, and segments every acquisition it finds there.
-- Always give `settings`. Use `{}` for the default settings. Without `settings`, the segmenter answers `Started` and then stops with an error.
+- Never leave `path` out, and never give it as plain text. In both cases the segmenter walks through the whole disk, from `/`, and tries to segment every acquisition it finds there.
+- Always give `settings`. Use `{}` for the default settings. Without `settings`, the segmenter answers `Started`, then the command fails with an error in the log. The segmenter itself keeps running.
 - An acquisition that is already segmented is skipped. To segment it again, give `"settings": {"force": true}`.
 
 All the settings are described in the [MQTT API](../../reference/software/interfaces/mqtt.md#segmenter).
@@ -180,7 +182,7 @@ Everything is written in the data folder. `<acquisition>` stands for the path of
 | --- | --- |
 | `data/objects/<acquisition>/` | One image per object, and the table `ecotaxa_<…>.tsv` with the measurements |
 | `data/export/ecotaxa/` | The zip for EcoTaxa: the object images and the table, named after the sample and the acquisition, here `ecotaxa_TEST-made-up_1.zip` |
-| `data/clean/<acquisition>/` | Control images: the background (`flat_color.jpg`), and one folder per image with its masks. Only when the setting `keep` is `true`, the default |
+| `data/clean/<acquisition>/` | Control images: the background (`flat_color.jpg`), and one folder per image with its masks. The folder is always created, but it stays empty when the setting `keep` is `false`. The default is `true` |
 | `data/img/<acquisition>/done.txt` | Marks the acquisition as segmented. |
 
 What each file holds is explained in [Image segmentation](../../reference/software/functionalities/segmentation.md#5-results).
@@ -195,11 +197,11 @@ mosquitto_pub -t segmenter/segment -m '{"action": "stop"}'
 
 It stops after the current image, and answers `Interrupted`. The acquisition is not marked as segmented. The EcoTaxa zip may still be written, with the objects found so far.
 
-To stop the segmenter, press Ctrl+C in its terminal. On Linux, it should send `{"status":"Dead"}` before it ends. Then stop the broker the same way.
+To stop the segmenter, press Ctrl+C in its terminal. On Linux, it sends `{"status":"Dead"}` before it ends. Then stop the broker the same way.
 
 ## Change the code
 
-Restart the segmenter after each change: it reads its code only when it starts. Before you propose a change, in the `segmenter` folder:
+Restart the segmenter after each change: it reads its code only when it starts. Before you propose a change, delete `make_acquisition.py` if you made it, then in the `segmenter` folder:
 
 ```sh
 uv run poe fmt

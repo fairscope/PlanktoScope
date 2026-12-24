@@ -60,7 +60,7 @@ PlanktoScope OS is updated.
 `just update` does not replace the settings.
 They are read from `/home/pi/PlanktoScope/`, among them `config.json`, `hardware.json` and `calibration.json`.
 Their defaults are in `/opt/PlanktoScope/default-configs/`: `v2.6.config.json` and `v2.6.hardware.json` for the v2.6, `v3.0.config.json` and `v3.0.hardware.json` for the v3.0, and `calibration.json`.
-When the hardware version is set, by the Setup page or the Factory page, the defaults of that version are copied over `config.json` and `hardware.json`.
+When the hardware version is set on the Factory page, the defaults of that version are copied over `config.json` and `hardware.json`.
 That copy never replaces an existing `calibration.json`.
 It can replace every value set in the two other files: keep a copy of them before you set the hardware version again.
 
