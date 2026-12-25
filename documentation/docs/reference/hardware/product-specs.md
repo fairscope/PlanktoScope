@@ -197,7 +197,7 @@ Fluidics:
 
 _The path of the sample, in blue._
 
-- Flow cell:
+- Flow cell: [300 µm, sold in packs of 5](https://www.fairscope.com/shop/925)
 
     - Channel thickness: 300 µm ([v2.5 parts list](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit))
     - Material: glass

@@ -234,4 +234,4 @@ Now divide all the components for the kit, and pack it in the hard case.
 The guide [Gather the kit of parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) lists the components, with their quantities and their references.
 It leaves out one part: a small USB bubbler.
 It does not include ordering links, since such links will need to be different for each country.
-Order the flow cells in the [FairScope shop](https://www.fairscope.com/shop/category/parts-4/fluidic-9).
+Order the [flow cells, 300 µm, pack of 5](https://www.fairscope.com/shop/925) in the FairScope shop.
