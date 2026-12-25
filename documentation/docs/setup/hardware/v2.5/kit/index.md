@@ -231,7 +231,7 @@ Now insert the foam edge in to the case and glue it to the outer wall.
 <!-- ![all kit parts](images/XXXXX.jpg) -->
 
 Now divide all the components for the kit, and pack it in the hard case.
-You can find the full list of components for the kit in the v2.5 hardware [BOM (Bill of Materials)](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/bom.csv).
-This BOM counts 7 screws M2.5 x 10 mm: take 11, because the 4 screws of the focus motors are missing from it.
-This BOM does not include ordering links, since such links will need to be different for each country.
-If you've customized the v2.5 hardware BOM for your own v2.5 PlanktoScope kit (e.g. by finding and adding part ordering links from suppliers in your country for each component), please share your custom BOM to our GitHub Discussions thread for [v2.5 Localized Hardware BOMs](https://github.com/fairscope/PlanktoScope/discussions/297), so that other members of our community can learn from your work!
+The guide [Gather the kit of parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) lists the components, with their quantities and their references.
+It leaves out one part: a small USB bubbler.
+It does not include ordering links, since such links will need to be different for each country.
+For the flow cells, [contact FairScope](https://www.fairscope.com/contactus).
