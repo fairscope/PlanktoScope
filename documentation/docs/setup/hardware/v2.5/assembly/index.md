@@ -35,7 +35,7 @@ It is important to ensure that you have all of the necessary components before b
 | **X4**  | Raspberry PI HQ Camera Modul       |
 | **X5**  | Sandpaper                          |
 
-If any bags are missing, please go back to the [BOM (Bill of Materials)](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/bom.csv) and reorder the required components.
+If any bags are missing, please go back to the [list of parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) and reorder the required components.
 
 ## About this document
 

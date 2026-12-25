@@ -59,7 +59,7 @@ FairScope still sells it, ready to use or as main parts to assemble, [throughout
 ![PlanktoScope v2.5](../../setup/images/models/v25.webp){ width="320" }
 
 This was the first version of the PlanktoScope hardware made commercially available by FairScope, a small business started by the inventor of the PlanktoScope in order to make it easier for people to obtain PlanktoScopes.
-It is a minor variation of the v2.4 hardware design and includes all of the changes made in previous hardware versions - including a custom-designed PCB HAT, a glass capillary flowcell.
+It is a minor variation of the v2.4 hardware design and includes all of the changes made in previous hardware versions - including a custom-designed PCB HAT, a glass flow cell.
 The mechanical structure of this design uses CNC-milled parts rather than laser-cut parts.
 
 ## Prototypes between v2.1 and v2.5
@@ -68,7 +68,7 @@ The versions v2.2, v2.3 and v2.4 were only used by the PlanktoScope development 
 
 ### v2.4
 
-It replaced the ibidi u-Slide flowcell with a simpler flowcell design based on rectangular glass capillaries, in order to fix various issues with the ibidi flowcells and to make it possible for people to make their own flowcells.
+It replaced the ibidi u-Slide flow cell with a glass flow cell, in order to fix various issues with the ibidi flow cells.
 
 ### v2.3
 

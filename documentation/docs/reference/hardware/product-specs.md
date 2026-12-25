@@ -70,9 +70,9 @@ Fluidics:
 
 _The path of the sample, in blue._
 
-- Flow cell: capillary with rectangular cross-section
+- Flow cell: [300 µm, sold in packs of 5](https://www.fairscope.com/shop/925)
 
-    - Thickness: 300 µm
+    - Channel thickness: 300 µm
     - Material: glass
 
 - Internal tubing:
@@ -171,7 +171,7 @@ _The optical path, spread out. The light goes from the LED to the camera._
 
 ![The field of view on the flow cell and enlarged, with circles of 20, 100, 200 and 500 µm](../../images/hardware/v2.5/field-of-view.webp)
 
-_What one image shows, on the flow cell and enlarged. Its long side runs along the flow cell. The glass is drawn with its walls; the channel inside is 3 mm wide. The circles are to scale._
+_What one image shows, on the flow cell and enlarged. Its long side runs along the flow cell. The glass is drawn with its walls. The circles are to scale._
 
 - Imaging characteristics:
 
@@ -197,9 +197,9 @@ Fluidics:
 
 _The path of the sample, in blue._
 
-- Flow cell: capillary with rectangular cross-section
+- Flow cell:
 
-    - Channel: 300 µm thick, 3 mm wide ([v2.5 bill of materials](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/bom.csv), line 3)
+    - Channel thickness: 300 µm ([v2.5 parts list](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit))
     - Material: glass
 
 - Internal tubing:

@@ -30,7 +30,7 @@ This version of the PlanktoScope hardware is the only version which has been wid
 
 This version includes many design improvements to solve various problems with the v2.1 hardware design, including:
 
-- Replacing the ibidi flowcell with a simpler glass capillary flowcell.
+- Replacing the ibidi flow cell with a glass flow cell.
 
 - Replacing the Adafruit Stepper Motor HAT with a HAT designed specifically for the PlanktoScope (the [PlanktoScope HAT](../../reference/hardware/hat.md)).
 
