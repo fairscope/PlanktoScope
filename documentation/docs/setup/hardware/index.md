@@ -13,10 +13,10 @@ If you do already have a kit of parts, you can proceed to our instructions for a
 
 | Version | How to get it | Newest software for it | Guides |
 | --- | --- | --- | --- |
-| **v3.0** | Ready to use, from [FairScope](https://www.fairscope.com/planktoscope-v3) | v2026.0.1 | [Manual](https://www.fairscope.com/docs/planktoscope-v3) |
+| **v3.0** | Ready to use, from [FairScope](https://www.fairscope.com/planktoscope-v3). No kit and no build guide are published | v2026.0.1 | [Manual](https://www.fairscope.com/docs/planktoscope-v3) |
 | **v2.6** | Ready to use or as main parts to assemble, from [FairScope](https://www.fairscope.com/planktoscope-v2-6) | v2025.0.0 | [Parts](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit), [assembly](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-assembly) |
 | **v2.5** | No longer sold. Make it yourself | v2025.0.0 | [Kit](v2.5/kit/index.md), [assembly](v2.5/assembly/index.md) |
-| **v2.1** | No longer sold. Make it yourself | v2025.0.0 | [Kit](v2.1/kit/index.md), [assembly](v2.1/assembly/index.md) |
+| **v2.1** | No longer sold. Make it yourself. Its pump is no longer sold either: you must find another one | v2025.0.0 | [Kit](v2.1/kit/index.md), [assembly](v2.1/assembly/index.md) |
 
 For the image file of each version, see [Which software for which PlanktoScope](../index.md#which-software-for-which-planktoscope). To compare the versions, see [Hardware versions](../../reference/hardware/changelog.md).
 
@@ -45,6 +45,8 @@ The mechanical structure of this design uses CNC-milled parts rather than laser-
 Our documentation site provides manufacturing documentation to make assembly kits for this hardware version, and to assemble kits for this version into PlanktoScopes.
 
 ### Choosing a version
+
+To get a PlanktoScope ready to use, choose the v3.0. It is FairScope's current model, and it runs the newest release.
 
 To build a PlanktoScope today, choose the v2.6: its parts are on sale, and FairScope still supports it. You do not need a CNC mill: the plates of the case are [sold cut](https://www.fairscope.com/shop/201-026-bamboo-plate-set-v2-6-with-magnets-and-inserts-170).
 
