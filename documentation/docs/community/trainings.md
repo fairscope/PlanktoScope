@@ -44,7 +44,7 @@ By following this process, you can ensure that all materials are procured and or
 
 !!! note
 
-    If you have difficulty finding the components you need, [contact us](https://www.fairscope.com/slack) and we will be happy to help you find the right alternative.
+    If you have difficulty finding the components you need, [ask on the forum](https://www.fairscope.com/forum/1) and we will be happy to help you find the right alternative.
 
 !!! warning
 

@@ -4,15 +4,21 @@ The PlanktoScope is an open project. Its designs, software and documentation are
 
 | I want to | Go to |
 | --- | --- |
-| Ask a question, show my results | [PlanktoScope Slack](https://www.fairscope.com/slack) or the [forum](https://www.fairscope.com/forum/planktoscope-q-a-1) |
+| Ask a question | [PlanktoScope Q&A forum](https://www.fairscope.com/forum/1) |
+| Chat, show my results | [PlanktoScope Slack](https://www.fairscope.com/slack) |
+| See who uses a PlanktoScope and what they do with it | [Community page](https://www.fairscope.com/community) of fairscope.com |
 | Report a problem | [GitHub issues](https://github.com/fairscope/PlanktoScope/issues) |
 | Propose a change | [Contribute](contribute/index.md) |
 | Sort and identify my objects | [EcoTaxa](https://ecotaxa.obs-vlfr.fr/) |
 | Run a workshop | [Trainings](trainings.md) |
 
+## Ask on the forum
+
+The [PlanktoScope Q&A forum](https://www.fairscope.com/forum/1) is for questions about using, building and repairing a PlanktoScope. Search first: someone may have the answer already. To ask or to answer, sign up on fairscope.com. Everyone can read the answers, so yours helps the next person.
+
 ## Chat on Slack
 
-The [PlanktoScope Slack](https://www.fairscope.com/slack) is where users and developers talk: ask for help, share your results and your builds, and hear about new releases.
+The [PlanktoScope Slack](https://www.fairscope.com/slack) is where users and developers talk: share your samples, your results and your builds, and hear about new releases. Fill in the form to introduce yourself: the invitation comes right after.
 
 ## Follow and contribute on GitHub
 

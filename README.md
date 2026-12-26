@@ -14,7 +14,7 @@ Plankton are tiny organisms that drift in the oceans and play a crucial role in 
 
 The PlanktoScope is a modular, open-source platform for high-throughput quantitative imaging of plankton samples. Its small size, ease of use, and low cost make it suitable for a variety of applications, including the monitoring of laboratory cultures or natural micro-plankton communities. It can be controlled from any WiFi-enabled device and can be easily reconfigured to meet the changing needs of the user.
 
-[Learn more about how it works](https://www.planktoscope.org/how-it-works)
+[See how it works, from water to data](https://www.fairscope.com/planktoscope)
 
 ## Read the Paper
 
@@ -28,7 +28,7 @@ DOI: [https://doi.org/10.3389/fmars.2022.949428](https://doi.org/10.3389/fmars.2
 
 Here are some key features of the PlanktoScope:
 
-1. **Low cost**: The PlanktoScope is designed to be affordable, with parts costing under $1000.
+1. **Low cost**: The PlanktoScope is designed to be affordable.
 2. **Modular**: The PlanktoScope is modular, meaning it can be easily reconfigured to meet the changing needs of users.
 3. **Open-source**: The PlanktoScope is based on open-source hardware and software, making it accessible to a wide community of engineers, researchers, and citizens.
 4. **Versatility**: The PlanktoScope is versatile, and can be used to study a variety of plankton types, including laboratory cultures and natural micro-plankton communities.
@@ -48,9 +48,9 @@ You can access the complete documentation here: [https://docs.planktoscope.commu
 
 There are several ways you can join the development effort and contribute to this project.
 
-### Communication Platform
+### Questions and Chat
 
-We use Slack as a communication platform for interested parties. You can request to join by filling out [this form](https://www.fairscope.com/slack).
+Ask your questions on the [PlanktoScope Q&A forum](https://www.fairscope.com/forum/1). To chat with users and developers, join the [PlanktoScope Slack](https://www.fairscope.com/slack): fill in the form, and the invitation comes right after. The [community page](https://www.fairscope.com/community) has the stories, the publications and the map of the users.
 
 ### Reporting Issues
 
@@ -76,7 +76,7 @@ The source code is released under the [GPL-3.0](https://www.gnu.org/licenses/gpl
 
 All other materials, including documentation and pictures, are released under the [Creative Commons CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.
 
-If you wish to use any of the materials in this repository for a project that cannot be open-sourced, please contact us on the [forum](https://www.fairscope.com/forum) or on [Slack](https://www.fairscope.com/slack) so we can discuss potential solutions.
+If you wish to use any of the materials in this repository for a project that cannot be open-sourced, please contact us on the [forum](https://www.fairscope.com/forum/1) or on [Slack](https://www.fairscope.com/slack) so we can discuss potential solutions.
 
 We encourage you to fork this repository and publish any improvements you make. Doing so helps others and allows us to potentially integrate your changes into this repository.
 
