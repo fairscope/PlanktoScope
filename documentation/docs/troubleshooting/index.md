@@ -205,7 +205,7 @@ The download icon of the Validation page only appears once the acquisition is se
 | Your need | Where |
 | --- | --- |
 | Your PlanktoScope comes from FairScope | A ticket to [Technical support](https://www.fairscope.com/customer-service) |
-| Ask other users | [PlanktoScope Slack](https://www.fairscope.com/slack), in the `#3-start-testing` channel, or the [forum](https://www.fairscope.com/forum/planktoscope-q-a-1) |
+| Ask other users | The [forum](https://www.fairscope.com/forum/1), or the [PlanktoScope Slack](https://www.fairscope.com/slack) to chat |
 | Report a bug of the software | [GitHub issues](https://github.com/fairscope/PlanktoScope/issues) |
 
 Say:
