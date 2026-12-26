@@ -1,6 +1,6 @@
 # Contribute
 
-Thank you for helping the PlanktoScope. You can report a problem, improve the documentation, or change the software or the hardware.
+Thank you for helping the PlanktoScope. You can report a problem, improve the documentation, or change the software or the hardware. Everyone can contribute, and a first contribution is welcome.
 
 ## Talk first
 
@@ -15,9 +15,20 @@ All changes go through a pull request on [fairscope/PlanktoScope](https://github
 1. [Fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) the repository and create a branch with a descriptive name.
 2. Make your change. Keep one subject per pull request.
 3. Open a [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to the `main` branch. Give it a title that says what it changes: titles go into the release notes.
-4. The automatic checks must pass, and a maintainer reviews the change before it is merged.
+4. Wait for the checks and the review, described below.
 
 Open the pull request as a draft while the work is in progress.
+
+## How a change is accepted
+
+A pull request needs two things:
+
+- **The automatic checks pass.** Their result is shown at the foot of the pull request. The commands they run are in [`checks.yml`](https://github.com/fairscope/PlanktoScope/blob/main/.github/workflows/checks.yml): you can run them on your computer first. For your first pull request, the checks wait until a maintainer starts them.
+- **One maintainer approves it.** The maintainer then merges it.
+
+We do not promise a delay for the review.
+
+## Commit messages
 
 Write commit messages as a verb in the imperative that completes "This commit will…", with a capital letter and no final full stop. For example: `Fix the home page button`.
 
@@ -32,7 +43,7 @@ Write commit messages as a verb in the imperative that completes "This commit wi
 | `os/` | Scripts that build the PlanktoScope OS |
 | `documentation/` | This documentation |
 
-Each folder has a `README.md` that explains how to set it up and test it. The parts talk to each other through MQTT messages, described in the [MQTT API](../../reference/software/interfaces/mqtt.md). [Developer tips](tips-and-tricks.md) explains how to work on a PlanktoScope from your computer.
+Each folder except `lib/` has a `README.md`. The parts talk to each other through MQTT messages, described in the [MQTT API](../../reference/software/interfaces/mqtt.md). [Developer tips](tips-and-tricks.md) explains how to work on a PlanktoScope from your computer.
 
 ## Improve the documentation
 
