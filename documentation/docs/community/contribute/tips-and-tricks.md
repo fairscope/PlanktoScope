@@ -10,7 +10,9 @@ See also [How the software is organised](../../reference/software/architecture.m
 
 ## Building the OS
 
-You will have to flash [2026-10-06-raspios-trixie-arm64-lite.img.xz](https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-10-06/2026-10-06-raspios-trixie-arm64-lite.img.xz). This is the version named in [`os/RPIOS.env`](https://github.com/fairscope/PlanktoScope/blob/main/os/RPIOS.env): if that file names a newer one, take the newer one.
+You will have to flash the Raspberry Pi OS Lite image named in [`os/RPIOS.env`](https://github.com/fairscope/PlanktoScope/blob/main/os/RPIOS.env).
+`RPIOS_URL` is its download link and `RPIOS_SHA256` its checksum.
+Check the checksum of the file you downloaded: `sha256sum` on Linux, `shasum -a 256` on macOS.
 
 ⚠️ No other version is supported. ⚠️
 
@@ -38,22 +40,38 @@ PlanktoScope OS is ready.
 
 ## Updating the OS
 
-This is for a system built from source, as above. A released image has neither `just` nor the git history: [update it from the dashboard](../../operation/software-upgrades.md#update-from-the-dashboard), or set up the [development environment](#development-environment) first.
+!!! warning
 
-Type the following commands
+    `just update` and `just developer-mode` need a system built from source, as in [Building the OS](#building-the-os).
+    A released PlanktoScope OS image has neither `just` nor the git history of `/opt/PlanktoScope`: both are removed when the image is made.
+    To update a released image, see [Update or reset the software](../../operation/software-upgrades.md). To develop on one, set up the [development environment](#development-environment) first: it installs `just` and clones the code again.
+
+On a system built from source, type the following commands
 
 ```sh
 cd /opt/PlanktoScope
 just update
-# don't forget to copy default configs if needed/wanted
-# cp default-configs/v3.0.hardware.json /home/pi/PlanktoScope/hardware.json
-# cp default-configs/v3.0.config.json /home/pi/PlanktoScope/config.json
-
 # After the script ran successfully
 sudo reboot
 ```
 
 PlanktoScope OS is updated.
+
+`just update` does not replace the settings.
+They are read from `/home/pi/PlanktoScope/`, among them `config.json`, `hardware.json` and `calibration.json`.
+Their defaults are in `/opt/PlanktoScope/default-configs/`: `v2.6.config.json` and `v2.6.hardware.json` for the v2.6, `v3.0.config.json` and `v3.0.hardware.json` for the v3.0, and `calibration.json`.
+When the hardware version is set on the Factory page, the defaults of that version are copied over `config.json` and `hardware.json`.
+That copy never replaces an existing `calibration.json`.
+It can replace every value set in the two other files: keep a copy of them before you set the hardware version again.
+
+To copy the defaults by hand, for example for a v3.0:
+
+```sh
+cp /opt/PlanktoScope/default-configs/v3.0.config.json /home/pi/PlanktoScope/config.json
+cp /opt/PlanktoScope/default-configs/v3.0.hardware.json /home/pi/PlanktoScope/hardware.json
+```
+
+A copy by hand replaces the whole file: every value set in it is lost, the pump calibration in `hardware.json` included.
 
 ## Graphical UI
 
@@ -78,11 +96,11 @@ Make sure to replace `$planktoscope` with your PlanktoScope hostname, eg. `plank
     <summary>On your computer</summary>
 
 ```sh
-# Create an SSH key for the PlanktoScope specifically
-ssh-keygen -t ed25519 -C "pi@$planktoscope" -f ~/.ssh/planktoscope
-# Make the SSH key accepted by the PlanktoScope
+# Create an SSH key for your PlanktoScopes (once)
+ssh-keygen -t ed25519 -C "pi@planktoscope" -f ~/.ssh/planktoscope
+# Make the SSH key accepted by the PlanktoScope (once per PlanktoScope)
 ssh-copy-id -i ~/.ssh/planktoscope.pub pi@$planktoscope
-# Add your keys to your SSH agent
+# Add your default keys, for example your GitHub key, to your SSH agent
 ssh-add -k
 ```
 
@@ -99,6 +117,16 @@ Host planktoscope-* raspberrypi* 192.168.4.1
 ```
 
 </details>
+
+!!! warning
+
+    In `~/.ssh/config`, `StrictHostKeyChecking no` and `UserKnownHostsFile /dev/null` turn off the check of the PlanktoScope's identity.
+    SSH will not warn you if another machine answers in its place.
+    That machine would receive what you type, and with `ForwardAgent yes` it could use the keys in your SSH agent, your GitHub key included, while you are connected.
+    The two lines are there because a PlanktoScope gets new host keys each time it is flashed, and many PlanktoScopes share the names `raspberrypi` and `192.168.4.1`.
+    On a network you do not trust, remove them.
+    SSH then asks you to accept each PlanktoScope once, and refuses to connect if its identity changes.
+    After you flash a PlanktoScope again, or reach another one at the same name or address, forget the old identity with `ssh-keygen -R <name or address>`.
 
 You can now SSH into your PlanktoScope without username / password (using `ssh $planktoscope`).
 
@@ -154,21 +182,14 @@ When network is not available you have several options for debugging
 
 ## Backup and Restore SD Card
 
-Plug the SD card into your computer.
+See [Back up the SD card](../../operation/clone-sd.md).
+It gives the commands to make a copy, on macOS and on Linux. To restore a copy, write it to a card with Raspberry Pi Imager, as that page explains.
 
-`/dev/device` refers to the path of the SD card device/disk. You will need to adjust it. Find it with `sudo fdisk --list`.
+## Working with GPIOs on the CLI
 
-These commands are for Linux. For macOS, see [Back up the SD card](../../operation/clone-sd.md).
-
-```sh
-# backup whole SD card onto an image file on your computer
-sudo dd bs=1M if=/dev/device status=progress conv=fdatasync | xz > sdcard.img.xz
-```
-
-```sh
-# restore an image file from your computer onto the SD card
-xzcat sdcard.img.xz | sudo dd bs=1M of=/dev/device status=progress conv=fdatasync
-```
+The PlanktoScope OS has the `gpiod` tools: `gpioinfo`, `gpioget`, `gpioset` and `gpiomon`.
+`gpioinfo` lists the GPIO lines and their use.
+See the [libgpiod documentation](https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/about/).
 
 ## Documentation quick setup
 
