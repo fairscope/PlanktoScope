@@ -92,6 +92,8 @@ The live image of the camera, and the manual controls. Guide: [Preview](first-ac
 | **Bubbler** | **Off**, **25%**, **50%**, **75%**, **100%**. PlanktoScope v3.0 only. |
 | **Calibration** | **Calibrate** opens the **Camera Calibration** window. See [Camera calibration](calibration.md#camera-calibration). |
 
+The button at the bottom right of the live image shows it in full screen. To show your sample to a group, plug a computer into a TV or a projector, open **Preview** on that computer and press this button.
+
 ## Metadata
 
 What you know about the sample. Every change is saved at once. Guide: [Metadata](first-acquisition.md#metadata).
