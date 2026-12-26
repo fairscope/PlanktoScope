@@ -11,57 +11,27 @@ We tried to have the most easy-to-supply components, you still may have to adapt
 
 In the following sections we will go more in detail:
 
-- on the possibility to machined on your own the Mechanical Structure
+- on where to buy the plates of the case, and what to know if you make your own
 - on where to buy the PlanktoScope HAT 1.3
 
 
 ## Mechanical Structure
 
-In order to create the PlanktoScope case, parts were designed to be machined with a CNC milling machine. 
-The configuration of the CNC milling machine plays a crucial role in the machining process and can significantly affect the quality and efficiency of the production of a workpiece. You will have to adapt the file to your machine as every CNC milling machine gets its characteristics: feed rate and diameter adjustment according to your machine and selected end mill. 
-And don't forget safety, use your nicest protective glasses! :-)
+The case is a set of plates, each with its letter, cut from bamboo plywood on a CNC milling machine.
 
-![Bamboo Structure V2.6 dxf view](image/Bamboo Structure V2.6 dxf view.png "Bamboo Structure V2.6 dxf view")
+![The plates of the PlanktoScope v2.6, each with its letter](image/Bamboo%20Structure%20V2.6%20dxf%20view.png "The plates of the PlanktoScope v2.6")
 
+[Buy the bamboo plate set in the FairScope shop](https://www.fairscope.com/shop/201-026-bamboo-plate-set-v2-6-with-magnets-and-inserts-170). The plates come cut and oiled, with the magnets and the threaded inserts in place.
 
-### Manufacturing file
+### Make your own plates
 
-Here you can find the .dxf file to create the program on a CNC milling machine. If you do not have the equipment and/or the knowledge do not hesitate to contact local suppliers and fablabs. 
+The cutting files of the v2.6 are not published. If you draw your own plates:
 
+- The original plates are **7.6 mm (0.3 inch) thick**. If your sheet is thicker or thinner, change the width of the slots to match it.
+- Cut one small plate first and measure it. Then correct the tool diameter and the feed rate of your machine before you cut the others.
+- Add a "dog bone" fillet to the inner corners, so that the plates fit into each other.
 
->[!NOTE]
-> Depending on stock availability, FairScope can also be considered as a supplier.
-    
-
-| Files                     | Description                              |
-|---------------------------|------------------------------------------|
-| PlanktoScope_CaseV2.6.dxf | PlanktoScope Case export for CNC Milling |
-
-
-This .dxf file has been designed for a **thickness of the material at 7.6mm (3 inches)**. 
-
-For a different thickness you’ll need to adapt it.
-
->[!TIP]
->For a better assembly and if your software does not add it automaticaly use "dog bone" filet on every corner. :bone:
-
-![Dogbone example.png](image/Dogbone example.png)
-
-
-
-
-Photo d’usinage
-
-#### Reference Plate
-
-In order to calibrate correctly your CNC machine you'll find here the .dxf file and the expected dimensions of a reference plate. If your parameters allowed you to reach these dimensions, you can report the adaptation on the [PlanktoScope_CaseV2.6.dxf] and launch the milling with more insurance.
-
-| Files           | Description                    |
-|-----------------|--------------------------------|
-| Plate_F_Ref.dxf | Plate F export for CNC milling |
-
-Drawing with quotation
-
+![Dog bone fillets in the corners of two slots](image/Dogbone%20example.png)
 
 ### Material
 A great variety of material can be used to create the PlanktoScope case. You need to be sure that it can be machined easily and has great durability in harsh conditions. Here you can find 2 examples of used material: Bamboo Plywood & Valchromat.
@@ -87,7 +57,7 @@ Here you can use your favorite finishing according to the selected material. Be 
 
 Dry all parts and store them for the assembly process.
 
-![Bamboo Structure V2.6 exploded view](image/Bamboo Structure V2.6 exploded view.png "Bamboo Structure V2.6 dxf view")
+![The cut plates of the PlanktoScope v2.6, laid flat](image/Bamboo%20Structure%20V2.6%20exploded%20view.png "The cut plates of the PlanktoScope v2.6")
 
 ## PlanktoScope HAT 1.3
 
