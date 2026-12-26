@@ -13,6 +13,10 @@ All dates in this file are given in the [UTC time zone](https://en.wikipedia.org
 
 - (Breaking change; Application: segmenter) In the EcoTaxa TSV, `sample_id` now holds the sample ID as the segmenter receives it, instead of `<sample>_<acquisition>`. The dashboard sends `<project>_<sample>`, with the spaces replaced by `_`, so EcoTaxa groups the acquisitions of one sample. `acq_id` is unchanged. A new column, `process_export_version`, is `2` in these archives and absent from older ones.
 
+### Fixed
+
+- (Application: segmenter, GUI) The name of the EcoTaxa archive, `ecotaxa_<sample>_<acquisition>.zip`, is now a safe file name: every character of the sample and acquisition ids other than ASCII letters, digits, `.`, `_` and `-` becomes `_`, so a slash, a quote, a colon or an accent no longer breaks it. When a character was replaced, the name ends with `_` and 8 hexadecimal digits computed from the ids, so that ids such as `été` and `étè` no longer give the same name. Ids made only of safe characters keep their old name. The interface finds both the new and the old names, so archives exported earlier keep their download link.
+
 ## v2026.0.1 - 2026-11-19
 
 ### Changed
