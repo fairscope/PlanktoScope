@@ -17,8 +17,8 @@ The segmenter is published for deployment as a Docker container image at [https:
 Install all dependencies including development tooling:
 
 ```sh
-cd controller
-just
+cd segmenter
+just setup-dev
 ```
 
 Start segmenter for development:
@@ -41,28 +41,6 @@ just test
 ```
 
 We have an [example dataset](https://drive.google.com/drive/folders/1g6OPaUIhYkU2FPqtIK4AW6U4FYmhFxuw) which you can use for testing the segmenter.
-
-### Running on your computer
-
-You will need a running MQTT broker. We recommend [Mosquitto](https://mosquitto.org/) with the following configuration
-
-```
-listener 1883
-protocol mqtt
-
-listener 9001
-protocol websockets
-
-allow_anonymous true
-```
-
-Then you can install and start the segmenter with
-
-```sh
-cd segmenter
-uv sync
-uv run main.py
-```
 
 ### Prerequisites
 
