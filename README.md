@@ -28,7 +28,7 @@ DOI: [https://doi.org/10.3389/fmars.2022.949428](https://doi.org/10.3389/fmars.2
 
 Here are some key features of the PlanktoScope:
 
-1. **Low cost**: The PlanktoScope is designed to be affordable, with parts costing under $1000.
+1. **Low cost**: The PlanktoScope is designed to be affordable.
 2. **Modular**: The PlanktoScope is modular, meaning it can be easily reconfigured to meet the changing needs of users.
 3. **Open-source**: The PlanktoScope is based on open-source hardware and software, making it accessible to a wide community of engineers, researchers, and citizens.
 4. **Versatility**: The PlanktoScope is versatile, and can be used to study a variety of plankton types, including laboratory cultures and natural micro-plankton communities.
