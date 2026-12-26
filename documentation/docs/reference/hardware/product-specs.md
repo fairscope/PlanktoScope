@@ -96,7 +96,7 @@ _The two boards, the HAT lifted above the Raspberry Pi._
     - Memory: 4 GB RAM
     - Storage: 128 GB capacity (micro-SD card, UHS speed class 3)
 
-- Control board: [PlanktoScope HAT](./hat.md) v1.3
+- Control board: [PlanktoScope HAT](./hat.md) v1.3. The first units, built in spring 2023, have the HAT v1.2. See [how to tell them apart](./hat.md#which-hat-is-in-which-planktoscope).
 
 External interfaces & connectivity:
 
@@ -150,7 +150,7 @@ _Size of the case with the pump, without the tube holder and the syringe. Withou
 
     - Dimensions: 27.5 cm (length) x 12.5 cm (width) x 13.5 cm (height with the pump, or 10.5 cm without it)
     - Source: [v2.5 case cutting file](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.5/case/PlanktoScope-Case.dxf); FairScope assembly model for the height with the pump
-    - Material: bamboo plywood
+    - Material: Valchromat (some units in FunderMax)
     - Fabrication process: CNC milling
 
 ### Functionalities

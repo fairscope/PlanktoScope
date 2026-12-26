@@ -21,8 +21,10 @@ The picture shows the HAT 1.3.
 | PlanktoScope | HAT | `hat_version` in the 2026 software |
 | --- | --- | --- |
 | v2.5 | 1.2, or 1.3 if you buy the HAT today | None: its software is v2025.0.0 |
-| v2.6 | 1.3 | `1.2` |
+| v2.6 | 1.3, or 1.2 in the first units, built in spring 2023 | `1.2` |
 | v3.0 | 3.3 | `3.3` |
+
+To know which one you have, read the board: `HAT v1.2` or `HAT v1.3` is printed next to the fan.
 
 `hat_version` is a line of `hardware.json`. The 2026 software knows only the values `1.2` and `3.3`: keep `1.2` for a HAT 1.3. With any other value, the light does not work.
 
