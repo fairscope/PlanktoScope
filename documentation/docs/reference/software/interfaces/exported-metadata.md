@@ -42,7 +42,7 @@ Each column name starts with the level it describes.
 
 | Prefix | Level | Columns |
 | --- | --- | --- |
-| `img_` | Image file | `img_file_name`, the JPEG of the object; `img_rank`, always `1` |
+| `img_` | Image file | `img_file_name`, the JPEG of the object; `img_rank`, always `0`: EcoTaxa numbers the images of an object from 0, and there is one image per object |
 | `object_` | One object | `object_id`; where and when the sample was taken: `object_date`, `object_time` (UTC), `object_lat`, `object_lon`, their `_end` versions; then the [measurements](../functionalities/segmentation.md#measurements) of the object |
 | `acq_` | The acquisition | `acq_id`, `acq_instrument`, `acq_instrument_serial_number`, camera settings (`acq_camera_resolution`, `acq_camera_iso`, `acq_camera_shutter_speed`), number of images (`acq_nb_frame`), volumes, `acq_local_datetime`, `acq_uuid` |
 | `sample_` | The sample | `sample_id`, `sample_project`, `sample_operator`, sampling gear and its settings, `sample_depth_min`, `sample_depth_max`, `sample_uuid` |
