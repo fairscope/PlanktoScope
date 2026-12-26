@@ -169,7 +169,7 @@ The metadata and data for each image is organised in various levels (image, obje
 
     IMAGE
         img_file_name [t]: name of the image file in the folder (including extension)
-        img_rank [f] : rank of image to be displayed, in case of existence of multiple (<10) images for one object. Starts at 1.
+        img_rank [f] : rank of image to be displayed, in case of existence of multiple (<10) images for one object. Starts at 0.
     OBJECT: one object to be classified, usually one organism. One object can be represented by several images. In this tsv file, there is one line per image which means the object data gets repeated on several lines.
         object_id [t] : identifier of the object, must be unique in the project. It will be displayed in the object page
         object_link [f] : URL of an associated website
@@ -282,7 +282,8 @@ def ecotaxa_export(archive_filepath, metadata, image_base_path, keep_files=False
 
             filename = roi["name"] + ".jpg"
 
-            tsv_line.update({"img_file_name": filename, "img_rank": 1})
+            # EcoTaxa numbers the images of one object from 0, and there is one image per object here
+            tsv_line.update({"img_file_name": filename, "img_rank": 0})
             tsv_content.append(tsv_line)
 
             image_path = os.path.join(image_base_path, filename)

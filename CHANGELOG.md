@@ -11,6 +11,7 @@ All dates in this file are given in the [UTC time zone](https://en.wikipedia.org
 
 ### Changed
 
+- (Application: segmenter) In the EcoTaxa TSV, `img_rank` is now always `0` instead of `1`: EcoTaxa numbers the images of an object from 0, and the PlanktoScope exports one image per object.
 - (Breaking change; Application: segmenter) In the EcoTaxa TSV, `sample_id` now holds the sample ID as the segmenter receives it, instead of `<sample>_<acquisition>`. The dashboard sends `<project>_<sample>`, with the spaces replaced by `_`, so EcoTaxa groups the acquisitions of one sample. `acq_id` is unchanged. A new column, `process_export_version`, is `2` in these archives and absent from older ones.
 
 ### Fixed

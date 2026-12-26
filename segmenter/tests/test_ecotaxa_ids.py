@@ -86,6 +86,14 @@ def test_two_acquisitions_of_one_sample_share_the_sample(tmp_path):
     assert rows == [("S1", "S1_1"), ("S1", "S1_2")]
 
 
+def test_the_only_image_of_an_object_has_rank_0(tmp_path):
+    _, table, types = _export(tmp_path, "GG45", "5_2")
+
+    assert table["object_id"].is_unique
+    assert (table["img_rank"] == "0").all()
+    assert types["img_rank"] == "[f]"
+
+
 def test_export_version_marks_the_layout(tmp_path):
     _, table, _ = _export(tmp_path, "GG45", "5_2")
 
