@@ -93,11 +93,14 @@ test("a failure is reported to the service", async (t) => {
 
 test("the settings are chosen each time the video server starts", async (t) => {
   const service = await readFile(
-    fileURLToPath(import.meta.resolve("./mediamtx.service")),
+    fileURLToPath(import.meta.resolve("./planktoscope-org.h264-sysctl.service")),
     "utf8",
   )
-  t.assert.match(
-    service,
-    /^ExecStartPre=-\/opt\/PlanktoScope\/os\/mediamtx\/setup_h264_sysctl\.sh$/m,
-  )
+  t.assert.match(service, /^Type=oneshot$/m)
+  t.assert.match(service, /^ExecStart=\/opt\/PlanktoScope\/os\/mediamtx\/setup_h264_sysctl\.sh$/m)
+  // Started by the video server, which waits for it but starts even if it fails
+  t.assert.match(service, /^Before=mediamtx\.service$/m)
+  t.assert.match(service, /^WantedBy=mediamtx\.service$/m)
+  // It would run once only
+  t.assert.doesNotMatch(service, /^RemainAfterExit=/m)
 })

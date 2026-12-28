@@ -1,8 +1,8 @@
 #!/bin/bash
 # Script to create /etc/sysctl.d/99-h264-stream.conf for H.264 UDP streaming
 # Automatically detects Raspberry Pi 4 or 5
-# Run as root by mediamtx.service each time it starts, because the same system image
-# is used on both models
+# Run as root by planktoscope-org.h264-sysctl.service each time mediamtx starts, because
+# the same system image is used on both models
 # Avoids packet loss between picamera2 and MediaMTX which cause corrupted frames
 # https://mediamtx.org/docs/usage/decrease-packet-loss
 
