@@ -78,12 +78,9 @@ theme:
     repo: fontawesome/brands/github
   language: en
   name: material
-  font:
-    text: Atkinson Hyperlegible
-    code: Oxygen Mono
+  # Poppins comes with stylesheets/extra.css, for the manual that has no internet
+  font: false
   features:
-    - navigation.tabs
-    - navigation.tabs.sticky
     - navigation.sections
     - navigation.top
     - navigation.footer

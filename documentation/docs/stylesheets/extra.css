@@ -1,57 +1,455 @@
-[data-md-color-primary=indigo] {
-  --md-accent-fg-color:  #674ea7;
-  --md-primary-fg-color--dark:  #674ea7;
-  --md-primary-fg-color--light: #674ea7;
-  --md-primary-fg-color: #674ea7;
-  --md-typeset-a-color: #674ea7;
+/* The look of the documentation: that of the interface of the PlanktoScope. */
+
+@font-face {
+  font-family: Poppins;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/poppins-latin-400-normal.woff2) format("woff2");
 }
-a.headerlink {
-  font-size: 0.75em;
-  vertical-align: middle;
+@font-face {
+  font-family: Poppins;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(fonts/poppins-latin-500-normal.woff2) format("woff2");
 }
 
-/* Hide the "latest release" tag in the header, since we have a monorepo for which it doesn't make
- * sense and is confusing */
-.md-source__fact--version {
-  display: none;
+:root {
+  --md-text-font: Poppins;
+  --ps-blue: #076eca;
+  --ps-side: 13.6rem;
+  --ps-head: 6.2rem;
 }
-.md-source__fact:nth-child(1n+2)::before {
+[data-md-color-scheme="default"] {
+  --ps-ink: #212529;
+  --ps-muted: #595c60;
+  --ps-ground: #ffffff;
+  --ps-bar: #f3f6fa;
+  --ps-current: #ffffff;
+  --ps-sunken: #f5f5f5;
+  --ps-line: #dee2e6;
+  --ps-link: #076eca;
+  --ps-warning: #8a5200;
+  --ps-warning-tint: #fdf2dc;
+  --ps-danger: #b42318;
+  --ps-danger-tint: #fdeeec;
+}
+[data-md-color-scheme="slate"] {
+  --ps-ink: #e8ebee;
+  --ps-muted: #acaeb0;
+  --ps-ground: #121212;
+  --ps-bar: #1b1e22;
+  --ps-current: #2a2e34;
+  --ps-sunken: #1f2226;
+  --ps-line: #343a41;
+  --ps-link: #5eadf7;
+  --ps-warning: #f3cb7c;
+  --ps-warning-tint: #3a2e17;
+  --ps-danger: #ff9c92;
+  --ps-danger-tint: #3b1f1c;
+}
+[data-md-color-scheme][data-md-color-primary] {
+  --md-primary-fg-color: var(--ps-bar);
+  --md-primary-fg-color--dark: var(--ps-bar);
+  --md-primary-fg-color--light: var(--ps-bar);
+  --md-primary-bg-color: var(--ps-ink);
+  --md-primary-bg-color--light: var(--ps-muted);
+  --md-accent-fg-color: var(--ps-link);
+  --md-accent-bg-color: var(--ps-ground);
+  --md-typeset-color: var(--ps-ink);
+  --md-typeset-a-color: var(--ps-link);
+  --md-typeset-table-color: var(--ps-line);
+  --md-default-bg-color: var(--ps-ground);
+  --md-default-fg-color: var(--ps-ink);
+  --md-default-fg-color--light: var(--ps-muted);
+  --md-code-bg-color: var(--ps-sunken);
+  --md-code-fg-color: var(--ps-ink);
+  --md-footer-bg-color: var(--ps-ground);
+  --md-footer-bg-color--dark: var(--ps-ground);
+  --md-footer-fg-color: var(--ps-ink);
+  --md-footer-fg-color--light: var(--ps-muted);
+  --md-footer-fg-color--lighter: var(--ps-muted);
+}
+
+/* Text */
+.md-typeset {
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  color: var(--ps-ink);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.md-typeset h1 {
+  margin-bottom: 1.6rem;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+.md-typeset h2 {
+  margin-top: 2.6em;
+  font-size: 1.15rem;
+}
+.md-typeset h3 {
+  font-size: 0.9rem;
+}
+.md-typeset strong {
+  font-weight: 500;
+}
+.md-typeset code {
+  border-radius: 6px;
+}
+.md-typeset a.headerlink {
+  font-size: 0;
+}
+.md-typeset a.headerlink::after {
+  content: "#";
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+/* Steps: the numbers of the pictures. `list-item` follows the start="4" of a list
+   that goes on after a picture. */
+.md-typeset ol:not([class]) {
   margin-left: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset ol:not([class]) > li {
+  position: relative;
+  min-height: 1.35rem;
+  margin: 0 0 0.75em;
+  padding-left: 2.1rem;
+}
+.md-typeset ol:not([class]) > li::before {
+  content: counter(list-item);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--ps-blue);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 500;
+  line-height: 1;
 }
 
-/* Home page */
+/* Pictures: their lines are dark, so they lie on a pale plate at night */
+.md-typeset img {
+  border-radius: 12px;
+}
 .md-typeset img.hero {
   display: block;
   width: 100%;
   height: auto;
   margin: 0 0 1.5rem;
-  border-radius: 12px;
 }
-@media screen and (min-width: 76.25em) {
-  .md-typeset .grid.cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+/* One with a max-width of its own is not held to the width of a phone otherwise */
+.md-typeset img[style*="max-width"] {
+  width: 100%;
 }
-.md-typeset .grid.cards > ul > li {
-  border-radius: 10px;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.md-typeset .grid.cards > ul > li:hover {
-  border-color: var(--md-accent-fg-color);
-  box-shadow: 0 4px 16px rgba(103, 78, 167, 0.15);
-}
-.md-typeset .grid.cards .lg {
-  color: var(--md-accent-fg-color);
-}
-/* More air in long pages */
-.md-typeset h2 {
-  margin-top: 2.4em;
+[data-md-color-scheme="slate"] .md-content img:not(.twemoji) {
+  background: #f3f6fa;
 }
 
-/* Numbers of the steps, in the same blue as the numbers on the pictures.
-   A list that goes on after a picture has both start="4", read here, and
-   style="counter-reset:psd 3", read by the copy of these pages on fairscope.com. */
-.md-typeset ol > li::marker {
-  color: #076eca;
-  font-weight: 700;
+/* Tables: lines, no box */
+.md-typeset__table {
+  min-width: 100%;
+}
+.md-typeset table:not([class]) {
+  display: table;
+  border: 0;
+  font-size: 0.72rem;
+}
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.8em 1.2em 0.8em 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--ps-line);
+}
+.md-typeset table:not([class]) th {
+  color: var(--ps-muted);
+  font-weight: 400;
+}
+.md-typeset table:not([class]) tbody tr:hover {
+  background: none;
+  box-shadow: none;
+}
+
+/* Notes. What is not a warning is on the pale ground, with the blue sign. */
+.md-typeset .admonition,
+.md-typeset details {
+  --ps-note: var(--ps-link);
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ps-bar);
+  box-shadow: none;
+  font-size: 0.74rem;
+}
+.md-typeset .warning {
+  --ps-note: var(--ps-warning);
+  background: var(--ps-warning-tint);
+}
+.md-typeset .danger {
+  --ps-note: var(--ps-danger);
+  background: var(--ps-danger-tint);
+}
+.md-typeset .admonition > .admonition-title,
+.md-typeset details[class] > summary {
+  margin: 0;
+  padding: 0.1rem 1.7rem;
+  background: none;
+  font-weight: 500;
+}
+.md-typeset .warning > .admonition-title,
+.md-typeset .danger > .admonition-title,
+.md-typeset details.warning > summary,
+.md-typeset details.danger > summary {
+  color: var(--ps-note);
+}
+.md-typeset .admonition > .admonition-title::before,
+.md-typeset details[class] > summary::before {
+  top: 0.2em;
+  left: 0;
+  background-color: var(--ps-note);
+}
+.md-typeset details[class]:not([open]) {
+  padding: 0.7rem 1rem;
+}
+.md-typeset details[class] > summary::after {
+  color: var(--ps-note);
+  top: 0.3em;
+  right: 0;
+}
+
+/* Home page */
+.md-typeset .grid.cards > ul > li {
+  border: 0;
+  border-radius: 16px;
+  background: var(--ps-bar);
+}
+.md-typeset .grid.cards > ul > li:hover {
+  box-shadow: none;
+}
+.md-typeset .grid.cards > ul > li > hr {
+  display: none;
+}
+.md-typeset .grid.cards .lg {
+  color: var(--ps-link);
+}
+
+/* Bar, search and foot */
+.md-header,
+.md-header--shadow {
+  box-shadow: none;
+}
+.md-header__topic {
+  font-weight: 500;
+}
+[data-md-color-scheme="default"] .md-logo img {
+  filter: brightness(0);
+}
+.md-search__input {
+  color: var(--ps-ink);
+}
+.md-search__input::placeholder,
+.md-search__input + .md-search__icon {
+  color: var(--ps-muted);
+}
+.md-footer {
+  border-top: 1px solid var(--ps-line);
+}
+.md-footer__title {
+  font-weight: 500;
+}
+/* The releases of the repository are not those of one product */
+.md-source__fact--version {
+  display: none;
+}
+.md-source__fact:nth-child(1n + 2)::before {
+  margin-left: 0;
+}
+
+@media screen and (max-width: 76.234375em) {
+  .md-nav--primary .md-nav__title {
+    background: var(--ps-bar);
+  }
+}
+
+@media screen and (min-width: 60em) {
+  .md-search__form,
+  .md-search__form:hover,
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+    border: 1px solid var(--ps-line);
+    border-radius: 99px;
+    background: var(--ps-current);
+    color: var(--ps-ink);
+    box-shadow: none;
+  }
+  .md-search__output {
+    border-radius: 14px;
+  }
+}
+
+/* On a computer the bar is the head of the menu, at the left, as in the interface */
+@media screen and (min-width: 76.25em) {
+  .md-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--ps-side);
+    height: var(--ps-head);
+  }
+  .md-header__inner {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0.8rem 0.8rem 0;
+  }
+  .md-header__inner .md-header__button {
+    margin: 0.1rem;
+    padding: 0.3rem;
+  }
+  .md-header__title {
+    flex: 1;
+    height: 2rem;
+    margin: 0 !important;
+    font-size: 0.76rem;
+    line-height: 1rem;
+  }
+  .md-header__title .md-header__ellipsis,
+  .md-header__title .md-header__topic {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+  .md-header__title .md-ellipsis {
+    white-space: normal;
+  }
+  .md-header__title .md-header__topic:first-child {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .md-header__title .md-header__topic + .md-header__topic,
+  .md-header__source {
+    display: none;
+  }
+  .md-search {
+    width: 100%;
+    padding-top: 0.5rem;
+  }
+  .md-search__inner {
+    float: none;
+    width: 100% !important;
+    padding: 0;
+  }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__output {
+    width: 34rem;
+  }
+  .md-grid {
+    max-width: none;
+  }
+  .md-main__inner {
+    margin: 0;
+    padding-left: var(--ps-side);
+  }
+  .md-sidebar--primary {
+    position: fixed;
+    top: 0 !important;
+    left: 0;
+    width: var(--ps-side);
+    height: 100vh !important;
+    margin: 0;
+    padding: var(--ps-head) 0 0;
+    background: var(--ps-bar);
+  }
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    height: calc(100vh - var(--ps-head)) !important;
+    margin: 0;
+  }
+  .md-sidebar--primary .md-sidebar__inner {
+    padding: 0 0.6rem 2rem;
+  }
+  .md-nav--primary > .md-nav__title {
+    display: none;
+  }
+  .md-nav--primary .md-nav__item {
+    padding: 0 !important;
+  }
+  .md-nav--primary .md-nav__link {
+    margin: 0;
+    padding: 0.36rem 0.6rem;
+    border-radius: 10px;
+    color: var(--ps-ink);
+    font-size: 0.7rem;
+  }
+  .md-nav--primary .md-nav__container {
+    padding: 0;
+  }
+  .md-nav--primary .md-nav__container > .md-nav__link {
+    flex: 1;
+  }
+  .md-nav--primary .md-nav__link--active {
+    background: var(--ps-current);
+    color: var(--ps-link);
+    font-weight: 500;
+  }
+  .md-nav--primary .md-nav__item--section {
+    margin: 0.9rem 0 0;
+  }
+  .md-nav--primary
+    .md-nav__item--section
+    > .md-nav__link:not(.md-nav__link--active),
+  .md-nav--primary
+    .md-nav__item--section
+    > .md-nav__container
+    > .md-nav__link:not(.md-nav__link--active) {
+    color: var(--ps-muted);
+    font-size: 0.62rem;
+    font-weight: 400;
+  }
+  .md-nav--primary .md-nav__item--section .md-nav .md-nav {
+    margin-left: 0.6rem;
+  }
+  .md-content {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 0 1.6rem;
+  }
+  .md-content__inner {
+    padding-top: 1.6rem;
+  }
+  .md-sidebar--secondary {
+    top: 0 !important;
+    width: 11.5rem;
+    margin-right: 1.2rem;
+    padding-top: 2.4rem;
+  }
+  .md-sidebar--secondary .md-nav__title {
+    background: none;
+    box-shadow: none;
+    color: var(--ps-muted);
+    font-weight: 400;
+  }
+  .md-top {
+    top: 1rem;
+  }
+  .md-footer {
+    margin-left: var(--ps-side);
+  }
+}
+
+@media print {
+  .md-main__inner,
+  .md-footer {
+    margin-left: 0;
+    padding-left: 0;
+  }
 }
