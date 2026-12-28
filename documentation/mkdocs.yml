@@ -122,6 +122,10 @@ plugins:
   - privacy
   - social:
       enabled: !ENV [DOCS_DEPLOY, false]
+      cards_layout_options:
+        background_color: '#076eca'
+        color: '#ffffff'
+        font_family: Poppins
   - search
   - redirects:
       redirect_maps:
