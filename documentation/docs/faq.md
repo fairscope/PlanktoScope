@@ -2,11 +2,11 @@
 
 ## Where can I buy a PlanktoScope?
 
-[FairScope](https://www.fairscope.com/), the company started by the inventor of the PlanktoScope, sells the v3.0 ready to use, and the v2.6 ready to use or as main parts to assemble. The v2.6 stays on sale [throughout 2027](https://www.fairscope.com/planktoscope-v2-6). See [Get a PlanktoScope](setup/index.md#get-a-planktoscope).
+[FairScope](https://www.fairscope.com/), the company started by the inventor of the PlanktoScope, sells the v3.0 ready to use, and the v2.6 ready to use or [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts, which you assemble in about a day. The v2.6 stays on sale [throughout 2027](https://www.fairscope.com/planktoscope-v2-6). See [Get a PlanktoScope](setup/index.md#get-a-planktoscope).
 
 ## Can I build one myself?
 
-Yes. The designs are open. The guides list the parts and the assembly steps of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) and the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-kit). FairScope sells the main parts of the v2.6. A [fablab](https://fablabs.io/labs) or a [hackerspace](https://wiki.hackerspaces.org/List_of_Hacker_Spaces) near you may have the tools and people to help.
+Yes. The designs are open. The guides list the parts and the assembly steps of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) and the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-kit). FairScope sells the v2.6 [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts. A [fablab](https://fablabs.io/labs) or a [hackerspace](https://wiki.hackerspaces.org/List_of_Hacker_Spaces) near you may have the tools and people to help.
 
 ## v3.0 or v2.6?
 

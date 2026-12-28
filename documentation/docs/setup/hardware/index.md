@@ -4,7 +4,7 @@ This section of the PlanktoScope documentation will help you to build the hardwa
 
 If you do not already have a kit of parts, you will need to either purchase a kit or make a kit yourself.
 You will need to choose a PlanktoScope hardware version and obtain the hardware components necessary for that hardware version; your assembly kit will consist of those components.
-[FairScope](https://www.fairscope.com), a small business started by the inventor of the PlanktoScope, sells the main parts of the v2.6; the others come from the suppliers in the [list of parts](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit).
+[FairScope](https://www.fairscope.com), a small business started by the inventor of the PlanktoScope, sells the v2.6 [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts. To gather them yourself, follow the [list of parts](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit).
 Once you have selected a hardware version, you can proceed to our instructions for making your kit.
 
 If you do already have a kit of parts, you can proceed to our instructions for assembling your kit into a PlanktoScope. However, you will first need to determine the PlanktoScope hardware version which your kit is made for, so that you can choose the correct assembly guide for your kit.
@@ -14,7 +14,7 @@ If you do already have a kit of parts, you can proceed to our instructions for a
 | Version | How to get it | Newest software for it | Guides |
 | --- | --- | --- | --- |
 | **v3.0** | Ready to use, from [FairScope](https://www.fairscope.com/planktoscope-v3). No kit and no build guide are published | v2026.0.1 | [Manual](https://www.fairscope.com/docs/planktoscope-v3) |
-| **v2.6** | Ready to use or as main parts to assemble, from [FairScope](https://www.fairscope.com/planktoscope-v2-6) | v2025.0.0 | [Parts](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit), [assembly](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-assembly) |
+| **v2.6** | Ready to use or [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts, from [FairScope](https://www.fairscope.com/planktoscope-v2-6) | v2025.0.0 | [Parts](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit), [assembly](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-assembly) |
 | **v2.5** | No longer sold. Make it yourself | v2025.0.0 | [Kit](v2.5/kit/index.md), [assembly](v2.5/assembly/index.md) |
 | **v2.1** | No longer sold. Make it yourself. Its pump is no longer sold either: you must find another one | v2025.0.0 | [Kit](v2.1/kit/index.md), [assembly](v2.1/assembly/index.md) |
 
