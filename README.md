@@ -41,7 +41,7 @@ Here are some key features of the PlanktoScope:
 
 ## How do I get one?
 
-**Ready to use, or as a kit.** FairScope builds the PlanktoScope and ships it worldwide. The [V3](https://www.fairscope.com/planktoscope-v3) comes assembled and calibrated. The [V2.6](https://www.fairscope.com/planktoscope-v2-6) comes pre-built or as a kit of parts. [Get a quote](https://www.fairscope.com/get-a-quote).
+**Ready to use, or as a kit.** FairScope builds the PlanktoScope and ships it worldwide. The [v3.0](https://www.fairscope.com/planktoscope-v3) comes assembled and calibrated. The [v2.6](https://www.fairscope.com/planktoscope-v2-6) comes assembled and calibrated too, or [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts, which you assemble in about a day. [Get a quote](https://www.fairscope.com/get-a-quote).
 
 **From the open designs.** The design files of the v2.1 and the v2.5 are in the [`hardware` directory](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware) at the tag `software/v2025.0.0`. The manuals explain how to build the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1) and the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5).
 
