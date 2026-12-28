@@ -155,6 +155,7 @@ body {
 .md-typeset table:not([class]) {
   display: table;
   border: 0;
+  background: none; /* in a note, the ground is the one of the note */
   font-size: 0.72rem;
 }
 .md-typeset table:not([class]) th,
@@ -166,6 +167,14 @@ body {
 .md-typeset table:not([class]) th {
   color: var(--ps-muted);
   font-weight: 400;
+}
+:is(.admonition, details)
+  > .md-typeset__scrollwrap:last-child
+  table
+  tbody
+  tr:last-child
+  td {
+  border-bottom: 0;
 }
 .md-typeset table:not([class]) tbody tr:hover {
   background: none;
@@ -217,6 +226,12 @@ body {
   color: var(--ps-note);
   top: 0.3em;
   right: 0;
+}
+
+/* Links have one blue: under the pointer, or reached by the keyboard, they get a line */
+.md-typeset
+  a:not(.headerlink, .md-button, .glightbox):is(:hover, :focus-visible) {
+  text-decoration: underline;
 }
 
 /* Home page */
@@ -465,10 +480,5 @@ body {
     border: 1px solid var(--ps-blue);
     background: none;
     color: var(--ps-blue);
-  }
-  .md-main__inner,
-  .md-footer {
-    margin-left: 0;
-    padding-left: 0;
   }
 }
