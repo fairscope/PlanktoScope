@@ -1,17 +1,5 @@
-/* The look of the documentation: that of the interface of the PlanktoScope. */
-
-@font-face {
-  font-family: Poppins;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/poppins-latin-400-normal.woff2) format("woff2");
-}
-@font-face {
-  font-family: Poppins;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url(fonts/poppins-latin-500-normal.woff2) format("woff2");
-}
+/* The look of the documentation: that of the interface of the PlanktoScope.
+   Poppins comes with the page, in the weights 400 and 500 (extra_css in mkdocs.yml). */
 
 :root {
   --md-text-font: Poppins, system-ui, sans-serif;
@@ -74,6 +62,9 @@
 }
 
 /* Text */
+body {
+  font-synthesis-weight: none;
+}
 .md-typeset {
   font-size: 0.8rem;
   line-height: 1.65;
@@ -112,7 +103,8 @@
   counter-reset: psd;
   margin-left: 0;
   padding: 0;
-  list-style: none;
+  /* not `none`, which some screen readers take for the end of the list */
+  list-style-type: "";
 }
 .md-typeset ol:not([class]) > li {
   counter-increment: psd;
@@ -228,6 +220,11 @@
 }
 
 /* Home page */
+@media screen and (min-width: 76.25em) {
+  .md-typeset .grid.cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 .md-typeset .grid.cards > ul > li {
   border: 0;
   border-radius: 16px;
@@ -318,7 +315,7 @@
     flex: 1;
     height: 2rem;
     margin: 0 !important;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     line-height: 1rem;
   }
   .md-header__title .md-header__ellipsis,
@@ -335,11 +332,29 @@
     transform: none;
     pointer-events: auto;
   }
-  .md-header__title .md-header__topic + .md-header__topic,
+  .md-header__title .md-header__topic + .md-header__topic {
+    display: none;
+  }
+  /* The link to the repository: its sign, beside the one of the theme */
   .md-header__source {
+    width: auto;
+    max-width: none;
+    margin: 0 !important;
+  }
+  .md-header__source .md-source__icon {
+    width: 1.5rem;
+    height: 1.8rem;
+  }
+  .md-header__source .md-source__icon svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0.35rem 0.2rem;
+  }
+  .md-header__source .md-source__repository {
     display: none;
   }
   .md-search {
+    order: 1;
     width: 100%;
     padding-top: 0.5rem;
   }
@@ -445,6 +460,12 @@
 }
 
 @media print {
+  /* A browser leaves the grounds out */
+  .md-typeset ol:not([class]) > li::before {
+    border: 1px solid var(--ps-blue);
+    background: none;
+    color: var(--ps-blue);
+  }
   .md-main__inner,
   .md-footer {
     margin-left: 0;

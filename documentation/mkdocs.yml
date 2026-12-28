@@ -78,7 +78,7 @@ theme:
     repo: fontawesome/brands/github
   language: en
   name: material
-  # Poppins comes with stylesheets/extra.css, for the manual that has no internet
+  # Poppins, in extra_css: `font` has no weight 500
   font: false
   features:
     - navigation.sections
@@ -176,6 +176,8 @@ extra:
       link: https://www.fairscope.com/slack
 
 extra_css:
+  # The privacy plugin puts it on the site
+  - https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap
   - stylesheets/extra.css
 
 copyright: >
