@@ -14,7 +14,10 @@
 }
 
 :root {
-  --md-text-font: Poppins;
+  --md-text-font: Poppins, system-ui, sans-serif;
+  --md-code-font:
+    ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas,
+    monospace;
   --ps-blue: #076eca;
   --ps-side: 13.6rem;
   --ps-head: 6.2rem;
@@ -101,30 +104,25 @@
 .md-typeset code {
   border-radius: 6px;
 }
-.md-typeset a.headerlink {
-  font-size: 0;
-}
-.md-typeset a.headerlink::after {
-  content: "#";
-  font-size: 0.85rem;
-  font-weight: 400;
-}
 
-/* Steps: the numbers of the pictures. `list-item` follows the start="4" of a list
-   that goes on after a picture. */
+/* Steps: the numbers of the pictures. A list that goes on after a picture has both
+   start="4" and style="counter-reset:psd 3", also read by the copy of these pages on
+   fairscope.com. Not `list-item`: that style stops its reset in Firefox. */
 .md-typeset ol:not([class]) {
+  counter-reset: psd;
   margin-left: 0;
   padding: 0;
   list-style: none;
 }
 .md-typeset ol:not([class]) > li {
+  counter-increment: psd;
   position: relative;
   min-height: 1.35rem;
   margin: 0 0 0.75em;
   padding-left: 2.1rem;
 }
 .md-typeset ol:not([class]) > li::before {
-  content: counter(list-item);
+  content: counter(psd);
   position: absolute;
   top: 0;
   left: 0;
