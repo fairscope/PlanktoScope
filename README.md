@@ -2,6 +2,8 @@
 
 ![planktoscope_hero](documentation/docs/images/project_description/planktoscope_hero.png)
 
+The PlanktoScope is a microscope that photographs plankton in flowing water, then counts and measures it. This repository holds its open-source software. [FairScope](https://www.fairscope.com) designs the instrument, builds it in Morlaix, France, and maintains this project.
+
 ## What are Plankton?
 
 _"Drifting endlessly, midway between the sea of air above and the depths of the abyss below, these strange creatures and the marine inflorescence that sustains them are called 'plankton' — the wanderers"_ - **[Rachel Carson](https://en.wikipedia.org/wiki/Rachel_Carson)**
@@ -38,6 +40,10 @@ Here are some key features of the PlanktoScope:
 8. **Ease of use**: The PlanktoScope is designed to be easy to use, with instructions for assembly and use available on the PlanktoScope website.
 
 ## How do I get one?
+
+**Ready to use, or as a kit.** FairScope builds the PlanktoScope and ships it worldwide. The [V3](https://www.fairscope.com/planktoscope-v3) comes assembled and calibrated. The [V2.6](https://www.fairscope.com/planktoscope-v2-6) comes pre-built or as a kit of parts. [Get a quote](https://www.fairscope.com/get-a-quote).
+
+**From the open designs.** The design files of the v2.1 and the v2.5 are in the [`hardware` directory](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware) at the tag `software/v2025.0.0`. The manuals explain how to build the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1) and the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5).
 
 You can access the complete documentation here: [https://docs.planktoscope.community/](https://docs.planktoscope.community/)
 |Get the kit|Assemble your kit|Start your machine|
