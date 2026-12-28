@@ -173,23 +173,15 @@ If that doesn't work, type `nmap -sn 192.168.1.0/24` from your computer to find 
 
 ## Serial console
 
-The serial console shows the messages of the system while it starts, then a login.
-Connect a USB serial cable from your computer to the Raspberry Pi inside the PlanktoScope.
+The serial console of a PlanktoScope v3.0 shows the messages of the system while it starts, then a login.
+Connect it to your computer with a [Raspberry Pi Debug Probe](https://www.raspberrypi.com/products/debug-probe/): use its `U` port and the cable that has a 3-pin plug at both ends.
+On the Raspberry Pi 5 inside the PlanktoScope, the connector is marked `UART`, between the two micro HDMI ports.
 
 !!! warning
 
-    Use a cable with 3.3 V signals: 5 V signals can damage the Raspberry Pi.
     Unplug the power of the PlanktoScope before you connect the cable.
 
-| PlanktoScope | Where to connect | Cable |
-| --- | --- | --- |
-| v3.0 (Raspberry Pi 5) | The 3-pin connector marked `UART`, between the two micro HDMI ports | [Raspberry Pi Debug Probe](https://www.raspberrypi.com/products/debug-probe/): its `U` port, with the cable that has a 3-pin plug at both ends |
-| v2.6 (Raspberry Pi 4), software newer than v2026.0.1 | The 40-pin header: pin 6 is the ground, pin 8 sends (GPIO14), pin 10 receives (GPIO15) | USB to TTL serial cable, 3.3 V: ground on pin 6, RX on pin 8, TX on pin 10. Leave its power wire, often red, unconnected |
-
-On a v2.6, the HAT covers the 40-pin header.
-Take the HAT off, and power the Raspberry Pi through its USB-C port: the 12 V power input is on the HAT.
-
-1. Find the name of the serial port on your computer: `ls /dev/ttyACM* /dev/ttyUSB*` on Linux, `ls /dev/cu.usb*` on macOS, the Device Manager on Windows.
+1. Find the name of the serial port on your computer: `ls /dev/ttyACM*` on Linux, `ls /dev/cu.usbmodem*` on macOS, the Device Manager on Windows.
 2. Open it at 115200 baud. On Linux and macOS, use `screen`, with the name you found. On Windows, use [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/) with the connection type **Serial**.
 
     ```sh
@@ -206,7 +198,8 @@ To leave `screen`, press Ctrl+A, then K, then Y.
 When network is not available you have several options for debugging
 
 - Plug-in a keyboard and display (needs micro HDMI adapter)
-- [Connect a serial cable](#serial-console) (no need for network, keyboard or display)
+- On a v3.0, [connect a serial cable](#serial-console) (no need for network, keyboard or display)
+- On a v2.6, [connect a serial cable](https://www.jeffgeerling.com/blog/2021/attaching-raspberry-pis-serial-console-uart-debugging) to its Raspberry Pi 4: the console is off by default
 - Use [NanoKVM USB](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM_USB/introduction.html) (no need for network)
 - Use [JetKVM](https://jetkvm.com/) (local network needed)
 
