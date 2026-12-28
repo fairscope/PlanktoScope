@@ -6,6 +6,8 @@ Wants=network-online.target
 
 [Service]
 WorkingDirectory=/opt/PlanktoScope/os/mediamtx
+# "-": the live image must start even if this fails
+ExecStartPre=-/opt/PlanktoScope/os/mediamtx/setup_h264_sysctl.sh
 ExecStart=/usr/local/bin/mediamtx /etc/mediamtx.yaml
 
 [Install]
