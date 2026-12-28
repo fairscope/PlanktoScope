@@ -78,12 +78,9 @@ theme:
     repo: fontawesome/brands/github
   language: en
   name: material
-  font:
-    text: Atkinson Hyperlegible
-    code: Oxygen Mono
+  # Poppins, in extra_css: `font` has no weight 500
+  font: false
   features:
-    - navigation.tabs
-    - navigation.tabs.sticky
     - navigation.sections
     - navigation.top
     - navigation.footer
@@ -146,7 +143,7 @@ markdown_extensions:
   - md_in_html
   - tables
   - toc:
-      permalink: '🔗'
+      permalink: '#'
       toc_depth: 3
   - pymdownx.details
   - pymdownx.superfences:
@@ -179,6 +176,8 @@ extra:
       link: https://www.fairscope.com/slack
 
 extra_css:
+  # The privacy plugin puts it on the site
+  - https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap
   - stylesheets/extra.css
 
 copyright: >
