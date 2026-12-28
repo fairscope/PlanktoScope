@@ -42,7 +42,7 @@ Each column name starts with the level it describes.
 
 | Prefix | Level | Columns |
 | --- | --- | --- |
-| `img_` | Image file | `img_file_name`, the JPEG of the object; `img_rank`, always `0`: EcoTaxa numbers the images of an object from 0, and there is one image per object |
+| `img_` | Image file | `img_file_name`, the JPEG of the object; `img_rank`, always `1`: there is one image per object |
 | `object_` | One object | `object_id`; where and when the sample was taken: `object_date`, `object_time` (UTC), `object_lat`, `object_lon`, their `_end` versions; then the [measurements](../functionalities/segmentation.md#measurements) of the object |
 | `acq_` | The acquisition | `acq_id`, `acq_instrument`, `acq_instrument_serial_number`, camera settings (`acq_camera_resolution`, `acq_camera_iso`, `acq_camera_shutter_speed`), number of images (`acq_nb_frame`), volumes, `acq_local_datetime`, `acq_uuid` |
 | `sample_` | The sample | `sample_id`, `sample_project`, `sample_operator`, sampling gear and its settings, `sample_depth_min`, `sample_depth_max`, `sample_uuid` |
@@ -134,86 +134,387 @@ The type is the one of line 2 of the table. The measurements of the objects are 
     | `process_id`, `process_uuid` | `[t]` | Identifiers of the segmentation | Segmenter |
     | `process_1st_operation` to `process_7th_operation` | `[t]` | Each step, with its settings | Segmenter |
 
-## The columns in pictures
+## The columns, one by one
 
 The objects in the pictures of position, size, shape, colour and sharpness come from one real PlanktoScope image. The small organisms in the volumes, dilution and sieve drawings were imaged by FairScope with a PlanktoScope V2.6, in a sample of the Calanque d'En-Vau (France, 22 October 2024); those in the other drawings come from other PlanktoScope images. The numbers under the pictures are examples, to compare one object with another. The picture that the software saves for each object is cut closer: its box, plus 10 pixels on each side.
 
+A column that is calculated has its formula. In the formulas:
+
+- a name such as `area` is the column `object_area` of the same object,
+- `p` is the size of a pixel, `process_pixel`, in µm. Without a valid pixel size, `p` is 1 and the results are in pixels.
+
+The same measurements are in one table in [Measurements](../functionalities/segmentation.md#measurements).
+
 ### Sample
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
+#### sample_filtered_volume
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
-![A large volume of water filtered into a small jar](../images/columns/volumes.webp)<br>
-**`sample_filtered_volume`, `sample_collected_volume`**<br>Water filtered, and what you kept
+![A large volume of water filtered into a small jar](../images/columns/volumes.webp)
 </div>
 <div markdown>
-![The same organisms in twice the water, the same water and half the water](../images/columns/dilution.webp)<br>
-**`sample_concentration_factor`**<br>What you did to the sample afterwards
+Water that went through the net. You type it: [Compute the filtered volume](../../../operation/sample-collection.md#compute-the-filtered-volume) explains how to find it.
+
+**Unit:** L
+</div>
+</div>
+
+#### sample_collected_volume
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![A large volume of water filtered into a small jar](../images/columns/volumes.webp)
 </div>
 <div markdown>
-![A plankton net with its opening, its length and its mesh](../images/columns/net.webp)<br>
-**`sample_net_mouth_diameter`, `sample_net_length`, `sample_net_mesh_size`**<br>Opening and length in cm, mesh in µm
+Volume of the sample that you kept, after the net. You type it.
+
+**Unit:** mL
+</div>
+</div>
+
+#### sample_concentration_factor
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The same organisms in twice the water, the same water and half the water](../images/columns/dilution.webp)
 </div>
 <div markdown>
-![A sieve: small organisms go through, large ones stay](../images/columns/sieve.webp)<br>
-**`sample_sieve_mesh_size`**<br>In µm
+What you did to the sample afterwards: diluted or concentrated. You type it.
+
+**Unit:** none
+</div>
+</div>
+
+#### sample_net_mouth_diameter
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![A plankton net with its opening, its length and its mesh](../images/columns/net.webp)
 </div>
 <div markdown>
-![A net under a boat, with its minimum and maximum depth](../images/columns/depth.webp)<br>
-**`sample_depth_min`, `sample_depth_max`**<br>From the surface, in m
+Diameter of the opening of the net. You type it.
+
+**Unit:** cm
+</div>
+</div>
+
+#### sample_net_length
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![A plankton net with its opening, its length and its mesh](../images/columns/net.webp)
+</div>
+<div markdown>
+Length of the net. You type it.
+
+**Unit:** cm
+</div>
+</div>
+
+#### sample_net_mesh_size
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![A plankton net with its opening, its length and its mesh](../images/columns/net.webp)
+</div>
+<div markdown>
+Size of the mesh of the net. You type it.
+
+**Unit:** µm
+</div>
+</div>
+
+#### sample_sieve_mesh_size
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![A sieve: small organisms go through, large ones stay](../images/columns/sieve.webp)
+</div>
+<div markdown>
+Size of the mesh of the sieve. You type it.
+
+**Unit:** µm
+</div>
+</div>
+
+#### sample_depth_min
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![A net under a boat, with its minimum and maximum depth](../images/columns/depth.webp)
+</div>
+<div markdown>
+Smallest depth of the sampling, from the surface. You type it.
+
+**Unit:** m
+</div>
+</div>
+
+#### sample_depth_max
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![A net under a boat, with its minimum and maximum depth](../images/columns/depth.webp)
+</div>
+<div markdown>
+Largest depth of the sampling, from the surface. You type it.
+
+**Unit:** m
 </div>
 </div>
 
 ### Place and time
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
+#### object_lat
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
-![A globe with the latitude from the equator and the longitude from Greenwich](../images/columns/latlon.webp)<br>
-**`object_lat`, `object_lon`**<br>In decimal degrees
+![A globe with the latitude from the equator and the longitude from Greenwich](../images/columns/latlon.webp)
 </div>
 <div markdown>
-![A calendar and a clock with the values in the table](../images/columns/datetime.webp)<br>
-**`object_date`, `object_time`**<br>When you sampled, in UTC. The dashboard writes `2026-06-12`, with hyphens, and `0941`: hours and minutes, no colon
+Latitude, from the equator. South is negative.
+
+**Unit:** decimal degrees
+</div>
+</div>
+
+#### object_lon
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![A globe with the latitude from the equator and the longitude from Greenwich](../images/columns/latlon.webp)
 </div>
 <div markdown>
-![The path of a net from where it went in to where it came out](../images/columns/tow.webp)<br>
-**`object_lat_end`, `object_lon_end`, `object_date_end`, `object_time_end`**<br>Where and when the net came out. Horizontal nets only
+Longitude, from Greenwich. West is negative.
+
+**Unit:** decimal degrees
+</div>
+</div>
+
+#### object_date
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![A calendar and a clock with the values in the table](../images/columns/datetime.webp)
 </div>
 <div markdown>
-![Sampling, acquisition and segmentation on a line](../images/columns/timeline.webp)<br>
-**`object_time`, `acq_local_datetime`, `process_datetime`**<br>The three times of the table
+Day when you sampled, in UTC. The dashboard writes `2026-06-12`, with hyphens.
+</div>
+</div>
+
+#### object_time
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![A calendar and a clock with the values in the table](../images/columns/datetime.webp)
+</div>
+<div markdown>
+Time when you sampled, in UTC. The dashboard writes `0941`: hours and minutes, no colon.
+</div>
+</div>
+
+#### object_lat_end
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The path of a net from where it went in to where it came out](../images/columns/tow.webp)
+</div>
+<div markdown>
+Latitude where the net came out. Horizontal nets only.
+
+**Unit:** decimal degrees
+</div>
+</div>
+
+#### object_lon_end
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The path of a net from where it went in to where it came out](../images/columns/tow.webp)
+</div>
+<div markdown>
+Longitude where the net came out. Horizontal nets only.
+
+**Unit:** decimal degrees
+</div>
+</div>
+
+#### object_date_end
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The path of a net from where it went in to where it came out](../images/columns/tow.webp)
+</div>
+<div markdown>
+Day when the net came out, in UTC. Horizontal nets only.
+</div>
+</div>
+
+#### object_time_end
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The path of a net from where it went in to where it came out](../images/columns/tow.webp)
+</div>
+<div markdown>
+Time when the net came out, in UTC. Horizontal nets only.
+</div>
+</div>
+
+#### acq_local_datetime
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Sampling, acquisition and segmentation on a line](../images/columns/timeline.webp)
+</div>
+<div markdown>
+Time of the acquisition, in the time zone of the PlanktoScope.
+</div>
+</div>
+
+#### process_datetime
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Sampling, acquisition and segmentation on a line](../images/columns/timeline.webp)
+</div>
+<div markdown>
+Time of the segmentation, in UTC.
 </div>
 </div>
 
 ### Acquisition and processing
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
+#### acq_nb_frame
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
-![A pile of images](../images/columns/nb_frame.webp)<br>
-**`acq_nb_frame`**<br>Number of images really taken
+![A pile of images](../images/columns/nb_frame.webp)
 </div>
 <div markdown>
-![The image and the thickness of the flow cell make a volume](../images/columns/imaged_volume.webp)<br>
-**`acq_flowcell_thickness`, `acq_imaged_volume`**<br>Thickness of the flow cell, in µm, and volume seen by the camera, in mL. If you stopped the acquisition early, multiply it by the images really taken ÷ the images asked for
+Number of images really taken.
+</div>
+</div>
+
+#### acq_flowcell_thickness
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The image and the thickness of the flow cell make a volume](../images/columns/imaged_volume.webp)
 </div>
 <div markdown>
-![Images side by side in the pumped water, with gaps between them](../images/columns/pumped_volume.webp)<br>
-**`acq_pumped_volume`, `acq_interframe_volume`**<br>In mL. The Acquisition page shows the volume between images in µL. For concentrations, use `acq_imaged_volume`
+Thickness of the flow cell.
+
+**Unit:** µm
+</div>
+</div>
+
+#### acq_imaged_volume
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The image and the thickness of the flow cell make a volume](../images/columns/imaged_volume.webp)
 </div>
 <div markdown>
-![An image with its width and height in pixels](../images/columns/resolution.webp)<br>
-**`acq_camera_resolution`**<br>Size of the image, in pixels
+Volume seen by the camera, for the number of images asked for.
+
+**Formula:** `image width × p × image height × p × acq_flowcell_thickness × images asked for / 10¹²`
+
+**Unit:** mL. The width and the height of the image are in pixels, and 10¹² µm³ make 1 mL
+
+If you stopped the acquisition early, multiply it by the images really taken ÷ the images asked for.
+</div>
+</div>
+
+#### acq_interframe_volume
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Images side by side in the pumped water, with gaps between them](../images/columns/pumped_volume.webp)
 </div>
 <div markdown>
-![The same image, dark, medium and bright](../images/columns/exposure.webp)<br>
-**`acq_camera_iso`, `acq_camera_shutter_speed`**<br>Sensitivity, and exposure in µs. This is one image, modified to show the effect
+Volume pumped between two images.
+
+**Unit:** mL. The Acquisition page shows it in µL
+</div>
+</div>
+
+#### acq_pumped_volume
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Images side by side in the pumped water, with gaps between them](../images/columns/pumped_volume.webp)
 </div>
 <div markdown>
-![A real image so enlarged that its pixels show](../images/columns/pixel.webp)<br>
-**`process_pixel`**<br>Size of a pixel, in µm
+Volume pumped, for the number of images asked for.
+
+**Formula:** `acq_interframe_volume × images asked for`
+
+**Unit:** mL
+
+For concentrations, use `acq_imaged_volume`.
+</div>
+</div>
+
+#### acq_camera_resolution
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![An image with its width and height in pixels](../images/columns/resolution.webp)
 </div>
 <div markdown>
-![An organism after each step of the segmentation](../images/columns/operations.webp)<br>
-**`process_1st_operation` to `process_7th_operation`**<br>The steps, in order. By default, the third does nothing. The colours of the first image were balanced, as after a calibration
+Width and height of the image.
+
+**Unit:** pixels
+</div>
+</div>
+
+#### acq_camera_iso
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The same image, dark, medium and bright](../images/columns/exposure.webp)
+</div>
+<div markdown>
+Sensitivity of the camera. The picture is one image, modified to show the effect.
+</div>
+</div>
+
+#### acq_camera_shutter_speed
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The same image, dark, medium and bright](../images/columns/exposure.webp)
+</div>
+<div markdown>
+Exposure time. The picture is one image, modified to show the effect.
+
+**Unit:** µs
+</div>
+</div>
+
+#### process_pixel
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![A real image so enlarged that its pixels show](../images/columns/pixel.webp)
+</div>
+<div markdown>
+Size of a pixel: the `p` of the formulas.
+
+**Unit:** µm
+</div>
+</div>
+
+#### process_1st_operation
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![An organism after each step of the segmentation](../images/columns/operations.webp)
+</div>
+<div markdown>
+First step of the segmentation. The next ones are in `process_2nd_operation` to `process_7th_operation`, in order. By default, the third does nothing. The colours of the first image were balanced, as after a calibration.
 </div>
 </div>
 
@@ -221,141 +522,550 @@ The objects in the pictures of position, size, shape, colour and sharpness come 
 
 In pixels, from the top left corner.
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
+#### object_bx
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
-![The distances from the left and the top of the image to the box](../images/columns/box_position.webp)<br>
-**`object_bx`, `object_by`**<br>Left and top of the box, in the image
+![The distances from the left and the top of the image to the box](../images/columns/box_position.webp)
 </div>
 <div markdown>
-![The width and the height of the box](../images/columns/box_pixels.webp)<br>
-**`object_bw`, `object_bh`**<br>Width and height of the box
+Left side of the box, in the image.
+
+**Unit:** pixels
+</div>
+</div>
+
+#### object_by
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The distances from the left and the top of the image to the box](../images/columns/box_position.webp)
 </div>
 <div markdown>
-![The distances from the left and the top of the image to the centre of the object](../images/columns/centre.webp)<br>
-**`object_x`, `object_y`**<br>Centre of the object, in the image
+Top of the box, in the image.
+
+**Unit:** pixels
+</div>
+</div>
+
+#### object_bw
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The width and the height of the box](../images/columns/box_pixels.webp)
 </div>
 <div markdown>
-![The distances from the left and the top of the box to the centre of the object](../images/columns/local_centroid.webp)<br>
-**`object_local_centroid_col`, `object_local_centroid_row`**<br>Centre of the object, in its box
+Width of the box.
+
+**Unit:** pixels
+</div>
+</div>
+
+#### object_bh
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The width and the height of the box](../images/columns/box_pixels.webp)
 </div>
 <div markdown>
-![Part of an image: nine objects with their numbers](../images/columns/label.webp)<br>
-**`object_label`**<br>Number of the object in the acquisition
+Height of the box.
+
+**Unit:** pixels
+</div>
+</div>
+
+#### object_x
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The distances from the left and the top of the image to the centre of the object](../images/columns/centre.webp)
+</div>
+<div markdown>
+Centre of the object, from the left of the image.
+
+**Formula:** `mean of the column numbers of the pixels of the object`
+
+**Unit:** pixels
+
+The holes are left out.
+</div>
+</div>
+
+#### object_y
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The distances from the left and the top of the image to the centre of the object](../images/columns/centre.webp)
+</div>
+<div markdown>
+Centre of the object, from the top of the image.
+
+**Formula:** `mean of the row numbers of the pixels of the object`
+
+**Unit:** pixels
+
+The holes are left out.
+</div>
+</div>
+
+#### object_local_centroid_col
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The distances from the left and the top of the box to the centre of the object](../images/columns/local_centroid.webp)
+</div>
+<div markdown>
+Centre of the object, from the left of its box.
+
+**Formula:** `x - bx`
+
+**Unit:** pixels
+</div>
+</div>
+
+#### object_local_centroid_row
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The distances from the left and the top of the box to the centre of the object](../images/columns/local_centroid.webp)
+</div>
+<div markdown>
+Centre of the object, from the top of its box.
+
+**Formula:** `y - by`
+
+**Unit:** pixels
+</div>
+</div>
+
+#### object_label
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Part of an image: nine objects with their numbers](../images/columns/label.webp)
+</div>
+<div markdown>
+Number of the object in the acquisition. It keeps counting from one image to the next.
 </div>
 </div>
 
 ### Size of the object
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
+#### object_area
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
-![The area with the holes filled](../images/columns/area.webp)<br>
-**`object_area`**<br>Area, with the holes filled
+![The area with the holes filled](../images/columns/area.webp)
 </div>
 <div markdown>
-![The area without the holes](../images/columns/area_exc.webp)<br>
-**`object_area_exc`**<br>Area, without the holes
+Area, with the holes filled.
+
+**Formula:** `number of pixels, holes filled × p²`
+
+**Unit:** µm²
+</div>
+</div>
+
+#### object_area_exc
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The area without the holes](../images/columns/area_exc.webp)
 </div>
 <div markdown>
-![The circle with the same area as the object](../images/columns/equivalent_diameter.webp)<br>
-**`object_equivalent_diameter`**<br>Diameter of the circle with the area `area_exc`
+Area, without the holes.
+
+**Formula:** `number of pixels, without the holes × p²`
+
+**Unit:** µm²
+</div>
+</div>
+
+#### object_equivalent_diameter
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The circle with the same area as the object](../images/columns/equivalent_diameter.webp)
 </div>
 <div markdown>
-![The outline and the edges of the holes](../images/columns/perim.webp)<br>
-**`object_perim.`**<br>Length of the outline, plus the edges of the holes
+Diameter of the circle with the area `area_exc`.
+
+**Formula:** `√(4 × area_exc / π)`
+
+**Unit:** µm
+</div>
+</div>
+
+#### object_perim.
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The outline and the edges of the holes](../images/columns/perim.webp)
 </div>
 <div markdown>
-![The box around the object, with its width and height](../images/columns/box.webp)<br>
-**`object_width`, `object_height`, `object_bounding_box_area`**<br>Box around the object, and its area
+Length of the outline, plus the edges of the holes.
+
+**Formula:** `(n₁ + √2 × n₂ + (1 + √2) / 2 × n₃) × p`
+
+**Unit:** µm
+
+The formula adds up the pixels of the edge, those that touch the outside or a hole by one side. `n₁` counts those where the edge goes straight, `n₂` those where it goes diagonally, and `n₃` those where it goes from one to the other. See [perimeter in scikit-image](https://scikit-image.org/docs/0.25.x/api/skimage.measure.html#skimage.measure.perimeter).
+</div>
+</div>
+
+#### object_width
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The box around the object, with its width and height](../images/columns/box.webp)
 </div>
 <div markdown>
-![The area inside a tight outline that has no hollows](../images/columns/convex_area.webp)<br>
-**`object_convex_area`**<br>Area inside an elastic band around the object
+Width of the box around the object.
+
+**Formula:** `bw × p`
+
+**Unit:** µm
+</div>
+</div>
+
+#### object_height
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The box around the object, with its width and height](../images/columns/box.webp)
 </div>
 <div markdown>
-![The ellipse fitted to the object, with its two axes](../images/columns/ellipse.webp)<br>
-**`object_major`, `object_minor`**<br>Axes of the fitted ellipse
+Height of the box around the object.
+
+**Formula:** `bh × p`
+
+**Unit:** µm
+</div>
+</div>
+
+#### object_bounding_box_area
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The box around the object, with its width and height](../images/columns/box.webp)
 </div>
 <div markdown>
-![The angle between the horizontal and the long axis](../images/columns/angle.webp)<br>
-**`object_angle`**<br>From the horizontal to the long axis, counterclockwise
+Area of the box around the object.
+
+**Formula:** `width × height`
+
+**Unit:** µm²
+</div>
+</div>
+
+#### object_convex_area
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The area inside a tight outline that has no hollows](../images/columns/convex_area.webp)
+</div>
+<div markdown>
+Area inside an elastic band around the object.
+
+**Formula:** `number of pixels inside the convex outline × p²`
+
+**Unit:** µm²
+</div>
+</div>
+
+#### object_major
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The ellipse fitted to the object, with its two axes](../images/columns/ellipse.webp)
+</div>
+<div markdown>
+Long axis of the fitted ellipse.
+
+**Formula:** `√(8 × (Sxx + Syy + R)) × p`
+
+**Unit:** µm
+
+The ellipse is the one whose pixels are spread like those of the object, without the holes. `Sxx` and `Syy` are the variances of the column and row numbers of these pixels, `Sxy` is their covariance, and `R = √((Sxx - Syy)² + 4 × Sxy²)`.
+</div>
+</div>
+
+#### object_minor
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The ellipse fitted to the object, with its two axes](../images/columns/ellipse.webp)
+</div>
+<div markdown>
+Short axis of the fitted ellipse.
+
+**Formula:** `√(8 × (Sxx + Syy - R)) × p`
+
+**Unit:** µm
+
+`Sxx`, `Syy` and `R` are those of [`object_major`](#object_major).
+</div>
+</div>
+
+#### object_angle
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The angle between the horizontal and the long axis](../images/columns/angle.webp)
+</div>
+<div markdown>
+From the horizontal to the long axis, counterclockwise.
+
+**Formula:** `½ × atan2(-2 × Sxy, Sxx - Syy)`
+
+**Unit:** degrees, from 0 to 180. Add 180 when the formula gives a negative angle
+
+`Sxx`, `Syy` and `Sxy` are those of [`object_major`](#object_major). The row numbers go down the image, hence the minus sign.
 </div>
 </div>
 
 ### Shape of the object
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
+These columns have no unit, except `object_perimareaexc`.
+
+#### object_circ.
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
-![Three objects with their circularity, from star to disc](../images/columns/circ.webp)<br>
-**`object_circ.`**<br>Area compared with the circle of the same perimeter (dashed). `object_circex` is the same with `area_exc`
+![Three objects with their circularity, from star to disc](../images/columns/circ.webp)
 </div>
 <div markdown>
-![Three objects with their elongation, from round to long](../images/columns/elongation.webp)<br>
-**`object_elongation`**<br>`major` ÷ `minor`. 1 is round
+Area compared with the circle of the same perimeter (dashed), with the holes filled.
+
+**Formula:** `4π × area / perim.²`
+
+High for a round object, low for a long or irregular one. The perimeter of a shape made of pixels is approximate: a disc does not give exactly 1, and a very small object can give more than 1.
+</div>
+</div>
+
+#### object_circex
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Three objects with their circularity, from star to disc](../images/columns/circ.webp)
 </div>
 <div markdown>
-![The same three objects with their eccentricity](../images/columns/eccentricity.webp)<br>
-**`object_eccentricity`**<br>Of the fitted ellipse. 0 is a circle, close to 1 is long
+The same as `object_circ.`, without the holes. The numbers of the picture are those of `object_circ.`
+
+**Formula:** `4π × area_exc / perim.²`
+</div>
+</div>
+
+#### object_elongation
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Three objects with their elongation, from round to long](../images/columns/elongation.webp)
 </div>
 <div markdown>
-![Three objects inside their convex outline](../images/columns/solidity.webp)<br>
-**`object_solidity`**<br>Share of the convex outline (dashed) that is filled
+How long the object is. 1 is round.
+
+**Formula:** `major / minor`
+</div>
+</div>
+
+#### object_eccentricity
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The same three objects with their eccentricity](../images/columns/eccentricity.webp)
 </div>
 <div markdown>
-![Three objects inside their box](../images/columns/extent.webp)<br>
-**`object_extent`**<br>Share of the box (dashed) that is filled
+Eccentricity of the fitted ellipse. 0 is a circle, close to 1 is long.
+
+**Formula:** `√(1 - (minor / major)²)`
+</div>
+</div>
+
+#### object_solidity
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Three objects inside their convex outline](../images/columns/solidity.webp)
 </div>
 <div markdown>
-![Three objects with no hole, one hole and two holes](../images/columns/holes.webp)<br>
-**`object_%area`**<br>Share of holes, from 0 to 1. It is not a percentage
+Share of the convex outline (dashed) that is filled.
+
+**Formula:** `area_exc / convex_area`
+</div>
+</div>
+
+#### object_extent
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Three objects inside their box](../images/columns/extent.webp)
 </div>
 <div markdown>
-![The same three objects with their Euler number](../images/columns/euler_number.webp)<br>
-**`object_euler_number`**<br>Pieces minus holes
+Share of the box (dashed) that is filled.
+
+**Formula:** `area_exc / bounding_box_area`
+</div>
+</div>
+
+#### object_%area
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Three objects with no hole, one hole and two holes](../images/columns/holes.webp)
 </div>
 <div markdown>
-![Three objects with their perimeter and long axis](../images/columns/perimmajor.webp)<br>
-**`object_perimmajor`**<br>`perim.` ÷ `major` (dashed). Arms make it higher
+Share of holes, from 0 to 1. It is not a percentage.
+
+**Formula:** `1 - area_exc / area`
+</div>
+</div>
+
+#### object_euler_number
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The same three objects with their Euler number](../images/columns/euler_number.webp)
 </div>
 <div markdown>
-![Three objects with their perimeter and area](../images/columns/perimareaexc.webp)<br>
-**`object_perimareaexc`**<br>`perim.` ÷ `area_exc`. Thin or small objects have more edge
+Pieces minus holes. An object is always one piece.
+
+**Formula:** `1 - number of holes`
+</div>
+</div>
+
+#### object_perimmajor
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Three objects with their perimeter and long axis](../images/columns/perimmajor.webp)
+</div>
+<div markdown>
+Perimeter compared with the long axis (dashed). Arms make it higher.
+
+**Formula:** `perim. / major`
+</div>
+</div>
+
+#### object_perimareaexc
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Three objects with their perimeter and area](../images/columns/perimareaexc.webp)
+</div>
+<div markdown>
+Perimeter compared with the area. Thin or small objects have more edge.
+
+**Formula:** `perim. / area_exc`
+
+**Unit:** 1/µm
 </div>
 </div>
 
 ### Colour and sharpness of the object
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
+The colours are those of the corrected image, in the hue, saturation, value system of [OpenCV](https://docs.opencv.org/4.x/de/d25/imgproc_color_conversions.html#color_convert_rgb_hsv). The means and the spreads are taken over the `N` pixels of the object, holes filled.
+
+#### object_MeanHue
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
-![Three objects placed on the scale of hues](../images/columns/hue.webp)<br>
-**`object_MeanHue`**<br>Mean hue, from 0 to 179. If the object has several colours, the mean can be one that you do not see
+![Three objects placed on the scale of hues](../images/columns/hue.webp)
 </div>
 <div markdown>
-![Three objects with one or several hues](../images/columns/std_hue.webp)<br>
-**`object_StdHue`**<br>Spread of the hue
-</div>
-<div markdown>
-![Three objects placed from grey to vivid](../images/columns/saturation.webp)<br>
-**`object_MeanSaturation`**<br>From grey to vivid, 0 to 255
-</div>
-<div markdown>
-![Three objects with an even or a mixed saturation](../images/columns/std_saturation.webp)<br>
-**`object_StdSaturation`**<br>Spread of the saturation
-</div>
-<div markdown>
-![Three objects placed from dark to bright](../images/columns/value.webp)<br>
-**`object_MeanValue`**<br>From dark to bright, 0 to 255
-</div>
-<div markdown>
-![Three objects with an even or a mixed brightness](../images/columns/std_value.webp)<br>
-**`object_StdValue`**<br>Spread of the brightness
-</div>
-<div markdown>
-![The same object, sharp, soft and blurred](../images/columns/sharpness.webp)<br>
-**`object_blur_laplacian`**<br>Sharpness: higher is sharper. This is one object, blurred to show the effect
+Mean hue, from 0 to 179.
+
+**Formula:** `Σ hue / N`
+
+Hue is a circle: 0 and 179 are both red. This is a plain average, so a red object with pixels on both sides of 0 can get the mean of a green or blue one. Do not read it alone as the colour of the object.
 </div>
 </div>
 
-The unit and the exact formula of each measurement are in [Measurements](../functionalities/segmentation.md#measurements).
+#### object_StdHue
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Three objects with one or several hues](../images/columns/std_hue.webp)
+</div>
+<div markdown>
+Spread of the hue.
+
+**Formula:** `√(Σ (hue - MeanHue)² / N)`
+
+It is high too for a red object with pixels on both sides of 0.
+</div>
+</div>
+
+#### object_MeanSaturation
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Three objects placed from grey to vivid](../images/columns/saturation.webp)
+</div>
+<div markdown>
+From grey to vivid, 0 to 255.
+
+**Formula:** `Σ saturation / N`
+</div>
+</div>
+
+#### object_StdSaturation
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Three objects with an even or a mixed saturation](../images/columns/std_saturation.webp)
+</div>
+<div markdown>
+Spread of the saturation.
+
+**Formula:** `√(Σ (saturation - MeanSaturation)² / N)`
+</div>
+</div>
+
+#### object_MeanValue
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Three objects placed from dark to bright](../images/columns/value.webp)
+</div>
+<div markdown>
+From dark to bright, 0 to 255. The value of a pixel is the highest of its red, green and blue.
+
+**Formula:** `Σ value / N`
+</div>
+</div>
+
+#### object_StdValue
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![Three objects with an even or a mixed brightness](../images/columns/std_value.webp)
+</div>
+<div markdown>
+Spread of the brightness.
+
+**Formula:** `√(Σ (value - MeanValue)² / N)`
+</div>
+</div>
+
+#### object_blur_laplacian
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;line-height:1.5;margin:0 0 16px" markdown>
+<div markdown>
+![The same object, sharp, soft and blurred](../images/columns/sharpness.webp)
+</div>
+<div markdown>
+Sharpness: higher is sharper. This is one object, blurred to show the effect.
+
+**Formula:** `Σ L² / Σ (Gx² + Gy²)`
+
+The sums are taken in grey levels, over the object, holes filled, and one pixel around it. `L` is the [Laplacian](https://docs.opencv.org/4.x/d4/d86/group__imgproc__filter.html#gad78703e4c8fe703d479c1860d76429e6), `Gx` and `Gy` are the horizontal and vertical [Sobel](https://docs.opencv.org/4.x/d4/d86/group__imgproc__filter.html#gacea54f142e81b6758cb6f375ce782c8d) gradients, all three with a size of 3 pixels. The cell is empty when the object has no edge to measure.
+</div>
+</div>
+
+#### object_threshold
+
+Grey level, from 0 to 255, used to find the objects of this image: darker pixels belong to an object. It is computed for each image with the [triangle method](https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html#gae8a4a146d1ca78c626a53577199e9c57).
 
 ## Identifiers
 
