@@ -1,90 +1,94 @@
-# PlanktoScope: Open and Affordable Quantitative Imaging Platform
+<h1 align="center"><img src="documentation/docs/images/readme/banner.webp" alt="PlanktoScope. Plankton photographed with a PlanktoScope, with a scale bar" width="100%"></h1>
 
-![planktoscope_hero](documentation/docs/images/readme/banner.webp)
+<p align="center">
+  <a href="https://github.com/fairscope/PlanktoScope/releases/latest"><img src="https://img.shields.io/github/v/release/fairscope/PlanktoScope?label=release&color=076eca" alt="Latest release"></a>
+  <a href="https://docs.planktoscope.community"><img src="https://img.shields.io/badge/docs-online-076eca" alt="Documentation"></a>
+  <a href="LICENSE-GPL-3.0"><img src="https://img.shields.io/badge/software-GPL--3.0-076eca" alt="Software license: GPL-3.0"></a>
+  <a href="https://doi.org/10.3389/fmars.2022.949428"><img src="https://img.shields.io/badge/doi-10.3389%2Ffmars.2022.949428-076eca" alt="DOI of the article"></a>
+</p>
+
+<p align="center">
+  <a href="https://docs.planktoscope.community"><b>Documentation</b></a> ·
+  <a href="https://www.fairscope.com/planktoscope"><b>How it works</b></a> ·
+  <a href="#choose-your-planktoscope"><b>Get one</b></a> ·
+  <a href="https://www.fairscope.com/forum/1"><b>Forum</b></a> ·
+  <a href="https://www.fairscope.com/slack"><b>Slack</b></a>
+</p>
 
 The PlanktoScope is a microscope that photographs plankton in flowing water, then counts and measures it. This repository holds its open-source software. [FairScope](https://www.fairscope.com) designs the instrument, builds it in Morlaix, France, and maintains this project.
 
-## What are Plankton?
+## From water to data
 
-_"Drifting endlessly, midway between the sea of air above and the depths of the abyss below, these strange creatures and the marine inflorescence that sustains them are called 'plankton' — the wanderers"_ - **[Rachel Carson](https://en.wikipedia.org/wiki/Rachel_Carson)**
+![1. Collect: the net keeps the plankton. 2. Sieve: the sieve stops the largest. 3. Photograph: one picture each time the water stops. 4. Export: a ZIP file with the pictures and a TSV table.](documentation/docs/images/readme/steps.webp)
 
-Plankton are tiny organisms that drift in the oceans and play a crucial role in the global ecosystem. They are responsible for fixing 30-50% of the world's carbon dioxide and form the foundation of the global food chain. Despite their importance, studying plankton can be challenging due to the vast area of the oceans and the limited resources of research fleets and specialized equipment. The PlanktoScope is an open-source hardware and software platform that aims to make it easier to study plankton by providing high-throughput quantitative imaging capabilities at a low cost.
+Between steps 3 and 4, the PlanktoScope finds every organism in the pictures, cuts it out and measures it:
 
-## What is a PlanktoScope?
+| The picture | Every organism is found | Each one is cut out |
+| :---: | :---: | :---: |
+| ![A picture of the water, with a copepod](documentation/docs/operation/images/first-acquisition/segment-1-image.webp) | ![The same picture, with a box around each organism](documentation/docs/operation/images/first-acquisition/segment-2-objects.webp) | ![Each organism, cut out](documentation/docs/operation/images/first-acquisition/segment-3-cutouts.webp) |
 
-![The PlanktoScope at tfom23 Expo](documentation/docs/images/planktoscope-buildworkshops-tfom23-expo.jpg)
+[Do your first acquisition](https://docs.planktoscope.community/operation/first-acquisition/) · [What is in the ZIP file](https://docs.planktoscope.community/reference/software/interfaces/exported-metadata/)
 
-The PlanktoScope is a modular, open-source platform for high-throughput quantitative imaging of plankton samples. Its small size, ease of use, and low cost make it suitable for a variety of applications, including the monitoring of laboratory cultures or natural micro-plankton communities. It can be controlled from any WiFi-enabled device and can be easily reconfigured to meet the changing needs of the user.
+## Main functions
 
-[See how it works, from water to data](https://www.fairscope.com/planktoscope)
+| <img src="documentation/docs/images/readme/function-live.svg" alt="" width="36" height="36"><br>See it live | <img src="documentation/docs/images/readme/function-calibrate.svg" alt="" width="36" height="36"><br>Calibrate | <img src="documentation/docs/images/readme/function-acquire.svg" alt="" width="36" height="36"><br>Photograph |
+| :---: | :---: | :---: |
+| Watch the sample in your browser, and set the focus, the light and the pump. | One button sets the light and the colours, so that your pictures can be compared. | The pump moves the water, stops, and the camera takes the picture, as many times as you ask. |
+| <img src="documentation/docs/images/readme/function-measure.svg" alt="" width="36" height="36"><br>**Find and measure** | <img src="documentation/docs/images/readme/function-quality.svg" alt="" width="36" height="36"><br>**Check the quality** | <img src="documentation/docs/images/readme/function-export.svg" alt="" width="36" height="36"><br>**Export** |
+| Each organism is cut out and measured: size, shape and colour. | Nine checks tell you if the pictures are good: light, focus, dust, clogs. | One ZIP file per acquisition, ready for [EcoTaxa](https://ecotaxa.obs-vlfr.fr/), where you name the organisms. |
 
-## Read the Paper
+It needs no internet and no app: join its Wi-Fi, and open its pages in the browser of a computer, a tablet or a phone.
 
-The PlanktoScope has been described in the article ["PlanktoScope: Affordable Modular Quantitative Imaging Platform for Citizen Oceanography"](https://www.frontiersin.org/articles/10.3389/fmars.2022.949428/full), published in Frontiers in Marine Science in July 2022.
+## Choose your PlanktoScope
 
-DOI: [https://doi.org/10.3389/fmars.2022.949428](https://doi.org/10.3389/fmars.2022.949428)
+FairScope makes two models, and ships them worldwide.
 
-## Key Features
+| [![Drawing of the PlanktoScope v2.6](documentation/docs/images/readme/v2-6.webp)](https://www.fairscope.com/planktoscope-v2-6) | [![Drawing of the PlanktoScope v3.0](documentation/docs/images/readme/v3-0.webp)](https://www.fairscope.com/planktoscope-v3) |
+| :---: | :---: |
+| **PlanktoScope v2.6**<br>In bamboo, ready to use or as a kit to assemble | **PlanktoScope v3.0**<br>Ready to use, light, runs on a power bank |
+| Plankton from 50 to 200 µm | Plankton from 10 to 400 µm, with three optics |
+| [See the v2.6](https://www.fairscope.com/planktoscope-v2-6) · [Buy the kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) · [Manual](https://www.fairscope.com/docs/planktoscope-v2-6) | [See the v3.0](https://www.fairscope.com/planktoscope-v3) · [Buy](https://www.fairscope.com/shop/planktoscope-v3-914) · [Manual](https://www.fairscope.com/docs/planktoscope-v3) |
 
-![planktoscope_hero](documentation/docs/images/readme/steps.webp)
+## Find your page
 
-Here are some key features of the PlanktoScope:
+| I want to | Go to |
+| --- | --- |
+| Start a new PlanktoScope | [Set up](https://docs.planktoscope.community/setup/) |
+| Image a sample | [Your first acquisition](https://docs.planktoscope.community/operation/first-acquisition/) |
+| Get my data out | [Your data](https://docs.planktoscope.community/operation/your-data/) |
+| Update the software | [Update or reset](https://docs.planktoscope.community/operation/software-upgrades/) |
+| Choose the software for my model | [Which software for which PlanktoScope](https://docs.planktoscope.community/setup/#which-software-for-which-planktoscope) |
+| Fix a problem | [Troubleshooting](https://docs.planktoscope.community/troubleshooting/), then the [forum](https://www.fairscope.com/forum/1) |
 
-1. **Low cost**: The PlanktoScope is designed to be affordable.
-2. **Modular**: The PlanktoScope is modular, meaning it can be easily reconfigured to meet the changing needs of users.
-3. **Open-source**: The PlanktoScope is based on open-source hardware and software, making it accessible to a wide community of engineers, researchers, and citizens.
-4. **Versatility**: The PlanktoScope is versatile, and can be used to study a variety of plankton types, including laboratory cultures and natural micro-plankton communities.
-5. **High-throughput**: The PlanktoScope is capable of high-throughput quantitative imaging, allowing users to analyze large numbers of samples quickly and efficiently.
-6. **WiFi-enabled**: The PlanktoScope can be controlled from any WiFi-enabled device, making it easy to use and deploy in a variety of settings.
-7. **Portable**: The PlanktoScope is small and portable, making it easy to transport and use in the field.
-8. **Ease of use**: The PlanktoScope is designed to be easy to use, with instructions for assembly and use available on the PlanktoScope website.
+## What is in this repository
 
-## How do I get one?
+![The browser talks to the web server, which sends each address to a program. The programs exchange messages with the hardware controller and the segmenter.](documentation/docs/reference/software/images/architecture.webp)
 
-**Ready to use, or as a kit.** FairScope builds the PlanktoScope and ships it worldwide. The [v3.0](https://www.fairscope.com/planktoscope-v3) comes assembled and calibrated. The [v2.6](https://www.fairscope.com/planktoscope-v2-6) comes assembled and calibrated too, or [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts, which you assemble in about a day. [Get a quote](https://www.fairscope.com/get-a-quote).
+| Folder | What it does |
+| --- | --- |
+| [`controller/`](controller) | Drives the pump, the focus, the light and the camera (Python) |
+| [`segmenter/`](segmenter) | Finds the organisms in the pictures and measures them (Python) |
+| [`backend/`](backend), [`frontend/`](frontend), [`lib/`](lib) | Web pages of the instrument and their services (JavaScript) |
+| [`node-red/`](node-red) | Dashboard, built with Node-RED |
+| [`os/`](os) | Builds PlanktoScope OS, from Raspberry Pi OS |
+| [`documentation/`](documentation) | Source of the [documentation](https://docs.planktoscope.community) |
 
-**From the open designs.** The design files of the v2.1 and the v2.5 are in the [`hardware` directory](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware) at the tag `software/v2025.0.0`. The manuals explain how to build the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1) and the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5).
+[How the software is organised](https://docs.planktoscope.community/reference/software/architecture/) · [MQTT API](https://docs.planktoscope.community/reference/software/interfaces/mqtt/) · [Developer tips](https://docs.planktoscope.community/community/contribute/tips-and-tricks/) · [Changelog](CHANGELOG.md)
 
-You can access the complete documentation here: [https://docs.planktoscope.community/](https://docs.planktoscope.community/)
-|Get the kit|Assemble your kit|Start your machine|
-|--|--|--|
-|![Get the kit](documentation/docs/images/readme/v2-6.webp)|![Assemble your kit](documentation/docs/images/readme/assemble_kit.png)|![Start your machine](documentation/docs/images/readme/v3-0.webp)|
+## Contribute
 
-## Getting Involved
+Report a bug or propose a change in the [issues](https://github.com/fairscope/PlanktoScope/issues), pick a [good first issue](https://github.com/fairscope/PlanktoScope/labels/good%20first%20issue), or read [how to contribute](CONTRIBUTING.md). Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
-There are several ways you can join the development effort and contribute to this project.
+## License
 
-### Questions and Chat
+- **Software**: [GPL-3.0](LICENSE-GPL-3.0), for every model.
+- **Documentation**: [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0).
+- **[Published hardware files](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware)** (v2.1, v2.5, and the parts list of the v2.6): [CERN-OHL-S-2.0](https://ohwr.org/cern_ohl_s_v2.txt).
 
-Ask your questions on the [PlanktoScope Q&A forum](https://www.fairscope.com/forum/1). To chat with users and developers, join the [PlanktoScope Slack](https://www.fairscope.com/slack): fill in the form, and the invitation comes right after. The [community page](https://www.fairscope.com/community) has the stories, the publications and the map of the users.
+> [!IMPORTANT]
+> **If you share or sell a changed version, share your changes too.** Put it under the same license, and say where it comes from. For the software and the hardware, also give the source files, even when the software runs in an instrument that you sell. Changes that you keep for yourself stay yours.
 
-### Reporting Issues
-
-If you have identified a bug in the software or hardware, please open an issue in this repository to report it.
-
-### Contributing to Development
-
-You can also contribute to the development effort by working on open issues. Check out the [issues labeled as good first issues](https://github.com/fairscope/PlanktoScope/labels/good%20first%20issue) and let us know in the comments if you are interested in working on one. We may be able to provide guidance as you get started with the code.
-
-## License Information
-
-This repository contains various types of materials that are covered by different licenses. Please read the following information carefully to determine which license applies to the materials you wish to use.
-
-### Hardware Files
-
-The hardware files of the v2.1, v2.5 and v2.6 are no longer on the `main` branch. They are in the [`hardware` directory](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware) at the tag `software/v2025.0.0`. All files in that directory are released under the [CERN-OHL-S-2.0](https://ohwr.org/cern_ohl_s_v2.txt) license.
-
-### Software Source Code
-
-The source code is released under the [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.en.html) license.
-
-### Other Materials
-
-All other materials, including documentation and pictures, are released under the [Creative Commons CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license, except the files marked "Copyright FairScope" on the [license page](documentation/docs/community/license.md).
-
-If you wish to use any of the materials in this repository for a project that cannot be open-sourced, please contact us on the [forum](https://www.fairscope.com/forum/1) or on [Slack](https://www.fairscope.com/slack) so we can discuss potential solutions.
-
-We encourage you to fork this repository and publish any improvements you make. Doing so helps others and allows us to potentially integrate your changes into this repository.
+FairScope holds the copyright of the v3.0 design, and of the photographs and drawings in the banner, the four steps and the two models. [Details by file](https://docs.planktoscope.community/community/license/)
 
 ## Citing PlanktoScope
 
@@ -100,4 +104,6 @@ If you use PlanktoScope in your research, please use the following BibTeX entry.
 }
 ```
 
-In your methods, name the instrument and its maker too, for example "PlanktoScope v3.0 (FairScope, Saint-Martin-des-Champs, France)".
+In the methods section of your article, also name the model you used and its maker. You can copy this sentence:
+
+> Samples were imaged with a PlanktoScope v3.0 (FairScope, Saint-Martin-des-Champs, France).
