@@ -196,7 +196,10 @@ The Segmentation page shows `An exception was raised during the segmentation:`, 
 
 ### "Segment" is back after a segmentation
 
-Reload the page: the button then reads **Done**. The list is only read when the page opens ([#1063](https://github.com/fairscope/PlanktoScope/issues/1063)).
+Reload the page: the list is only read when the page opens ([#1063](https://github.com/fairscope/PlanktoScope/issues/1063)).
+
+- The button reads **Done**: the segmentation finished.
+- The button still reads **Segment**: the segmentation did not finish. It was stopped, or [it ended with an error](#the-segmentation-ends-with-an-error). If the message is gone, press **Segment** again when the queue is empty, and watch the page.
 
 ### A quality panel is red
 
@@ -251,7 +254,7 @@ The [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-
 | In your data | Where it comes from | What to do |
 | --- | --- | --- |
 | The project is `TEST_DEBUG` | The sampling gear is **Demo / Test**: it replaces the name of your project, in the names of the folders too ([#1060](https://github.com/fairscope/PlanktoScope/issues/1060)) | Choose another gear on **Metadata** before a real acquisition |
-| The position is 0°, 0° or 90° S, 0° | No position was typed. **Lab culture** and **Demo / Test** set 0°, 0° ([#907](https://github.com/fairscope/PlanktoScope/issues/907)) | Type it under **Starting point** after you choose the gear, and check it before you leave the page |
+| The position is 90° S, 0° | No position was typed: this is the starting value, whatever the gear | Type it under **Starting point** on **Metadata**, and check it before you leave the page |
 
 To correct a position that is already saved, see [I made a mistake in the metadata](#i-made-a-mistake-in-the-metadata).
 
