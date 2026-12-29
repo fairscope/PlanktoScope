@@ -86,11 +86,16 @@ The minimum size is divided by the size of a pixel, to compare it with the objec
 
 If the acquisition has no valid `process_pixel`, the minimum size is read as a number of pixels.
 
-??? info "v2025 and earlier"
+??? info "v2.3 to v2025.0.0"
 
-    The minimum size was not chosen for each segmentation. It was `acq_minimum_mesh`, in µm: the **Min fraction size** field of the Fluidic Acquisition page, saved with the acquisition.
+    The minimum size was not chosen for each segmentation. It was `acq_minimum_mesh`, in µm: the **Minimal fraction size (µm)** field of the Sample page, saved with the acquisition. The rule changed with the release:
 
-    The segmenter kept the objects whose area, holes **included**, was at least `π × (acq_minimum_mesh / 2 / process_pixel)²` pixels. For the same size in µm, this is the same number of pixels as in the table above. An object with holes could be kept by the old rule and is left out by the new one.
+    | Release | An object was kept when | For 20 µm, at 0.75 µm per pixel |
+    | --- | --- | --- |
+    | v2024.0.0 and v2025.0.0 | Its area, holes **included**, was at least `π × (acq_minimum_mesh / 2 / process_pixel)²` pixels | 559 pixels |
+    | v2.3 and v2023.9.0 | The area of its bounding box was at least `(2 × acq_minimum_mesh / process_pixel)²` pixels | 2845 pixels |
+
+    In v2024.0.0 and v2025.0.0, the number of pixels is the same as in the table above, but an object with holes could be kept and is left out by the new rule. In v2.3 and v2023.9.0, a round object was kept only from twice `acq_minimum_mesh`: 40 µm for 20 µm.
 
     The sizes of the objects were written in pixels: see [Is my table in µm or in pixels?](../interfaces/exported-metadata.md#is-my-table-in-m-or-in-pixels)
 
