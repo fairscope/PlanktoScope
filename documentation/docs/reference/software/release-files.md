@@ -1,16 +1,16 @@
-# Image
+# Make the files of a release
 
-Since PlanktoScope OS v2026, we use [RAUC](../../os/rauc) to create and install software updates.
+Since PlanktoScope OS v2026, we use [RAUC](https://github.com/fairscope/PlanktoScope/tree/main/os/rauc) to create and install software updates.
 The PlanktoScope contains 2 slots; A and B; each able to host the entirety of the operating system.
 
 This document lists all the steps to create a PlanktoScope OS disk and image from scratch. You can skip stages depending on what you have available and what you wish to achieve.
 
-- [Stage 0 - Create disk](#stage-0---create-disk)
-- [Stage 1 - Create Raspberry Pi OS bundle](#stage-1---create-raspberry-pi-os-bundle)
-- [Stage 2 - Create PlanktoScope OS bundle](#stage-2---create-planktoscope-os-bundle)
-- [Stage 3 - Create image file](#stage-3---create-image-file)
-- [Stage 4 - Flash disk with image](#stage-4---flash-disk-with-image)
-- [Stage 5 - Publish update](#stage-5---publish-update)
+- [Stage 0 - Create disk](#stage-0-create-disk)
+- [Stage 1 - Create Raspberry Pi OS bundle](#stage-1-create-raspberry-pi-os-bundle)
+- [Stage 2 - Create PlanktoScope OS bundle](#stage-2-create-planktoscope-os-bundle)
+- [Stage 3 - Create image file](#stage-3-create-image-file)
+- [Stage 4 - Flash disk with image](#stage-4-flash-disk-with-image)
+- [Stage 5 - Publish update](#stage-5-publish-update)
 
 ## Stage 0 - Create disk
 
@@ -18,7 +18,7 @@ This stage formats a disk with the correct partition layout and installs Raspber
 You need it:
 
 - if you don't have a disk with the right partition layout;
-- again for each release. [Stage 3](#stage-3---create-image-file) leaves the PlanktoScope OS bundle on both slots, and this system can no longer create a bundle: `pkos prepare` removed the tools for it (`zerofree`, `squashfs-tools`).
+- again for each release. [Stage 3](#stage-3-create-image-file) leaves the PlanktoScope OS bundle on both slots, and this system can no longer create a bundle: `pkos prepare` removed the tools for it (`zerofree`, `squashfs-tools`).
 
 You will need to run this from a Raspberry Pi with the disk connected.
 
@@ -34,13 +34,13 @@ lsblk -d -o +path,ID,model
 sudo NODE_DEBUG=execa ./make-disk.js <DEVICEPATH>
 ```
 
-See [os/image](../../os/image) for details.
+See [os/image](https://github.com/fairscope/PlanktoScope/tree/main/os/image) for details.
 
 You can now install the disk in a PlanktoScope.
 
 ## Stage 1 - Create Raspberry Pi OS bundle
 
-This stage creates a Raspberry Pi OS bundle. It is only needed if you don't have an updated Raspberry Pi OS bundle. See [RPIOS.env](../../os/RPIOS.env).
+This stage creates a Raspberry Pi OS bundle. It is only needed if you don't have an updated Raspberry Pi OS bundle. See [RPIOS.env](https://github.com/fairscope/PlanktoScope/blob/main/os/RPIOS.env).
 
 The Raspberry Pi OS bundle serves as "runtime" for PlanktoScope software.
 
@@ -113,7 +113,7 @@ scp pi@xxx:/data/tmp/PlanktoScopeOS-2026.x.x.raucb .
 
 ## Stage 3 - Create image file
 
-This stage creates a full disk image PlanktoScope OS file that can be used for flashing disks. You need a disk created with [Stage 0 - Create disk](#stage-0---create-disk) - not flashed with an image file so that the `DATA` partition is 5GB instead of having been expanded.
+This stage creates a full disk image PlanktoScope OS file that can be used for flashing disks. You need a disk created with [Stage 0 - Create disk](#stage-0-create-disk) - not flashed with an image file so that the `DATA` partition is 5GB instead of having been expanded.
 
 ```sh
 # Start PlanktoScope on slot A

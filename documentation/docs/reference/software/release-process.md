@@ -19,14 +19,14 @@ You need:
 
 The disk holds two copies of the system, A and B. You prepare the release on copy B, then restart on copy A to turn B into a file.
 
-Each step links to its commands, on one page of the `main` branch.
+Each step links to its commands, on the page [Make the files of a release](./release-files.md).
 
-1. **[Prepare the disk](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-0---create-disk)**, for each release: after step 4, neither copy can make a bundle any more. Both copies start with Raspberry Pi OS alone. Do not use a disk written with a full image: its data partition has grown to fill it, too large for step 4.
-2. **[Make the Raspberry Pi OS bundle](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-1---create-raspberry-pi-os-bundle)**, when you have none made with the tools of `main`, or when the version of Raspberry Pi OS changes. On copy A, install the PlanktoScope software, restart, then make the bundle. The one published with v2026.0.1 does not fit: a system installed from `main` does not accept it.
-3. **[Make the update bundle](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-2---create-planktoscope-os-bundle)**. If you skipped step 2, install the PlanktoScope software on copy A first, and restart. Then install the Raspberry Pi OS bundle on copy B, then the PlanktoScope software. Give the commit its tag, prepare copy B, restart on copy A and make the bundle.
-4. **[Make the full image](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-3---create-image-file)**. Install the update bundle on both copies, empty the data partition, switch off, then put the disk in the reader and make the image from it.
+1. **[Prepare the disk](./release-files.md#stage-0-create-disk)**, for each release: after step 4, neither copy can make a bundle any more. Both copies start with Raspberry Pi OS alone. Do not use a disk written with a full image: its data partition has grown to fill it, too large for step 4.
+2. **[Make the Raspberry Pi OS bundle](./release-files.md#stage-1-create-raspberry-pi-os-bundle)**, when you have none made with the tools of `main`, or when the version of Raspberry Pi OS changes. On copy A, install the PlanktoScope software, restart, then make the bundle. The one published with v2026.0.1 does not fit: a system installed from `main` does not accept it.
+3. **[Make the update bundle](./release-files.md#stage-2-create-planktoscope-os-bundle)**. If you skipped step 2, install the PlanktoScope software on copy A first, and restart. Then install the Raspberry Pi OS bundle on copy B, then the PlanktoScope software. Give the commit its tag, prepare copy B, restart on copy A and make the bundle.
+4. **[Make the full image](./release-files.md#stage-3-create-image-file)**. Install the update bundle on both copies, empty the data partition, switch off, then put the disk in the reader and make the image from it.
 5. **[Test the version](https://github.com/fairscope/PlanktoScope/issues/new?template=test-suite-run.md)** on a PlanktoScope, with the [test checklist](#test-checklist). The link opens a GitHub issue that holds the list: tick each line that works. You need a GitHub account.
-6. **[Publish](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-5---publish-update)**. Create a GitHub release on the tag, with its notes and its [four files](#what-a-release-contains). Then give the address of the update bundle to the update server.
+6. **[Publish](./release-files.md#stage-5-publish-update)**. Create a GitHub release on the tag, with its notes and its [four files](#what-a-release-contains). Then give the address of the update bundle to the update server.
 
 !!! warning "Three things to watch"
 

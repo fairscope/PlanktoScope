@@ -55,6 +55,7 @@ nav:
       - Exported metadata: reference/software/interfaces/exported-metadata.md
       - MQTT API: reference/software/interfaces/mqtt.md
       - How a release is made: reference/software/release-process.md
+      - Make the files of a release: reference/software/release-files.md
       - Changelog: reference/software/changelog.md
   - Hardware:
       - setup/hardware/index.md
@@ -128,6 +129,8 @@ plugins:
   - search
   - redirects:
       redirect_maps:
+        image.md: reference/software/release-files.md
+        internet-connection-sharing.md: operation/connect.md
         setup/software/index.md: setup/software/standard-install.md
         setup/software/config.md: setup/software/standard-install.md
         community/contribute/github.md: community/contribute/index.md

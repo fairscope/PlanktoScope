@@ -3,7 +3,7 @@
 This directory holds the PlanktoScope documentation. The pages are Markdown files in `docs/`; the other files build them into a website with [MkDocs](https://www.mkdocs.org/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
 
 The documentation is published at <https://docs.planktoscope.community> by the workflow [`documentation-publish.yml`](../.github/workflows/documentation-publish.yml).
-It runs each time a change to `documentation/`, `docs/`, `hardware/`, `CHANGELOG.md` or the workflow itself is merged into the `main` branch.
+It runs each time a change to `documentation/`, `hardware/`, `CHANGELOG.md` or the workflow itself is merged into the `main` branch.
 
 ## Change a page
 
