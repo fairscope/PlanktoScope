@@ -48,7 +48,7 @@ Here are some key features of the PlanktoScope:
 You can access the complete documentation here: [https://docs.planktoscope.community/](https://docs.planktoscope.community/)
 |Get the kit|Assemble your kit|Start your machine|
 |--|--|--|
-|![Get the kit](documentation/docs/images/readme/v3-0.webp)|![Assemble your kit](documentation/docs/images/readme/v2-6.webp)|![Start your machine](documentation/docs/images/readme/start_pscope.png)|
+|![Get the kit](documentation/docs/images/readme/v2-6.webp)|![Assemble your kit](documentation/docs/images/readme/assemble_kit.png)|![Start your machine](documentation/docs/images/readme/v3-0.webp)|
 
 ## Getting Involved
 
