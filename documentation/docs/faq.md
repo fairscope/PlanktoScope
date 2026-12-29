@@ -36,6 +36,24 @@ On a v3.0, open the menu of the dashboard, then **Update your PlanktoScope**. Se
 
 Yes. Every part of the machine answers to MQTT messages. See the [MQTT API](reference/software/interfaces/mqtt.md).
 
+## How do I cite the PlanktoScope?
+
+In your methods, name the instrument and its maker: "Samples were imaged with a PlanktoScope v3.0 (FairScope, Saint-Martin-des-Champs, France)". If you built yours, write "a PlanktoScope v2.5 built from the open design files".
+
+Then cite the article that describes it: [Pollina et al. 2022](https://doi.org/10.3389/fmars.2022.949428). As a BibTeX entry:
+
+```bibtex
+@article{Pollina2022PlanktoScope,
+  author={Pollina, Thibaut and Larson, Adam G. and Lombard, Fabien and Li, Hongquan and Le Guen, David and Colin, Sébastien and de Vargas, Colomban and Prakash, Manu},
+  title={PlanktoScope: Affordable Modular Quantitative Imaging Platform for Citizen Oceanography},
+  journal={Frontiers in Marine Science},
+  year={2022},
+  doi={10.3389/fmars.2022.949428}
+}
+```
+
+On a v3.0, the magnification (`high`, `medium` or `low`), the thickness of the flow cell and the size of a pixel are in the [table you export](reference/software/interfaces/exported-metadata.md), in the columns `acq_magnification`, `acq_flowcell_thickness` and `process_pixel`.
+
 ## Something does not work. Who can help?
 
 See [Troubleshooting](troubleshooting/index.md). It ends with [where to ask for help](troubleshooting/index.md#ask-for-help) and what to send.

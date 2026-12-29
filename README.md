@@ -93,3 +93,5 @@ If you use PlanktoScope in your research, please use the following BibTeX entry.
   doi={10.3389/fmars.2022.949428}
 }
 ```
+
+In your methods, name the instrument and its maker too, for example "PlanktoScope v3.0 (FairScope, Saint-Martin-des-Champs, France)".

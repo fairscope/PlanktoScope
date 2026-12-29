@@ -136,6 +136,12 @@ Samples:
     - Minimum for taxonomy: ~50 µm diameter for round objects
     - Maximum: ~200 µm diameter for round objects (larger objects will clog the flow cell)
 
+### How to cite
+
+In your methods, name the instrument and its maker: "Samples were imaged with a PlanktoScope v2.6 (FairScope, Saint-Martin-des-Champs, France)".
+
+Then cite the article that describes it: Pollina T, Larson AG, Lombard F, Li H, Le Guen D, Colin S, de Vargas C and Prakash M (2022). PlanktoScope: Affordable Modular Quantitative Imaging Platform for Citizen Oceanography. _Frontiers in Marine Science_ 9:949428. [doi.org/10.3389/fmars.2022.949428](https://doi.org/10.3389/fmars.2022.949428). The [BibTeX entry](https://github.com/fairscope/PlanktoScope#citing-planktoscope) is ready to copy on GitHub.
+
 ## v2.5
 
 No longer produced.

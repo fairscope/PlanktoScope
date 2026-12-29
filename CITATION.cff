@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: >-
+  If you use the PlanktoScope or its software, please cite the article below,
+  and name the instrument and its maker in your methods, for example
+  "PlanktoScope v3.0 (FairScope, Saint-Martin-des-Champs, France)".
+title: PlanktoScope
+type: software
+authors:
+  - name: The PlanktoScope contributors
+repository-code: "https://github.com/fairscope/PlanktoScope"
+url: "https://www.fairscope.com/planktoscope"
+preferred-citation:
+  type: article
+  title: "PlanktoScope: Affordable Modular Quantitative Imaging Platform for Citizen Oceanography"
+  authors:
+    - family-names: Pollina
+      given-names: Thibaut
+    - family-names: Larson
+      given-names: Adam G.
+    - family-names: Lombard
+      given-names: Fabien
+    - family-names: Li
+      given-names: Hongquan
+    - family-names: Le Guen
+      given-names: David
+    - family-names: Colin
+      given-names: Sébastien
+    - family-names: de Vargas
+      given-names: Colomban
+    - family-names: Prakash
+      given-names: Manu
+  journal: Frontiers in Marine Science
+  volume: 9
+  start: 949428
+  year: 2022
+  month: 7
+  doi: 10.3389/fmars.2022.949428
