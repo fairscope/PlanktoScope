@@ -171,12 +171,35 @@ And access the UI with http://planktoscope-sponge-bob/
 
 If that doesn't work, type `nmap -sn 192.168.1.0/24` from your computer to find the PlanktoScope hostname and/or ip address.
 
+## Serial console
+
+The serial console of a PlanktoScope v3.0 shows the messages of the system while it starts, then a login.
+Connect it to your computer with a [Raspberry Pi Debug Probe](https://www.raspberrypi.com/products/debug-probe/): use its `U` port and the cable that has a 3-pin plug at both ends.
+On the Raspberry Pi 5 inside the PlanktoScope, the connector is marked `UART`, between the two micro HDMI ports.
+
+!!! warning
+
+    Unplug the power of the PlanktoScope before you connect the cable.
+
+1. Find the name of the serial port on your computer: `ls /dev/ttyACM*` on Linux, `ls /dev/cu.usbmodem*` on macOS, the Device Manager on Windows.
+2. Open it at 115200 baud. On Linux and macOS, use `screen`, with the name you found. On Windows, use [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/) with the connection type **Serial**.
+
+    ```sh
+    screen /dev/ttyACM0 115200
+    ```
+
+3. Power the PlanktoScope. The messages of the system appear.
+4. Press Enter, and log in with the same user and password as with SSH.
+
+To leave `screen`, press Ctrl+A, then K, then Y.
+
 ## Offline access
 
 When network is not available you have several options for debugging
 
 - Plug-in a keyboard and display (needs micro HDMI adapter)
-- [Connect a serial cable](https://www.jeffgeerling.com/blog/2021/attaching-raspberry-pis-serial-console-uart-debugging)
+- On a v3.0, [connect a serial cable](#serial-console) (no need for network, keyboard or display)
+- On a v2.6, [connect a serial cable](https://www.jeffgeerling.com/blog/2021/attaching-raspberry-pis-serial-console-uart-debugging) to its Raspberry Pi 4: the console is off by default
 - Use [NanoKVM USB](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM_USB/introduction.html) (no need for network)
 - Use [JetKVM](https://jetkvm.com/) (local network needed)
 
