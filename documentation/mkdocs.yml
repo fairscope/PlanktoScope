@@ -130,7 +130,7 @@ plugins:
   - redirects:
       redirect_maps:
         image.md: reference/software/release-files.md
-        internet-connection-sharing.md: operation/connect.md
+        internet-connection-sharing.md: operation/connect.md#cable-to-your-computer
         setup/software/index.md: setup/software/standard-install.md
         setup/software/config.md: setup/software/standard-install.md
         community/contribute/github.md: community/contribute/index.md

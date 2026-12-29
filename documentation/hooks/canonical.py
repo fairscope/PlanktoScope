@@ -39,6 +39,7 @@ ON_FAIRSCOPE = {
     "reference/software/interfaces/exported-metadata.md",
     "reference/software/interfaces/mqtt.md",
     "reference/software/product-specs.md",
+    "reference/software/release-files.md",
     "reference/software/release-process.md",
     "setup/index.md",
     "setup/software/standard-install.md",
