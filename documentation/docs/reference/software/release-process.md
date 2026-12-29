@@ -14,8 +14,8 @@ You need:
 
 - a PlanktoScope connected to the internet by [a cable to a router](../../operation/connect.md#cable-to-a-router), and a computer that opens a session on it with `ssh`;
 - a disk for this PlanktoScope that you may erase;
-- a second Raspberry Pi, with Raspberry Pi OS and a reader for this disk. Install `git`, `just`, `gdisk`, `bmaptool`, `zerofree` and Node.js (24.16 or later) on it: the commands of steps 1 and 4 use them, and do not install them;
-- the help of a maintainer of the project, to be asked for first. To make a bundle (steps 2 and 3), the tools of the `main` branch need something that is not in the repository, and stop without it. Ask too what to do so that the PlanktoScopes already in service accept the new bundle.
+- a second Raspberry Pi, with Raspberry Pi OS and a reader for this disk. Install `git`, `just`, `gdisk`, `bmaptool`, `zerofree` and Node.js (24.16 or later) on it: the commands of steps 1 and 4 use them, and do not install them. Then run `sudo mkdir -p /data/tmp`: step 1 downloads Raspberry Pi OS into this folder, and stops if it is missing;
+- the help of a maintainer of the project, to be asked for first. To make a bundle (steps 2 and 3), the tools of the `main` branch need the [key that signs it](https://github.com/fairscope/PlanktoScope/blob/main/os/rauc/README.md#signing), which is not in the repository, and stop without it. Ask too which key to sign with, so that the PlanktoScopes already in service accept the new bundle: the key [has changed](https://github.com/fairscope/PlanktoScope/blob/main/os/rauc/README.md#key-rotation).
 
 The disk holds two copies of the system, A and B. You prepare the release on copy B, then restart on copy A to turn B into a file.
 
@@ -136,9 +136,7 @@ The branches `software/beta`, `software/stable`, `documentation/beta` and `docum
 | [Checks](https://github.com/fairscope/PlanktoScope/actions/workflows/checks.yml) | Each pull request, each merge into `main` | Checks the style of the code and runs its tests, without a PlanktoScope |
 | [Build the controller](https://github.com/fairscope/PlanktoScope/actions/workflows/build-controller.yml), [Build the segmenter](https://github.com/fairscope/PlanktoScope/actions/workflows/build-segmenter.yml), [Build the reporter](https://github.com/fairscope/PlanktoScope/actions/workflows/build-reporter.yml) | When a change touches this part | Checks this part. In spite of the name, no file is made |
 | [publish-documentation](https://github.com/fairscope/PlanktoScope/actions/workflows/documentation-publish.yml) | Each merge into `main` that changes its pages | Publishes this site. It does not wait for a release |
-| [release-channel-beta](https://github.com/fairscope/PlanktoScope/actions/workflows/release-channel-beta.yml) | The tag of a stable version or of a beta | Fails: one of the two checks it waits for is made by no workflow, and the branch `beta` it would move does not exist. The release does not need it |
 
-The [other workflows](https://github.com/fairscope/PlanktoScope/tree/main/.github/workflows) of the repository do not run for a release. Some wait for tags and branches that are no longer used. The others are disabled in the settings of the repository, which their file does not show: GitHub writes "This workflow was disabled manually" on their page. Two of these name the tag of a version in their file:
+The [three other workflows](https://github.com/fairscope/PlanktoScope/tree/main/.github/workflows) of the repository, `build-os`, `build-os-bookworm` and `ci`, do not run. They are disabled in the settings of the repository, which their file does not show: GitHub writes "This workflow was disabled manually" on their page.
 
-- [release-channel-stable](https://github.com/fairscope/PlanktoScope/actions/workflows/release-channel-stable.yml), for the tag of a stable version;
-- [build-os-bookworm](https://github.com/fairscope/PlanktoScope/actions/workflows/build-os-bookworm.yml), which built the images for the tags `software/v…`.
+[build-os-bookworm](https://github.com/fairscope/PlanktoScope/actions/workflows/build-os-bookworm.yml) still names the tags `software/v…` in its file: it built the images of these versions.
