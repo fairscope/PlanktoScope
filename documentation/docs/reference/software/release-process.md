@@ -6,7 +6,7 @@
     - **To use one:** [update a v3.0](../../operation/software-upgrades.md#update-from-the-dashboard), or [install the software](../../setup/software/standard-install.md#which-version-to-install) on another model.
     - **To make one:** follow the [six steps](#how-a-release-is-made). The files are made by hand, on a PlanktoScope: no GitHub workflow makes them.
 
-This page describes the release v2026.0.1.
+The files, the tags and the tools on this page are those of v2026.0.1. The six steps make the next release, with the `main` branch.
 
 ## Make a release { #how-a-release-is-made }
 
@@ -14,16 +14,16 @@ You need:
 
 - a PlanktoScope connected to the internet by [a cable to a router](../../operation/connect.md#cable-to-a-router), and a computer that opens a session on it with `ssh`;
 - a disk for this PlanktoScope that you may erase;
-- a second Raspberry Pi, with Raspberry Pi OS and a reader for this disk;
-- the help of a maintainer of the project, to be asked for first. To make a bundle (steps 2 and 3), the tools of the `main` branch need something that is not in the repository, and stop without it.
+- a second Raspberry Pi, with Raspberry Pi OS and a reader for this disk. Install `git`, `just`, `gdisk`, `bmaptool`, `zerofree` and Node.js (24.16 or later) on it: the commands of steps 1 and 4 use them, and do not install them;
+- the help of a maintainer of the project, to be asked for first. To make a bundle (steps 2 and 3), the tools of the `main` branch need something that is not in the repository, and stop without it. Ask too what to do so that the PlanktoScopes already in service accept the new bundle.
 
 The disk holds two copies of the system, A and B. You prepare the release on copy B, then restart on copy A to turn B into a file.
 
-Each step links to its commands. They were put together on one page of the `main` branch after v2026.0.1, and follow that branch. The [tools](#the-tool-of-each-step) are linked as they were in v2026.0.1.
+Each step links to its commands, on one page of the `main` branch.
 
-1. **[Prepare the disk](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-0---create-disk)**, the first time only. Both copies start with Raspberry Pi OS alone. Do not use a disk written with a full image: its data partition has grown to fill it, too large for step 4.
-2. **[Make the Raspberry Pi OS bundle](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-1---create-raspberry-pi-os-bundle)**, only when the version of Raspberry Pi OS changes. For v2026.0.1, take [PlanktoScopeOS-rpios-2026-10-06.raucb](https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-rpios-2026-10-06.raucb).
-3. **[Make the update bundle](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-2---create-planktoscope-os-bundle)**. Install the Raspberry Pi OS bundle on copy B, then the PlanktoScope software. Give the commit its tag, prepare copy B, restart on copy A and make the bundle.
+1. **[Prepare the disk](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-0---create-disk)**, for each release: after step 4, neither copy can make a bundle any more. Both copies start with Raspberry Pi OS alone. Do not use a disk written with a full image: its data partition has grown to fill it, too large for step 4.
+2. **[Make the Raspberry Pi OS bundle](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-1---create-raspberry-pi-os-bundle)**, when you have none made with the tools of `main`, or when the version of Raspberry Pi OS changes. On copy A, install the PlanktoScope software, restart, then make the bundle. The one published with v2026.0.1 does not fit: a system installed from `main` does not accept it.
+3. **[Make the update bundle](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-2---create-planktoscope-os-bundle)**. If you skipped step 2, install the PlanktoScope software on copy A first, and restart. Then install the Raspberry Pi OS bundle on copy B, then the PlanktoScope software. Give the commit its tag, prepare copy B, restart on copy A and make the bundle.
 4. **[Make the full image](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-3---create-image-file)**. Install the update bundle on both copies, empty the data partition, switch off, then put the disk in the reader and make the image from it.
 5. **[Test the version](https://github.com/fairscope/PlanktoScope/issues/new?template=test-suite-run.md)** on a PlanktoScope, with the [test checklist](#test-checklist). The link opens a GitHub issue that holds the list: tick each line that works. You need a GitHub account.
 6. **[Publish](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-5---publish-update)**. Create a GitHub release on the tag, with its notes and its [four files](#what-a-release-contains). Then give the address of the update bundle to the update server.
@@ -31,7 +31,7 @@ Each step links to its commands. They were put together on one page of the `main
 !!! warning "Three things to watch"
 
     - The installation script takes the `main` branch. To release another commit, put it in `/opt/PlanktoScope` first, then run `/opt/PlanktoScope/os/setup.sh`.
-    - Copy A must hold an installation made with this script. A released version cannot make a bundle: the tools it takes are removed from it.
+    - A released version cannot make a bundle: the tools it takes are removed from it.
     - Do not run PlanktoScope OS on the second Raspberry Pi. Its partitions would have the same identifiers as those of the disk in the reader.
 
 ### The tool of each step
@@ -73,7 +73,7 @@ The list has no line for the update itself, nor for the writing of the full imag
 | [PlanktoScopeOS-2026.0.1.raucb](https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-2026.0.1.raucb) | 1.3 GB | The update bundle: [updates a v3.0](../../operation/software-upgrades.md#update-from-the-dashboard) and keeps its acquisitions |
 | [PlanktoScopeOS-2026.0.1.img.xz](https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-2026.0.1.img.xz) | 1.6 GB | The full image: [reinstalls a v3.0](../../setup/software/standard-install.md#reinstall-a-planktoscope-v30) and erases its disk |
 | [PlanktoScopeOS-2026.0.1.img.bmap](https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-2026.0.1.img.bmap) | 2 MB | The block map of the image. Optional: [bmaptool](https://github.com/yoctoproject/bmaptool) uses it to write the image faster |
-| [PlanktoScopeOS-rpios-2026-10-06.raucb](https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-rpios-2026-10-06.raucb) | 0.8 GB | Raspberry Pi OS alone, from which the version was built. For developers |
+| [PlanktoScopeOS-rpios-2026-10-06.raucb](https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-rpios-2026-10-06.raucb) | 0.8 GB | Raspberry Pi OS alone, from which the version was built. For developers, but not for a system installed from `main`: see [step 2](#how-a-release-is-made) |
 
 The notes of the release and the checksum of each file are on [its page](https://github.com/fairscope/PlanktoScope/releases/tag/v2026.0.1). What changed is in the [changelog](./changelog.md).
 
