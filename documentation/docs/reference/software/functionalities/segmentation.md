@@ -50,7 +50,7 @@ The background is computed again when one image gives over 20 objects more than 
 
 ### 2. Corrected image
 
-Each raw image is divided by the background, pixel by pixel. The background becomes a uniform, almost white grey, and the objects keep their colours. The result is scaled so that a pixel 4 % brighter than the background is pure white.
+Each raw image is divided by the background, pixel by pixel. The background becomes a uniform, almost white grey, and the objects keep their colours. The result is then scaled: the values from 0 to 1.04 become 0 to 255. The background, at 1, becomes 245, and a pixel 4 % brighter than the background is pure white.
 
 ### 3. Mask
 
@@ -59,7 +59,7 @@ The mask says which pixels belong to an object. It is built in this order:
 | Operation | What it does |
 | --- | --- |
 | Threshold | Keeps the pixels darker than a threshold. The threshold is computed for each image with the [triangle method](https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html#gae8a4a146d1ca78c626a53577199e9c57) |
-| Remove previous mask (optional, off by default) | Drops what was at the same place on the image before: objects stuck on the glass |
+| Remove previous mask (optional, off by default) | Drops what was at the same place on the image before: objects stuck on the glass. The dashboard has no button for it: it is the setting `remove_previous_mask` of the [MQTT API](../interfaces/mqtt.md#segmenter). When it is off, the image before plays no part |
 | Erode, 2 × 2 pixel square | Removes isolated pixels |
 | Dilate, 8 pixel disc | Grows what is left, to join the parts of one object |
 | Close, 8 pixel disc | Fills the small holes |
@@ -67,18 +67,32 @@ The mask says which pixels belong to an object. It is built in this order:
 
 ### 4. Objects
 
-Each connected area of the mask is a candidate object. The segmenter keeps those whose **equivalent diameter** (the diameter of a disc with the same area) is at least the minimum size.
+Each connected area of the mask is a candidate object. The segmenter keeps those whose **equivalent diameter** (the diameter of a disc with the same area, holes excluded) is at least the minimum size.
 
-The minimum size, `process_min_ESD`, is in µm.
-You choose it for each run in the **Minimal area-equivalent diameter (µm)** field of the Segmentation page; it is 20 µm by default.
-It is converted to pixels with the size of a pixel, `process_pixel`, which comes from the magnification chosen on the Acquisition page.
+Two values decide:
+
+| Value | Where you set it |
+| --- | --- |
+| Minimum size, `process_min_ESD`, in µm | In the **Minimal area-equivalent diameter (µm)** field, when you start a segmentation. It is 20 µm at first, then the field proposes the last value used: check it |
+| Size of a pixel, `process_pixel`, in µm | On the Acquisition page, with the magnification, or with the [Pixel Size](../../../operation/calibration.md#pixel-size) tool |
+
+The minimum size is divided by the size of a pixel, to compare it with the objects, measured in pixels:
+
+| Magnification | Size of a pixel, by default | 20 µm is | Smallest area kept |
+| --- | --- | --- | --- |
+| High Mag | 0.53 µm | 37.7 pixels | 1119 pixels |
+| Medium Mag | 0.75 µm | 26.7 pixels | 559 pixels |
+| Low Mag | 1.34 µm | 14.9 pixels | 175 pixels |
+
 If the acquisition has no valid `process_pixel`, the minimum size is read as a number of pixels.
 
-| Magnification | Size of a pixel, by default | 20 µm is |
-| --- | --- | --- |
-| High Mag | 0.53 µm | 37.7 pixels |
-| Medium Mag | 0.75 µm | 26.7 pixels |
-| Low Mag | 1.34 µm | 14.9 pixels |
+??? info "v2025 and earlier"
+
+    The minimum size was not chosen for each segmentation. It was `acq_minimum_mesh`, in µm: the **Min fraction size** field of the Fluidic Acquisition page, saved with the acquisition.
+
+    The segmenter kept the objects whose area, holes **included**, was at least `π × (acq_minimum_mesh / 2 / process_pixel)²` pixels. For the same size in µm, this is the same number of pixels as in the table above. An object with holes could be kept by the old rule and is left out by the new one.
+
+    The sizes of the objects were written in pixels: see [Is my table in µm or in pixels?](../interfaces/exported-metadata.md#is-my-table-in-m-or-in-pixels)
 
 For each object kept, the segmenter:
 
@@ -99,6 +113,8 @@ The folders are described in [Get your data out](../../../operation/your-data.md
 ## Measurements
 
 Each measurement is a column of the EcoTaxa table, with the prefix `object_`: `area` is the column `object_area`.
+
+[Exported metadata](../interfaces/exported-metadata.md#the-columns-one-by-one) shows each column with a picture and its formula.
 
 Lengths are in µm and areas in µm², converted with the size of a pixel (`process_pixel`). Positions in the image are in pixels. If the acquisition has no valid pixel size, everything is in pixels.
 
@@ -141,7 +157,7 @@ The four shapes behind most measurements.
 
 | Name | Unit | Meaning |
 | --- | --- | --- |
-| `label` | | Number of the object in the acquisition. It keeps counting from one image to the next |
+| `label` | | Number of the object in the acquisition, from 0. It keeps counting from one image to the next, while the `<n>` in the name of the object starts again at 0 on each image |
 | `bx`, `by` | pixels | Top-left corner of the bounding box, from the top-left corner of the image |
 | `bw`, `bh` | pixels | Width and height of the bounding box |
 | `x`, `y` | pixels | Centre of gravity of the object, from the top-left corner of the image |

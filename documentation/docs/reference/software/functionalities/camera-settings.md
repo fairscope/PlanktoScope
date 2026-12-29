@@ -8,7 +8,15 @@
 
     You do not set the camera by hand. The **camera calibration** of the Preview page sets the light and the white balance for you. Run it at the start of each session: see [Calibrate](../../../operation/calibration.md).
 
-This page explains the settings behind it, for those who drive the camera from the [MQTT API](../interfaces/mqtt.md#camera-settings).
+## Who sets what
+
+| Setting | Who sets it | By hand, on the Calibration page |
+| --- | --- | --- |
+| Light intensity | The camera calibration, until the background is at 230 out of 255 | [Lightness](../../../operation/calibration.md#lightness) |
+| White balance | The camera calibration, until the background is grey | [White Balance](../../../operation/calibration.md#white-balance) |
+| Exposure time and sensitivity | Nobody: they keep their start values, 125 µs and ISO 150 | None. Only the [MQTT API](../interfaces/mqtt.md#camera-settings) changes them |
+
+The rest of this page explains these settings, for those who drive the camera from the MQTT API.
 
 The camera of the PlanktoScope is a [Raspberry Pi High Quality Camera](https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/), driven with the [picamera2](https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf) library.
 
@@ -18,11 +26,11 @@ Three things make the image brighter or darker.
 
 | Setting | Unit | Default | Effect |
 | --- | --- | --- | --- |
-| Light intensity | 0 to 1 | Set by the calibration | More light gives a brighter image, with no drawback until the background saturates. It is the first setting to change |
+| Light intensity | 0 to 1 | Set by the camera calibration | More light gives a brighter image, with no drawback until the background saturates. It is the first setting to change |
 | Exposure time (`shutter_speed`) | µs | 125 | A longer exposure gives a brighter image, and more blur on anything that still moves. Keep it short |
 | Sensitivity (`iso`) | | 150 | A higher value amplifies the signal of the sensor: brighter image, more noise |
 
-The sensitivity is sent to the sensor as an analogue gain: `gain = iso / 43.24`, so that ISO 100 is a gain of 2.3125. The gain goes from 0 to 16.
+The sensitivity is sent to the sensor as an analogue gain: `gain = iso / 43.24`, so that ISO 100 is a gain of 2.3125. ISO 150 is a gain of 3.47. The gain goes from 0 to 16.
 
 The target is a background that is bright but not saturated: a lightness around 230 on a scale of 255. A dark background hides the transparent objects from the segmenter; a saturated background erases their details. The [quality control](../../../operation/quality-control.md) checks it on each acquisition.
 
@@ -35,4 +43,4 @@ The white balance is the pair of gains applied to the red and the blue channels,
 | Fixed gains (`white_balance: "off"`) | The gains you set are used for every image | Always, for data you want to compare |
 | Automatic (`white_balance: "auto"`) | The camera changes the gains all the time, from what it sees | Not for acquisitions: a sample rich in one colour would shift the colours of all the others |
 
-The camera calibration finds the two gains that make the empty background grey, and keeps them fixed. Each gain goes from 0 to 32.
+The camera calibration finds the two gains that make the empty background grey, and keeps them fixed. Each gain goes from 0 to 32. In the MQTT API, they are multiplied by 100: `199` is a gain of 1.99.
