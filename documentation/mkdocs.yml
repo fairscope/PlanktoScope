@@ -54,7 +54,7 @@ nav:
           - Image segmentation: reference/software/functionalities/segmentation.md
       - Exported metadata: reference/software/interfaces/exported-metadata.md
       - MQTT API: reference/software/interfaces/mqtt.md
-      - Release process: reference/software/release-process.md
+      - How a release is made: reference/software/release-process.md
       - Changelog: reference/software/changelog.md
   - Hardware:
       - setup/hardware/index.md

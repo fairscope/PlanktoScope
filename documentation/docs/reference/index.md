@@ -11,7 +11,7 @@ Precise information on how the PlanktoScope software works, for users who want t
 | How objects are found in the images and measured | [Image segmentation](software/functionalities/segmentation.md) |
 | What is in the EcoTaxa file | [Exported metadata](software/interfaces/exported-metadata.md) |
 | How to drive the PlanktoScope from a program | [MQTT API](software/interfaces/mqtt.md) |
-| How versions are numbered and published | [Release process](software/release-process.md) |
+| How versions are numbered and published | [How a release is made](software/release-process.md) |
 | What changed in each version | [Changelog](software/changelog.md) |
 
 For the thresholds of the quality control panels, see [Check the quality](../operation/quality-control.md#thresholds). For each control of the dashboard, see [The dashboard, page by page](../operation/user-interface.md).
