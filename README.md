@@ -79,10 +79,12 @@ FairScope makes two models, and ships them worldwide.
 
 Report a bug or propose a change in the [issues](https://github.com/fairscope/PlanktoScope/issues), pick a [good first issue](https://github.com/fairscope/PlanktoScope/labels/good%20first%20issue), or read [how to contribute](CONTRIBUTING.md). Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
+The [community page](https://www.fairscope.com/community) has the stories, the publications and the map of the users.
+
 ## License
 
 - **Software**: [GPL-3.0](LICENSE-GPL-3.0), for every model.
-- **Documentation**: [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0).
+- **Documentation**: [CC BY-SA 4.0](documentation/LICENSE).
 - **[Published hardware files](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware)** (v2.1, v2.5, and the parts list of the v2.6): [CERN-OHL-S-2.0](https://ohwr.org/cern_ohl_s_v2.txt).
 
 > [!IMPORTANT]
