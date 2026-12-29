@@ -51,7 +51,7 @@ The pages are Markdown files in [`documentation/docs/`](https://github.com/fairs
 
 For a small fix, open the page on GitHub and edit it there: use the link **View or suggest a change on GitHub** at the foot of the page on fairscope.com, or the pencil icon at the top of the page on [docs.planktoscope.community](https://docs.planktoscope.community).
 
-Two pages are kept at the root of the repository. To change them, edit [`CONTRIBUTING.md`](https://github.com/fairscope/PlanktoScope/edit/main/CONTRIBUTING.md) (this page) or [`CODE_OF_CONDUCT.md`](https://github.com/fairscope/PlanktoScope/edit/main/CODE_OF_CONDUCT.md).
+Three pages are kept at the root of the repository. To change them, edit [`CONTRIBUTING.md`](https://github.com/fairscope/PlanktoScope/edit/main/CONTRIBUTING.md) (this page), [`CODE_OF_CONDUCT.md`](https://github.com/fairscope/PlanktoScope/edit/main/CODE_OF_CONDUCT.md) or [`LICENSE.md`](https://github.com/fairscope/PlanktoScope/edit/main/LICENSE.md).
 
 ## Hardware
 
