@@ -48,7 +48,7 @@ Find your problem below. If it is not listed, or the steps do not help, [ask for
 
 - Type the full address, with `http://` and not `https://`: `http://192.168.4.1`.
 - If your phone or computer warns that this Wi-Fi has no internet, choose to stay connected. A phone may otherwise go back to its mobile data.
-- A name such as `http://planktoscope-{machine-name}.local` does not work on every phone or network: use the address with numbers.
+- A name such as `http://planktoscope-{machine-name}.local` does not work everywhere: some phones, Windows 10 and Linux browsers installed with Flatpak can fail to find it ([#1028](https://github.com/fairscope/PlanktoScope/issues/1028)). Use the address with numbers.
 
 ### I plugged a cable, but the screen still shows `http://192.168.4.1`
 
@@ -86,10 +86,45 @@ After each shutdown, it stays off until you press the power button again, even i
 
 ### The dashboard does not respond, or the preview stays black
 
-1. Check that the light is on, on the **Preview** page.
-2. Reload the page in your web browser.
-3. Restart the PlanktoScope: open the menu with the name of your PlanktoScope (top right) and choose **Reboot**. Wait two minutes and open the dashboard again.
-4. If the problem comes back, [ask for help](#ask-for-help).
+1. On the **Preview** page, set **Light** to **On**.
+2. Look at the light itself: it must shine into the lens. A light that is off, or that does not reach the lens, gives a black image.
+3. Reload the page in your web browser.
+4. Restart the PlanktoScope: open the menu with the name of your PlanktoScope (top right) and choose **Reboot**. Wait two minutes and open the dashboard again.
+5. If the problem comes back, [ask for help](#ask-for-help).
+
+### The preview keeps loading
+
+A circle turns in place of the image: your browser does not receive the live image.
+
+1. Reload the page in your web browser.
+2. Join the [Wi-Fi of the PlanktoScope](../operation/connect.md#wi-fi-of-the-planktoscope) and open [http://192.168.4.1](http://192.168.4.1). The live image comes through a port of its own (8889), which another network can block.
+3. Restart the PlanktoScope: menu with its name, then **Reboot**.
+4. If the circle comes back, [ask for help](#ask-for-help), with [the logs](#get-the-logs).
+
+### On an iPad or an iPhone, the preview freezes
+
+The first image shows, then nothing moves ([#900](https://github.com/fairscope/PlanktoScope/issues/900)).
+
+- Scroll the page a little: the image starts again.
+- Or open [http://192.168.4.1/preview](http://192.168.4.1/preview), the live image outside the dashboard.
+
+### The light and the bubbler do not come on
+
+The pump and the focus work, but neither the light nor the bubbler does. This was reported after a restart ([#1155](https://github.com/fairscope/PlanktoScope/issues/1155)).
+
+1. Restart the PlanktoScope: menu with its name, then **Reboot**.
+2. If they are still off, open [http://192.168.4.1/admin/cockpit/system/terminal](http://192.168.4.1/admin/cockpit/system/terminal) and log in with the [system login](../reference/software/architecture.md#log-in-to-the-system).
+3. Type these lines:
+
+    ```sh
+    sudo modprobe i2c-dev
+    sudo systemctl restart planktoscope-org.controller.light
+    sudo systemctl restart planktoscope-org.controller.bubbler
+    ```
+
+4. On **Preview**, set **Light** to **On**.
+
+This lasts until the next restart. If the problem comes back, [ask for help](#ask-for-help).
 
 ### The dashboard shows "Welcome to the PlanktoScope GUI" and asks for a region
 
@@ -99,7 +134,12 @@ This is the first-start page. Choose your **Region** and **Timezone**, then clic
 
 ### The acquisition does not start
 
-The **Acquisition ID** is probably already used for this sample and this sampling date. Type a new one on the Acquisition page and press **Start** again.
+Read the message on the Acquisition page:
+
+| Message | Cause | What to do |
+| --- | --- | --- |
+| `Configuration update error: Chosen id are already in use!` | The **Acquisition ID** is already used for this sample and this sampling date | The page proposes another one. Keep it or type your own, then press **Start** again |
+| `Error: missing camera` | The PlanktoScope does not find its camera | Restart it. If the message comes back, [ask for help](#ask-for-help) |
 
 ### The images are too dark, too bright or coloured
 
@@ -135,9 +175,34 @@ Check the magnification setting of the Acquisition page against the lenses and t
 - Check the images with the folder icon of the Segmentation page. If they are dark or out of focus, calibrate, focus and take a new acquisition.
 - To segment again with another diameter, press the bin icon of the acquisition on **Validation** (**Delete segmentation**), then **Segment** on the Segmentation page.
 
+### The segmentation does not move
+
+The segmentation runs on the PlanktoScope: the page does not need to stay open.
+
+1. Open the Segmentation page and wait a few minutes. The number of the image goes up when it works.
+2. If the PlanktoScope restarted or lost its power during a segmentation, the page can show it as running when nothing runs. Click **Open segmentation queue**, then **Stop current**: the next acquisition of the queue, if any, starts.
+3. Press **Segment** again on the acquisition you stopped. It starts again from its first image.
+
+A pause of several hours, with no known cause, is followed in [#1008](https://github.com/fairscope/PlanktoScope/issues/1008). If you see one, [ask for help](#ask-for-help), with [the logs](#get-the-logs) taken before you restart.
+
+### The segmentation ends with an error
+
+The Segmentation page shows `An exception was raised during the segmentation:`, then the cause. The raw images stay on the PlanktoScope, and the next acquisition of the queue starts.
+
+| The message says | Cause | What to do |
+| --- | --- | --- |
+| `No such file or directory`, with a path that ends in `.zip` | There is a `/` in the project, the **Sample ID** or the **Acquisition ID** ([#422](https://github.com/fairscope/PlanktoScope/issues/422)) | Leave `/` out of the next ones. For this acquisition, [ask for help](#ask-for-help) |
+| Anything else | | [Ask for help](#ask-for-help), with the whole message |
+
+### "Segment" is back after a segmentation
+
+Reload the page: the button then reads **Done**. The list is only read when the page opens ([#1063](https://github.com/fairscope/PlanktoScope/issues/1063)).
+
 ### A quality panel is red
 
 See [Check the quality](../operation/quality-control.md#what-to-do-when-a-panel-warns).
+
+With v2026.0.1, panel 5, **Object Focus Quality**, is likely to say "Out of Focus" even when the objects are sharp: the panel and the segmentation do not use the same scale ([#1204](https://github.com/fairscope/PlanktoScope/issues/1204)). Judge the focus on the images of the **Gallery**.
 
 ## Data
 
@@ -181,6 +246,15 @@ Open the case that fits.
 
 The [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) details the three cases (step 17).
 
+### My data hold values that I did not type
+
+| In your data | Where it comes from | What to do |
+| --- | --- | --- |
+| The project is `TEST_DEBUG` | The sampling gear is **Demo / Test**: it replaces the name of your project, in the names of the folders too ([#1060](https://github.com/fairscope/PlanktoScope/issues/1060)) | Choose another gear on **Metadata** before a real acquisition |
+| The position is 0°, 0° or 90° S, 0° | No position was typed. **Lab culture** and **Demo / Test** set 0°, 0° ([#907](https://github.com/fairscope/PlanktoScope/issues/907)) | Type it under **Starting point** after you choose the gear, and check it before you leave the page |
+
+To correct a position that is already saved, see [I made a mistake in the metadata](#i-made-a-mistake-in-the-metadata).
+
 ### I cannot find the EcoTaxa file of an acquisition
 
 The download icon of the Validation page only appears once the acquisition is segmented. All the EcoTaxa files are also in the `export/ecotaxa/` folder of the [file browser](../operation/your-data.md#copy-your-data-to-your-computer).
@@ -200,6 +274,16 @@ The download icon of the Validation page only appears once the acquisition is se
 
 **Last Error** gives the reason. Download the update file again, check its size against the one given on the release page, and upload it again. The PlanktoScope keeps running the version it had.
 
+### On a v2.1, the 2026 software gives errors or wrong colours
+
+The 2026 software does not support the v2.1 ([#1051](https://github.com/fairscope/PlanktoScope/issues/1051)). Go back to v2025.0.0:
+
+1. Copy your data to your computer: writing the card erases it.
+2. Download the [image for the v2.1](https://github.com/fairscope/PlanktoScope/releases/download/software/v2025.0.0/PlanktoScope-OS-v2025.0.0%2Badafruithat.img.xz).
+3. [Write it to the card](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-sd-card).
+
+For another model, see [Which software for which PlanktoScope](../setup/index.md#which-software-for-which-planktoscope).
+
 ## Ask for help
 
 | Your need | Where |
@@ -213,4 +297,19 @@ Say:
 - which PlanktoScope you have (v3.0, v2.6, other), and its machine name;
 - the software version, from the **Software Version** card of the home page;
 - what you did, what you expected, and what happened instead, with a screenshot if you can;
-- for a problem of the software v2026.0, what the logs say at that time. Open [http://192.168.4.1/admin/cockpit/system/logs](http://192.168.4.1/admin/cockpit/system/logs) and log in with the [system login](../reference/software/architecture.md#log-in-to-the-system).
+- for a problem of the software v2026.0, [the logs](#get-the-logs).
+
+### Get the logs
+
+Do it before you restart the PlanktoScope.
+
+1. Open [http://192.168.4.1/admin/cockpit/system/terminal](http://192.168.4.1/admin/cockpit/system/terminal) and log in with the [system login](../reference/software/architecture.md#log-in-to-the-system).
+2. Type this line. It writes the logs since the last start to a file:
+
+    ```sh
+    journalctl -b > /home/pi/data/logs.txt
+    ```
+
+3. Open the [file browser](http://192.168.4.1/ps/data/browse/) and download `logs.txt`.
+
+The file can hold names and addresses of your network: send it to the person who helps you rather than post it in public. To only read the logs, open [http://192.168.4.1/admin/cockpit/system/logs](http://192.168.4.1/admin/cockpit/system/logs).

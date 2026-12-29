@@ -20,9 +20,21 @@ It depends on the model. A PlanktoScope v3.0 runs PlanktoScope OS 2026 and updat
 
 `copepode`. The network is named `PlanktoScope` followed by the name of your machine. On a v2.6 or older, it starts with `pkscope-`. See [Connect](operation/connect.md).
 
+## Can I use a phone or a tablet?
+
+Yes, with a web browser and 5 GHz Wi-Fi. On an iPad or an iPhone, the live image [can freeze](troubleshooting/index.md#on-an-ipad-or-an-iphone-the-preview-freezes).
+
+## Can I connect it to my own Wi-Fi?
+
+Not yet: it is asked for in [#886](https://github.com/fairscope/PlanktoScope/issues/886). Use a cable [to your router](operation/connect.md#cable-to-a-router) or [to your computer](operation/connect.md#cable-to-your-computer).
+
 ## Do I need an internet connection?
 
 No. The PlanktoScope makes its own Wi-Fi network and everything runs on the machine: acquisition, segmentation and quality control. You need internet only to [update the software](operation/software-upgrades.md) online and to load your data into EcoTaxa.
+
+## Can I close the page while it works?
+
+Yes. The acquisition and the segmentation run on the PlanktoScope, not in your browser.
 
 ## Where are my images?
 
@@ -31,6 +43,14 @@ On the PlanktoScope, until you copy them. See [Get your data out](operation/your
 ## How do I update the software?
 
 On a v3.0, open the menu of the dashboard, then **Update your PlanktoScope**. See [Update or reset the software](operation/software-upgrades.md).
+
+## Does an update erase my data?
+
+On a v3.0, no: your acquisitions are kept. You choose the region and the time zone again: see [After an update](operation/software-upgrades.md#after-an-update). On a v2.6 or older, yes: you write the card again, which erases it. Copy your data first.
+
+## How do I switch it off?
+
+Open the menu with the name of your PlanktoScope, choose **Shutdown**, and wait before you unplug it. See [Switch off](setup/v3.0-first-start.md#switch-off).
 
 ## Can I drive the PlanktoScope from my own program?
 
