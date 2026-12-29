@@ -6,7 +6,7 @@ This page provides useful snippets and how-tos while developing software for the
 
     This document is meant for PlanktoScope developers. Proceed with care.
 
-See also [How the software is organised](../../reference/software/architecture.md), the [MQTT API](../../reference/software/interfaces/mqtt.md) and the [Release process](../../reference/software/release-process.md).
+See also [How the software is organised](../../reference/software/architecture.md), the [MQTT API](../../reference/software/interfaces/mqtt.md) and [How a release is made](../../reference/software/release-process.md).
 
 ## Building the OS
 

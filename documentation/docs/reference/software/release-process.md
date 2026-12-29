@@ -14,11 +14,12 @@ You need:
 
 - a PlanktoScope connected to the internet by [a cable to a router](../../operation/connect.md#cable-to-a-router), and a computer that opens a session on it with `ssh`;
 - a disk for this PlanktoScope that you may erase;
-- a second Raspberry Pi, with Raspberry Pi OS and a reader for this disk.
+- a second Raspberry Pi, with Raspberry Pi OS and a reader for this disk;
+- the help of a maintainer of the project, to be asked for first. To make a bundle (steps 2 and 3), the tools of the `main` branch need something that is not in the repository, and stop without it.
 
 The disk holds two copies of the system, A and B. You prepare the release on copy B, then restart on copy A to turn B into a file.
 
-Each step links to its commands.
+Each step links to its commands. They were put together on one page of the `main` branch after v2026.0.1, and follow that branch. The [tools](#the-tool-of-each-step) are linked as they were in v2026.0.1.
 
 1. **[Prepare the disk](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-0---create-disk)**, the first time only. Both copies start with Raspberry Pi OS alone. Do not use a disk written with a full image: its data partition has grown to fill it, too large for step 4.
 2. **[Make the Raspberry Pi OS bundle](https://github.com/fairscope/PlanktoScope/blob/main/docs/image/index.md#stage-1---create-raspberry-pi-os-bundle)**, only when the version of Raspberry Pi OS changes. For v2026.0.1, take [PlanktoScopeOS-rpios-2026-10-06.raucb](https://github.com/fairscope/PlanktoScope/releases/download/v2026.0.1/PlanktoScopeOS-rpios-2026-10-06.raucb).
@@ -40,12 +41,12 @@ Each step links to its commands.
 | 1 | [`os/image/make-disk.js`](https://github.com/fairscope/PlanktoScope/blob/v2026.0.1/os/image/make-disk.js) | Erases the disk, makes its six partitions, and writes Raspberry Pi OS on copies A and B |
 | 2 | [`pkos create-rpios-bundle`](https://github.com/fairscope/PlanktoScope/blob/v2026.0.1/os/pkos/pkos.js) | Downloads the Raspberry Pi OS named in [`os/RPIOS.env`](https://github.com/fairscope/PlanktoScope/blob/v2026.0.1/os/RPIOS.env), writes it on the copy that is not running, and makes a bundle of it |
 | 3 | [`os/setup.sh`](https://github.com/fairscope/PlanktoScope/blob/v2026.0.1/os/setup.sh) | Installs the PlanktoScope software on the copy that is running |
-| 3 | [`pkos prepare`](https://github.com/fairscope/PlanktoScope/blob/v2026.0.1/os/image/prepare-root.js) | Cleans this copy: removes the logs, the development tools and what belongs to one machine, and puts the network settings and the time zone back to their defaults |
+| 3 | [`pkos prepare`](https://github.com/fairscope/PlanktoScope/blob/v2026.0.1/os/pkos/pkos.js) | Cleans this copy, with [`postinstall.sh`](https://github.com/fairscope/PlanktoScope/blob/v2026.0.1/os/postinstall.sh) then [`prepare-root.js`](https://github.com/fairscope/PlanktoScope/blob/v2026.0.1/os/image/prepare-root.js): removes the logs, the development tools and what belongs to one machine, and puts the network settings and the time zone back to their defaults |
 | 3 | [`pkos create-bundle`](https://github.com/fairscope/PlanktoScope/blob/v2026.0.1/os/pkos/pkos.js) | Turns the copy that is not running into a `.raucb` file. The version you type here, without the `v`, is the one the PlanktoScope shows |
 | 4 | [`os/image/prepare-data.js`](https://github.com/fairscope/PlanktoScope/blob/v2026.0.1/os/image/prepare-data.js) | Erases the data partition: images, settings and calibrations |
 | 4 | [`os/image/create-image.js`](https://github.com/fairscope/PlanktoScope/blob/v2026.0.1/os/image/create-image.js) | Copies the disk to a file, checks its partitions, makes the block map and compresses the image |
 
-`pkos` is a command of the repository, described in [`os/pkos`](https://github.com/fairscope/PlanktoScope/blob/main/os/pkos/README.md). The bundles are made and installed with [RAUC](https://rauc.readthedocs.io/).
+`pkos` is a command of the repository, described in [`os/pkos`](https://github.com/fairscope/PlanktoScope/blob/v2026.0.1/os/pkos/README.md). The bundles are made and installed with [RAUC](https://rauc.readthedocs.io/).
 
 ### Test checklist
 
@@ -133,7 +134,8 @@ The branches `software/beta`, `software/stable`, `documentation/beta` and `docum
 | Workflow | When | What it does |
 | --- | --- | --- |
 | [Checks](https://github.com/fairscope/PlanktoScope/actions/workflows/checks.yml) | Each pull request, each merge into `main` | Checks the style of the code and runs its tests, without a PlanktoScope |
-| [Build the controller](https://github.com/fairscope/PlanktoScope/actions/workflows/build-controller.yml), [Build the segmenter](https://github.com/fairscope/PlanktoScope/actions/workflows/build-segmenter.yml) | When a change touches this part | Checks this part. In spite of the name, no file is made |
-| [Publish the documentation](https://github.com/fairscope/PlanktoScope/actions/workflows/documentation-publish.yml) | Each merge into `main` that changes its pages | Publishes this site. It does not wait for a release |
+| [Build the controller](https://github.com/fairscope/PlanktoScope/actions/workflows/build-controller.yml), [Build the segmenter](https://github.com/fairscope/PlanktoScope/actions/workflows/build-segmenter.yml), [Build the reporter](https://github.com/fairscope/PlanktoScope/actions/workflows/build-reporter.yml) | When a change touches this part | Checks this part. In spite of the name, no file is made |
+| [publish-documentation](https://github.com/fairscope/PlanktoScope/actions/workflows/documentation-publish.yml) | Each merge into `main` that changes its pages | Publishes this site. It does not wait for a release |
+| [release-channel-beta](https://github.com/fairscope/PlanktoScope/actions/workflows/release-channel-beta.yml) | The tag of a stable version or of a beta | Fails: it waits for a check that no workflow makes, to move a branch `beta` that does not exist. The release does not need it |
 
-The workflow that built images for the tags `software/v…` is switched off.
+The [other workflows](https://github.com/fairscope/PlanktoScope/tree/main/.github/workflows) of the repository do not run for a release. Either they are disabled in the settings of the repository on GitHub, though their file is still there, or they wait for tags and branches that are no longer used. The one that built images for the tags `software/v…`, [build-os-bookworm](https://github.com/fairscope/PlanktoScope/actions/workflows/build-os-bookworm.yml), is disabled.
