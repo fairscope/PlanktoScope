@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://github.com/fairscope/PlanktoScope/releases/latest"><img src="https://img.shields.io/github/v/release/fairscope/PlanktoScope?label=release&color=076eca" alt="Latest release"></a>
   <a href="https://docs.planktoscope.community"><img src="https://img.shields.io/badge/docs-online-076eca" alt="Documentation"></a>
-  <a href="LICENSE-GPL-3.0"><img src="https://img.shields.io/badge/software-GPL--3.0-076eca" alt="Software license: GPL-3.0"></a>
+  <a href="LICENSES/GPL-3.0"><img src="https://img.shields.io/badge/software-GPL--3.0-076eca" alt="Software license: GPL-3.0"></a>
   <a href="https://doi.org/10.3389/fmars.2022.949428"><img src="https://img.shields.io/badge/doi-10.3389%2Ffmars.2022.949428-076eca" alt="DOI of the article"></a>
 </p>
 
@@ -83,14 +83,14 @@ The [community page](https://www.fairscope.com/community) has the stories, the p
 
 ## License
 
-- **Software**: [GPL-3.0](LICENSE-GPL-3.0), for every model.
+- **Software**: [GPL-3.0](LICENSES/GPL-3.0), for every model.
 - **Documentation**: [CC BY-SA 4.0](documentation/LICENSE).
 - **[Published hardware files](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware)** (v2.1, v2.5, and the parts list of the v2.6): [CERN-OHL-S-2.0](https://ohwr.org/cern_ohl_s_v2.txt).
 
 > [!IMPORTANT]
 > **If you share or sell a changed version, share your changes too.** Put it under the same license, and say where it comes from. For the software and the hardware, also give the source files, even when the software runs in an instrument that you sell. Changes that you keep for yourself stay yours.
 
-FairScope holds the copyright of the v3.0 design, and of the photographs and drawings in the banner, the four steps and the two models. [Details by file](https://docs.planktoscope.community/community/license/)
+FairScope holds the copyright of the v3.0 design, and of the photographs and drawings in the banner, the four steps and the two models. [Details by file](LICENSE.md)
 
 ## Citing PlanktoScope
 
