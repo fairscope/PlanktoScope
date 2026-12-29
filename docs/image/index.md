@@ -15,7 +15,10 @@ This document lists all the steps to create a PlanktoScope OS disk and image fro
 ## Stage 0 - Create disk
 
 This stage formats a disk with the correct partition layout and installs Raspberry Pi OS on A and B slots.
-This is only needed if you don't have a disk with the right partition layout.
+You need it:
+
+- if you don't have a disk with the right partition layout;
+- again for each release. [Stage 3](#stage-3---create-image-file) leaves the PlanktoScope OS bundle on both slots, and this system can no longer create a bundle: `pkos prepare` removed the tools for it (`zerofree`, `squashfs-tools`).
 
 You will need to run this from a Raspberry Pi with the disk connected.
 
@@ -50,9 +53,13 @@ ssh pi@xxx
 
 # Install PlanktoScope software
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/FairScope/PlanktoScope/HEAD/os/setup.sh)"
+sudo pkos reboot A
 
-# Create bundle
-sudo NODE_DEBUG=execa pkos create-rpios-bundle
+# SSH
+ssh pi@xxx
+
+# Create bundle; RAUC_KEY is the signing key, see os/rauc/README.md#signing
+sudo NODE_DEBUG=execa RAUC_KEY=/path/to/key.pem pkos create-rpios-bundle
 # It will display the path of the raucb file
 
 # From your computer; download the file
@@ -96,8 +103,8 @@ sudo pkos reboot A
 # SSH
 ssh pi@xxx
 
-# Create bundle
-sudo NODE_DEBUG=execa pkos create-bundle /dev/nvme0n1 B 2026.x.x
+# Create bundle; RAUC_KEY is the signing key, see os/rauc/README.md#signing
+sudo NODE_DEBUG=execa RAUC_KEY=/path/to/key.pem pkos create-bundle /dev/nvme0n1 B 2026.x.x
 # It will display the path of the raucb file
 
 # From your computer; download the file
