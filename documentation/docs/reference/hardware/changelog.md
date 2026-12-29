@@ -52,7 +52,7 @@ More on the [PlanktoScope v3.0 page](https://www.fairscope.com/planktoscope-v3),
 
 It replaced the optical components of the v2.5 so that the PlanktoScope produces higher-quality images.
 
-FairScope still sells it, ready to use or as main parts to assemble, [throughout 2027](https://www.fairscope.com/planktoscope-v2-6), and will keep providing support and spare parts after that.
+FairScope still sells it, ready to use or [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts, [throughout 2027](https://www.fairscope.com/planktoscope-v2-6), and will keep providing support and spare parts after that.
 
 ## v2.5
 
