@@ -49,8 +49,6 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.poe.tasks]
-clean-hardware-assets = "rm -rf docs/assets/hardware"
-
 # Image optimization
 optimize-png-photos = "imgp --convert --optimize --quality 95 --recurse --overwrite docs/images/assembly_guide/*.png"
 optimize-widths = "imgp --res 1200x0 --optimize --quality 95 --recurse --overwrite docs/images"
@@ -59,25 +57,6 @@ optimize-compression = "imgp --eraseexif --optimize --progressive --quality 85 -
 # Previews and standard builds
 preview = "mkdocs serve --dev-addr localhost:8000"
 build = "mkdocs build --clean --strict"
-
-# Release channels
-set-edge-release-channel-header = "sed -i 's~ # poe(release-channels): substitute~ (development preview)~' mkdocs.yml"
-set-edge-release-channel = ["set-edge-release-channel-header"]
-set-beta-release-channel-header = "sed -i 's~ # poe(release-channels): substitute~ (beta preview)~' mkdocs.yml"
-set-beta-release-channel = ["set-beta-release-channel-header"]
-
-# Minimal builds
-remove-hardware-setup-guides = "rm -rf docs/setup/hardware/v*"
-replace-hardware-setup-index = "mv docs/setup/hardware/index-noguides.md docs/setup/hardware/index.md"
-remove-nav-exclusions = "sed -i 's~^.* # poe(make-minimal): exclude$~~' mkdocs.yml"
-# Warning: this command should be run in GitHub Actions, but not on a developer computer! This is
-# because it will delete files, and those deletions should never be committed to GitHub.
-make-minimal = [
-  "clean-hardware-assets",
-  "remove-hardware-setup-guides",
-  "replace-hardware-setup-index",
-  "remove-nav-exclusions",
-]
 
 # Documentation checking
 build-check = "mkdocs build --clean --strict --no-directory-urls"
