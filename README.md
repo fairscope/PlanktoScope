@@ -80,7 +80,7 @@ The source code is released under the [GPL-3.0](https://www.gnu.org/licenses/gpl
 
 ### Other Materials
 
-All other materials, including documentation and pictures, are released under the [Creative Commons CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.
+All other materials, including documentation and pictures, are released under the [Creative Commons CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license, except the files marked "Copyright FairScope" on the [license page](documentation/docs/community/license.md).
 
 If you wish to use any of the materials in this repository for a project that cannot be open-sourced, please contact us on the [forum](https://www.fairscope.com/forum/1) or on [Slack](https://www.fairscope.com/slack) so we can discuss potential solutions.
 
