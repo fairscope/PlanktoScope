@@ -1,6 +1,6 @@
 # PlanktoScope: Open and Affordable Quantitative Imaging Platform
 
-![planktoscope_hero](documentation/docs/images/project_description/planktoscope_hero.png)
+![planktoscope_hero](documentation/docs/images/readme/banner.webp)
 
 The PlanktoScope is a microscope that photographs plankton in flowing water, then counts and measures it. This repository holds its open-source software. [FairScope](https://www.fairscope.com) designs the instrument, builds it in Morlaix, France, and maintains this project.
 
@@ -26,7 +26,7 @@ DOI: [https://doi.org/10.3389/fmars.2022.949428](https://doi.org/10.3389/fmars.2
 
 ## Key Features
 
-![planktoscope_hero](documentation/docs/images/project_description/planktoscope_architecture.png)
+![planktoscope_hero](documentation/docs/images/readme/steps.webp)
 
 Here are some key features of the PlanktoScope:
 
@@ -48,7 +48,7 @@ Here are some key features of the PlanktoScope:
 You can access the complete documentation here: [https://docs.planktoscope.community/](https://docs.planktoscope.community/)
 |Get the kit|Assemble your kit|Start your machine|
 |--|--|--|
-|![Get the kit](documentation/docs/images/readme/get_kit.png)|![Assemble your kit](documentation/docs/images/readme/assemble_kit.png)|![Start your machine](documentation/docs/images/readme/start_pscope.png)|
+|![Get the kit](documentation/docs/images/readme/v2-6.webp)|![Assemble your kit](documentation/docs/images/readme/assemble_kit.png)|![Start your machine](documentation/docs/images/readme/v3-0.webp)|
 
 ## Getting Involved
 
