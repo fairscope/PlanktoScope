@@ -2,8 +2,6 @@ name: publish-documentation
 
 # Builds the documentation site and publishes it to this repository's GitHub Pages.
 # Runs on each merge into main that changes the documentation, and by hand.
-# The pages of the top-level docs/ folder are built with Jekyll and served at the
-# same paths as before (/image/, /internet-connection-sharing/).
 
 on:
   push:
@@ -12,7 +10,6 @@ on:
     paths:
       - 'documentation/**'
       - 'hardware/**'
-      - 'docs/**'
       - 'CHANGELOG.md'
       - '.github/workflows/documentation-publish.yml'
   workflow_dispatch:
@@ -70,26 +67,6 @@ jobs:
           DOCS_SITEURL: ${{ steps.pages.outputs.base_url }}/
         working-directory: documentation
         run: uv run poe build
-
-      - name: Build the pages of docs/
-        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
-        with:
-          source: ./docs
-          destination: ./_docs-pages
-
-      - name: Add the pages of docs/ to the site
-        # Jekyll writes root-owned files; copy them without overwriting any file of the
-        # documentation site, and stop if a path is used by both.
-        run: |
-          clashes=$(cd _docs-pages && find . -type f | while read -r f; do
-            if [[ -e "../documentation/site/$f" ]]; then echo "$f"; fi
-          done)
-          if [[ -n "$clashes" ]]; then
-            echo "::error::These pages of docs/ clash with the documentation site: $clashes"
-            exit 1
-          fi
-          sudo cp -r _docs-pages/. documentation/site/
-          sudo chown -R "$(id -u):$(id -g)" documentation/site
 
       - name: Upload site
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
