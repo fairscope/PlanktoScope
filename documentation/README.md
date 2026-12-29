@@ -57,4 +57,4 @@ Diagrams are written as text with [Mermaid](https://mermaid.js.org/), in a code 
 
 ## License
 
-The documentation is under the [Creative Commons Attribution-ShareAlike 4.0](LICENSE) license.
+The documentation is under the [Creative Commons Attribution-ShareAlike 4.0](LICENSE) license, except the files marked "Copyright FairScope" on the [license page](docs/community/license.md).
