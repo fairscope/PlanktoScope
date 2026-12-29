@@ -14,7 +14,7 @@ The PlanktoScope software is open source. You may use, copy, change and share th
 
     The three open licenses ask for it. Put it under the same license, and say where it comes from. For the software and the hardware, also give the source files, even when the software runs in an instrument that you sell. Changes that you keep for yourself stay yours.
 
-The full texts are in the repository: [`LICENSE-GPL-3.0`](https://github.com/fairscope/PlanktoScope/blob/main/LICENSE-GPL-3.0) and [`LICENSE-CC-BY-SA-4.0`](https://github.com/fairscope/PlanktoScope/blob/main/LICENSE-CC-BY-SA-4.0).
+The full texts are in the repository: [`LICENSE-GPL-3.0`](https://github.com/fairscope/PlanktoScope/blob/main/LICENSE-GPL-3.0) and [`documentation/LICENSE`](https://github.com/fairscope/PlanktoScope/blob/main/documentation/LICENSE) for CC BY-SA 4.0.
 
 Some files come from other projects and keep their own license:
 
