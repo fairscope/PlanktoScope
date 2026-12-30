@@ -1,31 +1,31 @@
 # Collect a sample
 
-You need water that contains plankton: a culture from a lab, or a tow in the sea, a lake or a river. Even a small lake or river has enough plankton.
+Plankton drifts in every sea, and in lakes and rivers too. Most of it is too small for the eye, yet even a small lake holds enough for a PlanktoScope, so the nearest water is a good place to begin. A culture from a laboratory works as well.
 
-This page is for every PlanktoScope model.
+What follows is the same for every model of PlanktoScope.
 
 ## Plankton net
 
-The net moves through the water. The mesh lets the water out and keeps the plankton, which collect in the cod end.
+Plankton is spread thin in the water, so a net gathers it for you. As the net moves, the water leaves through the mesh and the plankton stays inside, then collects in the small container at the end, called the cod end.
 
 ![A plankton net: the mouth, the mesh, the length and the cod end](images/collect/net.webp)
 
-The finer the mesh, the smaller the organisms you keep, and the faster the net clogs. For the PlanktoScope, use a mesh down to 20 µm.
+The mesh decides what you will see. A finer one keeps smaller organisms, but it also clogs sooner. For the PlanktoScope, you can go down to a mesh of 20 µm.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
 ![A net pulled up to the surface](images/collect/vertical.webp)
-**Vertical tow.** Lower the net, then pull it straight up.
+**Vertical tow.** Lower the net, then pull it straight up. It gathers the plankton of all the depths it crosses.
 </div>
 <div markdown>
 ![A net towed behind a boat, under the surface](images/collect/horizontal.webp)
-**Horizontal tow.** Behind a boat at less than 2 knots, or by hand from a bank or a pier.
+**Horizontal tow.** Tow the net just under the surface, behind a boat at less than 2 knots, or by hand from a bank or a pier.
 </div>
 </div>
 
 ## What to write down
 
-Note these while you sample: they cannot be found again afterwards. The [Metadata page](first-acquisition.md#metadata) asks for them.
+A sample without its place and its date cannot be compared with any other. Write these down while you are still at the water, because nobody can find them again afterwards. The [Metadata page](first-acquisition.md#metadata) of the dashboard asks for them.
 
 | What | Unit | Needed for |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Note these while you sample: they cannot be found again afterwards. The [Metadat
 ![A cylinder: the area of the mouth multiplied by the distance](images/collect/filtered-volume.webp)
 </div>
 <div markdown>
-The filtered volume is the area of the mouth multiplied by the distance towed.
+To say how much plankton lives in a litre of your lake, you need to know how much water went through the net. Picture the column of water that the net crossed: it is as wide as the mouth, and as long as the distance towed.
 
 `volume (L) = π × radius² × distance × 1000`
 
@@ -65,11 +65,11 @@ For example, a net with a mouth of 20 cm (radius 0.1 m) pulled up from 10 m filt
 
 ## Before the acquisition
 
-Image the sample soon after you collect it, and mix it gently before each use: plankton settles.
+Image your sample soon after the net comes up, while the plankton is still alive. Plankton settles, so mix the sample gently each time you use it.
 
 ### Sieve it
 
-Use the sieve of the optic line that is mounted, so that no object is larger than the flow cell can take.
+The largest organisms would get stuck in the flow cell. Pour the sample through the sieve of the optic line that is mounted, and whatever goes through will fit.
 
 ![Sieve of 85 µm for the optic line 100, 200 µm for the 300, 400 µm for the 500](images/collect/sieves.webp)
 
@@ -81,22 +81,24 @@ Use the sieve of the optic line that is mounted, so that no object is larger tha
 
 ### Dilute it if it is too dense
 
+In the image, the organisms should lie well apart. When two of them touch, the software takes them for one.
+
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
 ![Sharp objects, well apart](images/first-acquisition/image-good.webp)
-**Good.** The objects do not touch.
+**Good.** Each organism stands on its own.
 </div>
 <div markdown>
 ![Objects that overlap](images/first-acquisition/image-dense.webp)
-**Too dense.** Objects that touch are counted as one, and they clog the flow cell.
+**Too dense.** They overlap, and a sample like this one also clogs the flow cell.
 </div>
 </div>
 
 ![One volume of sample plus one volume of filtered water gives a Concentration Factor of 0.5](images/collect/dilute.webp)
 
-Mix one volume of sample with one volume of filtered water of the same kind (filtered sea water for a marine sample), and look again. Filtered water brings no organism of its own into the sample.
+To dilute it, mix one volume of sample with one volume of filtered water of the same kind (filtered sea water for a marine sample), then look again. The water is filtered so that it brings no organism of its own.
 
-Note the mesh of the sieve and how many times you concentrated or diluted the sample: the Metadata page asks for the **Sieve Mesh Size** and the **Concentration Factor**.
+Write down the mesh of the sieve, and how many times you concentrated or diluted the sample. The Metadata page asks for them, under **Sieve Mesh Size** and **Concentration Factor**.
 
 ??? info "Which Concentration Factor to enter"
 
@@ -110,4 +112,4 @@ Note the mesh of the sieve and how many times you concentrated or diluted the sa
 
 ## Next
 
-[Your first acquisition](first-acquisition.md).
+Your sample is ready. Take it to the PlanktoScope for [your first acquisition](first-acquisition.md).

@@ -1,6 +1,6 @@
 # Changelog
 
-Each version of the PlanktoScope fixed problems of the one before and improved its images.
+The first PlanktoScope was a stack of triangular layers, held together by magnets. Since then, each version has fixed problems of the one before and improved its images.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
@@ -50,7 +50,7 @@ More on the [PlanktoScope v3.0 page](https://www.fairscope.com/planktoscope-v3),
 
 ![PlanktoScope v2.6](../../setup/images/models/v26.webp){ width="320" }
 
-It replaced the optical components of the v2.5 so that the PlanktoScope produces higher-quality images.
+New optics took the place of those of the v2.5, so that the PlanktoScope gives better images.
 
 FairScope still sells it, ready to use or [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts, [throughout 2027](https://www.fairscope.com/planktoscope-v2-6), and will keep providing support and spare parts after that.
 
@@ -58,40 +58,39 @@ FairScope still sells it, ready to use or [as a kit](https://www.fairscope.com/s
 
 ![PlanktoScope v2.5](../../setup/images/models/v25.webp){ width="320" }
 
-This was the first version of the PlanktoScope hardware made commercially available by FairScope, a small business started by the inventor of the PlanktoScope in order to make it easier for people to obtain PlanktoScopes.
-It is a minor variation of the v2.4 hardware design and includes all of the changes made in previous hardware versions - including a custom-designed PCB HAT, a glass flow cell.
-The mechanical structure of this design uses CNC-milled parts rather than laser-cut parts.
+This is the first PlanktoScope that FairScope sold. The inventor of the PlanktoScope had started this small company so that people could get one more easily.
+The v2.5 differs little from the v2.4, and keeps all the changes made in the versions before it, among them the glass flow cell and an electronics board of its own, the PlanktoScope HAT.
+The parts of its structure are milled by a CNC machine instead of being cut with a laser.
 
 ## Prototypes between v2.1 and v2.5
 
-The versions v2.2, v2.3 and v2.4 were only used by the PlanktoScope development team.
+Only the team that developed the PlanktoScope used the versions v2.2, v2.3 and v2.4.
 
 ### v2.4
 
-It replaced the ibidi u-Slide flow cell with a glass flow cell, in order to fix various issues with the ibidi flow cells.
+A glass flow cell replaced the ibidi u-Slide, which had caused various problems.
 
 ### v2.3
 
-It replaced the Adafruit Stepper Motor HAT and the Yahboom RGB Cooling HAT with a custom-designed PCB HAT, in order to simplify overall assembly and provide additional features which solved problems with the v2.1 hardware design.
-As a result, a different configuration of the PlanktoScope software is required to control this version of the PlanktoScope hardware, as well as subsequent hardware versions.
-This version also significantly changed the physical dimensions of the PlanktoScope's mechanical structure, in order to solve some problems with the v2.1 design.
+One board, designed for the PlanktoScope, replaced the Adafruit Stepper Motor HAT and the Yahboom RGB Cooling HAT, to make the instrument simpler to assemble. It also brought functions that solved problems of the v2.1.
+This is why the PlanktoScope software needs a different configuration for this version and for the ones that follow.
+The size of the structure changed a great deal too, again to solve problems of the v2.1.
 
 ### v2.2
 
-It replaced the Adafruit Stepper Motor HAT with a Waveshare Stepper Motor HAT.
+A Waveshare Stepper Motor HAT replaced the one from Adafruit.
 
 ## v2.1
 
 ![PlanktoScope v2.1](../../setup/images/models/v21.webp){ width="320" }
 
-This is the first version of the PlanktoScope hardware which was publicly released, and it is one of the two hardware designs described in the [initial paper](https://www.frontiersin.org/articles/10.3389/fmars.2022.949428/full) introducing the PlanktoScope.
-It simplified the hardware's robustness and mechanical assembly by integrating most subsystems into a monolithic architecture whose structure uses laser-cut parts.
-The electronic hardware components of this design are all available off-the-shelf, using an Adafruit Stepper Motor HAT to control various actuators and a Yahboom RGB Cooling HAT to cool the PlanktoScope's embedded Raspberry Pi computer.
-The mechanical structure was designed for fabrication using a laser cutter.
-This hardware version included some design flaws, such as providing no way to replace the Raspberry Pi's micro-SD card without partially disassembling the PlanktoScope.
+This is the first version of the PlanktoScope that was released to the public, and one of the two described in the [initial paper](https://www.frontiersin.org/articles/10.3389/fmars.2022.949428/full).
+Most of its parts are gathered in a single block, sturdier and simpler to assemble, with a structure designed to be cut with a laser.
+All its electronics can be bought ready-made. An Adafruit Stepper Motor HAT drives the motors, and a Yahboom RGB Cooling HAT cools the Raspberry Pi.
+The design had its flaws. To change the micro-SD card of the Raspberry Pi, for example, you have to take part of the PlanktoScope to pieces.
 
 ## v1.0
 
-This was the first prototype of the PlanktoScope, and it is one of the two hardware designs described in the [initial paper](https://www.frontiersin.org/articles/10.3389/fmars.2022.949428/full) introducing the PlanktoScope. Its mechanical structure featured a fully modular, stackable architecture consisting of triangular layers which coupled together with magnets.
+This is the first prototype of the PlanktoScope, and the other design described in the [initial paper](https://www.frontiersin.org/articles/10.3389/fmars.2022.949428/full). Each of its modules is a triangular layer, and the layers stack and hold together with magnets.
 
-This design was complicated to assemble, and it suffered from unreliable electronic communication between the modules, so it was never publicly released.
+It was complicated to assemble, and the electronic connections between the modules were not reliable, so it was never released to the public.

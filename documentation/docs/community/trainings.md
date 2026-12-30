@@ -1,305 +1,237 @@
 # Trainings
 
-The success of the PlanktoScope community depends on the people who generously share their knowledge and expertise about its production and use with others, helping to promote its widespread adoption and use. By actively participating in the community and sharing their insights and experiences, individuals can contribute to the growth and success of the PlanktoScope, ultimately benefiting not just the community but also the broader field of study.
+At a build workshop, each participant sits down in front of a box of parts, and leaves with a PlanktoScope that works. The instrument spreads through people who take the time to organize such days and to share what they know. This guide is for them.
 
 ## The Train the trainer program
 
-The train the trainer program is a training program designed to equip individuals with the knowledge and skills needed to deliver training to others. The goal of a train the trainer program is to build capacity within the PlanktoScope community by volunteers to become trainers themselves.
-
-This guide is intended to provide you with a solid foundation of knowledge and understanding about the PlanktoScope, enabling you to confidently develop and deliver your own training program for others. Whether you are an experienced user looking to share your expertise with others or a newcomer to the PlanktoScope looking to learn more about its capabilities and applications, this guide is designed to help you gain the necessary skills and knowledge to successfully teach others about this powerful tool.
+The train the trainer program prepares volunteers of the PlanktoScope community to train others in their turn. You may have used the PlanktoScope for years, or be discovering it now. This guide gives you what you need to prepare your own training, then to lead it.
 
 ## Event types
 
 ### Build workshop
 
-Organizing a build workshop can be a challenging but rewarding experience. It requires careful planning and execution to ensure that the workshop is successful. This trainer manual is designed to guide you through the process of organizing a build workshop.
+A build workshop takes much longer to prepare than to hold, since the parts alone can take two months to arrive. You first find a place that can make the parts of the case, then you order all the others, you prepare the kits, and you welcome the participants.
 
 #### Selecting the production site
 
-Choosing the right production site for preparing and manufacturing the PlanktoScope Kits is an important step in the workshop planning process. The production site should have the necessary tools and equipment, as well as the knowledge and expertise to manufacture the PlanktoScope Kits. Here are a few things to consider when choosing a production site:
+The kits have to be made somewhere with the right tools, and with people who know how to use them. Begin by reading the kit guide and the assembly guide of your version, on the page [PlanktoScope Hardware](../setup/hardware/index.md). They say which tools are needed. Then look around you:
 
-1. **Check the Manufacturing and Assembly Guides**: Before choosing a production site, make sure to review the PlanktoScope Kit Manufacturing Guide and the Device Assembly Guide. These guides will provide detailed information on the necessary tools and equipment required for the production of the PlanktoScope Kits.
-1. **Visit [Fablab](https://fablabs.io/labs) and [Hackspaces](https://wiki.hackerspaces.org/List_of_Hacker_Spaces)**: Consider visiting Fablabs or Hackspaces in your region. These organizations often have a culture of openness and may be willing to support you with your project. They may have the necessary tools and equipment to produce the PlanktoScope Kits, as well as the knowledge and expertise to guide you through the production process.
-1. **Commercial Manufacturing**: Look for a facility that has the capability to handle small scale production runs, a good quality control process and a logistic plan to ship the product to the final destination.
+- **A fablab or a hackerspace.** These lists of [fablabs](https://fablabs.io/labs) and [hackerspaces](https://wiki.hackerspaces.org/List_of_Hacker_Spaces) show those of your region. They often have a culture of openness, the machines you need, and someone who can guide you.
+- **A company.** Choose one that accepts small series, checks the quality of what it makes, and can ship it to you.
 
 !!! tip
 
-    For the PlanktoScope case, for example, you can look for woodworking companies. They often have a CNC machine and are familiar with the process of digital production.
+    For the case of the PlanktoScope, try woodworking companies. They often have a CNC machine, and are used to working from a digital file.
 
 #### Material procurement
 
-Building a PlanktoScope requires a specific set of materials. In order to ensure that the workshop runs smoothly and that all attendees are able to successfully build their own PlanktoScope, it is important to properly plan and execute the procurement of materials. The following is a step-by-step guide on how to properly plan and execute the procurement of materials for a workshop:
+Start from the bill of materials (BOM), the list of all the parts of a PlanktoScope, and work out what you need for the whole workshop. Add columns for the suppliers, the delivery dates, the prices, the shipping costs and the import taxes. Then:
 
-1. **Prepare the order list**: Use the bill of materials (BOM) as a starting point to create a comprehensive list of all materials needed for the workshop. Expand it with additional columns for suppliers, delivery dates, prices, shipping costs, and import taxes.
-2. **Plan for packaging**: Plan for extra packaging so you can assemble the parts as shown in the instructions. Try to minimize plastic as much as possible.
-3. **Research suppliers**: Research suppliers and see if there are local options, if you can consolidate orders to save costs and ensure timely delivery.
-4. **Compare prices**: Compare the prices of different suppliers to minimize the total cost.
-5. **Plan for spare parts**: Plan for spare parts in case something is broken or lost.
-6. **Check your Budget**: Check your budget and ensure that you have enough funds to cover the cost of all materials, shipping, and any additional expenses before placing your orders.
-7. **Place orders**: Once you have identified the best suppliers, place orders for all of the materials that you need. Be sure to factor in lead time when placing orders to ensure that the materials will arrive in time for the workshop.
-8. **Track orders**: Keep track of your orders and expected delivery dates, mark a component when it arrives. Contact suppliers if there are any delays or problems with delivery.
-9. **Communicate**: Communicate with participants if there are issues with timely delivery. It may make sense to postpone the workshop if there is not enough time to prepare and test everything. The participants will be grateful and will understand if it helps to ensure that everything runs smoothly.
-
-By following this process, you can ensure that all materials are procured and organized well in advance of the workshop, to avoid any last-minute delays or complications.
-
-!!! note
-
-    If you have difficulty finding the components you need, [ask on the forum](https://www.fairscope.com/forum/1) and we will be happy to help you find the right alternative.
+1. Look for suppliers, near you if you can, and compare their prices. Grouping your orders saves money.
+2. Add spare parts, in case something breaks or gets lost, and the packaging in which you will sort the parts, with as little plastic as possible.
+3. Check that your budget covers the parts, the shipping and the unexpected.
+4. Place the orders early enough for everything to arrive before the workshop.
+5. Follow each order, mark each component when it arrives, and contact the supplier if one is late.
+6. If there is not enough time left to prepare and test everything, tell the participants and postpone the workshop. They will understand.
 
 !!! warning
 
-    Have a backup plan and be prepared for unexpected events that may occur during the procurement process. Allow two months for delivery, as some specialty parts may travel a long way and require additional time for customs inspection.
+    Allow two months for delivery. Some of the special parts travel a long way, and customs may take time to inspect them. Have another plan ready in case one of them does not arrive.
+
+!!! note
+
+    If you cannot find a component, [ask on the forum](https://www.fairscope.com/forum/1) and we will be happy to help you find another that fits.
 
 !!! tip
 
-    Let us know your results, we would love to hear what solutions you found and how cost effective you were able to make the PlanktoScope.
+    Tell us how it went. We would love to hear what solutions you found, and what your PlanktoScopes cost you.
 
 #### Prepare the Kit
 
-Kit preparation for the workshop is an important step in the preparation process. This ensures that participants have the materials and equipment they need to complete the workshop and build their own PlanktoScope. Here are a few things to keep in mind when preparing the kits:
+On the day of the workshop, each participant should open a box in which nothing is missing. Prepare the kits beforehand, in this order:
 
-1. **Review the Bill of Materials (BOM)**: Review the Bill of Materials (BOM) for the PlanktoScope to ensure that you have all the necessary parts and materials for the workshop. The parts list can be found in the Device Assembly Guide and lists all components and quantities needed to build a microscope.
-2. **Divide the kit components according to the BOM**: Once the materials have been received, divide the kit components from the orders according to the Bill of Materials (BOM) of the PlanktoScope. This will ensure that each participant receives the correct components and that there are no missing parts.
-3. **Have extra components**: Have extra components on hand in case of any missing or damaged parts during the workshop.
-4. **Package the kits**: Package the kits in a way that makes it easy for the participants to find and use the components during the workshop.
-5. **Label materials**: Label the packages as described in Device Assembly Guide so that they are easy to find and distribute during the workshop.
-6. **Preparation of the housing parts**: Prepare the housing parts by applying the surface sealant and insert the nuts to screw the housing as described in the Kit Manufacturing Guide.
-7. **Cutting and soldering of electronic cables**: Cut and solder the electronic cables for the PlanktoScope. This will save time during the workshop and ensure that the participants have all the necessary cables to complete the assembly.
-8. **PlanktoScope HAT**: [Buy the assembled HATs in the FairScope shop](https://www.fairscope.com/shop/201-003-planktoscope-hat-1-3-v2-6-assembled-168), one for each kit. They come tested, with their motor drivers and their fan: there is nothing to solder on them and nothing to program.
-9. **Download the Raspberry Pi image**: Download the Raspberry Pi image and flash it to the SD card. This will ensure that the participants have a ready to use image for the PlanktoScope.
-10. **Test the kits**: Test the kits before the workshop to ensure that all components are working correctly and that the instructions are clear and easy to follow. This will help to ensure that the participants have a positive and productive experience during the workshop.
+1. Check what you received against the bill of materials (BOM), which gives all the components and their quantities.
+2. Sort the components into kits, and keep a few extra ones aside in case a part is missing or damaged.
+3. Pack and label the bags as the assembly guide shows, so that each part is easy to find.
+4. Prepare the parts of the case. Apply the surface sealant and insert the nuts, as the kit guide explains.
+5. Cut and solder the electronic cables. This saves time during the workshop.
+6. [Buy the assembled HATs in the FairScope shop](https://www.fairscope.com/shop/201-003-planktoscope-hat-1-3-v2-6-assembled-168), one for each kit. They come tested, with their motor drivers and their fan, so there is nothing to solder on them and nothing to program.
+7. Download the Raspberry Pi image and flash it to the SD card of each kit.
+8. Test the kits, to make sure that all the components work and that the instructions are clear.
 
 !!! tip
 
-    Identify any items that are time consuming during the workshop and not particularly important or complex to explain. These tasks can be completed in advance to save time during the workshop. This will make it easier for the participants to assemble the PlanktoScope during the workshop.
+    Some tasks take a long time and teach little. Do them in advance, and keep the hours of the workshop for the others.
 
 #### Conducting the workshop
 
-It's finally here! After all the planning, preparation, and anticipation, the build workshop is about to begin. Take a deep breath and let's go!
+It's finally here! Take a deep breath and let's go!
 
-1. **Prepare the presentation**: Prepare the presentation device and start your slides.
-2. **Check-In**: Once the Participants arrive, complete the check-in, share the agenda and set expectations for the workshop.
-3. **Venue**: Provide information about the venue, including where to find restrooms and where to buy food.
-4. **Digital tools**: Provide information about the digital tools that will be used during the workshop, such as the platform for collaboration, the survey tool and the chat channel, and how to access them.
-5. **Data privacy**: Inform about the privacy policy and the forms that need to be signed by the participants if you want to take photos.
-6. **Introduction round**: Begin with a round of introductions and give everyone a chance to introduce themselves, their background, and their interest in the project.
-7. **Provide an overview**: Provide details about the project, including the general mode of operation, the working materials such as the kit, the documentation and the git repository.
-8. **Provide the Kits and Tools**: Provide the Kit and Tools to each participant with a kit and the necessary tools.
-9. **Follow the build instructions**: Depending on the format you have chosen, start implementing by following the Kit Manufacturing guide or Device Assembly guide
-10. **Follow the operation instructions**: Now that you have successfully assembled the PlanktoScope, you can proceed to operation of the PlanktoScope by following the [Getting started](../operation/index.md) and [User interface](../operation/user-interface.md) instructions.
-11. **Final Test**: For a final test you can use for example pure cultures or a sample taken with a [Plankton net](../operation/sample-collection.md#plankton-net) from a surrounding waters.
+1. Before anyone arrives, set up the projector and open your slides.
+2. Check the participants in as they arrive, then present the agenda and what they can expect from the workshop.
+3. Show them around the venue, with the restrooms and the places where they can buy food.
+4. Explain how to open the digital tools of the workshop, such as the shared notes, the survey and the chat.
+5. If you want to take photos, explain your privacy policy and have the forms signed.
+6. Let everyone introduce themselves, with their background and what interests them in the project.
+7. Present the project, how the PlanktoScope works, the kit, the documentation and the git repository.
+8. Give each participant a kit and the necessary tools.
+9. Follow the kit guide or the assembly guide, depending on the format you have chosen.
+10. Once the PlanktoScopes are assembled, follow [Getting started](../operation/index.md) and [User interface](../operation/user-interface.md) to use them.
+11. For the final test, look at a pure culture, or at a sample that you take with a [plankton net](../operation/sample-collection.md#plankton-net) in the nearest water.
 
 ### Field trip
 
-Are you an expert in organizing field trips? Share your skills with the PlanktoScope community by documenting the process! By documenting how you organize a field trip, you can help others create successful events and bring more event options to the PlanktoScope community. Your documentation will be a valuable resource for anyone looking to plan a field trip, and it will also help to grow and strengthen the PlanktoScope community. Don't miss this opportunity to contribute to the community, start documenting your process today!
+This part is still to be written. If you know how to take a group out to sample plankton, tell us how you go about it and what you have learned on the way. Your notes will help others to plan their own trip.
 
 ### Hackathon
 
-Are you a master at organizing Hackathons? Share your knowledge with the PlanktoScope community by documenting the process! By documenting how you organize a Hackathon, you can help others create successful events and bring more event options to the PlanktoScope community. Your documentation will be a valuable resource for anyone looking to host a Hackathon, and it will also help to grow and strengthen the PlanktoScope community. Don't miss this opportunity to contribute to the community, start documenting your process today!
+This part is still to be written too. If you have organized a hackathon, describe how you did it, so that others can hold one around the PlanktoScope.
 
 ## General planning methods
 
-Organizing a workshop can be a challenging but rewarding experience. It requires careful planning and execution to ensure that the workshop is successful. This trainer module is designed to guide you through the process of organizing any type of event.
-
-By following the guidelines, you will be able to plan a workshop that is engaging, productive, and successful. It will also help you to create a sense of community among participants and will help them continue their learning after the workshop.
+The advice below applies to any event, in the order in which the questions usually come up.
 
 ### Building a team
 
-Every project needs a team to support it. The team should be composed of individuals with a diverse set of skills and experiences to ensure all aspects of the workshop are effectively covered.
+List what has to be taken care of, the logistics or the agenda for example, and give each task to someone. Look for people who have the skills and like the subject, and mix their backgrounds, because each of them will see the workshop from another side.
 
-1. **Identify the roles and responsibilities**: Determine the key areas that need to be covered during the workshop and assign specific roles to team members. For example, one team member may be responsible for organizing logistics, while another may be responsible for creating the agenda.
-2. **Assemble the team**: Once the roles and responsibilities have been identified, begin assembling the team. Consider individuals with relevant skills and experiences, as well as those who have a passion for the topic of the workshop. It is also important to have a mix of team members from different departments or backgrounds to bring a variety of perspectives to the planning process.
-3. **Communicate effectively**: Establish clear lines of communication within the team to ensure that everyone is on the same page. This can be done through regular meetings, email, or a team collaboration platform.
-4. **Encourage participation**: Encourage team members to actively participate in the planning process by sharing their ideas and feedback. This will help to ensure that everyone feels invested in the success of the workshop.
-5. **Appoint a leader**: Appoint a leader for the team who will be responsible for coordinating the planning process and ensuring that the team stays on track. The leader should be someone who is organized, a good communicator, and able to delegate tasks effectively.
+Choose a leader who is organized, communicates well and knows how to delegate. Agree on how the team keeps in touch, by regular meetings, by email or on a shared platform, and ask everyone for their ideas.
 
 ### Communication channels
 
-Choosing the right communication channels is an important step in the planning process for a workshop, as it is crucial not only for the organizing team but also for the participants during and after the workshop. The right communication channels can help to build a fluent community, improve collaboration and keep everyone informed and on the same page.
+The channels that you choose will serve the team while it prepares the workshop, the participants while they build, and everyone afterwards.
 
-1. **Choose the right channels**: Once the needs have been identified, choose the communication channels that will best serve those needs. Email, chat, and video conferencing are all popular options. If the group is small, a group chat or email chain may be sufficient. If the group is larger or more dispersed, a video conferencing platform may be more appropriate.
-2. **Make sure they are accessible**: Ensure that the communication channels you choose are accessible to all participants. This may include providing training or support for those who are less familiar with the tools you are using.
-3. **Communicate expectations**: Clearly communicate the expectations for using the communication channels to the participants. This includes guidelines for how often and when to check the channels, as well as how to respond to messages.
-4. **Continuity**: Make sure that you have continuity in the communication channels after the workshop. This will help to build a fluent community and to keep the participants connected and engaged. Use the same channels to share updates and resources, or to organize follow-up events or activities.
+- **Email** suits the updates, the materials, the reminders and the news that follow the workshop.
+- **A chat**, such as [Matrix](https://matrix.org/), lets the participants ask questions, share files and talk together in real time.
+- **Video calls** help when the group is large or scattered.
 
-!!! note
-
-    Email is a reliable and widely-used communication channel that can be used for sending out workshop updates, sending materials, and answering questions. It is also a good option for sending out reminders and follow-up information after the workshop.
-
-!!! note
-
-    Chat networks, such as [Matrix](https://matrix.org/), are a great option for secure, real-time and decentralized communication during the workshop. They allow participants to ask questions, share resources and collaborate on projects in real-time. They can also be used for group discussions and as a platform for sharing feedback. Additionally, chat platforms can be used as a platform for post-workshop communication and to build a fluent community.
+Make sure that everyone can use these channels, and help those who are not used to them. Say how often to look at them, and how to answer. Keep the same ones after the workshop, to share news and to plan what comes next.
 
 !!! tip
 
-    If you need assistance with creating a Chat for your workshop, please let us know. We can easily set up new subchannels within our [PlanktoScope Slack channel](https://www.fairscope.com/slack) to support communication and collaboration during your workshop. This will also help facilitate the exchange of information within the community.
+    We can open a channel for your workshop in the [PlanktoScope Slack](https://www.fairscope.com/slack). Ask us, it is quickly done.
 
 ### Selecting digital tools
 
-The right tools can help to facilitate communication, collaboration, and organization, making the workshop experience more productive and enjoyable for everyone.
+Choose tools that open in a web browser, so that the participants can use them from any device. For example:
 
-1. **Use web-based tools**: Whenever possible, use web-based tools that can be accessed from any device with an internet connection. This will make it easier for participants to access and use the tools, regardless of their location or device.
-2. **Use collaborative note-taking tools**: You might use web-based tools like [HedgeDoc](https://hedgedoc.org/) that allow participants to collaboratively collect notes during the workshop. This can help to ensure that everyone has access to the same information, and can help to make the workshop experience more productive and enjoyable for everyone.
-3. **Use survey tools**: You might use survey tools like [LimeSurvey](https://www.limesurvey.org/) to gather information about the participants' needs and expectations for the workshop. This can help to ensure that the workshop is relevant, valuable, and effective for them.
-4. **Use ticketing tools**: You might use tools like [Pretix](https://pretix.eu/) to manage ticketing for the workshop. This can help to simplify the registration process, and can also provide valuable information about the attendees.
+- [HedgeDoc](https://hedgedoc.org/), for notes that everyone writes together;
+- [LimeSurvey](https://www.limesurvey.org/), to ask the participants what they need and expect;
+- [Pretix](https://pretix.eu/), for the tickets and the registration.
 
 ### Find your audience
 
-If you already have an audience for your workshop, that's fantastic. But it's also a good idea to let others know about your plans and potentially expand your audience. Contact nongovernmental organizations, universities, and research institutions in your area to see if they would be interested in participating in or even helping to organize the workshop.
+You may already know who will come. Even so, let others hear about your plans. Write to the nongovernmental organizations, the universities and the research institutions of your area, since some may want to take part, and others to help you organize.
 
 !!! tip
 
-    One way to get in touch with others who are interested in PlanktoScope is to join our [Slack Channel](https://www.fairscope.com/slack). We can support you by sharing contacts of individuals and organizations who have expressed an interest in PlanktoScope.
+    Join our [Slack](https://www.fairscope.com/slack). We can put you in touch with people and organizations who have shown an interest in the PlanktoScope.
 
 ### Determining the need
 
-Understanding the needs of the participants will help to ensure that the workshop is relevant, valuable, and effective for them. Here are a few things to consider when determining the needs of the participants:
+Someone who has never held a soldering iron and someone who builds electronics every day do not need the same workshop. Before you write the program, send the participants a short survey about their experience, their interests and what worries them. Talk with them too, if you can. Their work and their level will tell you where to spend time.
 
-1. **Surveys and questionnaires**: Use surveys and questionnaires to gather information about the participants' needs and expectations for the workshop. This can include their level of experience and knowledge, their specific interests and goals, and any challenges or concerns they may have.
-2. **Pre-workshop consultation**: Schedule pre-workshop consultations with the participants to discuss their needs and expectations in more detail. This can help to identify any specific areas of interest or concern, and can also provide an opportunity to address any questions or concerns the participants may have.
-3. **Audience analysis**: Analyze the characteristics of the audience, such as their profession, level of education and experience, and any other relevant details. This will give you a better idea of the type of content that will be most relevant and useful for the participants.
-4. **Feedback**: Ask for feedback from participants after the workshop and take it into account when planning future workshops. This feedback can be used to improve the overall experience and to tailor the workshop to better meet the needs of the participants.
+After the workshop, ask them what they thought of it, and use their answers to prepare the next one.
 
 ### Defining the goals
 
-Defining the goals of a workshop is an essential step in the planning process. The goals will serve as the foundation for the workshop, guiding the content and activities that are included.
+Three choices shape the workshop:
 
-1. **Number of participants**: The workshop should be designed for a specific number of participants. Depending on the available resources, the number of participants can range from small groups of 4-8 people to larger groups of 8-12 people.
-1. **Number of microscopes**: The goal of the workshop is to build a specific number of PlanktoScope Microscopes. It is important to have the necessary materials and tools for each participant to build their own microscope.
-1. **Content**: The workshop will include both theoretical and practical content. The theoretical content will cover the principles of open-source hardware and software and the specific design of the PlanktoScope Microscope. The practical content will focus on the assembly and usage of the microscope, including hands-on work on its parts.
+- **The number of participants.** Depending on your means, plan for a small group of 4-8 people, or a larger one of 8-12 people.
+- **The number of microscopes.** Each participant needs the parts and the tools to build one.
+- **The content.** The theory covers the principles of open-source hardware and software, and the design of the PlanktoScope. The practice is the assembly and the use of the microscope.
 
 !!! tip
 
-    Depending on the time, resources, and audience, it is important to carefully decide what activities and tasks should be done during the workshop and what should be prepared upfront. This will ensure that the workshop runs smoothly and efficiently, and that the participants are able to fully engage and participate in the activities. Additionally, by carefully planning and preparing upfront, you can minimize the chances of overwhelming attendees with problems or difficulties that may arise during the workshop.
+    Decide early what will be done during the workshop and what will be prepared before it. The better the preparation, the fewer problems the participants will meet on the day.
 
 ### Financial planning
 
-The cost of materials, equipment, and other expenses can add up quickly, so it is important to have a plan in place to secure funding. Here are a few things to consider when planning the finances for your workshop:
+Parts, equipment and other expenses add up quickly, so plan the money early.
 
-1. **Decide on the cost of the kits**: One of the first things to consider is whether you want to offer the kits for sale to the participants or if you want them to purchase the kits themselves. If you choose to offer the kits for sale, you will need to factor in the cost of materials and other expenses, such as shipping and handling. If you choose to have the participants purchase the kits themselves, you will need to provide them with information on where to purchase the kits and the estimated cost.
-2. **Check for funding opportunities**: There may be organizations or foundations that would be willing to support your workshop financially. It's a good idea to research potential sources of funding such as grants, sponsorships, and crowdfunding campaigns. Additionally, look for local or regional organizations that are working in the same field as your workshop, they might be interested in supporting your initiative.
-3. **Reach out to potential sponsors**: Once you have identified potential sources of funding, reach out to them to inquire about their funding opportunities. Be prepared to provide them with information about the workshop, including the goals, objectives, and expected outcomes. Be sure to include information about the open-source nature of the project, as this may make it more attractive to organizations with an interest in open-source technology.
-4. **Look for cost-saving options**: In addition to securing funding, there are also ways to save money on expenses. Consider renting equipment or space rather than purchasing it. Reach out to local universities or community organizations to see if they have equipment or space that you can use for the workshop at a reduced cost or for free.
+1. **Decide who buys the kits.** If you sell them to the participants, count the parts, the shipping and the handling in the price. If they buy the kits themselves, tell them where, and about how much it will cost.
+2. **Look for funding.** Think of grants, sponsors and crowdfunding, and of the organizations of your region that work in the same field. Tell them what the workshop is for and what you expect from it, and mention the open-source nature of the project, which may matter to them.
+3. **Save on the rest.** Rent rather than buy, and ask universities or community organizations whether they can lend you a room or equipment, at a reduced cost or for free.
 
 !!! tip
 
-    If you are organizing the workshop as an individual, consider running the project through a non-profit organization to facilitate the collection of donations. This will also help to ensure transparency and accountability for the funding received. Alternatively, you can choose a commercially active organization that can provide proper accounting and financial management for the workshop participants. This will provide a clear financial record and can help to ensure that the workshop is run in a professional and organized manner.
+    If you organize the workshop on your own, a non-profit organization can collect the donations for you and keep clear accounts. A company that is able to do the accounting for the participants is another way.
 
 ### Creating a timetable
 
-Creating a schedule for a workshop is an important step in the planning process. A well-organized schedule will help to ensure that the workshop runs smoothly and that all the important topics are covered. Here are a few things to consider when creating a schedule for your workshop:
-
-1. **Plan for more than just a day**: A workshop may take more than one day to complete, so be sure to plan accordingly. Consider the amount of time required to cover all the topics, and allocate enough time for each one.
-1. **Assign an expected duration to each item on the schedule**: Assign an expected duration to each item on the schedule so that participants know how much time they should expect to spend on each topic. This will also help you to ensure that you have allocated enough time for each topic.
-1. **Allocate time for breaks and activities**: Make sure to allocate time for breaks, meals and other activities such as group discussions, teamwork, or hands-on activities. This will help to keep the participants engaged and energized throughout the workshop.
-1. **Plan for contingencies**: Include some flexibility in the schedule to allow for unexpected events or delays. This will help to ensure that the workshop stays on track even if things don't go exactly as planned.
+A workshop may take more than one day. Give each subject enough time, and write its duration on the schedule, so that the participants know what to expect. Leave room for breaks, meals and discussions, and some free time for what you could not foresee.
 
 ### Venue selection
 
-The location should be convenient and accessible for the participants, and should be equipped with the necessary resources to make the workshop a success. Here are a few things to consider when choosing a workshop location for a workshop on building an open-source PlanktoScope microscope:
+Universities, research institutions, fablabs, hackerspaces and non-profit organizations may take an interest in the PlanktoScope, and lend you a room for free. Before you choose, check:
 
-1. **Reach out to Universities, research institutions, Fablabs, Hackspaces or non-profit organizations**: Reach out to organizations that might have an interest in the PlanktoScope, and a community that might support you with free access to their location.
-2. **Check the equipment**: Make sure the location is equipped with the necessary resources such as a whiteboard, projector/TV, and other equipment that may be required for the workshop.
-3. **Check the accessibility**: Check the accessibility of the location with the public transport system and parking availability.
-4. **Check for food provision**: Consider if there is a possibility to go shopping or how to provide food for the course participants during the workshop.
-5. **Check the environment**: Consider the environment of the location, make sure it is comfortable, has enough space and is well-ventilated for the workshop.
+- the equipment, such as a whiteboard, a projector or a TV;
+- the way there, by public transport or by car, and the parking;
+- the food, whether there are shops nearby or you have to provide it;
+- the room itself, which should be comfortable, large enough and well ventilated.
 
 ### Announcing the event
 
-When announcing the event, it is important to include the following information:
+Announce the workshop long before it takes place, because the parts have to be ordered or made in the meantime. The announcement says:
 
-1. **Date**: Provide a specific date, start and end time for the workshop, and ensure there is enough lead time for preparation, including ordering or manufacturing materials and coordinating with suppliers. Allow ample time between announcing the workshop and the actual event.
-2. **Goal**: Clearly communicate the specific goal of the workshop, such as to build a fully functional planktoscope and learn how to use it.
-3. **What attendees will learn in the workshop**: Clearly outline the specific skills or knowledge that will be covered in the workshop, such as how to assemble the kit and working with the software.
-4. **Instructor's background**: Provide some notes about the instructor's qualifications or experience that make them well-suited to lead the workshop, such as experience working with planktoscope.
-5. **Target audience**: Clearly indicate the target group of the workshop, such as researchers, engineers or designers.
-6. **Previous knowledge**: Specify any previous knowledge required for the workshop, such as experience working with open-source hardware and software.
-7. **Implementation method**: Describe the form of the workshop, such as a step-by-step guide.
-8. **Documentation**: Consider sharing the documentation beforehand, so they can familiarize themselves with the process.
-9. **Cost**: Clearly communicate the cost of the workshop.
-10. **Schedule**: Provide a clear and detailed schedule of the workshop, including the duration of the workshop, for example, one day of building and one day of using the PlanktoScope.
-11. **Location**: Provide the location of the workshop, including information on how to get there with public transportation or arrival by car and parking. Also, provide a link to a map service
-12. **Registration**: Details of the registration process, including information on where to obtain a ticket and any deadlines for registration.
-13. **Contact details**: Additionally, it may be helpful to include contact information for any questions.
-14. **Images**: Include some visually appealing images, such as from a previous workshop or field trip, to show what attendees can expect from the event. This can additionally be a great way to build anticipation and excitement, thus motivating more people to attend the workshop.
-15. **Media**: Post your offer on a website or social media platform that is relevant to the workshop topic and your target audience. This way you can increase visibility and reach a wider audience, which increases the chances of getting more attendees.
+- **when** it takes place, with the date, the start and end times, and the schedule, for example one day to build the PlanktoScope and one day to use it;
+- **where**, with a link to a map, and how to come by public transport or by car;
+- **what for**, for example to build a PlanktoScope that works and learn how to use it;
+- **what the participants will learn**, such as assembling the kit and working with the software;
+- **for whom** it is made, such as researchers, engineers or designers, and what they need to know already;
+- **how** it goes, step by step for example, and which documentation they can read beforehand;
+- **who leads it**, with a few words about their experience of the PlanktoScope;
+- **what it costs**;
+- **how to register**, where to get a ticket and until when, and whom to ask.
+
+Add a few good images, of an earlier workshop or of a field trip for example, which show what the day will look like. Then post the announcement where the people you want to reach will see it, on a website or on social media.
 
 !!! tip
 
-    If you already have a group of interested people, send a link to the announcement via email or chat and invite them personally.
+    If you already know people who may be interested, send them the link by email or chat, and invite them personally.
 
 ### Preparing a presentation
 
-Preparing a presentation for a build workshop is an important step in the preparation process. It helps to ensure that the participants have the information they need to complete the workshop and understand the concepts behind building the Planktoscope.
+The presentation gives the participants what they need to know before they open the box. Gather images, videos and diagrams, and outline the main subjects, which are the components of the microscope, its assembly and its use. Prepare a handout that they can follow during the workshop, on paper or on a screen. Practice several times, and be ready to change your plan when you see how the group is getting on.
 
-1. **Gather resources**: Gather resources such as images, videos, and diagrams that can be used to support the presentation. These resources can be found on the Planktoscope website or other sources.
-2. **Outline the main topics**: Outline the main topics that will be covered during the workshop, such as the components of the microscope, the assembly process, and the use of the microscope.
-3. **Prepare a handout**: Prepare a handout or a guide that the participants can use during the workshop to follow the steps, and have it ready to be printed or shared digitally
-4. **Practice the presentation**: Practice the presentation several times before the workshop to ensure that it runs smoothly and that you are comfortable with the material.
-5. **Be ready to adapt**: Be ready to adapt the presentation during the workshop to fit the needs of the participants.
+The presentation covers:
 
-Here are some topics that should be covered in a presentation:
+- the goal of the workshop and its schedule, with the breaks;
+- the venue, the restrooms and where to buy food;
+- the instructor, their background and how to reach them;
+- the digital tools and the chat, and how to open them;
+- the privacy policy, and the forms to sign;
+- the project, with the kit, the documentation and the git repository;
+- the survey at the end, and how the answers help the next workshops.
 
-1. **Event**: Provide an overview of the event, including the goal of the workshop.
-2. **Schedule**: Provide a timetable for the event, including breaks, start and end times, and any planned activities for the next day.
-3. **Venue**: Provide information about the venue, including where to find restrooms and where to buy food.
-4. **Instructor**: Provide information about the instructor, including his or her background, and how to get in touch with him or her
-5. **Digital tools**: Provide information about the digital tools that will be used during the workshop, such as the platform for collaboration, the survey tool and the chat channel, and how to access them
-6. **Data privacy**: Provide information about the data privacy policy and the forms that need to be signed by the participants.
-7. **Follow-ups**: Point out follow-up actions such as the survey and that participation can be very helpful in improving the offer.
-8. **Communication**: Inform about the communication channels that will be used during the workshop and complete the onboarding.
-9. **Introduction round**: A round of introductions at the beginning of a workshop helps to create a sense of community and connection among the participants, allows the instructor to tailor the workshop to the group's needs, addresses potential language barriers, creates a sense of accountability, and helps participants to be more focused and relaxed.
-10. **About the project**: Provide details about the project, including the working materials such as the kit, the documentation, and the git repository.
+Leave time for a round of introductions at the beginning. It puts the participants at ease, and it shows you who is in front of you, which languages they speak, and what to adapt.
 
 ### Send a final reminder
 
-Make sure participants are well informed and can find their way to you by sending a final reminder before the start so everything is well prepared.
+Shortly before the workshop, write to the participants once more, and give them:
 
-1. **Schedule for the event**: Include a detailed schedule for the event, including breaks, start and end times, and any planned activities for the next day. This will help participants to plan their time and make the most of the workshop.
-2. **About the venue**: Provide detailed information about the venue, including the address, public transportation options, and parking situation. Make sure to include any specific instructions or requirements for accessing the venue.
-3. **About the documentation**: Provide a link to the documentation, such as the assembly and manufacturing guide, that the participants can familiarize themselves with before the workshop. This will help them to be better prepared and make the most of the workshop.
-4. **Cancellation policy**: Remind the participants that now is the last opportunity to cancel their registration. This will allow other individuals on the waiting list to attend the workshop.
-5. **Final Instructions**: Provide any final instructions or important information that the participants should be aware of before the workshop.
+- the schedule, with the breaks and the start and end times;
+- the address, how to get there and where to park, and anything special about entering the building;
+- the link to the kit guide and the assembly guide, to read beforehand;
+- the last date to cancel, so that someone on the waiting list can take the place;
+- any final instructions.
 
 ### Documenting the event
 
-Documenting a PlanktoScope workshop through photography is essential for several reasons. Photos can be used to showcase the workshop activities and the learning process of the participants. This can be useful for sharing information about the workshop with others, and for promoting future workshops.
+Photos show others what happened at the workshop, and help to announce the next one.
 
-1. **Equipment**: Make sure you have the necessary equipment to document the event, including a camera (DSLR or mirrorless camera), lenses, memory cards, and batteries.
-2. **Backup**: Always make sure to have a backup plan for your equipment and photos, such as bringing extra memory cards and batteries.
-3. **Lighting**: Take into account the lighting conditions and make sure to have the right settings for your camera to capture the best possible images.
-4. **Planning**: Plan out the photos you want to take, taking into account the theme, location and schedule of the event.
-5. **Composition**: Pay attention to the composition of your photos and make sure to use techniques such as the rule of thirds and leading lines to create visually appealing images.
-6. **Capturing candid moments**: In addition to capturing posed shots, make sure to capture candid moments that capture the atmosphere and emotions of the event.
-7. **Post-processing**: Once the event is over, review and edit your photos to make them look their best.
-8. **Data Privacy and Opt-Out**: Pay attention to the privacy policy and get participants' consent before taking photos of them. Offer an opt-out option for participants who do not want to have photos taken. Clearly communicate what the photos will be used for and by whom, for example, to enhance this documentation.
-9. **License**: If your participants have agreed to share and use the photos, choose an appropriate license under which to license the photos. We recommend the [Creative Commons license](https://creativecommons.org/). For more information, see the [project's license terms page](./license.md).
-10. **Sharing on Social Media**: Share the photos on social media platforms to create a visual memory of the event and increase the visibility of the event.
-
-By preparing and taking care of these things, you can ensure that you are able to document the event effectively and create a visual record of the event that can be shared and enjoyed for years to come.
+1. Ask the participants for their consent before you take photos of them. Tell them what the photos will be used for and by whom, and let those who prefer it stay out of them.
+2. Bring your camera with spare batteries and memory cards, and look at the light of the room before you start.
+3. Think in advance about the photos you want, then watch for the moments that nobody planned.
+4. After the event, choose the photos, edit them, and share them on social media.
+5. If the participants have agreed to it, publish the photos under a license. We recommend the [Creative Commons license](https://creativecommons.org/). The [license page of the project](./license.md) tells more.
 
 ### Follow-up
 
-Follow-up activities are an essential part of the workshop planning process. They help to ensure that the workshop's objectives are met and that the participants leave the workshop with a sense of accomplishment. Here are a few things to consider when planning follow-up activities after an event like a workshop:
-
-1. **Follow-up with participants**: Send out a survey or contact participants individually to gather feedback on their experience during the workshop. This feedback can be used to improve future workshops and address any issues that may have arisen.
-2. **Share resources and information**: Share any relevant resources such as presentations, handouts, or any other materials that will help the participants continue their learning after the workshop.
-3. **Build a community**: Encourage participants to connect and share their experiences with each other. This can be done through online forums, social media groups, or other platforms. Building a community of enthusiasts and collaborators will help to ensure that the workshop's goals and objectives are met and that the participants leave the workshop with a sense of accomplishment.
-4. **Continual learning**: Provide additional training opportunities or resources for participants to continue their learning after the workshop. This could be through follow-up workshops, webinars, or online tutorials.
-5. **Track progress**: Keep track of the progress of the participants, check if they are applying what they learned during the workshop and give feedback to help them improve.
+The training goes on after the participants have left. Ask them what they thought of it, with a survey or one by one. Send them the slides, the handout and anything else that helps them continue. Encourage them to stay in touch with each other, on a forum or in a group. Offer another workshop, a webinar or a tutorial to those who want to learn more. Later on, ask them how they are getting on with their PlanktoScope, and help those who are stuck.
 
 ## Improve this training program
 
-As with any training program, there is always room for improvement. To ensure that this program continues to meet the needs of its attendees, it is important to actively seek feedback and make changes as necessary.
+This program improves each time someone who has led a training says what worked and what did not. Ask the participants and the instructors, correct what is out of date, add what you have learned, and vary the ways of teaching, with practical work, discussions and online resources. Look too at what the participants do with it afterwards.
 
-Here are a few ways to improve this training program:
-
-1. **Gather feedback**: Regularly gather feedback from attendees, instructors and other stakeholders to understand how the program is being received and identify areas for improvement.
-1. **Review and revise content**: Review the content of the program and make changes as necessary to ensure that it is up-to-date, accurate, and relevant to the attendees.
-1. **Continuously update the material**: Continuously update the material, adding new information and best practices as it becomes available.
-1. **Use different learning methods**: Use different learning methods to accommodate different learning styles, such as hands-on activities, group discussions, and online resources.
-1. **Encourage participation**: Encourage participation and collaboration among attendees, creating an interactive and dynamic learning experience.
-1. **Use modern technologies**: Use modern technologies to enhance the learning experience, such as virtual reality and gamification.
-1. **Assess the impact**: Assess the impact of the program on the attendees and make changes as necessary to ensure that the program is achieving its intended goals.
-
-For more information on how to contribute to this document and improve this training program, please see the [Contribute](./contribute/index.md#improve-the-documentation) page.
+The page [Contribute](./contribute/index.md#improve-the-documentation) explains how to change this guide.

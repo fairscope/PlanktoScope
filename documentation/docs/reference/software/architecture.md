@@ -6,10 +6,10 @@
 
 !!! tip "In short"
 
-    - The PlanktoScope is a Raspberry Pi that runs **PlanktoScope OS**: Raspberry Pi OS plus the programs listed here.
+    - Inside the PlanktoScope is a Raspberry Pi, a computer the size of a bank card. It runs **PlanktoScope OS**, which is Raspberry Pi OS plus the programs listed here.
     - You use it from a web browser, at `http://192.168.4.1`. A web server on the machine sends each address to the right program.
-    - The programs talk to each other with **MQTT** messages. You can send the same messages from your own program: see the [MQTT API](interfaces/mqtt.md).
-    - Your data is in `/home/pi/data`. It survives software updates.
+    - The programs talk to each other with **MQTT** messages. You can send the same messages from your own program, as the [MQTT API](interfaces/mqtt.md) explains.
+    - Your data is in `/home/pi/data`, and a software update leaves it there.
 
 This page describes PlanktoScope OS v2026.0.
 
@@ -51,7 +51,7 @@ The software is installed in `/opt/PlanktoScope`.
 
 ## Web addresses
 
-Everything is on port 80. Replace `192.168.4.1` by the address you use; see [Connect](../../operation/connect.md).
+Everything is on port 80. These addresses come after `192.168.4.1`, or after the one you use (see [Connect](../../operation/connect.md)).
 
 | Address | Goes to |
 | --- | --- |
@@ -71,7 +71,7 @@ Everything is on port 80. Replace `192.168.4.1` by the address you use; see [Con
 
 !!! warning
 
-    Only Cockpit asks you to log in, and the login is the same on every PlanktoScope. Anyone on the same network as the PlanktoScope can use it, read its data and change its dashboard. Connect it only to networks you trust.
+    Only Cockpit asks you to log in, and the login is the same on every PlanktoScope. Anyone on the same network as the PlanktoScope can use it, read its data and change its dashboard, so connect it only to networks you trust.
 
 ## Files
 

@@ -1,13 +1,13 @@
 # Acknowledgements
 
-The PlanktoScope exists thanks to the people who build it, test it at sea and share their work.
+The PlanktoScope exists thanks to the people who build it, take it to sea and share what they learn.
 Thank you.
 
-Want to be listed? Open a pull request on this page, or write to us from the [Contact page](https://www.fairscope.com/contactus).
+If your name is missing, open a pull request on this page, or write to us from the [Contact page](https://www.fairscope.com/contactus).
 
 ## Creators of the PlanktoScope
 
-The authors of the founding article, [Pollina et al. 2022, Frontiers in Marine Science](https://doi.org/10.3389/fmars.2022.949428).
+They wrote the founding article, [Pollina et al. 2022, Frontiers in Marine Science](https://doi.org/10.3389/fmars.2022.949428).
 Click a name to open the author's ORCID profile.
 
 - [Thibaut Pollina](https://orcid.org/0000-0003-3507-5320)
@@ -21,7 +21,7 @@ Click a name to open the author's ORCID profile.
 
 ## Code and documentation
 
-Everyone with a commit in [fairscope/PlanktoScope](https://github.com/fairscope/PlanktoScope), [fairscope/dashboard](https://github.com/fairscope/dashboard) or [PlanktoScope/machine-name](https://github.com/PlanktoScope/machine-name), as of December 2026.
+These people have a commit in [fairscope/PlanktoScope](https://github.com/fairscope/PlanktoScope), [fairscope/dashboard](https://github.com/fairscope/dashboard) or [PlanktoScope/machine-name](https://github.com/PlanktoScope/machine-name), as of December 2026.
 
 | Person | GitHub |
 | --- | --- |
@@ -42,7 +42,7 @@ Everyone with a commit in [fairscope/PlanktoScope](https://github.com/fairscope/
 
 ## Field campaigns and projects
 
-Projects where a PlanktoScope went to sea, to the lab or to the classroom.
+In these projects, a PlanktoScope went to sea, to the laboratory or to the classroom.
 
 | Campaign or project | Where | Thanks to |
 | --- | --- | --- |

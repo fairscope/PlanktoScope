@@ -10,7 +10,7 @@
 
 ## Mechanical Structure
 
-[CNC (computer numerical control) milling machines](https://en.wikipedia.org/wiki/Numerical_control) are used to fabricate parts with precise dimensions and shapes. The configuration of the feed rate and diameter plays a crucial role in the machining process and can significantly affect the quality and efficiency of the production of a workpiece.
+The case of the PlanktoScope v2.5 is cut from a board by a [CNC (computer numerical control) milling machine](https://en.wikipedia.org/wiki/Numerical_control), which follows a drawing with a rotating tool, the end mill, and gives each part its exact size and shape. The diameter of the end mill and the speed at which it moves forward, the feed rate, decide how good the parts are and how long the work takes.
 
 ![case_parts_00](../../../../images/hardware/planktoscope_case_parts_00.png)
 
@@ -36,67 +36,47 @@
 
 #### Wood
 
-[Valchromat](https://www.investwood.pt/de/valchromat/) is a wood-based composite material made from recycled wood fibers and colored with natural dyes. It is known for its durability, resistance to moisture and decay, and ability to be machined and finished in a similar way to solid wood. Here are some of the key characteristics of valchromat:
+The case is made of [Valchromat](https://www.investwood.pt/de/valchromat/), a board of recycled wood fibers colored with natural dyes. It resists moisture, decay and termites better than ordinary MDF, so it can be used outdoors or where the air is damp, and it is strong enough for floors, furniture and doors.
 
-- Durability: Valchromat is a highly durable material that is resistant to moisture, decay, and termites, making it ideal for use in outdoor or high-moisture environments.
-
-- Strength: Valchromat has a high mechanical strength, making it suitable for use in structural applications such as flooring, furniture, and doors.
-
-- Machinability: Valchromat can be machined using traditional woodworking tools, such as saws, routers, and drill bits. It can also be finished using sanding, staining, and painting techniques.
-
-- Sustainability: Valchromat is made from recycled wood fibers, which makes it a more sustainable option compared to traditional wood products. It is also produced using an eco-friendly manufacturing process that generates zero emissions.
-
-- Versatility: Valchromat is available in a variety of colors, including shades of red, yellow, green, blue, and black, making it suitable for a wide range of applications and design projects.
+It is worked much like solid wood. You can saw it, rout it and drill it with ordinary woodworking tools, then sand it, stain it or paint it. It comes in several colors, among them shades of red, yellow, green, blue and black.
 
 ![valchromat_colors](../../../../images/hardware/valchromat_colors.jpg)
 
-- When compared to conventional MDF wood, valchromat has a number of advantages. It is more durable and resistant to moisture and decay, making it a better choice for use in outdoor or high-moisture environments. Valchromat is also more sustainable, as it is made from recycled wood fibers.
-
-- Valchromat can be processed using a CNC router in a similar way to MDF wood. However, it is important to consider the specific characteristics of valchromat when setting up the CNC router, such as the appropriate cutting speed and feed rate.
-
-For the specific use case of the PlanktoScope Case, valchromat was used with a **thickness of 8mm**. This thickness may be suitable for a variety of applications, depending on the specific requirements and design of the project.
-
-In summary, valchromat is a durable, strong, and versatile wood-based composite material that can be machined and finished in a similar way to solid wood. It is available in a variety of colors and is a more sustainable alternative to traditional wood products. When processed using a CNC router, it is important to consider the specific characteristics of valchromat in order to achieve the desired results.
+For the case of the PlanktoScope, take a board with a **thickness of 8mm**. On a CNC router, Valchromat behaves much like MDF, but it needs its own cutting speed and feed rate.
 
 #### Finishing
 
-[Rubio Monocoat Plus](https://www.rubiomonocoat.com/) is a wood finishing product that is designed to provide a durable, natural-looking finish to wood surfaces. It is made from plant-based oils and pigments, which give it a unique, transparent finish that enhances the natural beauty of the wood.
-
-One of the key features of Rubio Monocoat Plus is its versatility and ease of use. It can be applied to a wide range of wood species, including hardwoods and softwoods, and can be used on both indoor and outdoor surfaces. It is also easy to apply, with a simple one-coat application process that allows users to achieve a professional-grade finish in a matter of hours.
-
-Rubio Monocoat Plus is also environmentally friendly, with a low VOC (volatile organic compound) content and a biodegradable formula. This makes it a popular choice for those who are looking for a sustainable and eco-friendly wood finishing solution.
-
-We use Rubio Monocoat Plus as a finishing product for Valchromat.
+The parts of the case are then protected with [Rubio Monocoat Plus](https://www.rubiomonocoat.com/), a finish made from plant-based oils and pigments. It is transparent, so the wood keeps its natural look. One coat is enough, indoors or outdoors, and the work takes a few hours. The product is biodegradable, and gives off few volatile organic compounds (VOC).
 
 ### CNC workflow
 
-Here is a step-by-step guide on how to configure the feed rate and the diameter of the end mill of a CNC milling machine for the production of a workpiece, using the specified tools and configuration:
+These six steps go from the choice of the end mills to the cutting of the parts:
 
-1. Select the appropriate end mill: The end mill should be selected based on the material and shape of the workpiece, as well as the desired level of precision. For this specific production, the following end mills will be used:
+1. Select the end mills. The choice depends on the material, on the shape of the part and on the precision you want. For this case, use:
    
    - 6mm end mill for straight flats
    - 2mm end mill for inner contours
    - 1mm end mill for small holes
 
-2. Determine the feed rate: The feed rate is the speed at which the end mill moves along the surface of the workpiece and is usually measured in millimeters per minute (mm/m). The appropriate feed rate will depend on the diameter of the end mill and the material and thickness of the workpiece. For this specific production, the following feed rates will be used:
+2. Determine the feed rate, in millimeters per minute (mm/min). It depends on the diameter of the end mill, on the material and on its thickness. For this case, use:
    
    - 1500mm/min for 1-2mm end mills
    - 2500mm/min for 3mm end mills
    - 3500mm/min for 6mm end mills
 
-3. Load the end mill: Once the appropriate end mill has been selected, it can be loaded onto the spindle of the CNC milling machine.
+3. Load the end mill onto the spindle of the milling machine.
 
-4. Set the workpiece: The workpiece should be securely clamped onto the table of the CNC milling machine.
+4. Clamp the board firmly onto the table of the machine.
 
-5. Set the machine parameters: The feed rate and end mill diameter should be entered into the machine's control panel or included in the machining program.
+5. Enter the feed rate and the diameter of the end mill on the control panel of the machine, or include them in the machining program.
 
-6. Begin machining: The machining process should be carried out in the following sequence:
+6. Cut the parts, in this order:
    
    - Mill the screw holes with a 2mm end mill and then with a 3mm end mill
    - Mill the corners with a 2mm end mill
    - Mill everything else with a 3mm end mill
 
-By following these steps, you can properly configure the feed rate and the diameter of the end mill of a CNC milling machine for the production of a workpiece. It is important to follow the manufacturer's recommendations and guidelines for the specific CNC milling machine being used, as well as to use proper safety measures while operating the machine.
+Follow the recommendations of the manufacturer of your milling machine too, and take the proper safety measures while it runs.
 
 ![planktoscope_case_00.png](../../../../images/hardware/planktoscope_case_00.png)
 
@@ -176,9 +156,9 @@ FairScope's guides explain each step below: [oil the case parts](https://www.fai
 
 The HAT is the electronics board that sits on the Raspberry Pi.
 
-[Buy the assembled HAT in the FairScope shop](https://www.fairscope.com/shop/201-003-planktoscope-hat-1-3-v2-6-assembled-168). It is sold for the v2.6 and also fits the v2.5. It comes assembled and tested, with its two motor drivers and its fan: there is nothing to solder on it and nothing to program.
+[Buy the assembled HAT in the FairScope shop](https://www.fairscope.com/shop/201-003-planktoscope-hat-1-3-v2-6-assembled-168). It is sold for the v2.6 and also fits the v2.5. It comes assembled and tested, with its two motor drivers and its fan, so there is nothing to solder on it and nothing to program.
 
-Its pins and addresses are in [PlanktoScope HAT](../../../../reference/hardware/hat.md).
+The page [PlanktoScope HAT](../../../../reference/hardware/hat.md) gives its pins and addresses.
 
 ## PlanktoScope Hard case
 
@@ -202,27 +182,27 @@ Cut the foam block at the outer edge by gently tearing it apart with your finger
 
 !!! Warning
 
-    Be careful the foam tears easily and can not be repaired.
+    Go gently, because the foam tears easily and cannot be repaired.
 
 !!! Tip
 
-    You can try in the middle of the foam block to see how the material can be cut through before you peel off with the edge.
+    Try first in the middle of the foam block, to see how the material tears, before you peel off the edge.
 
 ---
 
 ![Foam glue](images/IMG_20230129_163337_964.jpg)
 
-Now lay a layer of two-sided adhesive tape on the upper inside edge of the case, with which we can later attach the show fabric.
+Lay a strip of double-sided adhesive tape along the upper inside edge of the case. It will hold the foam.
 
 ---
 
 ![Insert foam](images/IMG_20230129_163710_699.jpg)
 
-Now insert the foam edge in to the case and glue it to the outer wall.
+Insert the foam edge into the case and stick it to the outer wall.
 
 !!! Note
 
-    Before you fix the foam, position it completely and check that it is placed flush with the edge of the case.
+    Before you stick the foam, put it all in place and check that it is flush with the edge of the case.
 
 ---
 
@@ -230,7 +210,7 @@ Now insert the foam edge in to the case and glue it to the outer wall.
 
 <!-- ![all kit parts](images/XXXXX.jpg) -->
 
-Now divide all the components for the kit, and pack it in the hard case.
-The guide [Gather the kit of parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) lists the components, with their quantities and their references.
-It does not include ordering links, since such links will need to be different for each country.
-Order the [flow cells, 300 µm, pack of 5](https://www.fairscope.com/shop/925) in the FairScope shop.
+Now sort the components of the kit and pack them in the hard case.
+The guide [Gather the kit of parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) lists them, with their quantities and their references.
+It has no links for ordering, since these change from one country to another.
+The [flow cells, 300 µm, pack of 5](https://www.fairscope.com/shop/925) are sold in the FairScope shop.

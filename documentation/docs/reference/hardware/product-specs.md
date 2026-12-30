@@ -1,10 +1,10 @@
 # Product Specifications
 
-Product specifications for the PlanktoScope hardware are listed below for each hardware version. For more information on each hardware version, refer to the [hardware changelog](./changelog.md).
+This page gives the size, the optics, the fluidics and the electronics of each PlanktoScope, one version after the other. The [hardware changelog](./changelog.md) tells how one version led to the next.
 
 ## v3.0
 
-See the [specifications of the PlanktoScope v3.0](https://www.fairscope.com/docs/planktoscope-v3/specifications) on fairscope.com. They have one column for each flow cell: 100, 300 and 500 µm.
+The [specifications of the PlanktoScope v3.0](https://www.fairscope.com/docs/planktoscope-v3/specifications) are on fairscope.com, with one column for each flow cell, 100, 300 and 500 µm.
 
 ## v2.6
 

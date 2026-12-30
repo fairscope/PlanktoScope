@@ -1,6 +1,6 @@
 # Connect to your PlanktoScope
 
-You use your PlanktoScope from a web browser, on a computer, tablet or phone.
+The PlanktoScope has a small computer inside, and you talk to it from your own. There is nothing to install: its dashboard is a page that opens in the web browser of a computer, a tablet or a phone.
 
 !!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
@@ -35,13 +35,13 @@ This page describes the 2026 software. With v2025.0.0 or older, the Wi-Fi networ
 
 ![The screen of the PlanktoScope v3.0: the machine name at the top, the address to open at the bottom](images/connect/screen.webp){ width="480" }
 
-On a PlanktoScope v3.0, the screen shows both. Without a screen, the name is in the name of its Wi-Fi network.
+On a PlanktoScope v3.0, the screen shows both. On a model without a screen, look at the list of Wi-Fi networks: the name of the PlanktoScope is part of the name of its network.
 
 Write the name on your PlanktoScope: you will need it if you ever have more than one.
 
 ??? info "More about the name and the address"
 
-    Each PlanktoScope has a _machine name_ made of two words, for example `chain-list`. It comes from the serial number of the Raspberry Pi, so it stays the same as long as the Raspberry Pi is not replaced.
+    Each PlanktoScope has a _machine name_ made of two words, for example `chain-list`. The two words come from the serial number of the Raspberry Pi, the small computer inside, so the name stays the same until that computer is replaced.
 
     While no cable gives the PlanktoScope another address, the screen shows `http://192.168.4.1`.
 
@@ -56,7 +56,7 @@ Write the name on your PlanktoScope: you will need it if you ever have more than
 3. Type the password: `copepode`.
 4. In your web browser, open [http://192.168.4.1](http://192.168.4.1).
 
-Stay in the same room: this Wi-Fi uses the 5 GHz band, which is faster than 2.4 GHz but has a shorter range. A device that only has 2.4 GHz Wi-Fi does not see this network: use a cable instead.
+Stay in the same room. This Wi-Fi uses the 5 GHz band, which is faster than 2.4 GHz but does not reach as far. If your device only has 2.4 GHz Wi-Fi, it does not see this network. Use a cable instead.
 
 ??? info "Settings of this Wi-Fi, and internet"
 
@@ -83,7 +83,7 @@ On a PlanktoScope without a screen, open `http://planktoscope-{machine-name}.loc
 
 ## Cable to your computer
 
-Your computer shares its own connection with the PlanktoScope through the cable. The PlanktoScope gets an address from your computer, and reaches the internet through it.
+With a single cable and no router, your computer can share its own connection. The PlanktoScope then gets an address from your computer, and reaches the internet through it.
 
 1. Plug an Ethernet cable between the PlanktoScope and your computer. If your computer has no Ethernet port, use a USB or Thunderbolt Ethernet adapter.
 2. Turn on connection sharing on your computer: [Windows](#windows), [macOS](#macos) or [Linux](#linux).
@@ -109,7 +109,7 @@ Your computer shares its own connection with the PlanktoScope through the cable.
 5. Turn on **Internet Sharing**, and confirm.
 6. Check that **Internet Sharing** is still on: changing the checkboxes can turn it off.
 
-**The browser cannot open the address?** (`ERR_ADDRESS_UNREACHABLE`, or a page that never loads.) Since macOS Sequoia, an app needs the **Local Network** permission to reach a device on your network.
+**The browser cannot open the address?** (`ERR_ADDRESS_UNREACHABLE`, or a page that never loads.) The cable is probably not to blame. Since macOS Sequoia, an app needs the **Local Network** permission to reach a device on your network.
 
 1. Open **System Settings > Privacy & Security > Local Network**.
 2. Turn on the switch next to your browser, for example **Google Chrome**.

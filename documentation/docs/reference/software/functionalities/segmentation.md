@@ -1,6 +1,6 @@
 # Image segmentation
 
-The **segmenter** finds the objects in the raw images of an acquisition, measures them, and writes one zip file for [EcoTaxa](https://ecotaxa.obs-vlfr.fr/). You start it from the [Segmentation page](../../../operation/first-acquisition.md#segmentation) of the dashboard.
+A raw image shows the water of the flow cell with everything that it carries. The **segmenter** is the program of the PlanktoScope that finds the objects in these images, measures each of them, and writes one zip file for [EcoTaxa](https://ecotaxa.obs-vlfr.fr/). You start it from the [Segmentation page](../../../operation/first-acquisition.md#segmentation) of the dashboard.
 
 !!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
@@ -29,8 +29,8 @@ The **segmenter** finds the objects in the raw images of an acquisition, measure
 </div>
 </div>
 
-These pictures come from a real acquisition on a PlanktoScope v3.0 (300 µm flow cell), with the segmenter and its default settings. They show part of one image; the small cut-outs are enlarged.
-The segmenter found five objects here. The copepod and the small organism beside it are easy to see. The third is cut by the edge of the image. The two smallest are blurred specks that cannot be identified, and one of them is at the same place on another image, as dust stuck to the glass would be: check your objects before you count them.
+These pictures come from a real acquisition on a PlanktoScope v3.0 (300 µm flow cell), with the segmenter and its default settings. They show part of one image, and the small cut-outs are enlarged.
+The segmenter found five objects here. The copepod and the small organism beside it are easy to see. The third is cut by the edge of the image. The two smallest are blurred specks that cannot be identified, and one of them is at the same place on another image, as dust stuck to the glass would be. This is why the objects have to be checked before they are counted.
 
 ## Steps
 
@@ -38,7 +38,7 @@ The segmenter works on one acquisition at a time, image after image, in the orde
 
 ### 1. Background
 
-The segmenter computes a **background image** from the first 10 images of the acquisition: each pixel takes the median of the 10 values at its place. An object that passes on one image disappears; what stays on every image (uneven light, dust on the glass) remains.
+The segmenter computes a **background image** from the first 10 images of the acquisition, where each pixel takes the median of the 10 values at its place. An object that passes on one image disappears, and what stays on every image (uneven light, dust on the glass) remains.
 
 The median needs an odd number of images, so 9 are really used. With fewer than 10 images, all of them are used, minus one if their number is even.
 
@@ -46,7 +46,7 @@ The background is computed again when one image gives over 20 objects more than 
 
 !!! warning
 
-    In a very dense sample, a pixel can be covered by objects on more than half of the 10 images. The background then holds a ghost of these objects, and the segmenter misses objects at this place. Dilute the sample; see [Check the quality](../../../operation/quality-control.md).
+    In a very dense sample, a pixel can be covered by objects on more than half of the 10 images. The background then holds a ghost of these objects, and the segmenter misses objects at this place. Dilute the sample, as advised in [Check the quality](../../../operation/quality-control.md).
 
 ### 2. Corrected image
 
@@ -127,7 +127,7 @@ The values come from the [region properties of scikit-image](https://scikit-imag
 
 ![A small organism with its outline, the disc of the same area, the ellipse that fits it best and its bounding box](../images/measures.webp)
 
-The four shapes behind most measurements.
+Most measurements come from these four shapes.
 
 ### Size
 

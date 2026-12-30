@@ -1,6 +1,6 @@
 # Image a plankton sample
 
-One sample, from the net to EcoTaxa, on a PlanktoScope v3.0 with its 2026 software. Each step ends with what you must see before you go on.
+This page follows one sample from the net to EcoTaxa, on a PlanktoScope v3.0 with its 2026 software. Each step ends with what you must see before you go on.
 
 !!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
@@ -52,7 +52,7 @@ For a horizontal tow, add the time and the position of the end. For a culture, t
 
 ## 3. Focus and calibrate
 
-First open **Acquisition** and check that the magnification is the one of the optic line that is mounted. Nothing in the images shows a wrong choice, and the calibration depends on it: the light changes with the lenses. If you change it, press **Confirm & Update** and run the calibration that opens.
+First open **Acquisition** and check that the magnification is the one of the optic line that is mounted. Nothing in the images shows a wrong choice, and the calibration depends on it, because the light changes with the lenses. If you change it, press **Confirm & Update** and run the calibration that opens.
 
 Then open **Preview** and use the controls in this order.
 
@@ -60,7 +60,7 @@ Then open **Preview** and use the controls in this order.
 
 1. **Light**: press **On**.
 2. **Pump**: press **Forward** until the sample fills the flow cell.
-3. **Focus**: press **Near** or **Far** until the objects are sharp. Start with large moves. Dust on a wall of the flow cell is sharp too: the right focus is halfway between the two walls.
+3. **Focus**: press **Near** or **Far** until the objects are sharp. Start with large moves. Dust on a wall of the flow cell can look sharp too, but the right focus is halfway between the two walls.
 4. **Bubbler**: choose the lowest setting that keeps the sample mixed.
 5. **Calibration**: press **Calibrate**, then **Start calibration**.
 
@@ -93,7 +93,7 @@ To dilute, mix one volume of sample with one volume of filtered water, load it a
 2. Open **Acquisition** and check the magnification once more. If you change it now, calibrate again.
 3. Set the **Number of Images** to 3, press **Start**, and open the images with the folder icon of the **Segmentation** page. Focus again if they are not sharp.
 4. Count the objects in one of the three images, then set the real **Number of Images**.
-5. Open **Advanced Parameters**: the **Total Volume Pumped** must be less than the sample in the syringe. The pump must not draw air.
+5. Open **Advanced Parameters**: the **Total Volume Pumped** must be less than the sample in the syringe, so that the pump does not draw air.
 6. Press **Start** and stay near the instrument, to see a bubble or a clog.
 
 `number of images = 1000 ÷ objects in one image`, rounded up
@@ -106,7 +106,7 @@ Aim at 1,000 to 2,000 objects. With 20 objects in an image, 1,000 objects take 5
 
 ??? note "If the sample waited in the tube"
 
-    Pump about 1 mL at a high flow rate first. It flushes what has settled.
+    Organisms settle in a tube as they do in a jar. Pump about 1 mL at a high flow rate first, to flush them out.
 
 ??? note "Which name to give"
 
@@ -156,7 +156,7 @@ Fill the syringe with distilled water and pump it at a high flow rate.
 
 ## After this protocol
 
-- To turn the counts into concentrations or biovolumes, follow step 18 of the [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5).
+The counts say how many organisms were in the images. To turn them into concentrations or biovolumes, follow step 18 of the [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5).
 
 ??? note "Where the numbers come from"
 

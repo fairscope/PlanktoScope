@@ -1,6 +1,6 @@
 # Sample imaging
 
-The PlanktoScope takes its images with the sample **stopped**. This is called stop-flow imaging.
+When the PlanktoScope takes an image, the water in its flow cell is **stopped**. This is called stop-flow imaging.
 
 !!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
@@ -27,7 +27,7 @@ The blur of the second image was added to a real image.
 
 ## Why stop the flow
 
-The camera reads its sensor line by line (a [rolling shutter](https://en.wikipedia.org/wiki/Rolling_shutter)). An object that moves during the reading comes out distorted. Stopping the flow gives sharp, undistorted objects with an affordable, high-resolution camera.
+The camera does not take the whole image at once. It reads its sensor line by line (a [rolling shutter](https://en.wikipedia.org/wiki/Rolling_shutter)), and an organism that moves during the reading comes out distorted. Once the water is still, an affordable camera with a high resolution shows it sharp, in its true shape.
 
 ## The settings
 
@@ -46,7 +46,7 @@ The settings are on the [Acquisition page](../../../operation/user-interface.md#
 
 ## Choose the volume between images
 
-Each image shows a fixed volume of sample: the field of view of the camera multiplied by the depth of the flow cell.
+Each image shows a fixed volume of sample, the field of view of the camera multiplied by the depth of the flow cell. It is a small volume. At Medium Mag, one drop of water, about 50 µL, fills 24 images.
 
 ![Three cases: the images overlap, the images follow one another, or gaps stay between the images](../images/volume-between.webp)
 
@@ -84,11 +84,11 @@ For 10 images:
 
 ## Choose the stabilization delay
 
-If the delay is too short, the objects still move when the image is taken: they look stretched or tilted. If it is longer than needed, the acquisition only takes more time. Heavy objects keep sinking in the flow cell during the wait, so a very long delay does not help either.
+If the delay is too short, the objects still move when the image is taken, and they look stretched or tilted. If it is longer than needed, the acquisition only takes more time. Heavy objects keep sinking in the flow cell during the wait, so a very long delay does not help either.
 
 ## Pause, resume, stop
 
-**Pause Acquisition** waits for the end of the current image; **Resume Acquisition** goes on with the next one. **Stop** ends the acquisition: the images already taken are kept.
+**Pause Acquisition** waits for the end of the current image; **Resume Acquisition** goes on with the next one. **Stop** ends the acquisition, and the images already taken are kept.
 
 ## Where the images go
 

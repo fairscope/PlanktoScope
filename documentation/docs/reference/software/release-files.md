@@ -1,9 +1,9 @@
 # Make the files of a release
 
-Since PlanktoScope OS v2026, we use [RAUC](https://github.com/fairscope/PlanktoScope/tree/main/os/rauc) to create and install software updates.
-The PlanktoScope contains 2 slots; A and B; each able to host the entirety of the operating system.
+Since PlanktoScope OS v2026, software updates are made and installed with [RAUC](https://github.com/fairscope/PlanktoScope/tree/main/os/rauc).
+The disk of a PlanktoScope has 2 slots, A and B, and each of them can hold the whole operating system.
 
-This document lists all the steps to create a PlanktoScope OS disk and image from scratch. You can skip stages depending on what you have available and what you wish to achieve.
+This page gives the commands, stage by stage, that make a PlanktoScope OS disk and its image from nothing. Skip the stages that you do not need, depending on the files you already have and on what you want to make.
 
 - [Stage 0 - Create disk](#stage-0-create-disk)
 - [Stage 1 - Create Raspberry Pi OS bundle](#stage-1-create-raspberry-pi-os-bundle)
@@ -14,13 +14,13 @@ This document lists all the steps to create a PlanktoScope OS disk and image fro
 
 ## Stage 0 - Create disk
 
-This stage formats a disk with the correct partition layout and installs Raspberry Pi OS on A and B slots.
+This stage gives a disk the right partitions, and installs Raspberry Pi OS on slots A and B.
 You need it:
 
-- if you don't have a disk with the right partition layout;
-- again for each release. [Stage 3](#stage-3-create-image-file) leaves the PlanktoScope OS bundle on both slots, and this system can no longer create a bundle: `pkos prepare` removed the tools for it (`zerofree`, `squashfs-tools`).
+- if you do not have a disk with the right partitions;
+- again for each release. [Stage 3](#stage-3-create-image-file) leaves the PlanktoScope OS bundle on both slots, and this system can no longer create a bundle, because `pkos prepare` removed the tools for it (`zerofree`, `squashfs-tools`).
 
-You will need to run this from a Raspberry Pi with the disk connected.
+Run these commands on a Raspberry Pi to which the disk is connected.
 
 ```sh
 # If you don't have /opt/PlanktoScope
@@ -34,15 +34,11 @@ lsblk -d -o +path,ID,model
 sudo NODE_DEBUG=execa ./make-disk.js <DEVICEPATH>
 ```
 
-See [os/image](https://github.com/fairscope/PlanktoScope/tree/main/os/image) for details.
-
-You can now install the disk in a PlanktoScope.
+You can now install the disk in a PlanktoScope. The folder [os/image](https://github.com/fairscope/PlanktoScope/tree/main/os/image) gives more details.
 
 ## Stage 1 - Create Raspberry Pi OS bundle
 
-This stage creates a Raspberry Pi OS bundle. It is only needed if you don't have an updated Raspberry Pi OS bundle. See [RPIOS.env](https://github.com/fairscope/PlanktoScope/blob/main/os/RPIOS.env).
-
-The Raspberry Pi OS bundle serves as "runtime" for PlanktoScope software.
+This stage makes a bundle of Raspberry Pi OS alone, the system on which the PlanktoScope software runs. You only need it if you do not have an up-to-date one. [RPIOS.env](https://github.com/fairscope/PlanktoScope/blob/main/os/RPIOS.env) names the version to use.
 
 ```sh
 # Install the disk in the PlanktoScope
@@ -68,7 +64,7 @@ scp pi@xxx:/data/tmp/PlanktoScopeOS-rpios-yyyy-mm-dd.raucb .
 
 ## Stage 2 - Create PlanktoScope OS bundle
 
-This stage creates a Rauc bundle file that can be used for updating PlanktoScope or creating a disk image file.
+This stage makes the update bundle, the RAUC file that updates a PlanktoScope. The disk image of the next stage is made from it too.
 
 ```sh
 # Start PlanktoScope on slot A
@@ -113,7 +109,7 @@ scp pi@xxx:/data/tmp/PlanktoScopeOS-2026.x.x.raucb .
 
 ## Stage 3 - Create image file
 
-This stage creates a full disk image PlanktoScope OS file that can be used for flashing disks. You need a disk created with [Stage 0 - Create disk](#stage-0-create-disk) - not flashed with an image file so that the `DATA` partition is 5GB instead of having been expanded.
+This stage makes the full image, a file that holds a whole PlanktoScope OS disk and that you can write to other disks. Start from a disk made at [Stage 0 - Create disk](#stage-0-create-disk), whose `DATA` partition is still 5GB. On a disk flashed with an image file, this partition has already been expanded.
 
 ```sh
 # Start PlanktoScope on slot A
@@ -143,7 +139,7 @@ sudo NODE_DEBUG=execa /opt/PlanktoScope/os/image/prepare-data.js
 sudo poweroff
 ```
 
-Plug the disk on a NVMe or SDCard reader.
+Put the disk in an NVMe or SD card reader.
 
 ```sh
 # Create the disk image file
@@ -153,11 +149,11 @@ cd os/image
 sudo NODE_DEBUG=execa ./create-image.js "$device" PlanktoScopeOS-"$version".img
 ```
 
-The resulting files are `PlanktoScopeOS-$version.img.xz` and `PlanktoScopeOS-$version.img.bmap`.
+You get two files, `PlanktoScopeOS-$version.img.xz` and `PlanktoScopeOS-$version.img.bmap`.
 
 ## Stage 4 - Flash disk with image
 
-Plug the disk on a NVMe or SDCard reader.
+Put the disk in an NVMe or SD card reader.
 
 ```sh
 version=2026.x.x
@@ -167,11 +163,11 @@ sudo bmaptool copy PlanktoScopeOS-"$version".img.xz "$device" --bmap PlanktoScop
 xzcat PlanktoScopeOS-"$version".img.xz | sudo dd of="$device" bs=4M conv=fsync status=progress
 ```
 
-Please remember that after flashing; running `/factory` is necessary for operating.
+A PlanktoScope with a disk just flashed does not work until you open its `/factory` page and [set the hardware version](../../setup/software/standard-install.md#2-set-the-hardware-version).
 
 ## Stage 5 - Publish update
 
-You should have the following files:
+You now have four files:
 
 * `PlanktoScopeOS-rpios-yyyy-mm-dd.raucb`
 * `PlanktoScopeOS-"$version".raucb`
@@ -180,6 +176,4 @@ You should have the following files:
 
 Create a GitHub release and attach the 4 files to it.
 
-Copy the download link to the `PlanktoScopeOS-"$version".raucb` file and update [backend](https://github.com/fairscope/backend/blob/main/server.js) with it. 
-
-On push, the backend is redeployed and PlanktoScopes can update to the new bundle.
+Then copy the download link of the `PlanktoScopeOS-"$version".raucb` file into the code of the update server, the [backend](https://github.com/fairscope/backend/blob/main/server.js). When you push this change, the backend is deployed again, and the PlanktoScopes can update to the new bundle.

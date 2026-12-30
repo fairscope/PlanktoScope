@@ -8,17 +8,19 @@
 
 ![Complete](images/pictures/complete.webp)
 
-You can also use the CAD renders of this link as a supplementary material for this assembly guide:
+This guide leads from loose parts to a complete PlanktoScope v2.1 in 33 steps, and the last one is a cup of tea.
+
+These CAD renders go with it:
 
 - [CAD renders for the assembly guide](https://docs.google.com/presentation/d/13zDOGUVqgMvG0O11IOMVPIQBnWrfpkxs6CpLTylAv8o/present?slide=id.g8352987986_0_674)
 
-For the assembly guide below, the pieces of the laser-cut structure are referred to by single-letter labels (A, J, L, K, H, F, E, C, B, N, M, D, G, I) according to the following assignments:
+Each piece of the laser-cut structure has a letter (A, J, L, K, H, F, E, C, B, N, M, D, G, I), which the guide uses to name it:
 
 ![laser-cut part labels](images/laser-cut-part-labels.jpg)
 
 ## Step 1: Gather everything you need
 
-For the full list of all required tools and parts, please refer to the [v2.1 hardware kit production guide](../kit/index.md).
+The [v2.1 hardware kit production guide](../kit/index.md) gives the full list of tools and parts. You need:
 
 - Laser cut structure
 - M12 lenses
@@ -33,17 +35,17 @@ For the full list of all required tools and parts, please refer to the [v2.1 har
 - Super glue
 - Standoffs (M2.5), M3 screws and nuts
 
-Make sure you have your screwdriver kit, soldering iron, and components ready. Also, remember to flash the PlanktoScope image disk on the SD card before installing the Raspberry Pi.
+Have your screwdriver kit, your soldering iron and the components within reach. Remember to flash the PlanktoScope image on the SD card before you install the Raspberry Pi.
 
-If you are not familiar with any process, such as soldering, tapping, or wiring, try and familiarize yourself with the topics first.
+If soldering, tapping or wiring is new to you, take the time to learn about it first.
 
-Soldering deals with high heat and potentially toxic materials, so make sure to use the proper precautions.
+Soldering involves great heat and materials that can be toxic, so take the proper precautions.
 
 ## Step 2: Standoff installation
 ![step-2](images/pictures/step-2.webp)
 ![step-2 standoff location](images/render/step-2.webp)
 
-Place 8 standoffs (M2.5 6mm) into the designated holes on the laser-cut base A. A pair of pliers make the job more comfortable. Do not overtighten as it is possible to crack the base material.
+Place 8 standoffs (M2.5 6mm) into the designated holes on the laser-cut base A. A pair of pliers makes the job easier. Do not overtighten the standoffs, as the base can crack.
 
 ![step-3](images/pictures/step-3.webp)
 
@@ -59,17 +61,17 @@ Place the motor driver PCB on to the indicated standoffs.
 ## Step 4: Magnets setup
 ![step-6](images/pictures/step-6.webp)
 
-Now is a good time to think about how the magnets will function within the microscope. The magnets in the sample stage will need to attract to the magnets on the flow cell holder. The magnets in the objective holder will need to attract the magnets on the mount. Keep this in mind as you are adding your magnets and tapping your respective M12 holders so your orientation will be correct.
+Take a moment to think about what the magnets will do in the microscope. Those of the sample stage must attract those of the flow cell holder, and those of the objective holder must attract those of the mount. Keep this in mind while you fit the magnets and tap the M12 holders, so that each part faces the right way.
 
 ![step-8](images/pictures/step-8.webp)
 
-You can now fix your magnets into their appropriate holes on sample stage **B**.
-It is recommended to glue the magnets in place. If the magnets are too large to fit in, the holes can be widened with a handheld drill. However, they should be quite snug in place. Before you glue them in place make sure that the polarity is maintained, as they will be impossible to remove after gluing.
+You can now fix the magnets into their holes on sample stage **B**, preferably with glue.
+If a hole is too small, widen it with a handheld drill, but the magnet should stay snug in it. Check the polarity before you glue, because the magnets are impossible to remove afterwards.
 
 ## Step 5: Sample stage assembly
 ![step-9](images/pictures/step-9.webp)
 
-Don’t be alarmed by the color swap, this is the sample stage **B**. You can now fit the pegs on the driver mounts into the corresponding holes on the sample stage. They should be glued in place with superglue or epoxy. You can spin the shaft to align the driver mounts on the 2 steppers if it helps making the process easier.
+Do not be alarmed by the change of color, this is still the sample stage **B**. Fit the pegs of the driver mounts into the holes of the sample stage, and glue them with superglue or epoxy. If it helps, spin the shafts to align the driver mounts on the 2 steppers.
 
 ![step-10](images/pictures/step-10.webp)
 
@@ -78,7 +80,7 @@ You should now have a sample stage and motor assembly that looks like this.
 ## Step 6: Lenses tapping and mounting
 ![step-12](images/pictures/step-12.webp)
 
-You now need to tap the holes for the M12 lenses in stage and mount **M** and **D**. It is helpful for alignment to do both the objective and tube lens mount together. It is important to do this as straight as possible. A drop of mineral or olive oil can help the process. Be careful to use a right-hand tap (that goes down when turning clockwise).
+You now need to tap the holes for the M12 lenses in the mounts **M** and **D**. Tap the two mounts together, the one for the objective and the one for the tube lens, so that they stay aligned, and keep the tap as straight as you can. A drop of mineral or olive oil helps. Use a right-hand tap, which goes down when you turn it clockwise.
 
 ![step-13](images/pictures/step-13.webp)
 ![step-14](images/pictures/step-14.webp)
@@ -89,28 +91,28 @@ You can now screw the tube lens (25 mm) in part **D**, and the objective lens (1
 ![step-14](images/pictures/step-15.webp)
 
 ## Step 7: Camera preparation
-You can now unscrew the lens from the Pi camera, being careful not to disturb the sensor below.
+Unscrew the lens from the Pi camera, taking care not to disturb the sensor underneath.
 ![image-22](images/pictures/image-22.webp)
 ![image-30](images/pictures/image-30.webp)
 
 ## Step 8: Camera mount
 ![step-17](images/pictures/step-17.webp)
 
-You can mount the camera using the appropriate holes on the camera mount **G**. Be careful to avoid getting oil or dust on the sensor.
+Mount the camera on the camera mount **G**, with the holes made for it. Keep oil and dust away from the sensor.
 
 ## Step 9: LED preparation
 ![step-18](images/pictures/step-18.webp)
 
-The LED can then be wired up and put into its mount **F**. If you wire the LED yourself, remember to give enough length to reach the motor driver on the other end of the microscope. You can also add a bit of glue to fix **F** to the motor mount **E** at this time to make assembly easier, though it is not required.
+Wire the LED and put it into its mount **F**. If you do the wiring yourself, leave the wires long enough to reach the motor driver, at the other end of the microscope. A bit of glue between **F** and the motor mount **E** makes the assembly easier, though it is not required.
 
 !!! warning
     ![Led](images/render/led.webp)
 
-    This picture shows the correct wiring for the LED. Please make sure the red wire is on the long pin of the LED.
+    This picture shows the correct wiring of the LED. Check that the red wire is on its long pin.
 
 
 ## Step 10: Vertical slices assembly
-You can now start placing the motor mount/LED assembly- **B**,
+You can now start placing the motor mount and LED assembly, **B**,
 ![step-5](images/render/step-5.webp)
 
 **C**,
@@ -128,7 +130,7 @@ You can now start placing the motor mount/LED assembly- **B**,
 and **G** into the base **A**.
 
 ## Step 11: Pump setup
-The pump can then be mounted in place on **H**. Thread the wires through the hole with the pump tubing pointed toward the holes on the mount.
+Mount the pump on **H**. Thread its wires through the hole, with the tubing of the pump pointed toward the holes of the mount.
 ![step-19](images/pictures/step-19.webp)
 
 Fix the pump in place.
@@ -138,34 +140,34 @@ Fix the pump in place.
 You can now mount the pump on base **A**.
 ![step-15](images/render/step-15.webp)
 
-Your setup should look like this. Don't worry about the wiring, we'll have a look at it in the next step!
+Your setup should look like this. Do not worry about the wiring, which comes in the next step.
 
 ![step-21](images/pictures/step-21.webp)
 
 ## Step 13: Motor HAT wiring
 ![step-22](images/pictures/step-22.svg)
 
-You will now want to wire the steppers and pump to the terminals on the motor driver board.
+Wire the steppers and the pump to the terminals of the motor driver board.
 
 !!! info
-    The PlanktoScope **uses only bipolar stepper motors** (with 4 wires coming out, and two coils inside), so you need to identify the two wires working together for each coil. The [RepRap Wiki has great information](https://reprap.org/wiki/Stepper_wiring#.22pair.22_wires_on_4_wire_motors) on how to do this, either with a multimeter or without.
+    The PlanktoScope **uses only bipolar stepper motors** (4 wires coming out, two coils inside), so you need to find the two wires that work together for each coil. The [RepRap Wiki](https://reprap.org/wiki/Stepper_wiring#.22pair.22_wires_on_4_wire_motors) explains well how to do this, with or without a multimeter.
     
 
 
 !!! tip
-    If your wires are too short, you can invert the pump and the focus wiring. However, you will have to remember to change the configuration later on.
+    If your wires are too short, you can swap the wiring of the pump and of the focus, but remember to change the configuration later on.
 
 !!! tip
-    Make sure the wires are properly connected by pulling on them a little. They should not come loose.
+    Pull a little on each wire to check that it is properly connected. It should not come loose.
 
 ## Step 14: Raspberry Pi setup and installation
 ![step-24](images/pictures/step-24.webp)
 
-At this point, you can insert your flashed SD card into your Raspberry Pi. If you did not already flash your SD card with the PlanktoScope OS, [refer to our guide for doing so](../../../software/standard-install.md#which-version-to-install). The heat sink can also be added to the processor.
+Insert the flashed SD card into your Raspberry Pi. If it does not hold the PlanktoScope OS yet, [our guide](../../../software/standard-install.md#which-version-to-install) explains how to flash it. You can also put the heat sink on the processor now.
 
 ![step-16](images/render/step-16.webp)
 
-Mount the Raspberry Pi containing the flashed SD card on the standoffs attached to the laser cut base A.
+Mount the Raspberry Pi, with the SD card inside, on the standoffs of the laser-cut base A.
 
 ## Step 15: Standoffs
 ![step-17](images/render/step-17.webp)
@@ -177,20 +179,20 @@ Add 8 standoffs (M2.5 15mm) to fix the motor driver board and the Raspberry Pi t
 ## Step 16: Camera flex cable
 ![step-26](images/pictures/step-26.webp)
 
-At this point you can use the Pi camera flex cable to connect the camera to the Pi. This is done by gently pulling up the tensioners, inserting the cable in the right orientation, then pushing the tensioners back in place to set the cable. Try not to kink or fold the flex cable too much as it is possible to damage it.
+Connect the camera to the Pi with the Pi camera flex cable. Gently pull up the tensioners, insert the cable the right way round, then push the tensioners back in place to hold it. Try not to kink or fold the flex cable too much, as this can damage it.
 
 ## Step 17: Power supply wiring
 ![step-29](images/pictures/step-29.webp)
 
-The power wires can be wired into place on the motor driver board.
+Connect the power wires to the motor driver board.
 
 !!! tip
-    Make sure the wires are properly connected by pulling on them a little. They should not come loose.
+    Pull a little on each wire to check that it is properly connected. It should not come loose.
 
 ## Step 18: Prepare the GPS HAT
 
 !!! tip
-    If you don't have a GPS HAT, you can just skip the assembly steps related to the GPS HAT - the PlanktoScope software will still work without GPS.
+    If you do not have a GPS HAT, skip the steps that speak of it. The PlanktoScope software works without GPS.
 
 ![step-18-1](images/render/step-18-1.webp)
 
@@ -230,7 +232,7 @@ Insert the power and GPS connectors into side plate **J**.
 Place the side plate **J** into the designated slots on the base. You can connect the GPS cable to its connector on the board.
 
 !!! warning
-    The GPS connector is quite fragile, make sure to align it properly before inserting it.
+    The GPS connector is quite fragile, so align it properly before you insert it.
 
 ## Step 25: Install the other side panel
 ![step-25](images/render/step-25.webp)
@@ -248,19 +250,19 @@ Secure the laser cut sides with the screws and nuts.
 Secure the laser cut sides to the base plate **A** with the screws and nuts.
 
 !!! warning
-    To make this easier, you can turn the assembly upside down or on its side. Be careful when doing so as the plates may fall.
+    This is easier with the assembly upside down or on its side, but be careful, as the plates may fall.
 
 ## Step 28: Insert the camera ribbon cable in the camera
 ![step-28](images/pictures/step-28.webp)
 
-You can now connect the camera flex cable into the connector on the camera board. Once again, gently pull up the tensioners, insert the cable in the right orientation, and push the tensioners back in place to set the cable. Try not to kink or fold the flex cable too much as it is possible to damage it.
+You can now connect the flex cable to the camera board. Once again, gently pull up the tensioners, insert the cable the right way round, and push the tensioners back in place to hold it. Try not to kink or fold the cable too much, as this can damage it.
 
 ## Step 29: Assemble the GPIO ribbon cable
-If you didn't get an already assembled ribbon cable, you need to build it yourself.
+If your ribbon cable did not come assembled, you have to make it yourself.
 
-The orientation of the connector does not really matter. However, you need to make sure that both connectors are oriented in the same direction and are on the same side of the ribbon.
+It does not really matter which way the connectors face, as long as both face the same way and sit on the same side of the ribbon.
 
-To assemble, slide the ribbon in its connector and close it off. You need to tighten it really hard. It's very warmly recommended to use a vice to do so.
+Slide the ribbon into each connector and close it. It has to be pressed really hard, and a vice is by far the best tool for this.
 
 !!! warning
     Once assembled, the ribbon should NOT look like this:
@@ -297,7 +299,7 @@ Feed in a length of tubing as shown through motor mount **H** and illumination m
 ## Step 32: Close your PlanktoScope
 
 !!! warning
-    Take a moment to check your wiring one last time. Also check the routing, make sure the LED wires and the pump stepper wires are in their dedicated channel.
+    Take a moment to check your wiring one last time, and the path of the wires too. Those of the LED and of the pump stepper have a channel of their own.
 
 ![step-33](images/render/step-33.webp)
 
@@ -312,8 +314,8 @@ Congratulations on a job well done. You can have some rest, get a tea and some b
 ![step-35](images/render/step-35.webp)
 
 !!! warning
-    If this was your first time assembling a PlanktoScope, you will probably need to do some troubleshooting of problems with the hardware assembly before your PlanktoScope will fully work. Refer to our [troubleshooting documentation](../../../../troubleshooting/index.md) for assistance.
+    If this was your first PlanktoScope, you will probably have a few problems of assembly to find and fix before it fully works. The [troubleshooting documentation](../../../../troubleshooting/index.md) is there to help.
 
 ## Next steps
 
-Once your PlanktoScope fully works, follow [Start and connect](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-start) to learn how to operate your PlanktoScope.
+Once your PlanktoScope fully works, [Start and connect](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-start) shows you how to use it.

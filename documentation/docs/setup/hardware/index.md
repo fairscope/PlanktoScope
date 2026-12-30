@@ -1,13 +1,13 @@
 # PlanktoScope Hardware
 
-This section of the PlanktoScope documentation will help you to build the hardware of a PlanktoScope. Our documentation splits this PlanktoScope production process into two phases: making a kit of parts, and assembling a PlanktoScope from that kit of parts.
+A PlanktoScope is built in two stages. You first gather a kit of parts, then you assemble these parts into an instrument. This section of the documentation helps you with both.
 
-If you do not already have a kit of parts, you will need to either purchase a kit or make a kit yourself.
-You will need to choose a PlanktoScope hardware version and obtain the hardware components necessary for that hardware version; your assembly kit will consist of those components.
-[FairScope](https://www.fairscope.com), a small business started by the inventor of the PlanktoScope, sells the v2.6 [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts. To gather them yourself, follow the [list of parts](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit).
-Once you have selected a hardware version, you can proceed to our instructions for making your kit.
+If you do not have a kit yet, you can buy one or make it yourself.
+Begin by choosing a version of the PlanktoScope, because each version has its own parts, and these parts make up your kit.
+[FairScope](https://www.fairscope.com), the small company started by the inventor of the PlanktoScope, sells the v2.6 [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts. To gather them yourself, follow the [list of parts](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit).
+Once you have chosen a version, follow its instructions to make your kit.
 
-If you do already have a kit of parts, you can proceed to our instructions for assembling your kit into a PlanktoScope. However, you will first need to determine the PlanktoScope hardware version which your kit is made for, so that you can choose the correct assembly guide for your kit.
+If you already have a kit, find out first which version of the PlanktoScope it is made for, because each version has its own assembly guide.
 
 ## Hardware versions
 
@@ -18,52 +18,52 @@ If you do already have a kit of parts, you can proceed to our instructions for a
 | **v2.5** | No longer sold. Make it yourself | v2025.0.0 | [Kit](v2.5/kit/index.md), [assembly](v2.5/assembly/index.md) |
 | **v2.1** | No longer sold. Make it yourself. Its pump is no longer sold either: you must find another one | v2025.0.0 | [Kit](v2.1/kit/index.md), [assembly](v2.1/assembly/index.md) |
 
-For the image file of each version, see [Which software for which PlanktoScope](../index.md#which-software-for-which-planktoscope). To compare the versions, see [Hardware versions](../../reference/hardware/changelog.md).
+[Which software for which PlanktoScope](../index.md#which-software-for-which-planktoscope) gives the image file of each version, and [Hardware versions](../../reference/hardware/changelog.md) compares them.
 
 ### Hardware v2.1
 
-This was the first publicly released version of the PlanktoScope hardware. The electronic components of this design are all available from commercial off-the-shelf sources, using an Adafruit Stepper Motor HAT to control various actuators and a Yahboom RGB Cooling HAT to cool the PlanktoScope's embedded Raspberry Pi 4 computer. The mechanical structure was designed for fabrication using a laser cutter. This hardware version has some design flaws, such as providing no way to replace the Raspberry Pi's micro-SD card without partially disassembling the PlanktoScope; these problems have been fixed in later versions of the PlanktoScope hardware.
+This is the first version of the PlanktoScope that was released to the public. Its structure is designed to be cut with a laser, and all its electronics can be bought ready-made. An Adafruit Stepper Motor HAT drives the motors, and a Yahboom RGB Cooling HAT cools the Raspberry Pi 4, the small computer of the instrument. The design has its flaws. To change the micro-SD card of the Raspberry Pi, for example, you have to take part of the PlanktoScope to pieces. The later versions have fixed these problems.
 
-This version of the PlanktoScope hardware is the only version which has been widely replicated by independent makers so far. Note that this hardware design specifies a peristaltic pump which is no longer commercially available, so anyone making an assembly kit for this version will have to identify a different pump to use as a substitute.
+It is the only version so far that many independent makers have built for themselves. Its peristaltic pump is no longer sold, so anyone who makes a kit for this version has to find another pump to take its place.
 
 ### Hardware v2.5
 
-This version includes many design improvements to solve various problems with the v2.1 hardware design, including:
+The v2.5 was designed to solve many problems of the v2.1:
 
-- Replacing the ibidi flow cell with a glass flow cell.
+- A glass flow cell replaces the ibidi flow cell.
 
-- Replacing the Adafruit Stepper Motor HAT with a HAT designed specifically for the PlanktoScope (the [PlanktoScope HAT](../../reference/hardware/hat.md)).
+- A board designed for the PlanktoScope, the [PlanktoScope HAT](../../reference/hardware/hat.md), replaces the Adafruit Stepper Motor HAT.
 
-- Replacing the linear actuators for sample focusing with a more mechanically robust pair of linear actuators.
+- The two linear actuators that set the focus are sturdier.
 
-- Replacing the peristaltic pump with a more accurate pump which is commercially available.
+- The peristaltic pump is more accurate, and it is on sale.
 
-- Making the Raspberry Pi's micro-SD card accessible without requiring disassembly of the PlanktoScope.
+- The micro-SD card of the Raspberry Pi can be reached without taking the PlanktoScope to pieces.
 
-The mechanical structure of this design uses CNC-milled parts rather than laser-cut parts.
+The parts of its structure are milled by a CNC machine instead of being cut with a laser.
 
-Our documentation site provides manufacturing documentation to make assembly kits for this hardware version, and to assemble kits for this version into PlanktoScopes.
+This documentation explains how to make a kit for this version, then how to assemble it.
 
 ### Choosing a version
 
 To get a PlanktoScope ready to use, choose the v3.0. It is FairScope's current model, and it runs the newest release.
 
-To build a PlanktoScope today, choose the v2.6: its parts are on sale, and FairScope still supports it. You do not need a CNC mill: the plates of the case are [sold cut](https://www.fairscope.com/shop/201-026-bamboo-plate-set-v2-6-with-magnets-and-inserts-170).
+To build a PlanktoScope today, choose the v2.6, because its parts are on sale and FairScope still supports it. You do not need a CNC mill, since the plates of the case are [sold cut](https://www.fairscope.com/shop/201-026-bamboo-plate-set-v2-6-with-magnets-and-inserts-170).
 
-The v2.5 needs a CNC mill, or a workshop that has one, and the PlanktoScope HAT. [Buy it assembled in the FairScope shop](https://www.fairscope.com/shop/201-003-planktoscope-hat-1-3-v2-6-assembled-168). The v2.1 needs a laser cutter or a CNC mill.
+The v2.5 needs a CNC mill, or a workshop that has one, and the PlanktoScope HAT, which you can [buy assembled in the FairScope shop](https://www.fairscope.com/shop/201-003-planktoscope-hat-1-3-v2-6-assembled-168). The v2.1 needs a laser cutter or a CNC mill.
 
 ## Building a PlanktoScope
 
-If you received a PlanktoScope hardware assembly kit from someone but you are not sure what hardware version the kit is for, you should check with the person who gave the kit to you.
+If someone gave you a kit and you are not sure which version it is for, ask that person.
 
-Once you have figured out what hardware version of the PlanktoScope you will build, you can proceed to our version-specific hardware setup guides:
+Then follow the guides of your version:
 
-- If you are building a PlanktoScope with the v2.6 hardware, follow the [guides of the v2.6](https://www.fairscope.com/docs/planktoscope-v2-6) on fairscope.com.
+- For the v2.6, follow the [guides of the v2.6](https://www.fairscope.com/docs/planktoscope-v2-6) on fairscope.com.
 
-- If you are building a PlanktoScope with the v2.5 hardware, please proceed to our page for [Hardware v2.5](./v2.5/index.md) to find instructions for making an assembly kit, as well as instructions for building a PlanktoScope from an assembly kit for v2.5 of the hardware.
+- For the v2.5, the page [Hardware v2.5](./v2.5/index.md) leads to the instructions for making a kit, then for assembling it.
 
-- If you are building a PlanktoScope with the v2.1 hardware, please proceed to our page for [Hardware v2.1](./v2.1/index.md) to find instructions for making an assembly kit, as well as instructions for building a PlanktoScope from an assembly kit for v2.1 of the hardware.
+- For the v2.1, the page [Hardware v2.1](./v2.1/index.md) does the same.
 
 ## Next steps
 
-After making an assembly kit (if necessary) and building a PlanktoScope from your assembly kit, you should proceed to our [software setup guide](../software/standard-install.md).
+Once your PlanktoScope is assembled, the [software setup guide](../software/standard-install.md) explains how to give it its software.

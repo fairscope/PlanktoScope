@@ -6,7 +6,7 @@
 
 !!! tip "In short"
 
-    You do not set the camera by hand. The **camera calibration** of the Preview page sets the light and the white balance for you. Run it at the start of each session: see [Calibrate](../../../operation/calibration.md).
+    You do not have to set the camera of the PlanktoScope by hand. The **camera calibration** of the Preview page sets the light and the white balance for you. Run it at the start of each session, as described in [Calibrate](../../../operation/calibration.md).
 
 ## Who sets what
 
@@ -22,7 +22,7 @@ The camera of the PlanktoScope is a [Raspberry Pi High Quality Camera](https://w
 
 ## Brightness
 
-Three things make the image brighter or darker.
+Three things make the image brighter or darker. One of them, the exposure time, stays very short, 125 µs or one eight-thousandth of a second, because an organism that still moves would leave a trail.
 
 | Setting | Unit | Default | Effect |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ Three things make the image brighter or darker.
 
 The sensitivity is sent to the sensor as an analogue gain: `gain = iso / 43.24`, so that ISO 100 is a gain of 2.3125. ISO 150 is a gain of 3.47. The gain goes from 0 to 16.
 
-The target is a background that is bright but not saturated: a lightness around 230 on a scale of 255. A dark background hides the transparent objects from the segmenter; a saturated background erases their details. The [quality control](../../../operation/quality-control.md) checks it on each acquisition.
+A transparent organism only shows by the little light that it holds back. A dark background hides it from the segmenter, and a saturated one erases its details, so the target is a background that is bright but not saturated, with a lightness around 230 on a scale of 255. The [quality control](../../../operation/quality-control.md) checks it on each acquisition.
 
 ## Colours
 

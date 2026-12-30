@@ -8,11 +8,11 @@
 
 ## Required Tools
 
-Building the PlanktoScope involves components that can be sourced from various vendors, both online and locally. The assembly process is straightforward and can be completed within a few hours. Our website offers detailed guides for both hardware and software assembly, and the PlanktoScope community is ready to assist you with any questions or issues.
+The parts of a PlanktoScope come from several suppliers, online or near you. Once they are all on the table, the assembly is straightforward and takes a few hours. This documentation has detailed guides for the hardware and for the software, and the PlanktoScope community is there to help when a question or a problem comes up.
 
 ### Soldering Station
 ![Soldering Station](images/Soldering_station.png)
-A soldering station with flux, or flux core solder, is necessary for making a few electrical connections. [Purchase here](https://www.amazon.com/YIHUA-Professional-Digital-Soldering-Station/dp/B07RVMZNYR/ref=sr_1_2_sspa?dchild=1&keywords=soldering+station&qid=1586915432&sr=8-2-spons&psc=1&spLa=ZW5jcnlwdGVkUXVhbGlmaWVyPUFMTFRXTTFZU1pLVyZlbmNyeXB0ZWRJZD1BMDY0MzQ2NzhESkM0Rkw1V1RHUCZlbmNyeXB0ZWRBZElkPUEwOTc3MzExMUw2VDJQS01DTDE4SiZ3aWRnZXROYW1lPXNwX2F0ZiZhY3Rpb249Y2xpY2tSZWRpcmVjdCZkb05vdExvZ0NsaWNrPXRydWU=).
+A few electrical connections have to be soldered, which takes a soldering station with flux, or flux core solder. [Purchase here](https://www.amazon.com/YIHUA-Professional-Digital-Soldering-Station/dp/B07RVMZNYR/ref=sr_1_2_sspa?dchild=1&keywords=soldering+station&qid=1586915432&sr=8-2-spons&psc=1&spLa=ZW5jcnlwdGVkUXVhbGlmaWVyPUFMTFRXTTFZU1pLVyZlbmNyeXB0ZWRJZD1BMDY0MzQ2NzhESkM0Rkw1V1RHUCZlbmNyeXB0ZWRBZElkPUEwOTc3MzExMUw2VDJQS01DTDE4SiZ3aWRnZXROYW1lPXNwX2F0ZiZhY3Rpb249Y2xpY2tSZWRpcmVjdCZkb05vdExvZ0NsaWNrPXRydWU=).
 
 ### Tap Wrench
 ![Tap Wrench](images/Tap_wrench.png)
@@ -20,15 +20,15 @@ Any tap wrench compatible with the M12x0.5 tap will work. [Purchase here](https:
 
 ### M12 x 0.5 Tap
 ![M12 x 0.5 Tap](images/M12_x_0.5_Tap.png)
-An M12x0.5 tap is required to secure the objective and tube lenses. [Purchase here](https://www.thorlabs.com/thorproduct.cfm?partnumber=TAPM1205).
+The M12x0.5 tap cuts the thread into which the objective and tube lenses are screwed. [Purchase here](https://www.thorlabs.com/thorproduct.cfm?partnumber=TAPM1205).
 
 ### Screwdriver Kit
 ![Screwdriver Kit](images/Screwdriver_kit.png)
-A screwdriver kit with multiple drivers simplifies many assembly operations. [Purchase here](https://www.ifixit.com/Store/Tools/Mako-Driver-Kit--64-Precision-Bits/IF145-299?o=4).
+A screwdriver kit with several drivers makes many steps of the assembly easier. [Purchase here](https://www.ifixit.com/Store/Tools/Mako-Driver-Kit--64-Precision-Bits/IF145-299?o=4).
 
 ## Required Components
 
-Below is a comprehensive list of components required to build the PlanktoScope V2.1, along with links to purchase them in both the US and France.
+These are all the components of the PlanktoScope V2.1, with links to buy them in the US and in France.
 
 ### Electronic Components
 | Quantity | Name | Details | US Link | FR Link |
@@ -82,7 +82,7 @@ Below is a comprehensive list of components required to build the PlanktoScope V
 
 ## Machine Your Structure
 
-To complete your PlanktoScope kit, you'll need to fabricate the structure. This can be done using laser cutting or CNC machining from a sheet of material. You can machine the structure locally at a FabLab or through a company specializing in laser cutting or CNC machining. The cost will vary depending on the material chosen and whether you machine it yourself or use a company.
+The last thing missing from your kit is the structure, which is cut from a sheet of material with a laser or a CNC machine. You can cut it yourself in a FabLab near you, or have it cut by a company that specializes in this work. The cost depends on the material, and on which of the two you choose.
 
 ### Suggested Materials
 
@@ -99,13 +99,13 @@ To complete your PlanktoScope kit, you'll need to fabricate the structure. This 
 
 ### Get the Plan and Machine It
 
-You can download the necessary fabrication patterns for the structure here; two versions are available, one for material with 5 mm thickness, and the other for material with 1/4 inch thickness:
+The plan of the structure exists in two versions, one for a sheet 5 mm thick, the other for a sheet 1/4 inch thick:
 
 - 5 mm thickness: [SVG file](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.1/case/PlanktoScope-Case-5mm.svg) (recommended), [DXF file](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.1/case/PlanktoScope-Case-5mm.dxf)
 - 1/4 inch thickness: [DXF file](https://github.com/fairscope/PlanktoScope/blob/software/v2025.0.0/hardware/v2.1/case/PlanktoScope-Case-0.25in.dxf)
 
-Since DXF files don't include unit information, when you open or import one of these DXF files you may need to rescale all dimensions to achieve the correct sizes. You can check whether dimensions are correct by checking the length and width of part M against the actual dimensions shown below:
+A DXF file does not say in which unit it is drawn, so you may have to rescale it once you have opened it. To check the size, compare the length and the width of part M with the real dimensions shown below:
 
 ![scale reference](images/scale.jpg)
 
-You can also compare the approximate dimensions of parts in the SVG file (for 5 mm thickness material) with the sizes of parts in your imported DXF file to check whether the rescaling result looks approximately correct.
+You can also compare the parts of your DXF file with those of the SVG file, made for a sheet 5 mm thick. Their sizes should be about the same.
