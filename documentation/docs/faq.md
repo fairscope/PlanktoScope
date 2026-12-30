@@ -6,7 +6,10 @@
 
 ## Can I build one myself?
 
-Yes, a [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit), a [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) or a [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-kit), with guides that list the parts and show how to put them together. FairScope sells the v2.6 [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts. The designs of the v2.5 and the v2.1 [are open](community/contribute/hardware.md#where-the-files-are), and a [fablab](https://fablabs.io/labs) or a [hackerspace](https://wiki.hackerspaces.org/List_of_Hacker_Spaces) near you may have the tools, and people to help. The v3.0 comes assembled.
+Yes, a [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit), a [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) or a [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-kit), with guides that list the parts and show how to put them together.
+FairScope sells the v2.6 [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts.
+The designs of the v2.5 and the v2.1 [are open](community/contribute/hardware.md#where-the-files-are), and a [fablab](https://fablabs.io/labs) or a [hackerspace](https://wiki.hackerspaces.org/List_of_Hacker_Spaces) near you may have the tools, and people to help.
+The v3.0 comes assembled.
 
 ## v3.0 or v2.6?
 

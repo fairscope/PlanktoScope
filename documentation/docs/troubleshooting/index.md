@@ -304,7 +304,7 @@ In your message, say:
 
 ### Get the logs
 
-Do it before you restart the PlanktoScope, because the logs below stop at the last start.
+Do it before you restart the PlanktoScope, because these logs go back only to the last start.
 
 1. Open [http://192.168.4.1/admin/cockpit/system/terminal](http://192.168.4.1/admin/cockpit/system/terminal) and log in with the [system login](../reference/software/architecture.md#log-in-to-the-system).
 2. Type this line. It writes the logs since the last start to a file:

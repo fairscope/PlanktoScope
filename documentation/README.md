@@ -51,6 +51,7 @@ People read little, so each page helps them act first and gives the details afte
 - Put precise values (units, ranges, defaults, file paths) in tables, below the steps.
 - Link straight to the file to download, not to a page that lists files.
 - Describe only what you checked on a PlanktoScope or in the code.
+- Start a new line in the file when a paragraph gets longer than 500 characters. It stays one paragraph on the page.
 
 ## Pictures
 

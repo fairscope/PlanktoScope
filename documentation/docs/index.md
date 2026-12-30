@@ -91,4 +91,4 @@ From November 2014 to January 2016, 27 sailing crews collect plankton from their
 
 The PlanktoScope is imagined for them. In January 2018, it is in the middle of the Pacific with Guirec Soudée, who nets plankton and photographs it on board. Since then it has shown the plankton of Lake Geneva, of an estuary in Senegal and of the fjords of Svalbard, at the foot of the glaciers.
 
-FairScope builds it near Morlaix, and others make their own from the open designs of the v2.1 and the v2.5. The software is open source, and it gets better each time someone reports a problem or proposes a change. [Meet the community](community/index.md), or [read the whole story](https://www.fairscope.com/story).
+FairScope builds it in Morlaix, and others make their own from the open designs of the v2.1 and the v2.5. The software is open source, and it gets better each time someone reports a problem or proposes a change. [Meet the community](community/index.md), or [read the whole story](https://www.fairscope.com/story).

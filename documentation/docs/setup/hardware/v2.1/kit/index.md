@@ -12,7 +12,7 @@ The parts of a PlanktoScope come from several suppliers, online or near you. Onc
 
 ### Soldering Station
 ![Soldering Station](images/Soldering_station.png)
-A few electrical connections have to be soldered, which takes a soldering station with flux, or flux core solder. [Purchase here](https://www.amazon.com/YIHUA-Professional-Digital-Soldering-Station/dp/B07RVMZNYR/ref=sr_1_2_sspa?dchild=1&keywords=soldering+station&qid=1586915432&sr=8-2-spons&psc=1&spLa=ZW5jcnlwdGVkUXVhbGlmaWVyPUFMTFRXTTFZU1pLVyZlbmNyeXB0ZWRJZD1BMDY0MzQ2NzhESkM0Rkw1V1RHUCZlbmNyeXB0ZWRBZElkPUEwOTc3MzExMUw2VDJQS01DTDE4SiZ3aWRnZXROYW1lPXNwX2F0ZiZhY3Rpb249Y2xpY2tSZWRpcmVjdCZkb05vdExvZ0NsaWNrPXRydWU=).
+A few electrical connections have to be soldered, which takes a soldering station with flux, or flux core solder. [Purchase here](https://www.amazon.com/YIHUA-Professional-Digital-Soldering-Station/dp/B07RVMZNYR).
 
 ### Tap Wrench
 ![Tap Wrench](images/Tap_wrench.png)

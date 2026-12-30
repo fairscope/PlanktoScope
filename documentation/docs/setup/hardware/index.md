@@ -22,7 +22,10 @@ If you already have a kit, find out first which version of the PlanktoScope it i
 
 ### Hardware v2.1
 
-This is the first version of the PlanktoScope that was released to the public. Its structure is designed to be cut with a laser, and all its electronics can be bought ready-made. An Adafruit Stepper Motor HAT drives the motors, and a Yahboom RGB Cooling HAT cools the Raspberry Pi 4, the small computer of the instrument. The design has its flaws. To change the micro-SD card of the Raspberry Pi, for example, you have to take part of the PlanktoScope to pieces. The later versions have fixed these problems.
+This is the first version of the PlanktoScope that was released to the public.
+Its structure is designed to be cut with a laser, and all its electronics can be bought ready-made.
+An Adafruit Stepper Motor HAT drives the motors, and a Yahboom RGB Cooling HAT cools the Raspberry Pi 4, the small computer of the instrument.
+The design has its flaws. To change the micro-SD card of the Raspberry Pi, for example, you have to take part of the PlanktoScope to pieces. The later versions have fixed these problems.
 
 It is the only version so far that many independent makers have built for themselves. Its peristaltic pump is no longer sold, so anyone who makes a kit for this version has to find another pump to take its place.
 

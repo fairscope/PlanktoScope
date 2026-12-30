@@ -17,7 +17,9 @@ You need:
 - a PlanktoScope connected to the internet by [a cable to a router](../../operation/connect.md#cable-to-a-router), and a computer that opens a session on it with `ssh`;
 - a disk for this PlanktoScope that you may erase;
 - a second Raspberry Pi, with Raspberry Pi OS and a reader for this disk. Install `git`, `just`, `gdisk`, `bmaptool`, `zerofree` and Node.js (24.16 or later) on it, because the commands of steps 1 and 4 use them and do not install them. Then run `sudo mkdir -p /data/tmp`. Step 1 downloads Raspberry Pi OS into this folder, and stops if it is missing;
-- the help of a maintainer of the project, to be asked for first. To make a bundle (steps 2 and 3), the tools of the `main` branch need the [key that signs it](https://github.com/fairscope/PlanktoScope/blob/main/os/rauc/README.md#signing), which is not in the repository, and stop without it. Ask too which key to sign with, so that the PlanktoScopes already in service accept the new bundle, because the key [has changed](https://github.com/fairscope/PlanktoScope/blob/main/os/rauc/README.md#key-rotation).
+- the help of a maintainer of the project, to be asked for first.
+  To make a bundle (steps 2 and 3), the tools of the `main` branch need the [key that signs it](https://github.com/fairscope/PlanktoScope/blob/main/os/rauc/README.md#signing), which is not in the repository, and stop without it.
+  Ask too which key to sign with, so that the PlanktoScopes already in service accept the new bundle, because the key [has changed](https://github.com/fairscope/PlanktoScope/blob/main/os/rauc/README.md#key-rotation).
 
 The disk holds two copies of the system, A and B. You prepare the release on copy B, then restart on copy A, so that B is at rest while it is turned into a file.
 
