@@ -4,6 +4,9 @@
 # self-hosted runner), this workflow only lints and tests the code, so it does
 # not depend on any physical machine being online.
 #
+# A part whose folder is not in the tree is passed over: the job ends well without it.
+# So a branch can take a part away, or bring it, in one of its pull requests.
+#
 # Not covered here, because they need a Raspberry Pi OS install or a pinned
 # `just`: `systemd-analyze verify` on the os services and `just --fmt --check`.
 #
@@ -48,33 +51,34 @@ jobs:
       - name: Install dependencies
         run: |
           npm ci --force
-          (cd lib && npm ci)
-          (cd backend && npm ci)
-          (cd frontend && npm ci --force)
-          (cd node-red && npm ci)
-          (cd os/rauc && npm ci)
-          (cd os/image && npm ci)
-          (cd os/pkos && npm ci)
+          for folder in lib backend node-red os/rauc os/image os/pkos; do
+            if [ -f "$folder/package-lock.json" ]; then (cd "$folder" && npm ci); fi
+          done
+          if [ -f frontend/package-lock.json ]; then (cd frontend && npm ci --force); fi
 
       - name: Lint
         run: npx eslint .
 
       - name: Test lib
+        if: hashFiles('lib/package.json') != ''
         working-directory: lib
         run: node --test
 
       - name: Test node-red nodes
+        if: hashFiles('node-red/nodes/**') != ''
         working-directory: node-red/nodes
         run: node --test
 
       - name: Test backend
+        if: hashFiles('backend/package.json') != ''
         working-directory: backend
         run: node --test
 
       - name: Build and test frontend
+        if: hashFiles('frontend/package.json') != ''
         working-directory: frontend
         run: |
-          npx vite build
+          if [ -f index.html ]; then npx vite build; fi
           node --test
 
   python:
@@ -108,10 +112,12 @@ jobs:
           python-version: '3.13'
 
       - name: Install dependencies
+        if: hashFiles(format('{0}/pyproject.toml', matrix.project)) != ''
         working-directory: ${{ matrix.project }}
         run: uv sync --locked --group dev
 
       - name: Check
+        if: hashFiles(format('{0}/pyproject.toml', matrix.project)) != ''
         working-directory: ${{ matrix.project }}
         run: uv run poe check
 
@@ -138,8 +144,9 @@ jobs:
 
       - name: Validate config files
         run: |
-          validator node-red/projects/dashboard/flows.json
-          validator node-red/global.json
+          for file in node-red/projects/dashboard/flows.json node-red/global.json; do
+            if [ -f "$file" ]; then validator "$file"; fi
+          done
           validator os/mediamtx/mediamtx.yaml
           validator os/image/user-data.yaml
           validator os/image/autoboot.ini

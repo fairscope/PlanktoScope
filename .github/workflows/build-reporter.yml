@@ -48,10 +48,12 @@ jobs:
         run: uv python install
 
       - name: Install dependencies
+        if: hashFiles('reporter/pyproject.toml') != ''
         working-directory: ./reporter
         run: |
           uv sync --locked --dev
 
       - name: Run checks
+        if: hashFiles('reporter/pyproject.toml') != ''
         working-directory: ./reporter
         run: uv run poe check
