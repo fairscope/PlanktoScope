@@ -11,10 +11,8 @@ update:
 
 setup:
     just --justfile lib/justfile           setup
-    just --justfile node-red/justfile      setup
     just --justfile controller/justfile    setup
     just --justfile segmenter/justfile     setup
-    just --justfile reporter/justfile      setup
     just --justfile os/justfile            setup
     just --justfile backend/justfile       setup
     just --justfile frontend/justfile      setup
@@ -22,10 +20,8 @@ setup:
 setup-dev:
     npm install --force
     just --justfile lib/justfile           setup-dev
-    just --justfile node-red/justfile      setup-dev
     just --justfile controller/justfile    setup-dev
     just --justfile segmenter/justfile     setup-dev
-    just --justfile reporter/justfile      setup-dev
     just --justfile os/justfile            setup-dev
     just --justfile backend/justfile       setup-dev
     just --justfile frontend/justfile      setup-dev
@@ -40,10 +36,8 @@ test:
     npx eslint .
     find . -type f -name 'justfile' -exec just --fmt --check --unstable --justfile {} ';'
     just --justfile lib/justfile           test
-    just --justfile node-red/justfile      test
     just --justfile controller/justfile    test
     just --justfile segmenter/justfile     test
-    just --justfile reporter/justfile      test
     just --justfile os/justfile            test
     just --justfile backend/justfile       test
     just --justfile frontend/justfile      test

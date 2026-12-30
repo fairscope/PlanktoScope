@@ -51,7 +51,6 @@ jobs:
           (cd lib && npm ci)
           (cd backend && npm ci)
           (cd frontend && npm ci --force)
-          (cd node-red && npm ci)
           (cd os/rauc && npm ci)
           (cd os/image && npm ci)
           (cd os/pkos && npm ci)
@@ -63,19 +62,18 @@ jobs:
         working-directory: lib
         run: node --test
 
-      - name: Test node-red nodes
-        working-directory: node-red/nodes
-        run: node --test
-
       - name: Test backend
         working-directory: backend
         run: node --test
 
-      - name: Build and test frontend
+      - name: Build frontend
+        if: hashFiles('frontend/index.html', 'frontend/src/index.jsx') != ''
         working-directory: frontend
-        run: |
-          npx vite build
-          node --test
+        run: npx vite build
+
+      - name: Test frontend
+        working-directory: frontend
+        run: node --test
 
   python:
     name: Python (${{ matrix.project }})
@@ -87,7 +85,6 @@ jobs:
         project:
           - controller
           - segmenter
-          - reporter
     steps:
       - uses: actions/checkout@v5
         with:
@@ -138,8 +135,6 @@ jobs:
 
       - name: Validate config files
         run: |
-          validator node-red/projects/dashboard/flows.json
-          validator node-red/global.json
           validator os/mediamtx/mediamtx.yaml
           validator os/image/user-data.yaml
           validator os/image/autoboot.ini
