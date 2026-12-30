@@ -1,6 +1,6 @@
 # Community
 
-The PlanktoScope is an open project. Its designs, software and documentation are free to use and improve, and its users help each other.
+The PlanktoScope is an open project. Its software and documentation are free to use and improve, and its users help each other.
 
 | I want to | Go to |
 | --- | --- |
