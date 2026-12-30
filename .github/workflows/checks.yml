@@ -51,7 +51,6 @@ jobs:
           (cd lib && npm ci)
           (cd backend && npm ci)
           (cd frontend && npm ci --force)
-          (cd node-red && npm ci)
           (cd os/rauc && npm ci)
           (cd os/image && npm ci)
           (cd os/pkos && npm ci)
@@ -61,10 +60,6 @@ jobs:
 
       - name: Test lib
         working-directory: lib
-        run: node --test
-
-      - name: Test node-red nodes
-        working-directory: node-red/nodes
         run: node --test
 
       - name: Test backend
@@ -87,7 +82,6 @@ jobs:
         project:
           - controller
           - segmenter
-          - reporter
     steps:
       - uses: actions/checkout@v5
         with:
@@ -138,8 +132,6 @@ jobs:
 
       - name: Validate config files
         run: |
-          validator node-red/projects/dashboard/flows.json
-          validator node-red/global.json
           validator os/mediamtx/mediamtx.yaml
           validator os/image/user-data.yaml
           validator os/image/autoboot.ini

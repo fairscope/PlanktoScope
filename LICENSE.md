@@ -23,4 +23,3 @@ Some files come from other projects and keep their own license:
 | `frontend/public/plotly-2.27.0.min.js` | [Plotly.js](https://github.com/plotly/plotly.js) 2.27.0 | MIT |
 | `frontend/public/html2canvas.min.js` | [html2canvas](https://github.com/niklasvh/html2canvas) 1.4.1 | MIT |
 | `documentation/docs/images/readme/function-*.svg` | [Material Design Icons](https://github.com/Templarian/MaterialDesign), recoloured | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
-| `reporter/fonts/` | [IBM Plex](https://github.com/IBM/plex) fonts | [SIL OFL 1.1](https://github.com/fairscope/PlanktoScope/blob/main/reporter/fonts/LICENSE-IBMPlex.txt) |

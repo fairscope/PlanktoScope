@@ -2,7 +2,7 @@
 
 import path from "node:path"
 
-import { readSoftwareConfig, removeConfig } from "../../lib/file-config.js"
+import { removeConfig } from "../../lib/file-config.js"
 import { capture } from "../../lib/scope.js"
 
 import app from "./app.js"
@@ -33,14 +33,8 @@ app.post("/api/reset", async (req, res) => {
   res.end()
 })
 
-app.get("/", async (req, res) => {
-  const software_config = await readSoftwareConfig()
-
-  if (software_config?.user_setup !== true) {
-    return res.redirect(302, "/ps/node-red-v2/dashboard/setup")
-  }
-
-  return res.redirect(302, "/ps/node-red-v2/dashboard")
+app.get("/", (req, res) => {
+  res.redirect(302, "/bookmarks")
 })
 
 app.listen(4000)

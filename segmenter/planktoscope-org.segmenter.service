@@ -2,7 +2,6 @@
 Description=Run the PlanktoScope segmenter
 Wants=mosquitto.service
 After=mosquitto.service
-After=nodered.service
 
 [Service]
 Type=simple
