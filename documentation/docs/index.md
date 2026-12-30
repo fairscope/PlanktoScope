@@ -5,7 +5,7 @@ hide:
 
 # PlanktoScope documentation
 
-The PlanktoScope is a portable microscope for plankton, with open-source software. It pumps a water sample through a flow cell, takes images of it, then cuts out each organism and measures it, so that you can count and identify what lives in the water.
+The PlanktoScope is a portable microscope for plankton, made by FairScope, with open-source software. It pumps a water sample through a flow cell, takes images of it, then cuts out each organism and measures it, so that you can count and identify what lives in the water.
 
 !!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
@@ -89,4 +89,4 @@ Not sure which software you need? See [Which software for which PlanktoScope](se
 
 Plankton are the living things that drift with the currents in oceans, rivers and lakes. Most are too small to see without a microscope. Knowing which plankton live where, and how they change, tells us how healthy the water is.
 
-Most instruments that image plankton are large and expensive. The PlanktoScope aims to be one that anyone can use, anywhere: scientists, but also sailors, fish and shellfish farmers, teachers and students. It is developed in the open by a [community](community/index.md) of users and contributors around the world.
+Most instruments that image plankton are large and expensive. The PlanktoScope aims to be one that anyone can use, anywhere: scientists, but also sailors, fish and shellfish farmers, teachers and students. Its software is developed in the open by FairScope and a [community](community/index.md) of users and contributors around the world.
