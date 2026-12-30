@@ -85,7 +85,7 @@ The [community page](https://www.fairscope.com/community) has the stories, the p
 
 - **Software**: [GPL-3.0](LICENSES/GPL-3.0), for every model.
 - **Documentation**: [CC BY-SA 4.0](documentation/LICENSE).
-- **[Published hardware files](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware)** (v2.1, v2.5, and the parts list of the v2.6): [CERN-OHL-S-2.0](https://ohwr.org/cern_ohl_s_v2.txt).
+- **[Published hardware files](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware)** (v2.1 and v2.5): [CERN-OHL-S-2.0](https://ohwr.org/cern_ohl_s_v2.txt).
 
 > [!IMPORTANT]
 > **If you share or sell a changed version, share your changes too.** Put it under the same license, and say where it comes from. For the software and the hardware, also give the source files, even when the software runs in an instrument that you sell. Changes that you keep for yourself stay yours.
