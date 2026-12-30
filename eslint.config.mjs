@@ -8,6 +8,9 @@ export default defineConfig([
   globalIgnores([
     "controller/.venv",
     "segmenter/.venv",
+    "documentation/.cache",
+    "documentation/.venv",
+    "documentation/site",
     "frontend/dist",
     "frontend/public",
   ]),
@@ -16,16 +19,22 @@ export default defineConfig([
     files: ["**/*.{js,mjs,cjs}", "!frontend/**"],
   },
   {
-    files: ["**/*.{js,mjs,cjs}"],
+    files: ["**/*.{js,jsx,mjs,cjs}"],
     plugins: { js },
     extends: ["js/recommended"],
     languageOptions: {
       sourceType: "module",
-      globals: { ...globals.node, ...globals.browser },
+      globals: { ...globals.browser },
     },
     rules: {
       "no-empty": ["error", { allowEmptyCatch: true }],
       "no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
+    },
+  },
+  {
+    files: ["**/*.{js,mjs,cjs}"],
+    languageOptions: { globals: { ...globals.node } },
+    rules: {
       "n/no-unsupported-features/node-builtins": [
         "error",
         { allowExperimental: true, version: ">=26.3.0" },
@@ -43,15 +52,11 @@ export default defineConfig([
   },
   {
     files: ["frontend/**/*.{js,jsx}"],
-    languageOptions: {
-      sourceType: "module",
-      parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
-      globals: { ...globals.browser },
-    },
     ...solid,
+  },
+  {
+    files: ["frontend/**/*.jsx"],
+    // `ref={name}` gives the variable its value, and the rule does not see it
+    rules: { "no-unassigned-vars": "off" },
   },
 ])

@@ -28,6 +28,10 @@ A pull request needs two things:
 
 We do not promise a delay for the review.
 
+## How the code is written
+
+[`CODE.md`](CODE.md) says how, and what a review refuses.
+
 ## Commit messages
 
 Write commit messages as a verb in the imperative that completes "This commit will…", with a capital letter and no final full stop. For example: `Fix the home page button`.
