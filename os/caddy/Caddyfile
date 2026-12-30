@@ -2,16 +2,6 @@
 # https://caddyserver.com/docs/caddyfile
 
 :80 {
-	redir /admin/ps/node-red-v2 /admin/ps/node-red-v2/
-	handle /admin/ps/node-red-v2/* {
-		reverse_proxy localhost:1880
-	}
-
-	redir /ps/node-red-v2 /ps/node-red-v2/
-	handle /ps/node-red-v2/* {
-		reverse_proxy localhost:1880
-	}
-
 	redir /admin/fs /admin/cockpit/files
 	redir /admin/fs/ /admin/cockpit/files
 
@@ -71,16 +61,6 @@
 			header_down Access-Control-Expose-Headers *
 		}
 	}
-
-	# alias /dashboard -> real Node-RED dashboard path
-	# FlowFuse Dashboard 2 reload-after-disconnect bug: when the WebSocket
-	# drops (laptop sleep, planktoscope reboot, etc.) the bundled JS calls
-	# new URL(window.location.origin + "/dashboard") to refresh, ignoring
-	# the actual httpNodeRoot. Without this alias the reload URL becomes
-	# /dashboard?reloadTime=... and falls through to the SPA 404 page.
-  # see https://github.com/FlowFuse/node-red-dashboard/issues/2149
-	redir /dashboard /ps/node-red-v2/dashboard/ 302
-	redir /dashboard/ /ps/node-red-v2/dashboard/ 302
 
 	# Frontend fallback (everything else)
 	handle {

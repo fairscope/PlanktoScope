@@ -88,10 +88,6 @@ export async function prepareRoot() {
   await $(`rm -f /var/lib/dhcp/* /var/lib/dhcpcd5/*`, { shell: true })
   await $(`rm -rf /var/lib/NetworkManager/*`, { shell: true })
 
-  await rm("/opt/PlanktoScope/node-red/projects/dashboard/.git", {
-    force: true,
-    recursive: true,
-  })
   await rm("/opt/PlanktoScope/.git", { force: true, recursive: true })
 
   await $`sync`

@@ -16,7 +16,6 @@ updates:
       - '/documentation'
       - '/segmenter'
       - '/controller'
-      - '/reporter'
     patterns: ['*']
     multi-ecosystem-group: 'deps'
 
@@ -37,7 +36,5 @@ updates:
       - '/lib'
       - '/frontend'
       - '/backend'
-      - '/node-red'
-      - '/node-red/projects/dashboard'
     patterns: ['*']
     multi-ecosystem-group: 'deps'

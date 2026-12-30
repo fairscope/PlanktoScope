@@ -38,7 +38,6 @@ Write commit messages as a verb in the imperative that completes "This commit wi
 | --- | --- |
 | `controller/` | Hardware controller (camera, pump, focus, light), in Python |
 | `segmenter/` | Segmenter: finds and measures the objects in the images, in Python |
-| `node-red/` | The dashboard, built with Node-RED. Its flows are in the [fairscope/dashboard](https://github.com/fairscope/dashboard) repository, included at `node-red/projects/dashboard` |
 | `frontend/`, `backend/`, `lib/` | Other web pages of the PlanktoScope and their services, in JavaScript |
 | `os/` | Scripts that build the PlanktoScope OS |
 | `documentation/` | Source of the [documentation](https://docs.planktoscope.community) |

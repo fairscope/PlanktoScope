@@ -17,7 +17,6 @@
     "observable-polyfill": "^0.0.29",
     "p-event": "^7.1.0",
     "systemctl.js": "^0.1.0",
-    "wait-port": "^1.1.0",
     "zod": "^4.6.6"
   }
 }

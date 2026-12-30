@@ -1,7 +1,6 @@
 [Unit]
 Wants=mosquitto.service
 After=mosquitto.service
-After=nodered.service
 After=mediamtx.service
 
 [Service]

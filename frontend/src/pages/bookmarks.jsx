@@ -14,11 +14,6 @@ export default function Bookmarks() {
 
         <ul>
           <li>
-            <a href={makeLocalUrl("/")} target="_blank">
-              Dashboard
-            </a>
-          </li>
-          <li>
             <a href={makeUrl("/ps/data/browse/files/")} target="_blank">
               Gallery
             </a>
@@ -69,11 +64,6 @@ export default function Bookmarks() {
             </a>
           </li>
           <li>
-            <a href={makeUrl("/admin/ps/node-red-v2/")} target="_blank">
-              Node-RED flow editor
-            </a>
-          </li>
-          <li>
             <a href={makeLocalUrl("/factory")} target="_blank">
               Factory
             </a>
@@ -81,16 +71,6 @@ export default function Bookmarks() {
           <li>
             <a href={makeLocalUrl("/setup")} target="_blank">
               Setup
-            </a>
-          </li>
-          <li>
-            <a href={makeUrl("/ps/node-red-v2/dashboard/")} target="_blank">
-              Node-RED Dashboard
-            </a>
-          </li>
-          <li>
-            <a href={makeLocalUrl("/preview/node-red")} target="_blank">
-              Node-RED preview
             </a>
           </li>
         </ul>

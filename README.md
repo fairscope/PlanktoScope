@@ -69,7 +69,6 @@ FairScope makes two models, and ships them worldwide.
 | [`controller/`](controller) | Drives the pump, the focus, the light and the camera (Python) |
 | [`segmenter/`](segmenter) | Finds the organisms in the pictures and measures them (Python) |
 | [`backend/`](backend), [`frontend/`](frontend), [`lib/`](lib) | Web pages of the instrument and their services (JavaScript) |
-| [`node-red/`](node-red) | Dashboard, built with Node-RED |
 | [`os/`](os) | Builds PlanktoScope OS, from Raspberry Pi OS |
 | [`documentation/`](documentation) | Source of the [documentation](https://docs.planktoscope.community) |
 
