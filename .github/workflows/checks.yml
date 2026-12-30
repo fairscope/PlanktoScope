@@ -4,8 +4,8 @@
 # self-hosted runner), this workflow only lints and tests the code, so it does
 # not depend on any physical machine being online.
 #
-# A part whose folder is not in the tree is passed over: the job ends well without it.
-# So a branch can take a part away, or bring it, in one of its pull requests.
+# On the branch v2027.0, node-red/ and reporter/ leave whole, and the pages come back in one of the last
+# parts. While a folder is in the tree, it is checked in full. Once it is gone, a warning says so.
 #
 # Not covered here, because they need a Raspberry Pi OS install or a pinned
 # `just`: `systemd-analyze verify` on the os services and `just --fmt --check`.
@@ -51,34 +51,45 @@ jobs:
       - name: Install dependencies
         run: |
           npm ci --force
-          for folder in lib backend node-red os/rauc os/image os/pkos; do
-            if [ -f "$folder/package-lock.json" ]; then (cd "$folder" && npm ci); fi
-          done
-          if [ -f frontend/package-lock.json ]; then (cd frontend && npm ci --force); fi
+          (cd lib && npm ci)
+          (cd backend && npm ci)
+          (cd frontend && npm ci --force)
+          if [ -d node-red ]; then
+            (cd node-red && npm ci)
+          else
+            echo "::warning::node-red/ is not in the tree: not installed, not tested"
+          fi
+          (cd os/rauc && npm ci)
+          (cd os/image && npm ci)
+          (cd os/pkos && npm ci)
 
       - name: Lint
         run: npx eslint .
 
       - name: Test lib
-        if: hashFiles('lib/package.json') != ''
         working-directory: lib
         run: node --test
 
       - name: Test node-red nodes
-        if: hashFiles('node-red/nodes/**') != ''
-        working-directory: node-red/nodes
-        run: node --test
+        run: |
+          if [ -d node-red ]; then
+            cd node-red/nodes && node --test
+          else
+            echo "::warning::node-red/ is not in the tree: its nodes are not tested"
+          fi
 
       - name: Test backend
-        if: hashFiles('backend/package.json') != ''
         working-directory: backend
         run: node --test
 
       - name: Build and test frontend
-        if: hashFiles('frontend/package.json') != ''
         working-directory: frontend
         run: |
-          if [ -f index.html ]; then npx vite build; fi
+          if [ -f index.html ] || [ -f src/app.jsx ]; then
+            npx vite build
+          else
+            echo "::warning::frontend/ has no page and no application: not built"
+          fi
           node --test
 
   python:
@@ -97,6 +108,20 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Look for the folder
+        id: folder
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          if [ -d "$PROJECT" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          elif [ "$PROJECT" = reporter ]; then
+            echo "::warning::reporter/ is not in the tree: not checked"
+          else
+            echo "::error::$PROJECT/ is not in the tree"
+            exit 1
+          fi
+
       - name: Install system packages
         if: matrix.project == 'controller'
         # python-prctl (pulled in by picamera2) needs the libcap headers
@@ -112,12 +137,12 @@ jobs:
           python-version: '3.13'
 
       - name: Install dependencies
-        if: hashFiles(format('{0}/pyproject.toml', matrix.project)) != ''
+        if: steps.folder.outputs.present == 'true'
         working-directory: ${{ matrix.project }}
         run: uv sync --locked --group dev
 
       - name: Check
-        if: hashFiles(format('{0}/pyproject.toml', matrix.project)) != ''
+        if: steps.folder.outputs.present == 'true'
         working-directory: ${{ matrix.project }}
         run: uv run poe check
 
@@ -144,9 +169,12 @@ jobs:
 
       - name: Validate config files
         run: |
-          for file in node-red/projects/dashboard/flows.json node-red/global.json; do
-            if [ -f "$file" ]; then validator "$file"; fi
-          done
+          if [ -d node-red ]; then
+            validator node-red/projects/dashboard/flows.json
+            validator node-red/global.json
+          else
+            echo "::warning::node-red/ is not in the tree: its files are not validated"
+          fi
           validator os/mediamtx/mediamtx.yaml
           validator os/image/user-data.yaml
           validator os/image/autoboot.ini

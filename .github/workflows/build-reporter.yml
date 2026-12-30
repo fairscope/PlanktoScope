@@ -37,6 +37,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Look for the folder
+        id: folder
+        run: |
+          if [ -d reporter ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::reporter/ is not in the tree: not checked"
+          fi
+
       - name: Install uv
         uses: astral-sh/setup-uv@v6
         with:
@@ -48,12 +57,12 @@ jobs:
         run: uv python install
 
       - name: Install dependencies
-        if: hashFiles('reporter/pyproject.toml') != ''
+        if: steps.folder.outputs.present == 'true'
         working-directory: ./reporter
         run: |
           uv sync --locked --dev
 
       - name: Run checks
-        if: hashFiles('reporter/pyproject.toml') != ''
+        if: steps.folder.outputs.present == 'true'
         working-directory: ./reporter
         run: uv run poe check
