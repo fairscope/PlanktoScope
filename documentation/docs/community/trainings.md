@@ -102,7 +102,7 @@ Choose a leader who is organized, communicates well and knows how to delegate. A
 The channels that you choose will serve the team while it prepares the workshop, the participants while they build, and everyone afterwards.
 
 - **Email** suits the updates, the materials, the reminders and the news that follow the workshop.
-- **A chat**, such as [Matrix](https://matrix.org/), lets the participants ask questions, share files and talk together in real time.
+- **A chat** lets the participants ask questions, share files and talk together in real time. [Matrix](https://matrix.org/), for example, is secure and does not depend on a single server.
 - **Video calls** help when the group is large or scattered.
 
 Make sure that everyone can use these channels, and help those who are not used to them. Say how often to look at them, and how to answer. Keep the same ones after the workshop, to share news and to plan what comes next.
@@ -192,7 +192,7 @@ Add a few good images, of an earlier workshop or of a field trip for example, wh
 
 ### Preparing a presentation
 
-The presentation gives the participants what they need to know before they open the box. Gather images, videos and diagrams, and outline the main subjects, which are the components of the microscope, its assembly and its use. Prepare a handout that they can follow during the workshop, on paper or on a screen. Practice several times, and be ready to change your plan when you see how the group is getting on.
+The presentation gives the participants what they need to know before they open the box. Gather images, videos and diagrams, from the website of the PlanktoScope for example, and outline the main subjects, which are the components of the microscope, its assembly and its use. Prepare a handout that they can follow during the workshop, on paper or on a screen. Practice several times, and be ready to change your plan when you see how the group is getting on.
 
 The presentation covers:
 
@@ -210,7 +210,7 @@ Leave time for a round of introductions at the beginning. It puts the participan
 
 Shortly before the workshop, write to the participants once more, and give them:
 
-- the schedule, with the breaks and the start and end times;
+- the schedule of each day, with the breaks and the start and end times;
 - the address, how to get there and where to park, and anything special about entering the building;
 - the link to the kit guide and the assembly guide, to read beforehand;
 - the last date to cancel, so that someone on the waiting list can take the place;
@@ -221,17 +221,19 @@ Shortly before the workshop, write to the participants once more, and give them:
 Photos show others what happened at the workshop, and help to announce the next one.
 
 1. Ask the participants for their consent before you take photos of them. Tell them what the photos will be used for and by whom, and let those who prefer it stay out of them.
-2. Bring your camera with spare batteries and memory cards, and look at the light of the room before you start.
+2. Bring a camera, DSLR or mirrorless, with its lenses, spare batteries and spare memory cards. Before you start, set it for the light of the room.
 3. Think in advance about the photos you want, then watch for the moments that nobody planned.
-4. After the event, choose the photos, edit them, and share them on social media.
-5. If the participants have agreed to it, publish the photos under a license. We recommend the [Creative Commons license](https://creativecommons.org/). The [license page of the project](./license.md) tells more.
+4. Compose your pictures. Place the subject a third of the way across the image rather than in the middle, which photographers call the rule of thirds, and look for lines that lead the eye to it, such as the edge of a table.
+5. After the event, choose the photos, edit them, and share them on social media.
+6. If the participants have agreed to it, publish the photos under a license. We recommend the [Creative Commons license](https://creativecommons.org/). The [license page of the project](./license.md) tells more.
 
 ### Follow-up
 
-The training goes on after the participants have left. Ask them what they thought of it, with a survey or one by one. Send them the slides, the handout and anything else that helps them continue. Encourage them to stay in touch with each other, on a forum or in a group. Offer another workshop, a webinar or a tutorial to those who want to learn more. Later on, ask them how they are getting on with their PlanktoScope, and help those who are stuck.
+The training goes on after the participants have left. Ask them what they thought of it, with a survey or one by one. Send them the slides, the handout and anything else that helps them continue. Encourage them to stay in touch with each other, on a forum or in a group. Offer another workshop, a webinar or a tutorial to those who want to learn more. Later on, ask them how they are getting on with their PlanktoScope and whether they use what they learned, and help those who are stuck.
 
 ## Improve this training program
 
-This program improves each time someone who has led a training says what worked and what did not. Ask the participants and the instructors, correct what is out of date, add what you have learned, and vary the ways of teaching, with practical work, discussions and online resources. Look too at what the participants do with it afterwards.
+This program improves each time someone who has led a training says what worked and what did not. Ask the participants and the instructors, correct what is out of date, and add what you have learned.
+Vary the ways of teaching too, with practical work, discussions and online resources, or newer means such as games and virtual reality, and let the participants help each other. Then look at what they do with the training afterwards.
 
 The page [Contribute](./contribute/index.md#improve-the-documentation) explains how to change this guide.

@@ -114,7 +114,7 @@ Click **Save Configuration**, and the dashboard opens its home page. You will no
 
     The time zone changes the local time only. The names of the images stay in UTC, whatever you choose. See [Times in your data](../../operation/your-data.md#times-in-your-data).
 
-**With v2025.0.0.** The PlanktoScope may ask which version of the hardware it is running on.
+**With v2025.0.0.** Choose your hardware version, if the dashboard asks for it.
 
 ![The home page of v2025.0.0 asks for the hardware version](../images/install/first-start-v2025.webp){ width="480" }
 

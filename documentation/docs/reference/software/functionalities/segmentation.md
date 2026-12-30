@@ -30,7 +30,7 @@ A raw image shows the water of the flow cell with everything that it carries. Th
 </div>
 
 These pictures come from a real acquisition on a PlanktoScope v3.0 (300 µm flow cell), with the segmenter and its default settings. They show part of one image, and the small cut-outs are enlarged.
-The segmenter found five objects here. The copepod and the small organism beside it are easy to see. The third is cut by the edge of the image. The two smallest are blurred specks that cannot be identified, and one of them is at the same place on another image, as dust stuck to the glass would be. This is why the objects have to be checked before they are counted.
+The segmenter found five objects here. The copepod and the small organism beside it are easy to see. The third is cut by the edge of the image. The two smallest are blurred specks that cannot be identified, and one of them is at the same place on another image, as dust stuck to the glass would be. This is why you should check your objects before you count them.
 
 ## Steps
 

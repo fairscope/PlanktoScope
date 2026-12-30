@@ -16,7 +16,7 @@ The **Software Version** card, on the home page of the dashboard, tells which ve
 1. Open the menu with the name of your PlanktoScope, at the top right.
 2. Choose **Update your PlanktoScope**. The **Software update** page opens, at [http://192.168.4.1/update](http://192.168.4.1/update).
 
-What comes next depends on whether the PlanktoScope is connected to the internet. If you reach your PlanktoScope at another address than `192.168.4.1` (see [Connect to your PlanktoScope](connect.md)), use that address.
+What comes next depends on whether the PlanktoScope is connected to the internet, so follow the part below that fits. If you reach your PlanktoScope at another address than `192.168.4.1` (see [Connect to your PlanktoScope](connect.md)), use that address.
 
 ### With internet
 

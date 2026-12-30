@@ -4,7 +4,7 @@ This page gathers the commands that help to develop the software of the PlanktoS
 
 !!! warning
 
-    It is meant for developers. Some of these commands erase a disk or replace the system, so proceed with care.
+    It is meant for developers. Flashing an image erases the whole card or SSD, and some of these commands replace the software or the settings of the PlanktoScope, so proceed with care.
 
 See also [How the software is organised](../../reference/software/architecture.md), the [MQTT API](../../reference/software/interfaces/mqtt.md) and [How a release is made](../../reference/software/release-process.md).
 

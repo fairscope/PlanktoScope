@@ -20,7 +20,7 @@ Any tap wrench compatible with the M12x0.5 tap will work. [Purchase here](https:
 
 ### M12 x 0.5 Tap
 ![M12 x 0.5 Tap](images/M12_x_0.5_Tap.png)
-The M12x0.5 tap cuts the thread into which the objective and tube lenses are screwed. [Purchase here](https://www.thorlabs.com/thorproduct.cfm?partnumber=TAPM1205).
+You need an M12x0.5 tap to cut the thread into which the objective and tube lenses are screwed. [Purchase here](https://www.thorlabs.com/thorproduct.cfm?partnumber=TAPM1205).
 
 ### Screwdriver Kit
 ![Screwdriver Kit](images/Screwdriver_kit.png)

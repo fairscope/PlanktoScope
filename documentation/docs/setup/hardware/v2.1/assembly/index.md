@@ -299,7 +299,7 @@ Feed in a length of tubing as shown through motor mount **H** and illumination m
 ## Step 32: Close your PlanktoScope
 
 !!! warning
-    Take a moment to check your wiring one last time, and the path of the wires too. Those of the LED and of the pump stepper have a channel of their own.
+    Take a moment to check your wiring one last time, and the path of the wires too. Make sure that those of the LED and of the pump stepper are in their own channel.
 
 ![step-33](images/render/step-33.webp)
 

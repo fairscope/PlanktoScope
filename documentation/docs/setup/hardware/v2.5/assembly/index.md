@@ -35,7 +35,7 @@ The kit of a PlanktoScope v2.5 is packed in bags, each marked with a letter. Bef
 | **X4**  | Raspberry PI HQ Camera Modul       |
 | **X5**  | Sandpaper                          |
 
-If a bag is missing, the [list of parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) tells you what to order again.
+If a bag is missing, go back to the [list of parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) and order its components again.
 
 ## About this document
 

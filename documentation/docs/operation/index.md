@@ -35,7 +35,7 @@ The older models run the software v2025.0.0, which has [its own documentation](h
 
 ## Protocol
 
-Two counts can be compared when both samples were taken, imaged and counted in the same way, and a protocol writes this way down.
+Two counts can be compared when both samples were taken, imaged and counted in the same way. A protocol writes this way down, so follow one if you want to compare your results with others.
 The community uses the [PlanktoScope protocol for plankton imaging](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) on protocols.io, which goes from the net to the counts in EcoTaxa.
 The **Learn the basics** item of the dashboard's menu opens it.
 

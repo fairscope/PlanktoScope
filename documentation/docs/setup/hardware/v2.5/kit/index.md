@@ -213,4 +213,4 @@ Insert the foam edge into the case and stick it to the outer wall.
 Now sort the components of the kit and pack them in the hard case.
 The guide [Gather the kit of parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) lists them, with their quantities and their references.
 It has no links for ordering, since these change from one country to another.
-The [flow cells, 300 µm, pack of 5](https://www.fairscope.com/shop/925) are sold in the FairScope shop.
+Order the [flow cells, 300 µm, pack of 5](https://www.fairscope.com/shop/925) in the FairScope shop.
