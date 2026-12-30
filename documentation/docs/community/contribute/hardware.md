@@ -4,13 +4,12 @@ The designs of the PlanktoScope v2.1 and v2.5 are open. Their files are in the r
 
 ## Where the files are
 
-The design files of the v2.1 and v2.5, and the parts list of the v2.6, are in the [`hardware` folder](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware) of the repository, at the tag `software/v2025.0.0`:
+The design files of the v2.1 and v2.5 are in the [`hardware` folder](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware) of the repository, at the tag `software/v2025.0.0`:
 
 | Folder | Content |
 | --- | --- |
 | [`v2.1/`](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware/v2.1) | Laser-cut case: cutting files (`.svg`, `.dxf`) and Autodesk Fusion source (`.f3z`) |
 | [`v2.5/`](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware/v2.5) | Parts list, CNC-milled case: cutting file (`.dxf`) and Autodesk Fusion source (`.f3z`) |
-| [`v2.6/`](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware/v2.6) | Parts list |
 
 The Autodesk Eagle sources of the PlanktoScope HAT of the v2.5 (`.sch`, `.brd`) stay in the `v2.5/` folder. Those of the HAT 1.3 are not in the repository.
 
@@ -18,7 +17,7 @@ How to make and assemble each version is in the [Hardware](../../setup/hardware/
 
 ## Where to get the parts of the v2.6
 
-The folder of the v2.6 holds its parts list, not the files of its case. The main parts are in the FairScope shop:
+The files of the v2.6 case are not published. The main parts are in the FairScope shop:
 
 | Part | In the shop |
 | --- | --- |
