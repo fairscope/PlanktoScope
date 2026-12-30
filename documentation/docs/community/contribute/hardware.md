@@ -1,10 +1,10 @@
 # Hardware development
 
-The hardware of the PlanktoScope is open. Its design files are in the repository, for anyone to study and improve.
+The designs of the PlanktoScope v2.1 and v2.5 are open. Their files are in the repository, for anyone to study and improve. FairScope holds the copyright of the v3.0 design.
 
 ## Where the files are
 
-The design files of the v2.1, v2.5 and v2.6 are in the [`hardware` folder](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware) of the repository, at the tag `software/v2025.0.0`:
+The design files of the v2.1 and v2.5, and the parts list of the v2.6, are in the [`hardware` folder](https://github.com/fairscope/PlanktoScope/tree/software/v2025.0.0/hardware) of the repository, at the tag `software/v2025.0.0`:
 
 | Folder | Content |
 | --- | --- |

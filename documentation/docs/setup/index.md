@@ -55,4 +55,4 @@ To write an image to a card, see [Install the software](software/standard-instal
 | --- | --- | --- |
 | **Buy it assembled** from [FairScope](https://www.fairscope.com/planktoscope-v3) | You want to spend your time on samples | Tested and calibrated, software installed. Its data can be compared with data from other calibrated PlanktoScopes. |
 | **Buy the kit and build a v2.6**: [FairScope](https://www.fairscope.com/planktoscope-v2-6#build) sells it with all its parts | Limited budget, or you want to know how it works | Follow [the assembly guide](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-assembly). You assemble and troubleshoot it, then [calibrate](../operation/calibration.md) it. |
-| **Make your own** from the open designs | More time than budget, hardware experience | You source every part, mill the case and assemble the electronics. See [Hardware](hardware/index.md). |
+| **Make your own** v2.5 or v2.1 from the [open designs](../community/contribute/hardware.md#where-the-files-are) | More time than budget, hardware experience | You source every part, mill the case and assemble the electronics. See [Hardware](hardware/index.md). |
