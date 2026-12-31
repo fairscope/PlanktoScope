@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://planktoscope.community/api/v1/schemas/common.json",
+  "title": "PlanktoScope API v1: common shapes",
+  "description": "Shapes shared by every part of the API: errors, the API index, the session. One file per area; each shape is under $defs and is referenced as `<file>#/$defs/<Name>` by openapi.yaml, asyncapi.yaml and the gateway.",
+  "$defs": {
+    "Problem": {
+      "description": "Every error answer (RFC 9457, media type application/problem+json). `type` is a stable identifier a client may switch on; `detail` is a sentence for a person.",
+      "type": "object",
+      "required": ["type", "title", "status"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Stable error identifier, a path under /api/v1/problems/.",
+          "examples": [
+            "/api/v1/problems/login-required",
+            "/api/v1/problems/busy"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "description": "Why, or what was not done, in a few words for a person. No full stop at its end."
+        },
+        "status": {
+          "type": "integer",
+          "minimum": 400,
+          "maximum": 599
+        },
+        "detail": {
+          "type": "string",
+          "description": "A sentence for a person. Never repeats the value of a secret field, nor of an unknown one."
+        },
+        "refused": {
+          "description": "Names of the fields or keys that were refused, never their values. When present, nothing was written.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confirmation": {
+          "$ref": "#/$defs/ConfirmationRequest"
+        },
+        "reason": {
+          "type": "string",
+          "description": "With `members-only`, and a link with ePlankton that was not made: why, for programs."
+        },
+        "checks": {
+          "description": "With `not-good`: the names of the checks of an acquisition that are not good.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "said": {
+          "type": "string",
+          "description": "What a part of the instrument said, as it came, for who looks after it."
+        }
+      }
+    },
+    "Role": {
+      "description": "viewer reads; operator also runs and calibrates the instrument (light, pump, focus, acquisition, segmentation queue, sample metadata, calibrations, power); admin also changes the system (updates, Wi-Fi, clock, factory data, settings reset, deletions).",
+      "type": "string",
+      "enum": ["viewer", "operator", "admin"]
+    },
+    "ApiIndex": {
+      "description": "Answer of GET /api/v1.",
+      "type": "object",
+      "required": ["api_version", "software", "openapi", "asyncapi"],
+      "properties": {
+        "api_version": {
+          "type": "string",
+          "pattern": "^1\\.[0-9]+\\.[0-9]+$",
+          "description": "Version of this contract. The major stays 1 for the whole of v1; the minor rises with every addition."
+        },
+        "software": {
+          "type": "object",
+          "required": ["version"],
+          "properties": {
+            "version": {
+              "type": "string",
+              "description": "Software version of the instrument, e.g. `v2026.1.0` (the booted bundle), else `git <short sha>`, else `unknown`."
+            },
+            "commit": {
+              "type": ["string", "null"]
+            },
+            "repo": {
+              "type": ["string", "null"]
+            }
+          }
+        },
+        "you": {
+          "type": "object",
+          "description": "Who is calling, as the gateway sees it.",
+          "properties": {
+            "user": {
+              "type": "string"
+            },
+            "role": {
+              "$ref": "#/$defs/Role"
+            }
+          }
+        },
+        "openapi": {
+          "type": "object",
+          "description": "The whole OpenAPI document of this API, as JSON."
+        },
+        "asyncapi": {
+          "type": "object",
+          "description": "The whole AsyncAPI document of the event stream, as JSON."
+        },
+        "deprecations": {
+          "type": "array",
+          "description": "What is kept only for compatibility, and the release that removes it.",
+          "items": {
+            "type": "object",
+            "required": ["what", "removed_in"],
+            "properties": {
+              "what": {
+                "type": "string"
+              },
+              "replacement": {
+                "type": "string"
+              },
+              "removed_in": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Session": {
+      "description": "Who is signed in.",
+      "type": "object",
+      "required": ["setup_needed", "user"],
+      "properties": {
+        "setup_needed": {
+          "type": "boolean",
+          "description": "True until the first admin password is set."
+        },
+        "user": {
+          "type": ["object", "null"],
+          "required": ["name", "role"],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "role": {
+              "$ref": "#/$defs/Role"
+            },
+            "guest": {
+              "const": true,
+              "description": "Who looks without an account, with a code (POST /session/guest)."
+            }
+          }
+        }
+      }
+    },
+    "GuestCode": {
+      "type": "object",
+      "required": ["code"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "additionalProperties": false
+    },
+    "Guests": {
+      "description": "Who looks without an account.",
+      "type": "object",
+      "required": ["code", "seconds", "phones", "looking"],
+      "properties": {
+        "code": {
+          "type": ["string", "null"],
+          "description": "For POST /session/guest. The pages read it after `#look=` in their address. null when there is none."
+        },
+        "seconds": {
+          "type": ["integer", "null"],
+          "description": "What is left of it."
+        },
+        "phones": {
+          "type": "integer",
+          "description": "How many have it."
+        },
+        "looking": {
+          "type": "integer",
+          "description": "How many of them look now."
+        }
+      }
+    },
+    "Login": {
+      "type": "object",
+      "required": ["password"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": "admin"
+        },
+        "password": {
+          "type": "string",
+          "format": "password",
+          "description": "Never logged, returned or put on the bus."
+        }
+      },
+      "additionalProperties": false
+    },
+    "CommandLogPage": {
+      "type": "object",
+      "required": ["entries"],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CommandLogEntry"
+          }
+        },
+        "next_before": {
+          "type": ["integer", "null"],
+          "description": "Pass as `before` to read the older page; null at the start of the log."
+        }
+      }
+    },
+    "CommandLogEntry": {
+      "description": "One line of the command log. Every call that acts on the instrument writes one, accepted or refused. Not logged: calls without a valid login, which do nothing, reads, signing in and out, accounts and passwords, and commands sent on the bus by the pages that do not use this API yet.",
+      "type": "object",
+      "required": [
+        "id",
+        "at",
+        "user",
+        "role",
+        "client",
+        "operation",
+        "parameters",
+        "result"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Increasing, never reused."
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "UTC time the call was received."
+        },
+        "user": {
+          "type": ["string", "null"],
+          "description": "Login name of the caller; null when there was no valid login."
+        },
+        "role": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Role"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "client": {
+          "type": "string",
+          "description": "Value of the X-PlanktoScope-Client header (for example `interface/2027.1.0` or `script/my-sampler`), else the User-Agent, else `unknown`."
+        },
+        "operation": {
+          "type": "string",
+          "description": "The operationId from openapi.yaml.",
+          "examples": ["setLight"]
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Only the path and body fields that this operation's schema knows. A field marked as a secret (`format: password`) is replaced by `<secret>`. `unknown_fields` gives the number of the others, without their names. A long value is cut.",
+          "additionalProperties": true
+        },
+        "confirmed": {
+          "type": "boolean",
+          "description": "True when the call carried a valid X-Confirm token."
+        },
+        "result": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": {
+              "type": "integer",
+              "description": "HTTP status returned."
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "done",
+                "accepted",
+                "refused",
+                "failed",
+                "confirmation-required"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "description": "As Problem.detail: never a secret value."
+            }
+          }
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "Accepted": {
+      "description": "A command the device has received and started. The outcome arrives on the event stream.",
+      "type": "object",
+      "required": ["accepted"],
+      "properties": {
+        "accepted": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "Written": {
+      "description": "Answer of a partial write. A write is all or nothing: either every key is written, or the call fails with a Problem whose `refused` names the bad keys and nothing is written.",
+      "type": "object",
+      "required": ["written"],
+      "properties": {
+        "written": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ConfirmationRequest": {
+      "description": "Returned with HTTP 428 by a destructive call made without a valid confirmation. Nothing was done. The client shows `summary` (and `effects`) to the person, then repeats the same call, same body, with the header `X-Confirm: <token>` before `expires_at`. A token is valid once, for this exact call and this exact body, for this user. If what it would do has changed since, the confirmed call answers 409 and does nothing.",
+      "type": "object",
+      "required": ["token", "expires_at", "summary"],
+      "properties": {
+        "token": {
+          "type": "string",
+          "minLength": 16
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "summary": {
+          "type": "string",
+          "description": "One sentence: what will happen if confirmed."
+        },
+        "effects": {
+          "description": "What the call removes, changes or stops, one line each.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

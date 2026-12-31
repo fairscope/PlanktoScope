@@ -1,0 +1,1511 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://planktoscope.community/api/v1/schemas/system.json",
+  "title": "PlanktoScope API v1: the machine, its storage, setup, power and updates",
+  "$defs": {
+    "MachineInfo": {
+      "description": "What the instrument is: its hardware, its names, its serial number and its software.",
+      "type": "object",
+      "required": [
+        "hardware_version",
+        "machine_name",
+        "hostname",
+        "serial_number",
+        "software_version"
+      ],
+      "properties": {
+        "hardware_version": {
+          "type": ["string", "null"],
+          "examples": ["v3.0", "v2.6"]
+        },
+        "machine_name": {
+          "type": "string",
+          "examples": ["calm-copepod"]
+        },
+        "hostname": {
+          "type": "string"
+        },
+        "serial_number": {
+          "type": ["string", "null"],
+          "description": "From the HAT memory; null when the board has none."
+        },
+        "software_version": {
+          "type": "string"
+        }
+      }
+    },
+    "Storage": {
+      "description": "How many images and objects are under /home/pi/data, and the space of the filesystem that holds /home/pi, in whole percents.",
+      "type": "object",
+      "required": [
+        "image_acquired",
+        "object_segmented",
+        "storage_percent_used",
+        "storage_percent_free"
+      ],
+      "properties": {
+        "image_acquired": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "object_segmented": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "storage_percent_used": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "storage_percent_free": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "storage_bytes_total": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The size of the filesystem, in bytes."
+        },
+        "storage_bytes_free": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "What is free in it for the instrument, in bytes."
+        },
+        "image_bytes": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "What an image takes, in bytes, with its share of all that the segmentation made. Null while there is no image."
+        }
+      }
+    },
+    "Setup": {
+      "description": "The region and the clock settings shown by the first start.",
+      "type": "object",
+      "required": ["region", "timezone"],
+      "properties": {
+        "region": {
+          "type": "string"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "timezones": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "user_setup": {
+          "type": "boolean",
+          "description": "True once first-run setup was acknowledged."
+        },
+        "interface_timezone": {
+          "type": ["string", "null"],
+          "description": "Time zone the interface shows times in; `timezone` is the system's, which stays UTC."
+        },
+        "clock_utc": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The instrument's clock when it answered."
+        }
+      },
+      "additionalProperties": true
+    },
+    "LedOperatingTime": {
+      "description": "Lamp operating time kept in the HAT memory (EEPROM custom_data.led_operating_time). It is the only record of how long the lamp has been on.",
+      "type": "object",
+      "required": ["seconds"],
+      "properties": {
+        "seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "null when the board has no HAT memory."
+        }
+      }
+    },
+    "UpdateStatus": {
+      "description": "State of the system updater (RAUC D-Bus properties, as published on `software-updater/status`).",
+      "type": "object",
+      "properties": {
+        "Operation": {
+          "type": "string",
+          "examples": ["idle", "installing"]
+        },
+        "LastError": {
+          "type": "string"
+        },
+        "Progress": {
+          "type": "array",
+          "description": "[percent, message, depth], as RAUC reports it.",
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "update_available": {
+          "description": "Result of the last check (`software-updater/update-available`); null before the first check.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/BundleInfo"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "BundleInfo": {
+      "type": "object",
+      "required": ["version", "compatible"],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "build": {
+          "type": "string"
+        },
+        "compatible": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        }
+      }
+    },
+    "HatMemory": {
+      "description": "Content of the PlanktoScope HAT memory, as the factory page reads and writes it.",
+      "type": "object",
+      "required": ["custom_data"],
+      "properties": {
+        "product_uuid": {
+          "type": "string"
+        },
+        "product_id": {
+          "type": "string"
+        },
+        "product_ver": {
+          "type": "string"
+        },
+        "vendor": {
+          "type": "string"
+        },
+        "product": {
+          "type": "string"
+        },
+        "current_supply": {
+          "type": "integer"
+        },
+        "dt_blob": {
+          "type": "string"
+        },
+        "custom_data": {
+          "type": "object",
+          "required": ["hardware_version"],
+          "properties": {
+            "serial_number": {
+              "type": "string"
+            },
+            "hardware_version": {
+              "type": "string"
+            },
+            "eeprom_version": {
+              "type": "integer"
+            },
+            "led_operating_time": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "Clock": {
+      "type": "object",
+      "required": ["clock_utc"],
+      "properties": {
+        "clock_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "takes_timezone": {
+          "type": "boolean",
+          "description": "True when the interface has no time zone, and would take that of an operator's browser (POST /machine/timezone)."
+        }
+      }
+    },
+    "Health": {
+      "description": "Readings of the running system (null when one cannot be read) and life counters kept through updates.",
+      "type": "object",
+      "required": [
+        "uptime_seconds",
+        "temperature_c",
+        "undervoltage",
+        "memory",
+        "counters"
+      ],
+      "properties": {
+        "uptime_seconds": {
+          "type": ["number", "null"]
+        },
+        "temperature_c": {
+          "type": ["number", "null"]
+        },
+        "undervoltage": {
+          "type": ["object", "null"],
+          "properties": {
+            "now": {
+              "type": "boolean"
+            },
+            "since_boot": {
+              "type": ["boolean", "null"]
+            }
+          }
+        },
+        "memory": {
+          "type": ["object", "null"],
+          "properties": {
+            "total_bytes": {
+              "type": "integer"
+            },
+            "available_bytes": {
+              "type": ["integer", "null"]
+            }
+          }
+        },
+        "counters": {
+          "type": "object",
+          "required": [
+            "restarts",
+            "faults",
+            "acquisitions",
+            "images",
+            "pumped_ml"
+          ],
+          "properties": {
+            "restarts": {
+              "type": "number",
+              "minimum": 0
+            },
+            "faults": {
+              "type": "number",
+              "minimum": 0
+            },
+            "acquisitions": {
+              "type": "number",
+              "minimum": 0
+            },
+            "images": {
+              "type": "number",
+              "minimum": 0
+            },
+            "pumped_ml": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "Parts": {
+      "description": "`GET /machine/parts`: what each part of the instrument says of itself. A part that does not answer is null.",
+      "type": "object",
+      "required": ["programs", "on", "camera_found", "lamp", "calibration"],
+      "additionalProperties": false,
+      "properties": {
+        "on": {
+          "type": "object",
+          "description": "What is on, or turns, at this moment. null: the part has said nothing, or this model has none.",
+          "required": ["lamp", "bubbler", "pump"],
+          "additionalProperties": false,
+          "properties": {
+            "lamp": {
+              "type": ["boolean", "null"]
+            },
+            "bubbler": {
+              "type": ["boolean", "null"]
+            },
+            "pump": {
+              "type": ["boolean", "null"]
+            }
+          }
+        },
+        "programs": {
+          "type": "array",
+          "description": "The programs of the PlanktoScope; empty when they cannot be read.",
+          "items": {
+            "type": "object",
+            "required": ["name", "running", "restarts"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "examples": ["camera"]
+              },
+              "running": {
+                "type": "boolean"
+              },
+              "restarts": {
+                "type": ["integer", "null"],
+                "description": "How many times the program was started again after it failed."
+              }
+            }
+          }
+        },
+        "camera_found": {
+          "type": ["boolean", "null"],
+          "description": "null when the camera program has said nothing."
+        },
+        "lamp": {
+          "type": "object",
+          "required": ["level", "seconds"],
+          "additionalProperties": false,
+          "properties": {
+            "level": {
+              "type": ["number", "null"],
+              "description": "The level of the last use, from 0 to 1."
+            },
+            "seconds": {
+              "type": ["number", "null"],
+              "description": "How long the lamp has been on in its life."
+            }
+          }
+        },
+        "calibration": {
+          "type": "object",
+          "required": ["camera", "pixel_size", "pump_steps_per_ml"],
+          "additionalProperties": false,
+          "properties": {
+            "camera": {
+              "type": ["boolean", "null"]
+            },
+            "pixel_size": {
+              "type": ["boolean", "null"]
+            },
+            "pump_steps_per_ml": {
+              "type": ["number", "null"]
+            }
+          }
+        }
+      }
+    },
+    "Help": {
+      "description": "`GET /machine/help`: what a request for help says of the instrument. A part that does not answer is null.",
+      "type": "object",
+      "required": [
+        "made_at",
+        "machine",
+        "health",
+        "storage",
+        "programs",
+        "camera_found",
+        "lamp",
+        "calibration",
+        "update_error",
+        "log"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "made_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "machine": {
+          "type": ["object", "null"],
+          "required": [
+            "machine_name",
+            "serial_number",
+            "hardware_version",
+            "software_version"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "machine_name": {
+              "type": ["string", "null"]
+            },
+            "serial_number": {
+              "type": ["string", "null"]
+            },
+            "hardware_version": {
+              "type": ["string", "null"]
+            },
+            "software_version": {
+              "type": ["string", "null"]
+            }
+          }
+        },
+        "health": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Health"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "storage": {
+          "type": ["object", "null"],
+          "required": ["percent_used", "bytes_free"],
+          "additionalProperties": false,
+          "properties": {
+            "percent_used": {
+              "type": ["number", "null"]
+            },
+            "bytes_free": {
+              "type": ["number", "null"]
+            }
+          }
+        },
+        "programs": { "$ref": "#/$defs/Parts/properties/programs" },
+        "camera_found": { "$ref": "#/$defs/Parts/properties/camera_found" },
+        "lamp": { "$ref": "#/$defs/Parts/properties/lamp" },
+        "calibration": { "$ref": "#/$defs/Parts/properties/calibration" },
+        "update_error": {
+          "type": ["string", "null"],
+          "description": "Why the last software update failed."
+        },
+        "log": {
+          "type": ["string", "null"],
+          "description": "The programs of the PlanktoScope and the kernel, since the last start, without passwords and addresses, and without the names that the instrument knows, except a name made only of digits or of one character. Times are UTC."
+        }
+      }
+    },
+    "FirstStart": {
+      "description": "Where the first start is. Its markers only move forward.",
+      "type": "object",
+      "required": ["first_start_screens", "guided_sample"],
+      "properties": {
+        "first_start_screens": {
+          "type": "boolean"
+        },
+        "guided_sample": {
+          "enum": ["done", "dismissed", null]
+        },
+        "first_start_values": {
+          "type": "boolean"
+        },
+        "first_start_step": {
+          "type": ["string", "null"],
+          "description": "The screen the person was on, in the interface's own word. Null when none was kept, and once the screens were shown to the end. It moves both ways."
+        }
+      }
+    },
+    "FirstStartStep": {
+      "description": "The first-start screen the person is on, in the interface's own word.",
+      "type": "object",
+      "required": ["step"],
+      "properties": {
+        "step": {
+          "type": "string",
+          "pattern": "^[a-z][a-z-]{0,31}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ClockWrite": {
+      "description": "Body of PUT /api/v1/machine/clock. Refused while an acquisition or a segmentation runs.",
+      "type": "object",
+      "required": ["utc_now"],
+      "properties": {
+        "utc_now": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Milliseconds since 1970, UTC."
+        }
+      },
+      "additionalProperties": false
+    },
+    "ClockWritten": {
+      "type": "object",
+      "required": ["date", "clock_utc"],
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "`set`, or why the clock was left as it is."
+        },
+        "clock_utc": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "FirstStartMark": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["marker"],
+          "properties": {
+            "marker": {
+              "enum": ["first_start_screens", "first_start_left"]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["marker", "outcome"],
+          "properties": {
+            "marker": {
+              "const": "guided_sample"
+            },
+            "outcome": {
+              "enum": ["done", "dismissed"]
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "PowerCommand": {
+      "description": "Body of POST /api/v1/machine/power.",
+      "type": "object",
+      "required": ["action"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["reboot", "poweroff"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "PowerWhenDone": {
+      "description": "Whether the instrument turns itself off once what is under way is over.",
+      "type": "object",
+      "required": ["on", "seconds"],
+      "properties": {
+        "on": {
+          "type": "boolean"
+        },
+        "seconds": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "The seconds that are left before it does. Null while something is under way."
+        }
+      }
+    },
+    "PowerWhenDoneSet": {
+      "description": "Body of PUT /api/v1/machine/power/when-done.",
+      "type": "object",
+      "required": ["on"],
+      "properties": {
+        "on": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Logbook": {
+      "description": "What was done to the instrument, newest first.",
+      "type": "object",
+      "required": ["entries"],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LogbookEntry"
+          }
+        }
+      }
+    },
+    "LogbookEntry": {
+      "type": "object",
+      "required": ["id", "at", "kind", "value", "by"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "By the clock of the instrument."
+        },
+        "kind": {
+          "enum": [
+            "note",
+            "pump",
+            "pixel-size",
+            "white-balance",
+            "lamp",
+            "software"
+          ]
+        },
+        "value": {
+          "description": "`note`: the words of a person. `pump`: the steps per mL. `pixel-size`: `magnification`, and `um`, null when the factory value applies again. `white-balance`: `red` and `blue`; null when the factory gains apply again. `lamp`: the seconds that the lamp before this one was on. `software`: the version.",
+          "type": ["string", "number", "object", "null"]
+        },
+        "by": {
+          "type": ["string", "null"],
+          "description": "The login of who wrote the note. Null for what writes itself, and after a factory reset."
+        }
+      }
+    },
+    "LogbookNote": {
+      "description": "Body of POST /api/v1/machine/logbook.",
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UpdateInstall": {
+      "description": "Body of POST /api/v1/update/install. `source: uploaded` installs the bundle last sent to POST /api/v1/update/upload; `source: available` installs the bundle named by the last update check. v1 takes no free URL: an instrument installs only a bundle it has already inspected and shown to the person.",
+      "type": "object",
+      "required": ["source"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["uploaded", "available"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "FirstStartValues": {
+      "description": "The browser's date and time zone, taken once at first start. `country` only when a person chose it: the instrument finds the country of a time zone by itself.",
+      "type": "object",
+      "required": ["utc_now", "timezone"],
+      "properties": {
+        "utc_now": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "FirstStartPreviewRequest": {
+      "description": "The browser's time zone.",
+      "type": "object",
+      "required": ["timezone"],
+      "properties": {
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "additionalProperties": false
+    },
+    "TimezoneGiven": {
+      "description": "The time zone of a browser, or the one that was chosen.",
+      "type": "object",
+      "required": ["timezone"],
+      "properties": {
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "additionalProperties": false
+    },
+    "TimezoneKept": {
+      "type": "object",
+      "required": ["timezone"],
+      "properties": {
+        "timezone": {
+          "type": ["string", "null"],
+          "description": "The time zone of the interface now; null when the instrument did not know the one that was given."
+        }
+      }
+    },
+    "FirstStartPreview": {
+      "description": "What the instrument would take now: everything on a new one, the date alone on one that is already set up, nothing once the first start is over.",
+      "type": "object",
+      "required": ["window", "timezone", "country"],
+      "properties": {
+        "window": {
+          "enum": ["all", "date", "closed"]
+        },
+        "timezone": {
+          "type": ["string", "null"],
+          "description": "The name the instrument uses. Null when it does not know this time zone."
+        },
+        "country": {
+          "type": ["string", "null"],
+          "description": "Null when the time zone does not say which."
+        }
+      }
+    },
+    "FirstStartTaken": {
+      "type": "object",
+      "required": ["accepted", "date", "timezone", "country"],
+      "properties": {
+        "accepted": {
+          "enum": ["all", "date"]
+        },
+        "date": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "clock_utc": {
+          "type": "string",
+          "format": "date-time",
+          "description": "What the clock of the instrument reads after that."
+        }
+      }
+    },
+    "Passwords": {
+      "description": "Which passwords the owner has chosen: false for one that is still that of every new instrument.",
+      "type": "object",
+      "required": ["wifi", "system"],
+      "properties": {
+        "wifi": {
+          "type": "boolean",
+          "description": "The password of the instrument's own Wi-Fi."
+        },
+        "system": {
+          "type": "boolean",
+          "description": "The password of the system account, `pi`."
+        },
+        "system_of_admin": { "$ref": "#/$defs/SystemOfAdmin" },
+        "system_waits": { "$ref": "#/$defs/SystemWaits" },
+        "wifi_waits": { "$ref": "#/$defs/WifiWaits" }
+      }
+    },
+    "WifiWaits": {
+      "description": "Only there while the Wi-Fi still asks for the former password: the new one was to wait for the next start of the instrument, or could not be written.",
+      "const": true
+    },
+    "SystemOfAdmin": {
+      "description": "Only there while the system has the password of the administrator, and takes the next one too: that of an instrument whose first start was made with this version, until `system` is given.",
+      "const": true
+    },
+    "SystemWaits": {
+      "description": "Only there on an instrument that was new or reset, until the password of its system is chosen: SSH and Cockpit are closed.",
+      "const": true
+    },
+    "PasswordsChange": {
+      "description": "Body of PUT /api/v1/machine/passwords: both, or one of them.",
+      "type": "object",
+      "anyOf": [{ "required": ["wifi"] }, { "required": ["system"] }],
+      "properties": {
+        "wifi": {
+          "type": "string",
+          "format": "password",
+          "minLength": 8,
+          "maxLength": 63,
+          "writeOnly": true,
+          "description": "For the instrument's own Wi-Fi. A v3.0 shows it on its screen. Printable ASCII, no space at either end, not the factory one, and not the same as the other. Never on the bus, in an answer, in an event, in the command log, in the system journal (which operators can read) or in the arguments of a system command."
+        },
+        "system": {
+          "type": "string",
+          "format": "password",
+          "minLength": 8,
+          "maxLength": 63,
+          "writeOnly": true,
+          "description": "For the system account, `pi`: SSH and Cockpit. It then stays as it is when that of the administrator changes. Printable ASCII, no space at either end, not the factory one, and not the same as the other. Never on the bus, in an answer, in an event, in the command log, in the system journal (which operators can read) or in the arguments of a system command."
+        },
+        "wifi_at_next_start": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keep the password of the Wi-Fi, and give it at the next start of the instrument only: nobody on its Wi-Fi is cut from it. `applied` is then false."
+        }
+      },
+      "additionalProperties": false
+    },
+    "PasswordsChanged": {
+      "type": "object",
+      "required": ["wifi", "system", "applied", "wifi_restarts"],
+      "properties": {
+        "wifi": {
+          "type": "boolean",
+          "description": "The password of the instrument's own Wi-Fi."
+        },
+        "system": {
+          "type": "boolean",
+          "description": "The password of the system account, `pi`."
+        },
+        "system_of_admin": { "$ref": "#/$defs/SystemOfAdmin" },
+        "system_waits": { "$ref": "#/$defs/SystemWaits" },
+        "wifi_waits": { "$ref": "#/$defs/WifiWaits" },
+        "applied": {
+          "type": "boolean",
+          "description": "False when the system did not take them now: they are kept, and its next start gives them."
+        },
+        "wifi_restarts": {
+          "type": "boolean",
+          "description": "The instrument's own Wi-Fi starts again: join it again with the new password."
+        }
+      }
+    },
+    "Registration": {
+      "description": "What the instrument has of its registration with FairScope. Never the whole address.",
+      "type": "object",
+      "required": [
+        "state",
+        "ask",
+        "email_masked",
+        "name",
+        "organisation",
+        "news",
+        "eplankton_invitation",
+        "saved_at",
+        "sent_at"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "description": "`waiting`: kept, not sent yet. `deleting`: deleted here, FairScope still has to be told.",
+          "enum": ["none", "waiting", "sent", "deleting"]
+        },
+        "ask": {
+          "type": "boolean",
+          "description": "It was put off, and its time has come again."
+        },
+        "email_masked": {
+          "type": ["string", "null"],
+          "description": "The first letter and the domain: `t…@lab.org`.",
+          "x-planktoscope-private": true
+        },
+        "name": {
+          "type": ["string", "null"],
+          "description": "Who registered it, if given.",
+          "x-planktoscope-private": true
+        },
+        "organisation": {
+          "type": ["string", "null"],
+          "description": "If given.",
+          "x-planktoscope-private": true
+        },
+        "news": {
+          "type": "boolean",
+          "description": "FairScope may send its news."
+        },
+        "eplankton_invitation": {
+          "type": "boolean",
+          "description": "An invitation to ePlankton was asked. FairScope is not told."
+        },
+        "saved_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "The last change."
+        },
+        "sent_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "When FairScope received it as it is now."
+        }
+      }
+    },
+    "Feedback": {
+      "description": "Body of POST /api/v1/feedback.",
+      "type": "object",
+      "required": ["kind", "text"],
+      "properties": {
+        "kind": {
+          "enum": ["problem", "idea"]
+        },
+        "text": {
+          "type": "string",
+          "description": "What the person wrote.",
+          "minLength": 1,
+          "maxLength": 4000,
+          "pattern": "\\S",
+          "writeOnly": true,
+          "x-planktoscope-private": true
+        },
+        "page": {
+          "type": "string",
+          "description": "The name of the page it was written on, as in the menu.",
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9 ?()-]+$"
+        },
+        "named": {
+          "type": "boolean",
+          "description": "Published under the GitHub account of who sends it. Left out: without a name."
+        },
+        "acquisition": {
+          "type": "string",
+          "description": "Only with `named`: the settings of the last acquisition, as `GET /feedback/extras` gave them.",
+          "minLength": 1,
+          "maxLength": 4000,
+          "writeOnly": true,
+          "x-planktoscope-private": true
+        },
+        "log": {
+          "type": "string",
+          "description": "Only with `named`: the log of the last minutes, as `GET /feedback/extras` gave it.",
+          "minLength": 1,
+          "maxLength": 20000,
+          "writeOnly": true,
+          "x-planktoscope-private": true
+        },
+        "picture": {
+          "type": "string",
+          "description": "Only with `named`: a picture of the page, a PNG or a JPEG as a data URL, as the person saw it before it was sent.",
+          "maxLength": 274000,
+          "pattern": "^data:image/(png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$",
+          "writeOnly": true,
+          "x-planktoscope-private": true
+        },
+        "place": {
+          "type": "string",
+          "description": "Only with `picture`: what is outlined in it, in words.",
+          "minLength": 1,
+          "maxLength": 200,
+          "writeOnly": true,
+          "x-planktoscope-private": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "FeedbackExtras": {
+      "description": "`GET /feedback/extras`: what can go with a feedback under one's own name.",
+      "type": "object",
+      "required": ["acquisition", "log"],
+      "properties": {
+        "acquisition": {
+          "type": ["string", "null"],
+          "description": "The settings of the last acquisition, one on each line; null without one."
+        },
+        "log": {
+          "type": ["string", "null"],
+          "description": "The log of the last ten minutes; null when there is none, or when the names in it could not be known."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Github": {
+      "description": "`GET /github`: the GitHub account of who asks.",
+      "type": "object",
+      "required": ["name", "over", "code", "problem", "waiting", "last_issue"],
+      "properties": {
+        "name": {
+          "type": ["string", "null"],
+          "description": "The name of the account; null when none is connected."
+        },
+        "over": {
+          "type": "boolean",
+          "description": "GitHub does not take the key any more: the account has to be connected again."
+        },
+        "code": {
+          "description": "What to type on GitHub, while the instrument waits for it.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": ["code", "address", "until"],
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "string",
+                  "description": "The page of GitHub where it is typed."
+                },
+                "until": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "problem": {
+          "type": ["string", "null"],
+          "description": "Why the last code did not connect an account."
+        },
+        "waiting": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many feedbacks under this name are not published yet."
+        },
+        "last_issue": {
+          "type": ["integer", "null"],
+          "description": "The number, on GitHub, of the last one that this login published; null since the start of the instrument."
+        }
+      },
+      "additionalProperties": false
+    },
+    "GuidedTests": {
+      "description": "`GET /guided-tests`.",
+      "type": "object",
+      "required": ["name", "tests", "results"],
+      "properties": {
+        "name": {
+          "type": ["string", "null"],
+          "description": "The GitHub account of who asks; null when none is connected."
+        },
+        "tests": {
+          "type": "array",
+          "description": "Those to do.",
+          "items": {
+            "description": "A test.",
+            "type": "object",
+            "required": ["issue", "id", "title", "minutes", "needs", "steps"],
+            "properties": {
+              "issue": {
+                "type": "integer"
+              },
+              "id": {
+                "type": "integer",
+                "description": "It changes when the test is written again."
+              },
+              "title": {
+                "type": "string"
+              },
+              "minutes": {
+                "type": "integer"
+              },
+              "needs": {
+                "type": "array",
+                "description": "What the tester must have beside the instrument; empty when it is enough.",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "steps": {
+                "type": "array",
+                "description": "In order; the last one is the question.",
+                "items": {
+                  "description": "One thing to do; at most one of its fields besides `says` and `note`.",
+                  "type": "object",
+                  "required": ["says"],
+                  "properties": {
+                    "says": {
+                      "type": "string"
+                    },
+                    "page": {
+                      "type": "string",
+                      "description": "Done once this page is open."
+                    },
+                    "press": {
+                      "type": "string",
+                      "description": "Done once the control of this name is pressed."
+                    },
+                    "wait": {
+                      "description": "Done once this many images are taken, or the acquisition is over.",
+                      "oneOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "const": "end"
+                        }
+                      ]
+                    },
+                    "fill": {
+                      "description": "A field of the page, and what to type in it.",
+                      "type": "object",
+                      "required": ["name", "value"],
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "back": {
+                      "type": "string",
+                      "description": "The field that has what it had before."
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "results": {
+          "type": "array",
+          "description": "Those that were answered last.",
+          "items": {
+            "description": "A test that is over.",
+            "type": "object",
+            "required": ["issue", "title", "yes", "by"],
+            "properties": {
+              "issue": {
+                "type": "integer"
+              },
+              "title": {
+                "type": "string"
+              },
+              "yes": {
+                "type": "boolean"
+              },
+              "by": {
+                "type": "string",
+                "description": "The GitHub account of who answered."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "GuidedTestAnswer": {
+      "description": "Body of `POST /guided-tests/answer`.",
+      "type": "object",
+      "required": ["issue", "id", "yes"],
+      "properties": {
+        "issue": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "id": {
+          "type": "integer",
+          "description": "That of the test, as `GET /guided-tests` gave it.",
+          "minimum": 1
+        },
+        "yes": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string",
+          "description": "What the person saw. Needed with a no.",
+          "minLength": 1,
+          "maxLength": 4000,
+          "pattern": "\\S",
+          "writeOnly": true,
+          "x-planktoscope-private": true
+        },
+        "page": {
+          "type": "string",
+          "description": "The name of the page it was written on, as in the menu.",
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9 ?()-]+$"
+        },
+        "picture": {
+          "type": "string",
+          "description": "A picture of the page, a PNG or a JPEG as a data URL.",
+          "maxLength": 274000,
+          "pattern": "^data:image/(png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$",
+          "writeOnly": true,
+          "x-planktoscope-private": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "GuidedTestAnswered": {
+      "description": "What the answer became.",
+      "type": "object",
+      "required": ["name", "address"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The GitHub account it is under."
+        },
+        "address": {
+          "type": "string",
+          "description": "Its page on GitHub."
+        }
+      },
+      "additionalProperties": false
+    },
+    "RegistrationChange": {
+      "description": "Body of PUT /api/v1/registration.",
+      "type": "object",
+      "required": ["terms", "news"],
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Left out: the one it has stays.",
+          "maxLength": 254,
+          "writeOnly": true,
+          "x-planktoscope-private": true
+        },
+        "name": {
+          "type": ["string", "null"],
+          "description": "Optional.",
+          "maxLength": 200,
+          "x-planktoscope-private": true
+        },
+        "organisation": {
+          "type": ["string", "null"],
+          "description": "Optional.",
+          "maxLength": 200,
+          "x-planktoscope-private": true
+        },
+        "terms": {
+          "const": true,
+          "description": "FairScope's registration terms are accepted."
+        },
+        "news": {
+          "type": "boolean",
+          "description": "FairScope may send its news."
+        },
+        "eplankton_invitation": {
+          "type": "boolean",
+          "description": "Invite this address to ePlankton, which is another company."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Telemetry": {
+      "description": "The answer about the status of the instrument.",
+      "type": "object",
+      "required": ["answer", "sends", "ask", "answered_at", "last_sent_at"],
+      "properties": {
+        "answer": {
+          "enum": ["yes", "no", null],
+          "description": "Null: not answered."
+        },
+        "sends": {
+          "type": "boolean",
+          "description": "It sends its status: after a yes, or while nobody has answered on an instrument that FairScope has set to send it."
+        },
+        "ask": {
+          "type": "boolean",
+          "description": "The question is open."
+        },
+        "answered_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "When it was answered."
+        },
+        "last_sent_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "The last status that FairScope received."
+        }
+      }
+    },
+    "TelemetryAnswer": {
+      "description": "Body of PUT /api/v1/telemetry.",
+      "type": "object",
+      "required": ["answer"],
+      "properties": {
+        "answer": {
+          "enum": ["yes", "no"],
+          "description": "No: nothing is sent."
+        }
+      },
+      "additionalProperties": false
+    },
+    "RemoteHelpStart": {
+      "description": "Body of POST /api/v1/remote-help.",
+      "type": "object",
+      "required": ["code"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 32,
+          "format": "password",
+          "description": "The support code of the ticket: eight letters and digits, with or without a space or a dash."
+        },
+        "devices": {
+          "type": "boolean",
+          "description": "Try the lamp and motors: FairScope can turn the lamp on, and move the focus and the pump. False when it is not given."
+        },
+        "repair": {
+          "type": "boolean",
+          "description": "Repair the system: FairScope can open a terminal, which can change everything. False when it is not given."
+        }
+      },
+      "additionalProperties": false
+    },
+    "RemoteHelp": {
+      "description": "GET /api/v1/remote-help: whether FairScope is connected, and what it may do.",
+      "type": "object",
+      "required": ["available", "state"],
+      "properties": {
+        "available": {
+          "type": "boolean",
+          "description": "False while this software has no FairScope server to connect to: nothing can then be opened."
+        },
+        "can_repair": {
+          "type": "boolean",
+          "description": "Whether \"repair\" can be allowed."
+        },
+        "state": {
+          "enum": ["closed", "opening", "open", "closing"],
+          "description": "In \"open\", FairScope can come in. Nothing listens and nothing calls out in \"closed\"."
+        },
+        "problem": {
+          "type": "string",
+          "description": "The last connection did not close completely, in a sentence."
+        },
+        "by": {
+          "type": "string",
+          "description": "The account that let FairScope in."
+        },
+        "devices": {
+          "type": "boolean",
+          "description": "The lamp and the motors are allowed."
+        },
+        "repair": {
+          "type": "boolean",
+          "description": "The terminal is allowed."
+        },
+        "connected": {
+          "type": "boolean",
+          "description": "False while the network is lost. It can come back until the end."
+        },
+        "ends_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "When it closes by itself, by the clock of the instrument."
+        },
+        "seconds_left": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "The same, in seconds from this answer."
+        },
+        "last": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RemoteHelpAct"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The last thing that FairScope did."
+        }
+      },
+      "additionalProperties": false
+    },
+    "RemoteHelpAct": {
+      "description": "One thing that FairScope did.",
+      "type": "object",
+      "required": ["at", "what"],
+      "properties": {
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "what": {
+          "type": "string",
+          "description": "In words, as \"Lamp on, level 0.40\"."
+        }
+      },
+      "additionalProperties": false
+    },
+    "RemoteHelpSessions": {
+      "description": "GET /api/v1/remote-help/sessions: the fifty last ones, the latest first.",
+      "type": "object",
+      "required": ["sessions"],
+      "properties": {
+        "sessions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "began_at",
+              "ended_at",
+              "by",
+              "devices",
+              "repair",
+              "end",
+              "did"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The number that FairScope has for it too."
+              },
+              "began_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "ended_at": {
+                "type": ["string", "null"],
+                "format": "date-time",
+                "description": "null while it is open. After a power cut, the time of the last thing known."
+              },
+              "by": {
+                "type": "string",
+                "description": "The account that let FairScope in."
+              },
+              "devices": {
+                "type": "boolean",
+                "description": "The lamp and the motors were allowed."
+              },
+              "repair": {
+                "type": "boolean",
+                "description": "The terminal was allowed. What was done in it is not in this list."
+              },
+              "end": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "required": ["how"],
+                    "properties": {
+                      "how": {
+                        "enum": [
+                          "stopped",
+                          "time",
+                          "fairscope",
+                          "failed",
+                          "off"
+                        ],
+                        "description": "Stopped by somebody, at the end of the hour, by FairScope, not opened, or the instrument was turned off."
+                      },
+                      "by": {
+                        "type": "string",
+                        "description": "Who stopped it."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "How it ended."
+              },
+              "did": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/RemoteHelpAct"
+                },
+                "description": "What FairScope did with the lamp and the motors."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

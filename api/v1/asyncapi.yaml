@@ -1,0 +1,336 @@
+asyncapi: 3.0.0
+info:
+  title: PlanktoScope API events
+  version: 1.0.0
+  description: |
+    The live event stream of API v1: `GET /api/v1/events`, Server-Sent Events,
+    same login as the HTTP calls (openapi.yaml). The gateway reads the internal
+    MQTT bus and sends each change as one SSE message:
+
+        event: devices.pump
+        id: 1042
+        data: {"status":"Started","duration":12.5}
+
+    - On connect, the gateway sends `gateway`, then the current value of every
+      state channel asked for (what the bus keeps retained), then live changes.
+      A client never has to ask for a state it subscribes to.
+    - Channels marked `x-planktoscope-rate: high` are sent only when asked for
+      by name in `?channels=`.
+    - Payloads are the shapes of `schemas/*.json`, unchanged from what the
+      services publish, except that a bare string status becomes `{status}`.
+    - `x-planktoscope-mqtt` names the internal topic each channel comes from;
+      clients never see it. Within v1, channels and fields are only added: a
+      client ignores a channel, a field or a value it does not know.
+    - A state with no value yet has the status `Unknown` for the devices and
+      for the acquisition, and is not sent at all for the other channels.
+  license:
+    name: GPL-3.0
+    url: https://www.gnu.org/licenses/gpl-3.0.html
+
+defaultContentType: application/json
+
+servers:
+  gateway:
+    host: '{instrument}'
+    pathname: /api/v1/events
+    protocol: http
+    description: Server-Sent Events (text/event-stream) over the instrument's port 80.
+    variables:
+      instrument:
+        default: planktoscope.local
+    security:
+      - $ref: '#/components/securitySchemes/session'
+
+channels:
+  gateway:
+    address: gateway
+    description: The gateway itself; first message of every connection.
+    messages:
+      gateway: { payload: { $ref: 'schemas/events.json#/$defs/GatewayStatus' } }
+    x-planktoscope-kind: state
+  machine:
+    address: machine
+    description: Machine identity; changes when the hardware version is set.
+    messages:
+      machine: { payload: { $ref: 'schemas/system.json#/$defs/MachineInfo' } }
+    x-planktoscope-mqtt: status/machine
+    x-planktoscope-kind: state
+  machine.storage:
+    address: machine.storage
+    messages:
+      storage: { payload: { $ref: 'schemas/system.json#/$defs/Storage' } }
+    x-planktoscope-mqtt: status/storage
+    x-planktoscope-kind: state
+  machine.lamp-time:
+    address: machine.lamp-time
+    messages:
+      lampTime: { payload: { $ref: 'schemas/events.json#/$defs/LampTime' } }
+    x-planktoscope-mqtt: status/led-operating-time
+    x-planktoscope-kind: state
+  machine.first-start:
+    address: machine.first-start
+    messages:
+      firstStart: { payload: { $ref: 'schemas/system.json#/$defs/FirstStart' } }
+    x-planktoscope-mqtt: status/first-start
+    x-planktoscope-kind: state
+  machine.when-done:
+    address: machine.when-done
+    description: Whether the instrument turns itself off once what is under way is over, and the seconds that are left before it does.
+    messages:
+      whenDone:
+        { payload: { $ref: 'schemas/system.json#/$defs/PowerWhenDone' } }
+    x-planktoscope-mqtt: status/when-done
+    x-planktoscope-kind: state
+  network.wired:
+    address: network.wired
+    messages:
+      wired: { payload: { $ref: 'schemas/network.json#/$defs/Wired' } }
+    x-planktoscope-mqtt: status/network/wired
+    x-planktoscope-kind: state
+  network.wifi:
+    address: network.wifi
+    description: Networks in range, what the radio does, and how the last join ended. Never a password.
+    messages:
+      wifi: { payload: { $ref: 'schemas/network.json#/$defs/WifiStatus' } }
+    x-planktoscope-kind: state
+  state:
+    address: state
+    description: Operator settings that persist.
+    messages:
+      state: { payload: { $ref: 'schemas/config.json#/$defs/DeviceState' } }
+    x-planktoscope-mqtt: status/state
+    x-planktoscope-kind: state
+  config.software:
+    address: config.software
+    messages:
+      softwareConfig:
+        { payload: { $ref: 'schemas/config.json#/$defs/SoftwareConfig' } }
+    x-planktoscope-mqtt: status/software-config
+    x-planktoscope-kind: state
+  config.hardware:
+    address: config.hardware
+    messages:
+      hardwareConfig:
+        { payload: { $ref: 'schemas/config.json#/$defs/HardwareConfig' } }
+    x-planktoscope-mqtt: status/hardware-config
+    x-planktoscope-kind: state
+  config.calibration:
+    address: config.calibration
+    messages:
+      calibration:
+        { payload: { $ref: 'schemas/config.json#/$defs/Calibration' } }
+    x-planktoscope-mqtt: status/calibration
+    x-planktoscope-kind: state
+  config.white-balance:
+    address: config.white-balance
+    messages:
+      whiteBalance:
+        { payload: { $ref: 'schemas/config.json#/$defs/WhiteBalance' } }
+    x-planktoscope-mqtt: status/white-balance
+    x-planktoscope-kind: state
+  calibration.camera:
+    address: calibration.camera
+    description: Each image that the calibration of the camera reads, and how it ends.
+    messages:
+      cameraCalibration:
+        {
+          payload:
+            { $ref: 'schemas/devices.json#/$defs/CameraCalibrationStatus' },
+        }
+    x-planktoscope-mqtt: status/camera-calibration
+    x-planktoscope-kind: state
+  devices.light:
+    address: devices.light
+    messages:
+      light: { payload: { $ref: 'schemas/devices.json#/$defs/OnOffStatus' } }
+    x-planktoscope-mqtt: status/light
+    x-planktoscope-kind: state
+  devices.bubbler:
+    address: devices.bubbler
+    description: HAT v3 only.
+    messages:
+      bubbler: { payload: { $ref: 'schemas/devices.json#/$defs/OnOffStatus' } }
+    x-planktoscope-mqtt: status/bubbler
+    x-planktoscope-kind: state
+  devices.pump:
+    address: devices.pump
+    messages:
+      pump: { payload: { $ref: 'schemas/devices.json#/$defs/MotionStatus' } }
+    x-planktoscope-mqtt: status/pump
+    x-planktoscope-kind: state
+  devices.focus:
+    address: devices.focus
+    messages:
+      focus: { payload: { $ref: 'schemas/devices.json#/$defs/MotionStatus' } }
+    x-planktoscope-mqtt: status/focus
+    x-planktoscope-kind: state
+  devices.sharpness:
+    address: devices.sharpness
+    description: How sharp the view is, a few times a second, while somebody asked for it.
+    messages:
+      sharpness: { payload: { $ref: 'schemas/devices.json#/$defs/Sharpness' } }
+    x-planktoscope-mqtt: status/sharpness
+    x-planktoscope-kind: event
+    x-planktoscope-rate: high
+  devices.camera:
+    address: devices.camera
+    description: Result of a camera settings change.
+    messages:
+      cameraSettings:
+        { payload: { $ref: 'schemas/events.json#/$defs/CameraSettingsResult' } }
+    x-planktoscope-mqtt: status/imager (action settings)
+    x-planktoscope-kind: event
+  acquisition:
+    address: acquisition
+    description: Imager state (Ready, Started, Paused, Resumed, Interrupted, Done, errors).
+    messages:
+      imager: { payload: { $ref: 'schemas/devices.json#/$defs/ImagerStatus' } }
+    x-planktoscope-mqtt: status/imager
+    x-planktoscope-kind: state
+  acquisition.check:
+    address: acquisition.check
+    description: Each image that the check of a sample takes and measures before an acquisition, and how it ends.
+    messages:
+      sampleCheck:
+        { payload: { $ref: 'schemas/devices.json#/$defs/SampleCheckStatus' } }
+    x-planktoscope-mqtt: status/sample-check
+    x-planktoscope-kind: state
+  acquisition.verification:
+    address: acquisition.verification
+    description: Where the verification of a sample is, and its verdict.
+    messages:
+      verification:
+        { payload: { $ref: 'schemas/devices.json#/$defs/VerificationStatus' } }
+    x-planktoscope-mqtt: status/verification
+    x-planktoscope-kind: state
+  acquisition.progress:
+    address: acquisition.progress
+    description: One message per image saved.
+    messages:
+      progress:
+        { payload: { $ref: 'schemas/devices.json#/$defs/ImagerProgress' } }
+    x-planktoscope-mqtt: status/imager (type progress)
+    x-planktoscope-kind: event
+    x-planktoscope-rate: high
+  segmentation.queue:
+    address: segmentation.queue
+    messages:
+      queue:
+        { payload: { $ref: 'schemas/segmentation.json#/$defs/QueueStatus' } }
+    x-planktoscope-mqtt: status/segmentation/queue
+    x-planktoscope-kind: state
+  segmenter:
+    address: segmenter
+    description: Segmenter progress text (Started, Segmenting image i/N, Done...). Not kept by the bus, so a new connection gets the next one only.
+    messages:
+      segmenter:
+        {
+          payload: { $ref: 'schemas/segmentation.json#/$defs/SegmenterStatus' },
+        }
+    x-planktoscope-mqtt: status/segmenter
+    x-planktoscope-kind: event
+  segmenter.object:
+    address: segmenter.object
+    description: One message per object found during a segmentation.
+    messages:
+      object:
+        {
+          payload: { $ref: 'schemas/segmentation.json#/$defs/SegmenterObject' },
+        }
+    x-planktoscope-mqtt: status/segmenter/metric
+    x-planktoscope-kind: event
+    x-planktoscope-rate: high
+  segmenter.found:
+    address: segmenter.found
+    description: One message per image that is segmented.
+    messages:
+      found:
+        { payload: { $ref: 'schemas/segmentation.json#/$defs/SegmenterFound' } }
+    x-planktoscope-mqtt: status/segmenter/found
+    x-planktoscope-kind: event
+    x-planktoscope-rate: high
+  update.status:
+    address: update.status
+    messages:
+      update: { payload: { $ref: 'schemas/system.json#/$defs/UpdateStatus' } }
+    x-planktoscope-mqtt: software-updater/status, software-updater/update-available
+    x-planktoscope-kind: state
+  eplankton.package:
+    address: eplankton.package
+    description: What the package of ePlankton offers on this instrument, whether the account gives it, and what was chosen in it.
+    messages:
+      package: { payload: { $ref: 'schemas/eplankton.json#/$defs/Package' } }
+    x-planktoscope-mqtt: status/eplankton/package
+    x-planktoscope-kind: state
+  eplankton.works:
+    address: eplankton.works
+    description: What the package of ePlankton is doing, and how its last works ended.
+    messages:
+      works: { payload: { $ref: 'schemas/eplankton.json#/$defs/Works' } }
+    x-planktoscope-mqtt: status/eplankton/works
+    x-planktoscope-kind: state
+  remote-help:
+    address: remote-help
+    description: Whether FairScope is connected, until when, and what it did last.
+    messages:
+      remoteHelp: { payload: { $ref: 'schemas/system.json#/$defs/RemoteHelp' } }
+    x-planktoscope-mqtt: status/remote-help
+    x-planktoscope-kind: state
+
+operations:
+  sendGateway: { action: send, channel: { $ref: '#/channels/gateway' } }
+  sendMachine: { action: send, channel: { $ref: '#/channels/machine' } }
+  sendStorage: { action: send, channel: { $ref: '#/channels/machine.storage' } }
+  sendLampTime:
+    { action: send, channel: { $ref: '#/channels/machine.lamp-time' } }
+  sendFirstStart:
+    { action: send, channel: { $ref: '#/channels/machine.first-start' } }
+  sendWhenDone:
+    { action: send, channel: { $ref: '#/channels/machine.when-done' } }
+  sendWired: { action: send, channel: { $ref: '#/channels/network.wired' } }
+  sendWifi: { action: send, channel: { $ref: '#/channels/network.wifi' } }
+  sendState: { action: send, channel: { $ref: '#/channels/state' } }
+  sendSoftwareConfig:
+    { action: send, channel: { $ref: '#/channels/config.software' } }
+  sendHardwareConfig:
+    { action: send, channel: { $ref: '#/channels/config.hardware' } }
+  sendCalibration:
+    { action: send, channel: { $ref: '#/channels/config.calibration' } }
+  sendWhiteBalance:
+    { action: send, channel: { $ref: '#/channels/config.white-balance' } }
+  sendCameraCalibration:
+    { action: send, channel: { $ref: '#/channels/calibration.camera' } }
+  sendLight: { action: send, channel: { $ref: '#/channels/devices.light' } }
+  sendBubbler: { action: send, channel: { $ref: '#/channels/devices.bubbler' } }
+  sendPump: { action: send, channel: { $ref: '#/channels/devices.pump' } }
+  sendFocus: { action: send, channel: { $ref: '#/channels/devices.focus' } }
+  sendSharpness:
+    { action: send, channel: { $ref: '#/channels/devices.sharpness' } }
+  sendCamera: { action: send, channel: { $ref: '#/channels/devices.camera' } }
+  sendAcquisition: { action: send, channel: { $ref: '#/channels/acquisition' } }
+  sendSampleCheck:
+    { action: send, channel: { $ref: '#/channels/acquisition.check' } }
+  sendVerification:
+    { action: send, channel: { $ref: '#/channels/acquisition.verification' } }
+  sendAcquisitionProgress:
+    { action: send, channel: { $ref: '#/channels/acquisition.progress' } }
+  sendQueue:
+    { action: send, channel: { $ref: '#/channels/segmentation.queue' } }
+  sendSegmenter: { action: send, channel: { $ref: '#/channels/segmenter' } }
+  sendSegmenterObject:
+    { action: send, channel: { $ref: '#/channels/segmenter.object' } }
+  sendSegmenterFound:
+    { action: send, channel: { $ref: '#/channels/segmenter.found' } }
+  sendUpdate: { action: send, channel: { $ref: '#/channels/update.status' } }
+  sendPackage:
+    { action: send, channel: { $ref: '#/channels/eplankton.package' } }
+  sendWorks: { action: send, channel: { $ref: '#/channels/eplankton.works' } }
+  sendRemoteHelp: { action: send, channel: { $ref: '#/channels/remote-help' } }
+
+components:
+  securitySchemes:
+    session:
+      type: httpApiKey
+      in: cookie
+      name: planktoscope_session
+      description: The session of the login of the instrument.

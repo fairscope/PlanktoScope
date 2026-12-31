@@ -1,0 +1,4145 @@
+openapi: 3.1.0
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+info:
+  title: PlanktoScope API
+  version: 1.0.0
+  summary: One versioned contract for the interface, scripts and future clients.
+  description: |
+    The HTTP gateway `/api/v1`, served by the Node backend (port 4000, reached
+    through the instrument's web server on port 80 like every `/api/*` path).
+    The MQTT bus behind it stays internal: clients use this API and the event
+    stream (`GET /api/v1/events`, described in asyncapi.yaml), never the bus.
+
+    Rules of v1:
+    - Within v1, only additions: a new call, a new optional field, a new event.
+      Nothing is renamed, removed or made stricter. A breaking change is v2.
+    - So a client ignores what it does not know: an unknown field in an answer
+      or an event, an unknown channel, an unknown value in a list of values
+      (a role, a state, a reason), an unknown problem type. Answers are open
+      shapes; only request bodies refuse unknown fields.
+    - Any call may answer 409 (something else is running), 429 (too many
+      sign-ins or event streams), 500 or 503 (the bus or a service does not
+      answer), as a Problem, even where it is not listed.
+    - Identifiers (`id`, `path`) are opaque: take them from a list, never build
+      them.
+    - A password is never repeated: not in an answer, an event, the command
+      log or the system journal.
+    - Payload shapes live in `schemas/*.json` (JSON Schema 2020-12). A body they
+      refuse is answered 400, and nothing is done.
+    - Every call needs a login (see `securitySchemes`), except the contract
+      itself and the session. Each operation names the lowest role allowed in
+      `x-planktoscope-role`: viewer < operator < admin.
+    - One operation at a time: a call that would disturb the one under way
+      answers 409 and does nothing. A call that stops something is never
+      refused for that reason.
+    - A call marked `x-planktoscope-destructive` stops something, changes the
+      numbers recorded after it, or cannot be undone. It is first answered 428,
+      with a `confirmation` that says what it would do, and does nothing. The
+      same call with the header `X-Confirm: <token>` carries it out.
+    - Every call that acts on the instrument is written to the command log (who,
+      which client, when, parameters, result): `GET /api/v1/commands`.
+    - Errors are `application/problem+json` (schemas/common.json#/$defs/Problem).
+      After one of the type `no-answer` or `service-error`, what was asked may
+      have been done, or be under way. After any other one, nothing was done.
+
+    `x-planktoscope-mqtt` names the topic of the bus behind a call, when there
+    is one.
+  license:
+    name: GPL-3.0
+    url: https://www.gnu.org/licenses/gpl-3.0.html
+servers:
+  - url: /api/v1
+    description: Same origin as the interface (http://<instrument>/api/v1).
+security:
+  - session: []
+tags:
+  - name: api
+    description: The contract itself.
+  - name: machine
+    description: Identity, storage, health, power, factory data.
+  - name: network
+    description: The Ethernet port and the Wi-Fi.
+  - name: settings
+    description: Operator settings, configuration files, calibration.
+  - name: devices
+    description: Light, pump, focus, bubbler and camera.
+  - name: acquisition
+    description: Sample metadata and acquisitions.
+  - name: data
+    description: Acquisitions and segmentations already on the instrument.
+  - name: segmentation
+    description: The segmentation queue.
+  - name: update
+    description: System updates.
+  - name: eplankton
+    description: What comes with an ePlankton account.
+  - name: access
+    description: Signing in and out.
+
+paths:
+  /:
+    get:
+      operationId: getApiIndex
+      tags: [api]
+      summary: API version, software version and the whole specification.
+      description: Answers without a login, so a client can learn what it talks to before it signs in; `you` is present only for a signed-in caller.
+      security: [{}, { session: [] }]
+      x-planktoscope-role: none
+      responses:
+        '200':
+          description: The index.
+          content:
+            application/json:
+              schema: { $ref: 'schemas/common.json#/$defs/ApiIndex' }
+        default: { $ref: '#/components/responses/Problem' }
+  /openapi.json:
+    get:
+      operationId: getOpenApi
+      tags: [api]
+      summary: This document, as JSON.
+      security: [{}]
+      x-planktoscope-role: none
+      responses:
+        '200':
+          {
+            description: The OpenAPI document.,
+            content: { application/json: { schema: { type: object } } },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /asyncapi.json:
+    get:
+      operationId: getAsyncApi
+      tags: [api]
+      summary: The event stream's AsyncAPI document, as JSON.
+      security: [{}]
+      x-planktoscope-role: none
+      responses:
+        '200':
+          {
+            description: The AsyncAPI document.,
+            content: { application/json: { schema: { type: object } } },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /schemas/{file}:
+    get:
+      operationId: getSchemaFile
+      tags: [api]
+      summary: One of the shared JSON Schema files.
+      security: [{}]
+      x-planktoscope-role: none
+      parameters:
+        - name: file
+          in: path
+          required: true
+          schema:
+            {
+              type: string,
+              enum:
+                [
+                  common.json,
+                  config.json,
+                  data.json,
+                  devices.json,
+                  eplankton.json,
+                  events.json,
+                  network.json,
+                  segmentation.json,
+                  system.json,
+                ],
+            }
+      responses:
+        '200':
+          {
+            description: The schema file.,
+            content: { application/schema+json: { schema: { type: object } } },
+          }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+  /events:
+    get:
+      operationId: getEvents
+      tags: [api]
+      summary: The live event stream (Server-Sent Events).
+      description: |
+        One long-lived response, `text/event-stream`. Each message has
+        `event: <channel>`, `id: <increasing number>` and `data: <JSON>`;
+        channels and payloads are in asyncapi.yaml. On connect, the gateway
+        first sends the current value of every state channel asked for
+        (what the bus keeps retained), then live changes. A client that
+        reconnects with `Last-Event-ID` gets the state again, then live changes.
+        A comment line `: keep-alive` comes every 15 seconds. The stream ends
+        after one hour, or when the client is too slow to read it: reconnect.
+        The login is looked at when a stream opens: one that is open goes on after
+        a sign-out, for one hour at most. One user can have 10 streams open.
+      x-planktoscope-role: viewer
+      parameters:
+        - name: channels
+          in: query
+          description: Comma-separated channel names or prefixes (`devices.` for every device). Default is every channel except the high-rate ones (`segmenter.object`, `segmenter.found`, `acquisition.progress`, `devices.sharpness`).
+          schema: { type: string }
+          example: devices.,segmentation.queue
+      responses:
+        '200':
+          description: The stream.
+          content:
+            text/event-stream:
+              schema: { type: string }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/TooMany' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /machine:
+    get:
+      operationId: getMachine
+      tags: [machine]
+      summary: Hardware version, name, hostname, serial number, software version.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: Machine identity.
+          content:
+            {
+              application/json:
+                { schema: { $ref: 'schemas/system.json#/$defs/MachineInfo' } },
+            }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/storage:
+    get:
+      operationId: getStorage
+      tags: [machine]
+      summary: Free and used space.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: Storage.
+          content:
+            {
+              application/json:
+                { schema: { $ref: 'schemas/system.json#/$defs/Storage' } },
+            }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/logs:
+    get:
+      operationId: getLogs
+      tags: [machine]
+      summary: The system journal of the current boot, as one text file.
+      x-planktoscope-role: operator
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '200':
+          {
+            description: Journal text.,
+            content: { text/plain: { schema: { type: string } } },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/parts:
+    get:
+      operationId: getMachineParts
+      tags: [machine]
+      summary: What each part of the instrument says of itself.
+      description: >-
+        The drawing of the Help page, and its "Check". It only reads: nothing moves, and the lamp is
+        left as it is. A part that does not answer is null, so the call also works when the message
+        bus is down.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The parts.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/Parts' } },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/help:
+    get:
+      operationId: getHelp
+      tags: [machine]
+      summary: What a request for help says of the instrument, with its log.
+      description: >-
+        What "Find the cause", on the Help page, puts in the file for FairScope. Nothing is sent.
+        It has no password and no key. The names of people, projects, samples and networks are
+        taken out of the log, except a name made only of digits or of one character. A part that does not answer is null, so the call also
+        works when the message bus is down.
+      x-planktoscope-role: operator
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '200':
+          {
+            description: Help.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/Help' } },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/setup:
+    get:
+      operationId: getSetup
+      tags: [machine]
+      summary: Region and clock settings of the first-run page.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Setup.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/Setup' } },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/health:
+    get:
+      operationId: getHealth
+      tags: [machine]
+      summary: Uptime, temperature, supply voltage, memory and life counters.
+      x-planktoscope-role: viewer
+      responses:
+        '200':
+          {
+            description: Readings.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/Health' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/clock:
+    get:
+      operationId: getClock
+      tags: [machine]
+      summary: The instrument's clock.
+      x-planktoscope-role: viewer
+      responses:
+        '200':
+          {
+            description: Clock.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/Clock' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: setClock
+      tags: [machine]
+      summary: Set the instrument's clock from the client's.
+      x-planktoscope-role: admin
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/system.json#/$defs/ClockWrite' } },
+          }
+      responses:
+        '200':
+          {
+            description: What was done.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/system.json#/$defs/ClockWritten' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/first-start:
+    get:
+      operationId: getFirstStart
+      tags: [machine]
+      summary: Which first-start steps were shown.
+      x-planktoscope-role: viewer
+      responses:
+        '200':
+          {
+            description: Markers.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/FirstStart' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: markFirstStart
+      tags: [machine]
+      summary: Mark a first-start step as shown, done or put aside.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/system.json#/$defs/FirstStartMark' } },
+          }
+      responses:
+        '200':
+          {
+            description: Markers.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/FirstStart' } },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/first-start/step:
+    post:
+      operationId: keepFirstStartStep
+      tags: [machine]
+      summary: Keep the first-start screen the person is on, so that the first start goes on there.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/system.json#/$defs/FirstStartStep' } },
+          }
+      responses:
+        '200':
+          {
+            description: Markers.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/FirstStart' } },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/new-name/ok:
+    post:
+      operationId: acknowledgeNewName
+      tags: [machine]
+      summary: The person has read the new name of the instrument; no page announces it again.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      responses:
+        '204': { description: Done. }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/lamp-time:
+    get:
+      operationId: getLampTime
+      tags: [machine]
+      summary: Lamp operating time, from the HAT memory.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Lamp time.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/system.json#/$defs/LedOperatingTime' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/hat:
+    get:
+      operationId: getHatMemory
+      tags: [machine]
+      summary: What the factory page would write into the HAT memory (current content, or a fresh v3 template).
+      x-planktoscope-role: admin
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: HAT content.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/HatMemory' } },
+              },
+          }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: writeHatMemory
+      tags: [machine]
+      summary: Set the hardware version, and write the HAT memory when the board carries one.
+      x-planktoscope-role: admin
+      x-planktoscope-destructive: true
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/system.json#/$defs/HatMemory' } },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Written; the machine info event follows.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/system.json#/$defs/MachineInfo' },
+                  },
+              },
+          }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /network/wired:
+    get:
+      operationId: getWired
+      tags: [network]
+      summary: State of the Ethernet port.
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: status/network/wired
+      responses:
+        '200':
+          {
+            description: Ethernet.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/network.json#/$defs/Wired' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /state:
+    get:
+      operationId: getState
+      tags: [settings]
+      summary: Operator settings that persist (light level, focus distance, pump flow rate and volume, magnification).
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: State.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/config.json#/$defs/DeviceState' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    patch:
+      operationId: patchState
+      tags: [settings]
+      summary: Change some operator settings; all or nothing.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema: { $ref: 'schemas/config.json#/$defs/DeviceStatePatch' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Written.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/common.json#/$defs/Written' } },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /config/software:
+    get:
+      operationId: getSoftwareConfig
+      tags: [settings]
+      summary: The instrument's config.json.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: config.json.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/config.json#/$defs/SoftwareConfig' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /config/hardware:
+    get:
+      operationId: getHardwareConfig
+      tags: [settings]
+      summary: The instrument's hardware.json.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: hardware.json.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/config.json#/$defs/HardwareConfig' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /config/calibration:
+    get:
+      operationId: getCalibration
+      tags: [settings]
+      summary: Pixel size per magnification.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: calibration.json.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/config.json#/$defs/Calibration' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /config/white-balance:
+    get:
+      operationId: getWhiteBalance
+      tags: [settings]
+      summary: White balance calibration.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: White balance.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/config.json#/$defs/WhiteBalance' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: setWhiteBalance
+      tags: [settings]
+      summary: Save the white balance measured on this instrument, and give it to the camera (null goes back to the factory values, after the next restart).
+      x-planktoscope-role: operator
+      x-planktoscope-destructive: true
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/config.json#/$defs/WhiteBalanceWrite' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Written.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/config.json#/$defs/WhiteBalance' },
+                  },
+              },
+          }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /config/pump:
+    get:
+      operationId: getPumpCalibration
+      tags: [settings]
+      summary: Pump steps per mL.
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: actuator/pump (action get-configuration)
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Pump calibration.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/devices.json#/$defs/PumpCalibration' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: setPumpCalibration
+      tags: [settings]
+      summary: Save pump steps per mL in hardware.json.
+      description: Changes every pumped volume that follows, so every recorded volume; the confirmation shows the old and new values.
+      x-planktoscope-role: operator
+      x-planktoscope-destructive: true
+      x-planktoscope-mqtt: actuator/pump (action set-configuration)
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/devices.json#/$defs/PumpCalibrationWrite' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Written.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/devices.json#/$defs/PumpCalibration' },
+                  },
+              },
+          }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /devices/light:
+    get:
+      operationId: getLight
+      tags: [devices]
+      summary: Light state.
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: status/light
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Light.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/devices.json#/$defs/OnOffStatus' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: setLight
+      tags: [devices]
+      summary: Light on, at its usual level or at another one from 0 to 1, or off.
+      description: '`on` is refused while an acquisition is under way: it would change the light between two images. `off` is always accepted.'
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: light
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/devices.json#/$defs/LightCommand' } },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /devices/bubbler:
+    get:
+      operationId: getBubbler
+      tags: [devices]
+      summary: Bubbler state (HAT v3 only).
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: status/bubbler
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Bubbler. `Unknown` on a version without one.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/devices.json#/$defs/OnOffStatus' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: setBubbler
+      tags: [devices]
+      summary: Bubbler on at a level from 0 to 1, or off. On is refused during an acquisition.
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: actuator/bubbler
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema: { $ref: 'schemas/devices.json#/$defs/BubblerCommand' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+  /devices/pump:
+    get:
+      operationId: getPump
+      tags: [devices]
+      summary: Pump state.
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: status/pump
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Pump.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/devices.json#/$defs/MotionStatus' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: movePump
+      tags: [devices]
+      summary: Pump a volume at a flow rate, or stop.
+      description: Answers once the move has started; `devices.pump` events give Started, then Done or Interrupted. When the motor fails, the answer is `unavailable` and its title says why. A move is refused while the pump turns or an acquisition is under way. `stop` is always accepted; during an acquisition it stops the acquisition too, which would otherwise take its next image with less water than recorded.
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: actuator/pump
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/devices.json#/$defs/PumpCommand' } },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /devices/focus:
+    get:
+      operationId: getFocus
+      tags: [devices]
+      summary: Focus stage state.
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: status/focus
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Focus.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/devices.json#/$defs/MotionStatus' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: moveFocus
+      tags: [devices]
+      summary: Move the focus stage up or down by a distance, or stop.
+      description: Answers once the move has started; `devices.focus` events give Started, then Done or Interrupted. When the motor fails, the answer is `unavailable` and its title says why. A move is refused while the focus moves or an acquisition is under way. `stop` is always accepted.
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: actuator/focus
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/devices.json#/$defs/FocusCommand' } },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /devices/focus/sharpness:
+    post:
+      operationId: readSharpness
+      tags: [devices]
+      summary: Say how sharp the view is, for some time.
+      description: |
+        For focusing by hand: `devices.sharpness` events come a few times a
+        second for that long. Asked again, the time counts from then. None
+        comes while the view is dark, as with the lamp off. Nothing moves, and
+        nothing is written with the images. Ends with the start of an
+        acquisition.
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: imager/view (action sharpness)
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/devices.json#/$defs/SharpnessCommand' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The reading goes on for that long.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/common.json#/$defs/Accepted' } },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /metadata:
+    get:
+      operationId: getSampleMetadata
+      tags: [acquisition]
+      summary: The sample metadata that the next acquisition will carry.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Metadata.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/data.json#/$defs/SampleMetadata' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    patch:
+      operationId: patchSampleMetadata
+      tags: [acquisition]
+      summary: Change some sample metadata; all or nothing.
+      description: |
+        After "New sample", the fields it emptied count as given only when the
+        call says that it describes the new sample, with `after`, or with the
+        `sample_id` of the sample in hand in its body: a client that still
+        describes the sample before gives nothing.
+
+        The project and the sample name the folder of the images: refused (400)
+        when they make a name above 200 bytes in UTF-8 together.
+      x-planktoscope-role: operator
+      parameters:
+        - { $ref: '#/components/parameters/Client' }
+        - {
+            name: after,
+            in: query,
+            schema: { type: string },
+            description: The body describes the new sample that comes after this one.,
+          }
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/data.json#/$defs/SampleMetadataPatch' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Written.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/common.json#/$defs/Written' } },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisition:
+    get:
+      operationId: getAcquisitionStatus
+      tags: [acquisition]
+      summary: State of the imager (Ready, Started, Paused, Done...).
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: status/imager
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Imager state.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/devices.json#/$defs/ImagerStatus' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: startAcquisition
+      tags: [acquisition]
+      summary: Start a stop-flow acquisition with the saved sample metadata.
+      description: |
+        The metadata check is run first; if it does not pass, the call is
+        refused (400, the fields in `refused`). Also refused: a magnification
+        that was never chosen on this instrument (400), a flow rate above what
+        the pump or the flow cell takes (400), an `acq_id` that makes a name of
+        folder that is too long (400) or that the sample has already (409,
+        `already-used`: the next free one is in `detail`), and an acquisition, a
+        move of the pump or of the focus under way (409). A camera that was not
+        found is said at once (503).
+
+        What is chosen for an acquisition in the package of ePlankton
+        (`GET /eplankton/package`) begins first, and can refuse it (409) in its
+        own words.
+
+        Answers once the imager says that the run has started. Progress and the
+        end come as events. A `stop` sent meanwhile wins: the call answers 409
+        and no run starts.
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: imager/image (actions update_config, image)
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/devices.json#/$defs/AcquisitionStart' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202':
+          {
+            description: The run has started.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      {
+                        $ref: 'schemas/devices.json#/$defs/AcquisitionStarted',
+                      },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisition/images:
+    post:
+      operationId: addImages
+      tags: [acquisition]
+      summary: Take more images for an acquisition that is over.
+      description: |
+        They go in the same folder, and its description is then that of all the
+        images. Refused (409) when the acquisition is segmented or about to be,
+        when it has another sample or another magnification than the saved ones,
+        and while something uses the camera, the pump or the focus.
+
+        Answers once the imager says that it has started. Progress and the end
+        come as events, and `POST /acquisition/control` stops it, as an acquisition.
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: imager/image (action image, with append)
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/devices.json#/$defs/MoreImages' } },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisition/check:
+    get:
+      operationId: getSampleCheck
+      tags: [acquisition]
+      summary: Where the check of a sample is, or what the last one saw.
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: status/sample-check
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The check.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/devices.json#/$defs/SampleCheckStatus' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: startSampleCheck
+      tags: [acquisition]
+      summary: Look at a few images of the sample before its acquisition, and keep none.
+      description: |
+        The pump and the camera do what they do in an acquisition, with the
+        settings given here: use those of the acquisition that comes next. The
+        images are measured as those of an acquisition are, and deleted. No
+        acquisition is made, and no id is used.
+
+        Answers once it has started; `acquisition.check` events give what each
+        image says, and the end. Nothing else uses the lamp, the pump, the focus
+        or the camera meanwhile. It does not start the acquisition.
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: imager/image (action check, do images)
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/devices.json#/$defs/SampleCheckStart' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisition/check/light:
+    post:
+      operationId: setSampleCheckLight
+      tags: [acquisition]
+      summary: Bring the lamp to the brightness of the calibration, with the sample in place.
+      description: |
+        The lamp only: the white balance does not change, and nothing is saved.
+        `acquisition.check` events say whether the level was reached. If not, or
+        after a stop, the lamp has its level from before.
+
+        An acquisition that follows records the level reached in
+        `acq_led_intensity`, until the lamp is set again or turned off. The usual
+        level of the lamp stays as it was.
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: imager/image (action check, do lamp)
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisition/check/stop:
+    post:
+      operationId: stopSampleCheck
+      tags: [acquisition]
+      summary: Stop the check of a sample.
+      description: Never refused because something is running. Answered once the check is over, with its pump and its camera. The lamp stays on.
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: imager/image (action check, do stop)
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisition/verification:
+    get:
+      operationId: getVerification
+      tags: [acquisition]
+      summary: Where the verification of the sample is, or its verdict.
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: status/verification
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The verification.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      {
+                        $ref: 'schemas/devices.json#/$defs/VerificationStatus',
+                      },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: startVerification
+      tags: [acquisition]
+      summary: Verify the sample before its acquisition. The instrument carries it out by itself.
+      description: |
+        Ten images that are not kept. The package of ePlankton has the focus
+        before them, and once more when they are blurred, if it does something
+        then: its work is `focus.needed`. The lamp is put right once when they
+        ask for it. New ones are taken after that. The verdict is one thing to
+        put right, or that the acquisition can start.
+
+        Answers once it has started; `acquisition.verification` events say where
+        it is, and the verdict. It goes on when the client is gone. Meanwhile
+        nothing else uses the lamp, the pump, the focus or the camera (409). A
+        stop is never refused. It ends too when another sample is described. It
+        starts no acquisition.
+      x-planktoscope-role: operator
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      requestBody:
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/devices.json#/$defs/VerificationStart' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisition/verification/focus/back:
+    post:
+      operationId: putVerificationFocusBack
+      tags: [acquisition]
+      summary: Put the focus back where it was before a verification that was stopped.
+      description: |
+        For before an acquisition, when `focus_away` is true. Answered once it is
+        there. Does nothing when nothing has moved it.
+      x-planktoscope-role: operator
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisition/verification/stop:
+    post:
+      operationId: stopVerification
+      tags: [acquisition]
+      summary: Stop the verification of the sample.
+      description: Never refused because something is running. Answered once the pump, the camera and the focus are at rest. The lamp stays on, and the focus stays where it is.
+      x-planktoscope-role: operator
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /acquisitions:
+    get:
+      operationId: listAcquisitions
+      tags: [data]
+      summary: Acquisitions on the instrument.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: List.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/data.json#/$defs/AcquisitionList' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisitions/usage:
+    get:
+      operationId: getAcquisitionsUsage
+      tags: [data]
+      summary: The room taken by the images, the objects, the archives, and by each acquisition.
+      description: >-
+        Every file is looked at, which takes a while on a full instrument. The last measure is given
+        again while nothing has changed, for ten minutes at most, and during an acquisition; there is
+        then a 409 when there is none.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/Busy' }
+        '200':
+          {
+            description: Sizes in bytes.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/data.json#/$defs/AcquisitionsUsage' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisitions/deletion:
+    get:
+      operationId: getAcquisitionsDeletion
+      tags: [data]
+      summary: Whether this user may delete acquisitions on this instrument.
+      x-planktoscope-role: viewer
+      responses:
+        '200':
+          {
+            description: The answer.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/data.json#/$defs/AcquisitionsDeletion' },
+                  },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisitions/pictures:
+    get:
+      operationId: listAcquisitionPictures
+      tags: [data]
+      summary: The addresses of the images of one acquisition.
+      x-planktoscope-role: viewer
+      parameters:
+        [{ name: path, in: query, required: true, schema: { type: string } }]
+      responses:
+        '200':
+          {
+            description: The images.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/data.json#/$defs/AcquisitionPictures' },
+                  },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisitions/download:
+    post:
+      operationId: prepareAcquisitionsDownload
+      tags: [data]
+      summary: Prepare one zip with one or several acquisitions.
+      description: Nothing is written on the instrument. Fetch the zip at the `url` of the answer. Refused during an acquisition.
+      x-planktoscope-role: viewer
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  {
+                    $ref: 'schemas/data.json#/$defs/AcquisitionDownloadRequest',
+                  },
+              },
+          }
+      responses:
+        '200':
+          {
+            description: Ready.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/data.json#/$defs/AcquisitionDownload' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisitions/download/{id}:
+    get:
+      operationId: downloadAcquisitions
+      tags: [data]
+      summary: The zip that was prepared, made while it is sent.
+      description: >-
+        One folder at the top, then the folders of the instrument (img, objects, clean, export).
+        When a file changes meanwhile, the answer is cut short of its Content-Length.
+        Refused during an acquisition; one already going is slowed down. A download that was cut
+        goes on with `Range: bytes=<from>-`, and the `ETag` in `If-Range`.
+        Three are sent at the same time; one that stands still for 5 minutes is cut.
+      x-planktoscope-role: viewer
+      parameters:
+        [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200':
+          {
+            description: The zip.,
+            content:
+              { application/zip: { schema: { type: string, format: binary } } },
+          }
+        '206':
+          {
+            description: The part that was asked for.,
+            content:
+              { application/zip: { schema: { type: string, format: binary } } },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Busy' }
+        '429': { $ref: '#/components/responses/TooMany' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisitions/delete:
+    post:
+      operationId: deleteAcquisitions
+      tags: [data]
+      summary: Delete acquisitions, with their objects, working images and EcoTaxa archive; their segmentation only, or all the data of one kind.
+      description: >-
+        Refused during an acquisition, for an acquisition that waits to be segmented, is being
+        segmented or is being downloaded, and when a folder holds something that cannot be named or
+        changed. Objects and archives stay when nothing proves that they come from these images, or
+        when another acquisition of the same names uses the archive: the confirmation says so. With
+        `only` set to `segmentation`, the images stay, and can be segmented again. With `all` in the place of `paths`, all the files of one kind
+        go, whatever the acquisition. What is taken by `paths` alone can be put back: see `GET /acquisitions/deleted`. All of it goes, or nothing. At the next start, a deletion interrupted by a power cut is put back, or its erasing goes on.
+      x-planktoscope-role: admin
+      x-planktoscope-destructive: true
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/data.json#/$defs/AcquisitionDeleteRequest' },
+              },
+          }
+      responses:
+        '200':
+          {
+            description: Deleted.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/data.json#/$defs/AcquisitionsDeleted' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Busy' }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisitions/deleted:
+    get:
+      operationId: listDeletedAcquisitions
+      tags: [data]
+      summary: What was deleted and can still be put back, the last first.
+      description: >-
+        What `POST /acquisitions/delete` takes by its `paths` waits here for 30 days on which the
+        instrument is on, or until its room is needed: the oldest goes first, also during an
+        acquisition. The room that it takes is counted as free.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: List.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/data.json#/$defs/DeletedAcquisitions' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisitions/deleted/restore:
+    post:
+      operationId: restoreDeletedAcquisitions
+      tags: [data]
+      summary: Put back all that one deletion took, where it was.
+      description: Refused when something has taken the place of one of its files. All of it goes back, or nothing.
+      x-planktoscope-role: admin
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/data.json#/$defs/DeletedRestoreRequest' },
+              },
+          }
+      responses:
+        '204': { description: Put back. }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisitions/deleted/erase:
+    post:
+      operationId: eraseDeletedAcquisitions
+      tags: [data]
+      summary: Erase for good what was deleted.
+      x-planktoscope-role: admin
+      x-planktoscope-destructive: true
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/data.json#/$defs/DeletedEraseRequest' },
+              },
+          }
+      responses:
+        '204': { description: Erased. }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Busy' }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        default: { $ref: '#/components/responses/Problem' }
+  /segmentations:
+    get:
+      operationId: listSegmentations
+      tags: [data]
+      summary: Segmentations on the instrument.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: List.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/data.json#/$defs/SegmentationList' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /segmentations/objects:
+    get:
+      operationId: readSegmentationObjects
+      tags: [data]
+      summary: The table of the objects of one segmentation, for display.
+      description: >-
+        The rows and the cells of the EcoTaxa table, letter for letter, with only the columns
+        that the interface shows; those of the acquisition are given on the first object only.
+        A table that is not laid out as the segmenter does is given whole. For the whole table,
+        take the archive for EcoTaxa, or the file at `tsv_path`. The table changes when the
+        acquisition is segmented again: ask with the `ETag` in `If-None-Match`.
+      x-planktoscope-role: viewer
+      parameters:
+        [
+          {
+            name: path,
+            in: query,
+            required: true,
+            description: '`path` of GET /segmentations',
+            schema: { type: string },
+          },
+        ]
+      responses:
+        '200':
+          {
+            description: The table.,
+            content:
+              { text/tab-separated-values: { schema: { type: string } } },
+          }
+        '304': { description: It has not changed. }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /segmentation/queue:
+    get:
+      operationId: getQueue
+      tags: [segmentation]
+      summary: The segmentation queue.
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: status/segmentation/queue
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Queue.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/segmentation.json#/$defs/QueueStatus' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /update:
+    get:
+      operationId: getUpdateStatus
+      tags: [update]
+      summary: Updater state and the result of the last check.
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: software-updater/status, software-updater/update-available
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Updater.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/system.json#/$defs/UpdateStatus' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /session:
+    get:
+      operationId: getSession
+      tags: [access]
+      summary: Who is signed in, and whether the first password is still to be set.
+      security: [{}]
+      x-planktoscope-role: none
+      responses:
+        '200':
+          {
+            description: Session.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/common.json#/$defs/Session' } },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: login
+      tags: [access]
+      summary: Sign in; sets the session cookie.
+      description: |
+        Same accounts and cookie as POST /api/auth/login. After 5 wrong
+        passwords for a name, sign-in answers 429 with `Retry-After`, and the
+        wait doubles up to one minute. A page served by another site is
+        refused with 403.
+      security: [{}]
+      x-planktoscope-role: none
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/common.json#/$defs/Login' } },
+          }
+      responses:
+        '200':
+          {
+            description: Signed in.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/common.json#/$defs/Session' } },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooMany' }
+        default: { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: logout
+      tags: [access]
+      summary: Sign out; ends the session and clears the cookie.
+      description: |
+        Same as POST /api/auth/logout. This session is over, also after a
+        restart of the instrument, and its event streams close. The other
+        sessions of the same user go on. A page served by another site is
+        refused with 403.
+      security: [{}]
+      x-planktoscope-role: none
+      responses:
+        '204': { description: Signed out. }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /session/guest:
+    post:
+      operationId: look
+      tags: [access]
+      summary: Look without an account, with the code that an operator shows; sets the session cookie.
+      description: |
+        The guest is a `viewer`: what the pages show, and nothing that changes
+        something, nor an archive. Over with the code. Who is signed in already
+        stays so. A page served by another site is refused with 403.
+      security: [{}]
+      x-planktoscope-role: none
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/common.json#/$defs/GuestCode' } },
+          }
+      responses:
+        '200':
+          {
+            description: Looking.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/common.json#/$defs/Session' } },
+              },
+          }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '410':
+          {
+            description: 'No such code, or not any more (`code-over`).',
+            content:
+              {
+                application/problem+json:
+                  { schema: { $ref: 'schemas/common.json#/$defs/Problem' } },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /session/guests:
+    get:
+      operationId: getGuests
+      tags: [access]
+      summary: The code to look without an account, and how many phones look now.
+      x-planktoscope-role: operator
+      responses:
+        '200':
+          {
+            description: Guests.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/common.json#/$defs/Guests' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: openToGuests
+      tags: [access]
+      summary: Give a code to look without an account.
+      description: |
+        The same one while it is not over, with its whole time again. In memory
+        only: a restart of the instrument ends it.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      responses:
+        '200':
+          {
+            description: Guests.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/common.json#/$defs/Guests' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: closeToGuests
+      tags: [access]
+      summary: End the code, and the look of every phone that has it.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      responses:
+        '204': { description: Over. }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /commands:
+    get:
+      operationId: listCommands
+      tags: [access]
+      summary: The command log, newest first.
+      x-planktoscope-role: admin
+      parameters:
+        - {
+            name: before,
+            in: query,
+            schema: { type: integer },
+            description: Only entries with a smaller id.,
+          }
+        - {
+            name: limit,
+            in: query,
+            schema: { type: integer, minimum: 1, maximum: 500, default: 100 },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Log page.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/common.json#/$defs/CommandLogPage' },
+                  },
+              },
+          }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /metadata/check:
+    post:
+      operationId: checkSampleMetadata
+      tags: [acquisition]
+      summary: Check sample metadata before an acquisition, without saving it.
+      description: |
+        The same checks as the Metadata and Acquisition pages. With no body,
+        checks the saved metadata. It writes nothing and is not logged.
+      x-planktoscope-role: viewer
+      requestBody:
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/data.json#/$defs/SampleMetadataPatch' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The verdict.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/data.json#/$defs/MetadataCheck' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /acquisition/control:
+    post:
+      operationId: controlAcquisition
+      tags: [acquisition]
+      summary: Stop, finish, pause or resume the acquisition in progress.
+      description: '`stop` is always accepted, also while an acquisition is starting. With an acquisition in progress, it stops the pump at once, and is answered once the imager has said that it is over, or with 503 when it does not say so. `finish` ends it with the image that is being taken, as after its last one: it is complete, and holds the images taken. `pause` needs a running acquisition, `resume` a paused one, and `finish` one or the other (409 otherwise).'
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: imager/image (actions stop, finish, pause, resume) and actuator/pump (action stop)
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/devices.json#/$defs/AcquisitionControl' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /metadata/new-sample:
+    post:
+      operationId: beginNewSample
+      tags: [acquisition]
+      summary: Begin the sample that comes after this one; what changes between two samples is asked again.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/data.json#/$defs/NewSample' } },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The sample metadata the instrument holds now.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/data.json#/$defs/SampleMetadata' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /metadata/last-sample:
+    post:
+      operationId: backToLastSample
+      tags: [acquisition]
+      summary: Go back to the sample before, as long as nothing was given for the new one.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/data.json#/$defs/NewSample' } },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The sample metadata the instrument holds now.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/data.json#/$defs/SampleMetadata' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /segmentation/queue/items:
+    post:
+      operationId: queueAdd
+      tags: [segmentation]
+      summary: Add an acquisition to the queue.
+      description: |
+        With `follow`, also the one whose images are being taken: each image is
+        then segmented as it comes, and the result is that of a segmentation
+        started afterwards.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/segmentation.json#/$defs/QueueAdd' } },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The queue after the change.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/segmentation.json#/$defs/QueueStatus' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          {
+            description: 'Already queued or running (`busy`), or segmented already, with objects (`already-segmented`).',
+            content:
+              {
+                application/problem+json:
+                  { schema: { $ref: 'schemas/common.json#/$defs/Problem' } },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /segmentation/queue/items/cancel:
+    post:
+      operationId: queueCancel
+      tags: [segmentation]
+      summary: Take one waiting acquisition out of the queue, or all of them.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/segmentation.json#/$defs/QueueCancel' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The queue after the change.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/segmentation.json#/$defs/QueueStatus' },
+                  },
+              },
+          }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /segmentation/queue/order:
+    put:
+      operationId: queueReorder
+      tags: [segmentation]
+      summary: Reorder the pending acquisitions.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema: { $ref: 'schemas/segmentation.json#/$defs/QueueOrder' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The queue after the change.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/segmentation.json#/$defs/QueueStatus' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409':
+          {
+            description: 'It does not name the acquisitions that wait now (`changed`); nothing was done.',
+            content:
+              {
+                application/problem+json:
+                  { schema: { $ref: 'schemas/common.json#/$defs/Problem' } },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /segmentation/queue/run:
+    post:
+      operationId: queueRun
+      tags: [segmentation]
+      summary: Stop the run in progress (the next acquisition that waits then starts), or resume a halted queue.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/segmentation.json#/$defs/QueueRun' } },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The queue after the change.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/segmentation.json#/$defs/QueueStatus' },
+                  },
+              },
+          }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /config/calibration/{magnification}:
+    put:
+      operationId: setPixelSize
+      tags: [settings]
+      summary: Save the pixel size measured on this instrument for one magnification (null clears it).
+      description: The pixel size becomes part of every export that follows; the confirmation shows the old and new values.
+      x-planktoscope-role: operator
+      x-planktoscope-destructive: true
+      parameters:
+        - {
+            name: magnification,
+            in: path,
+            required: true,
+            schema: { type: string },
+            example: high,
+          }
+        - { $ref: '#/components/parameters/Confirm' }
+        - { $ref: '#/components/parameters/Client' }
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/config.json#/$defs/PixelSizeWrite' } },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Written.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      {
+                        $ref: 'schemas/config.json#/$defs/PixelSizeWriteResult',
+                      },
+                  },
+              },
+          }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /devices/camera/settings:
+    put:
+      operationId: setCameraSettings
+      tags: [devices]
+      summary: Exposure, gain and white balance of the camera for the session.
+      description: 'Answers once the camera has applied the settings, or refused them (400).'
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: imager/image (action settings)
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema: { $ref: 'schemas/devices.json#/$defs/CameraSettings' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /devices/camera/capture:
+    post:
+      operationId: capture
+      tags: [devices]
+      summary: Take one picture outside an acquisition.
+      description: 'Answers with the paths of the picture, under /api/files/.'
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: imager/image (action capture)
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        content:
+          {
+            application/json:
+              {
+                schema: { $ref: 'schemas/devices.json#/$defs/CaptureRequest' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The picture.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/devices.json#/$defs/CaptureResult' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /calibration/pixel-size/compute:
+    post:
+      operationId: computePixelSize
+      tags: [settings]
+      summary: Pixel size from a marker measured on the preview (writes nothing).
+      description: 'The calculation of the calibration page; saving is PUT /config/calibration/{magnification}.'
+      x-planktoscope-role: viewer
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema: { $ref: 'schemas/config.json#/$defs/PixelSizeCompute' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The computed value.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/config.json#/$defs/PixelSizeComputed' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        default: { $ref: '#/components/responses/Problem' }
+  /calibration/pump/compute:
+    post:
+      operationId: computePumpCalibration
+      tags: [settings]
+      summary: Suggested pump steps per mL from a measured volume (writes nothing).
+      description: Saving is still PUT /config/pump.
+      x-planktoscope-role: viewer
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/config.json#/$defs/PumpCalibrationCompute' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The suggestion.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      {
+                        $ref: 'schemas/config.json#/$defs/PumpCalibrationSuggested',
+                      },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        default: { $ref: '#/components/responses/Problem' }
+  /calibration/camera:
+    get:
+      operationId: getCameraCalibration
+      tags: [settings]
+      summary: Where the calibration of the camera is, or how the last one ended.
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: status/camera-calibration
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The calibration.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      {
+                        $ref: 'schemas/devices.json#/$defs/CameraCalibrationStatus',
+                      },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: startCameraCalibration
+      tags: [settings]
+      summary: Measure the white balance and the lamp level, and keep them when both limits are reached.
+      description: |
+        The flow cell must be full of clear water, and in focus. The instrument
+        turns the lamp on, and changes the gains of the camera until the colour
+        saturation is under 1 %, then the lamp until the brightness is 230, give
+        or take 5. It reads the images that an acquisition would save.
+
+        Answers once it has started; `calibration.camera` events give its
+        progress and its end. It takes up to two minutes, most often 20 s. The lamp
+        stays on after a success. After any other end the lamp is off, nothing
+        is saved, and the camera has the gains from before.
+      x-planktoscope-role: operator
+      x-planktoscope-destructive: true
+      x-planktoscope-mqtt: imager/image (action calibrate)
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /calibration/camera/stop:
+    post:
+      operationId: stopCameraCalibration
+      tags: [settings]
+      summary: Stop the calibration of the camera, and turn the lamp off.
+      description: Never refused because something is running. Answered once the lamp is off. During an acquisition it changes nothing, the lamp is its own.
+      x-planktoscope-role: operator
+      x-planktoscope-mqtt: imager/image (action calibrate, do stop) and light
+      parameters:
+        [
+          { $ref: '#/components/parameters/Client' },
+          { $ref: '#/components/parameters/Order' },
+        ]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/power:
+    post:
+      operationId: setPower
+      tags: [machine]
+      summary: Reboot or power off.
+      description: Answers before the machine goes away (it acts one second later), also when the message bus is down. The confirmation names an acquisition, a segmentation or an update in progress.
+      x-planktoscope-role: operator
+      x-planktoscope-destructive: true
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/system.json#/$defs/PowerCommand' } },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/power/when-done:
+    get:
+      operationId: getPowerWhenDone
+      tags: [machine]
+      summary: Whether the instrument turns itself off once what is under way is over.
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: status/when-done
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Whether it does,
+            and how long before.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/system.json#/$defs/PowerWhenDone' },
+                  },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: setPowerWhenDone
+      tags: [machine]
+      summary: Turn it off once what is under way is over, or not after all.
+      description: |
+        For an acquisition, a segmentation, a verification or a calibration that nobody waits for.
+        Nothing is stopped: once it is all over, and nothing else has started, the instrument counts
+        one minute, which every page says, and turns itself off. Until then `on: false` keeps it on.
+        It goes on with every page closed. `POST /machine/power` turns it off now.
+
+        A stop asked by a person (the acquisition, the segmentation) forgets it, and so does a start
+        of the instrument.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema: { $ref: 'schemas/system.json#/$defs/PowerWhenDoneSet' },
+              },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Kept.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/system.json#/$defs/PowerWhenDone' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/logbook:
+    get:
+      operationId: getLogbook
+      tags: [machine]
+      summary: What was done to the instrument, newest first.
+      description: |
+        A calibration writes itself, and so does another version of the software; one made again
+        within 12 hours takes the place of the one before. People write the rest, such as a flow
+        cell cleaned or a part changed. Not for a guest, since it names people.
+      x-planktoscope-role: viewer
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The logbook.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/Logbook' } },
+              },
+          }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addToLogbook
+      tags: [machine]
+      summary: Write a note in the logbook, with the date and the login of who writes it.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/system.json#/$defs/LogbookNote' } },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Written.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/system.json#/$defs/LogbookEntry' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/logbook/{id}:
+    delete:
+      operationId: removeFromLogbook
+      tags: [machine]
+      summary: Delete a note, of one's own, or any of them for an administrator.
+      x-planktoscope-role: operator
+      parameters:
+        - {
+            name: id,
+            in: path,
+            required: true,
+            schema: { type: string },
+            example: 5f3e9cfb-98a3-41a9-8ca9-3f36e4e5cf43,
+          }
+        - { $ref: '#/components/parameters/Client' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: Deleted, or no such note. }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/reset:
+    post:
+      operationId: resetSettings
+      tags: [machine]
+      summary: Remove the settings, the calibrations and the accounts of the instrument.
+      description: >-
+        The settings, the sample metadata, the hardware settings with the pump calibration, the measured pixel sizes and the
+        measured white balance go. The passwords of the instrument's own Wi-Fi and of its system are those of a new instrument
+        again; the Wi-Fi takes it at the restart. The registration with FairScope is forgotten on the instrument; FairScope
+        keeps what it received. The link with an ePlankton account ends, and ePlankton is told if it can be. The accounts go
+        too, that of the administrator included, and every session is over, that of the caller too: the next call answers 401.
+        The images and the results stay, and the logbook too, without the names. The first start opens again, at its first
+        screen, and asks for a new administrator password. When the power is cut in the middle, the next start of the instrument
+        ends the reset. After a restart, a v3.0 finds its hardware version by itself; on another model, the camera, the pump and
+        the lamp do not work until it is chosen again (`PUT /machine/hat`, or the Setup page).
+      x-planktoscope-role: admin
+      x-planktoscope-destructive: true
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: Done. }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/passwords:
+    get:
+      operationId: getPasswords
+      tags: [machine]
+      summary: Which passwords of the instrument its owner has chosen.
+      x-planktoscope-role: admin
+      responses:
+        '200':
+          {
+            description: Which ones.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/Passwords' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: setPasswords
+      tags: [machine]
+      summary: Choose the password of the instrument's own Wi-Fi, that of its system account, or both.
+      description: |
+        `wifi` is asked by the network that the instrument makes, `system` by SSH and Cockpit for
+        the account `pi`. The first start of a new instrument gives its system the password of the
+        administrator, and a change of that one changes it too, until `system` is given here.
+        A software update keeps both; a factory reset puts back those of a new
+        instrument. An earlier version of the software that does not have this call goes on with
+        the passwords it had.
+        When the radio carries the instrument's own Wi-Fi (`wifi_restarts`), it starts again a
+        second after the answer, and every device has to join it with the new password. With
+        `wifi_at_next_start`, it goes on with the former one until the instrument is started again: `wifi_waits`
+        says so, here and in the answer of GET.
+        The gateway hands the passwords straight to the program that keeps them: they never go
+        on the bus, into the command log, into a confirmation or into an answer.
+        409 while an acquisition runs or is paused, or while the Wi-Fi changes.
+      x-planktoscope-role: admin
+      x-planktoscope-destructive: true
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema: { $ref: 'schemas/system.json#/$defs/PasswordsChange' },
+              },
+          }
+      responses:
+        '200':
+          {
+            description: Kept.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/system.json#/$defs/PasswordsChanged' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        default: { $ref: '#/components/responses/Problem' }
+  /eplankton:
+    get:
+      operationId: getEplanktonLink
+      tags: [eplankton]
+      summary: The ePlankton account that the instrument is linked to, as ePlankton says it now.
+      description: |
+        The instrument asks ePlankton (5 s at most) when it is linked, and nothing otherwise. Each
+        answer of ePlankton brings a pass: until its end, the functions of the account need no
+        internet. Once linked, the instrument installs the program of ePlankton by itself, and
+        `program` says how far it is. An instrument that has nothing of ePlankton answers 404 to
+        the calls of `/eplankton`. The key of the link is in no answer.
+      x-planktoscope-role: viewer
+      responses:
+        '200':
+          {
+            description: The link.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/eplankton.json#/$defs/Link' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: linkEplankton
+      tags: [eplankton]
+      summary: Link the instrument to an ePlankton account, with the key that ePlankton made for it.
+      description: |
+        ePlankton is asked first whether the key is good: 400 when it does not know it, 503 when it
+        cannot be asked, and nothing is changed. The key takes the place of the one before. It is
+        a secret: it never goes on the bus, in the journal or into the command log.
+      x-planktoscope-role: admin
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/eplankton.json#/$defs/Key' } },
+          }
+      responses:
+        '200':
+          {
+            description: Linked.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/eplankton.json#/$defs/Link' } },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: unlinkEplankton
+      tags: [eplankton]
+      summary: Unlink the instrument from its ePlankton account.
+      description: |
+        The key is deleted from the instrument at once, for everyone who uses it, and what came with
+        the account stops with it. ePlankton is told, 3 s at most: when it cannot be, the instrument
+        stays in the list of the account until it is unlinked there too. The data stay on both
+        sides. The same answer when there was no link.
+      x-planktoscope-role: admin
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      responses:
+        '200':
+          {
+            description: No longer linked.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/eplankton.json#/$defs/Link' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /eplankton/package:
+    get:
+      operationId: getEplanktonPackage
+      tags: [eplankton]
+      summary: What the package of ePlankton offers on this instrument.
+      description: |
+        The offers and the screens that come with the account, in the words of the package, whether
+        the account gives them, and what was chosen in them. The instrument installs the package by
+        itself once it is linked: until then the lists are empty.
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: status/eplankton/package
+      responses:
+        '200':
+          {
+            description: The package.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/eplankton.json#/$defs/Package' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+  /eplankton/screens/{id}:
+    get:
+      operationId: getEplanktonScreen
+      tags: [eplankton]
+      summary: The page of a screen of the package.
+      description: |
+        One file, with all that it needs, for a closed frame: its `Content-Security-Policy` lets it
+        run its own scripts, and reach nothing. The page around it makes its calls.
+      x-planktoscope-role: viewer
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          {
+            description: The page.,
+            content: { text/html: { schema: { type: string } } },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+  /eplankton/works/{id}:
+    post:
+      operationId: startEplanktonWork
+      tags: [eplankton]
+      summary: Press an offer of the package, or start the work of one of its screens.
+      description: |
+        `order` is what is asked of it, and depends on the place of the offer. On `focus` it can
+        have `at`, a point of the picture. Answered once the package has begun, or with its reason
+        not to (403, 409). `eplankton.works` events then say where it is, and how it ends.
+      x-planktoscope-role: operator
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/Client' }
+        - { $ref: '#/components/parameters/Order' }
+      requestBody:
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/eplankton.json#/$defs/WorkStart' } },
+          }
+      responses:
+        '202': { $ref: '#/components/responses/Accepted' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /eplankton/works/{id}/say:
+    post:
+      operationId: sayToEplanktonWork
+      tags: [eplankton]
+      summary: A word of its screen to a work that is under way.
+      x-planktoscope-role: operator
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/Client' }
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/eplankton.json#/$defs/WorkWord' } },
+          }
+      responses:
+        '202': { $ref: '#/components/responses/Accepted' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /eplankton/works/{id}/stop:
+    post:
+      operationId: stopEplanktonWork
+      tags: [eplankton]
+      summary: Stop a work of the package.
+      description: Answered once what it had turned on is off. The same answer when nothing was under way.
+      x-planktoscope-role: operator
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/Client' }
+      responses:
+        '202': { $ref: '#/components/responses/Accepted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /eplankton/lend:
+    post:
+      operationId: lendInstrument
+      tags: [eplankton]
+      summary: Lend the instrument for a while, or take it again.
+      description: |
+        Only for the work of a screen, while it holds the whole instrument alone. When it is lent,
+        the lamp, the bubbler, the pump, the focus and the camera can be used by hand. To take it
+        again is refused while somebody uses one of them (409).
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/eplankton.json#/$defs/Lend' } },
+          }
+      responses:
+        '202': { $ref: '#/components/responses/Accepted' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /eplankton/choices/{id}:
+    put:
+      operationId: chooseInEplankton
+      tags: [eplankton]
+      summary: Choose in an offer of the package that has options, for everyone who uses the instrument.
+      description: The choice is kept until another one is made, or until the instrument is linked to another account. One that is about the account itself (`on` is `account`) is for an administrator.
+      x-planktoscope-role: operator
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/Client' }
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/eplankton.json#/$defs/Choose' } },
+          }
+      responses:
+        '204': { description: Kept. }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          {
+            description: 'The instrument is not linked (`not-linked`).',
+            content:
+              {
+                application/problem+json:
+                  { schema: { $ref: 'schemas/common.json#/$defs/Problem' } },
+              },
+          }
+        default: { $ref: '#/components/responses/Problem' }
+  /eplankton/documents:
+    get:
+      operationId: listEplanktonDocuments
+      tags: [eplankton]
+      summary: The names of the documents that the package keeps on this instrument.
+      description: They leave with the link (`DELETE /eplankton`).
+      x-planktoscope-role: viewer
+      responses:
+        '200':
+          {
+            description: Their names.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/eplankton.json#/$defs/Documents' },
+                  },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+  /eplankton/documents/{name}:
+    get:
+      operationId: getEplanktonDocument
+      tags: [eplankton]
+      summary: One of these documents, as it was put.
+      x-planktoscope-role: viewer
+      parameters:
+        - { name: name, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          {
+            description: The document.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/eplankton.json#/$defs/Document' },
+                  },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putEplanktonDocument
+      tags: [eplankton]
+      summary: Keep a document, in the place of the one that has this name.
+      description: A name has letters, digits, `-` and `_`, 64 at most. 100 documents, of 64 KB each.
+      x-planktoscope-role: operator
+      parameters:
+        - { name: name, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/Client' }
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/eplankton.json#/$defs/Document' } },
+          }
+      responses:
+        '204': { description: Kept. }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: deleteEplanktonDocument
+      tags: [eplankton]
+      summary: Remove one of these documents.
+      x-planktoscope-role: operator
+      parameters:
+        - { name: name, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/Client' }
+      responses:
+        '204': { description: 'Removed, or not there.' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /registration:
+    get:
+      operationId: getRegistration
+      tags: [machine]
+      summary: The registration of the instrument with FairScope, its maker.
+      description: |
+        Not an account, and never a condition. An instrument that does not ask this question of
+        the first start (`first_start.asks` of `GET /api/auth/state`) answers 404 to the calls of
+        `/registration`. No answer holds the whole address.
+      x-planktoscope-role: admin
+      responses:
+        '200':
+          {
+            description: What the instrument has.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/system.json#/$defs/Registration' },
+                  },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: register
+      tags: [machine]
+      summary: Register the instrument with FairScope, or change its registration.
+      description: |
+        Kept on the instrument, then sent to FairScope with the serial numbers once it is online.
+        Without `email`, the address it has stays; 400 with `refused: ["email"]` when there is
+        none, or when it is not an address. What names a person never goes on the bus, in the
+        journal or into the command log.
+      x-planktoscope-role: admin
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  { $ref: 'schemas/system.json#/$defs/RegistrationChange' },
+              },
+          }
+      responses:
+        '200':
+          {
+            description: Kept.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/system.json#/$defs/Registration' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: deleteRegistration
+      tags: [machine]
+      summary: Delete the registration, here at once and at FairScope once online.
+      x-planktoscope-role: admin
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      responses:
+        '200':
+          {
+            description: 'Deleted here. `state` is `deleting` until FairScope has deleted it too.',
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/system.json#/$defs/Registration' },
+                  },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /registration/later:
+    post:
+      operationId: registerLater
+      tags: [machine]
+      summary: Put the registration off.
+      description: Asked again 7 days after the first time, 30 days after the second, then never. It can always be made.
+      x-planktoscope-role: admin
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      responses:
+        '200':
+          {
+            description: Put off.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/system.json#/$defs/Registration' },
+                  },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /feedback:
+    post:
+      operationId: sendFeedback
+      tags: [machine]
+      summary: Write to the makers of the instrument; it is published on GitHub.
+      description: |
+        Kept on the instrument, then sent once it is online, and published as an issue that
+        anybody can read, with the model and the software version. An e-mail address in the text
+        is taken out. An instrument that cannot send it answers 404, and has no `feedback` in
+        `GET /api/auth/state`. What is written never goes on the bus, in the journal or into the
+        command log. 409 while too many wait for the internet.
+
+        With `named`, it is published under the GitHub account of who sends it (`/github`), and the
+        texts of `GET /feedback/extras` and a `picture` of the page can go with it: 409 when no
+        account is connected.
+      x-planktoscope-role: viewer
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/system.json#/$defs/Feedback' } },
+          }
+      responses:
+        '202':
+          {
+            description: 'Kept, and sent as soon as the instrument is online.',
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/common.json#/$defs/Accepted' } },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /feedback/extras:
+    get:
+      operationId: getFeedbackExtras
+      tags: [machine]
+      summary: What can go with a feedback under one's own name, as it would be published.
+      description: |
+        Nothing is sent. The settings of the newest acquisition, without its sample, its project or
+        its place, and the log of the last ten minutes, without the names that the instrument
+        knows. One that cannot be made is null.
+      x-planktoscope-role: operator
+      responses:
+        '200':
+          {
+            description: The two texts.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/system.json#/$defs/FeedbackExtras' },
+                  },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /github:
+    get:
+      operationId: getGithub
+      tags: [machine]
+      summary: The GitHub account of who asks, for a feedback under their own name.
+      description: |
+        Each login of the instrument has its own. An instrument that does not have it answers 404 to
+        the calls of `/github`, and has no `github` in `GET /api/auth/state`. The key of GitHub is
+        in no answer, not on the bus and not in the journal.
+      x-planktoscope-role: viewer
+      responses:
+        '200':
+          {
+            description: The account.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/Github' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: disconnectGithub
+      tags: [machine]
+      summary: Forget the GitHub account of who asks, or the code that waits.
+      description: |
+        The key is deleted from the instrument, with the feedback under that name that is not sent
+        yet. What is published stays. The same answer when there was no account.
+      x-planktoscope-role: viewer
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      responses:
+        '200':
+          {
+            description: No longer connected.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/Github' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+  /github/connect:
+    post:
+      operationId: connectGithub
+      tags: [machine]
+      summary: Ask GitHub for a code, to connect the account of who asks.
+      description: |
+        The person types the code on the page of GitHub whose `address` is given, on any device. The
+        instrument waits for it, and `GET /github` then has the name of the account. The code
+        before it is worth nothing any more. 503 when GitHub does not answer.
+      x-planktoscope-role: viewer
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      responses:
+        '200':
+          {
+            description: The code.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/Github' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+  /guided-tests:
+    get:
+      operationId: getGuidedTests
+      tags: [machine]
+      summary: What the person who asks can check on this instrument before a change is over.
+      description: |
+        Read on GitHub with their account (`/github`), and kept for five minutes. With no account
+        connected, `name` is null and there is none. 404 where no account can be connected; 503 when
+        GitHub does not answer.
+      x-planktoscope-role: viewer
+      parameters:
+        - name: fresh
+          in: query
+          description: Read again on GitHub now.
+          schema: { type: boolean }
+      responses:
+        '200':
+          {
+            description: The tests.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/system.json#/$defs/GuidedTests' },
+                  },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+  /guided-tests/answer:
+    post:
+      operationId: answerGuidedTest
+      tags: [machine]
+      summary: Say on GitHub, under one's own name, whether a test passed.
+      description: |
+        Published as a comment on the issue of the test, with the page, the model and the software
+        version. 409 when it is not theirs to answer any more: somebody has answered, or the test
+        was changed.
+      x-planktoscope-role: viewer
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema: { $ref: 'schemas/system.json#/$defs/GuidedTestAnswer' },
+              },
+          }
+      responses:
+        '200':
+          {
+            description: It is on GitHub.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/system.json#/$defs/GuidedTestAnswered' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /telemetry:
+    get:
+      operationId: getTelemetry
+      tags: [machine]
+      summary: Whether the instrument may send its status to FairScope.
+      description: An instrument that does not ask this question of the first start answers 404.
+      x-planktoscope-role: viewer
+      responses:
+        '200':
+          {
+            description: The answer.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/Telemetry' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: answerTelemetry
+      tags: [machine]
+      summary: Say whether the instrument may send its status to FairScope.
+      description: After a yes, the instrument sends its status at each start with internet, then every hour, and says every 5 minutes that it is on and what it is doing. After a no, it asks FairScope to delete what it has.
+      x-planktoscope-role: admin
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema: { $ref: 'schemas/system.json#/$defs/TelemetryAnswer' },
+              },
+          }
+      responses:
+        '200':
+          {
+            description: Kept.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/Telemetry' } },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/lamp-time/reset:
+    post:
+      operationId: resetLampTime
+      tags: [machine]
+      summary: Set the lamp operating time back to zero (after a lamp change).
+      description: The counter has no other copy; the confirmation shows the value that will be lost.
+      x-planktoscope-role: admin
+      x-planktoscope-destructive: true
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The new value.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/system.json#/$defs/LedOperatingTime' },
+                  },
+              },
+          }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /update/check:
+    post:
+      operationId: checkForUpdate
+      tags: [update]
+      summary: Look for a newer system bundle online.
+      x-planktoscope-role: admin
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Updater after the check.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/system.json#/$defs/UpdateStatus' },
+                  },
+              },
+          }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /update/upload:
+    post:
+      operationId: uploadBundle
+      tags: [update]
+      summary: Send a system bundle file to the instrument and inspect it (nothing is installed).
+      description: 'Form field `bundle`. A file that is not an update is refused and removed.'
+      x-planktoscope-role: admin
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              {
+                type: object,
+                required: [bundle],
+                properties: { bundle: { type: string, format: binary } },
+              }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: The bundle as inspected.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/BundleInfo' } },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /update/install:
+    post:
+      operationId: installUpdate
+      tags: [update]
+      summary: Install the uploaded or the available bundle on the other system slot.
+      description: 'The confirmation names the version. Progress comes as `update.status` events; the restart is a separate call.'
+      x-planktoscope-role: admin
+      x-planktoscope-destructive: true
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/system.json#/$defs/UpdateInstall' } },
+          }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '202': { $ref: '#/components/responses/Accepted' }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/setup/complete:
+    post:
+      operationId: completeSetup
+      tags: [machine]
+      summary: Acknowledge the first run.
+      x-planktoscope-role: admin
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          {
+            description: Done.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/Setup' } },
+              },
+          }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/timezone:
+    post:
+      operationId: giveTimezone
+      tags: [machine]
+      summary: Give the time zone of the browser to an instrument that has none.
+      description: "It takes one when its clock says `takes_timezone`. One that is already there is not replaced (PUT does it): the answer is the one it has. Neither the clock nor the system's time zone changes."
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/system.json#/$defs/TimezoneGiven' } },
+          }
+      responses:
+        '200':
+          {
+            description: The one it has.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/system.json#/$defs/TimezoneKept' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: setTimezone
+      tags: [machine]
+      summary: Change the time zone of the interface.
+      description: "One of the `timezones` of GET /machine/setup. Neither the clock nor the system's time zone changes."
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/system.json#/$defs/TimezoneGiven' } },
+          }
+      responses:
+        '200':
+          {
+            description: The one it has.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/system.json#/$defs/TimezoneKept' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/first-start/values:
+    post:
+      operationId: takeFirstStartValues
+      tags: [machine]
+      summary: Take the browser's date and time zone, and the country a person chose, once.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema: { $ref: 'schemas/system.json#/$defs/FirstStartValues' },
+              },
+          }
+      responses:
+        '200':
+          {
+            description: What was taken.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/system.json#/$defs/FirstStartTaken' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /machine/first-start/preview:
+    post:
+      operationId: previewFirstStartValues
+      tags: [machine]
+      summary: What the instrument would take from the browser at first start, without taking it.
+      description: 'The time zone by the name the instrument uses, and the country it gives. It writes nothing and is not logged.'
+      x-planktoscope-role: viewer
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema:
+                  {
+                    $ref: 'schemas/system.json#/$defs/FirstStartPreviewRequest',
+                  },
+              },
+          }
+      responses:
+        '200':
+          {
+            description: What would be taken.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/system.json#/$defs/FirstStartPreview' },
+                  },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+  /network/wifi:
+    get:
+      operationId: getWifi
+      tags: [network]
+      summary: Networks in range, what the radio does now, and how the last attempt to join ended.
+      x-planktoscope-role: viewer
+      responses:
+        '200':
+          {
+            description: Wi-Fi.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/network.json#/$defs/WifiStatus' },
+                  },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+  /network/wifi/own:
+    get:
+      operationId: getOwnWifi
+      tags: [network]
+      summary: The instrument's own Wi-Fi, for a phone that is to join it.
+      description: |
+        Its password is given to an administrator only, and not while its Wi-Fi
+        still waits for a new one. 409 while the radio carries another network:
+        that password is never given.
+      x-planktoscope-role: operator
+      responses:
+        '200':
+          {
+            description: The instrument's own Wi-Fi.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/network.json#/$defs/OwnWifi' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        default: { $ref: '#/components/responses/Problem' }
+  /network/wifi/scan:
+    post:
+      operationId: scanWifi
+      tags: [network]
+      summary: Look for networks again.
+      x-planktoscope-role: operator
+      parameters: [{ $ref: '#/components/parameters/Client' }]
+      responses:
+        '200':
+          {
+            description: Wi-Fi after the scan.,
+            content:
+              {
+                application/json:
+                  {
+                    schema: { $ref: 'schemas/network.json#/$defs/WifiStatus' },
+                  },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+        default: { $ref: '#/components/responses/Problem' }
+  /network/wifi/join:
+    post:
+      operationId: joinWifi
+      tags: [network]
+      summary: Join a network.
+      description: |
+        The instrument has one radio: joining turns off its own Wi-Fi, so a client
+        connected through it loses the instrument. The confirmation says so.
+        Answers before the radio changes; the true outcome is `last_join` in
+        GET /network/wifi and on the `network.wifi` channel. If joining fails, the
+        instrument's own Wi-Fi comes back by itself.
+        The gateway hands the password straight to the network service: it never
+        goes on the bus, into the command log, into a confirmation or into an answer.
+        After a restart the instrument tries this network again, and goes back to
+        its own Wi-Fi when it cannot join it. If it has joined but nobody can
+        reach it through that network, the way back is the Ethernet cable.
+        One network is remembered: a new attempt forgets the former one, even
+        when it fails. 409 while an acquisition runs or is paused.
+      x-planktoscope-role: admin
+      x-planktoscope-destructive: true
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/network.json#/$defs/WifiJoin' } },
+          }
+      responses:
+        '202': { $ref: '#/components/responses/Accepted' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+        default: { $ref: '#/components/responses/Problem' }
+  /network/wifi/visit:
+    post:
+      operationId: visitWifi
+      tags: [network]
+      summary: Join a network for a moment, then come back.
+      description: |
+        For an instrument that is used through its own Wi-Fi: it joins the network, sets its
+        clock, looks for an update, sends a registration and the feedback that wait, and starts its own Wi-Fi
+        again. Whoever is on its own Wi-Fi loses it meanwhile. The outcome is `last_visit` in
+        GET /network/wifi. The network is kept for the next visit, which then needs no body,
+        and is never joined without one.
+        Off by default: an instrument that makes no visits answers 404. 409 while an
+        acquisition runs or is paused, or when the instrument is not on its own Wi-Fi.
+      x-planktoscope-role: admin
+      x-planktoscope-destructive: true
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      requestBody:
+        required: false
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/network.json#/$defs/WifiVisit' } },
+          }
+      responses:
+        '202': { $ref: '#/components/responses/Accepted' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Busy' }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+        default: { $ref: '#/components/responses/Problem' }
+  /network/radio:
+    get:
+      operationId: getRadio
+      tags: [network]
+      summary: Whether the Wi-Fi and the Bluetooth of the instrument are on, and whether the caller comes by the network cable.
+      x-planktoscope-role: viewer
+      responses:
+        '200':
+          {
+            description: The switch.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/network.json#/$defs/Radio' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: setRadio
+      tags: [network]
+      summary: Turn the Wi-Fi and the Bluetooth of the instrument off, or on again.
+      description: |
+        For a place where nothing may emit. Off, they stay off after a restart, a software update
+        and with the cable unplugged: the network cable is then the only way in, and if the network
+        port breaks, no page can be opened any more. A factory reset turns them on again. An
+        earlier version of the software that does not have this call starts with its Wi-Fi on.
+        409 `not-by-cable` when the caller asks for off and does not come by the network cable;
+        409 also while an acquisition runs or is paused, or while the Wi-Fi changes.
+      x-planktoscope-role: admin
+      x-planktoscope-destructive: true
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              { schema: { $ref: 'schemas/network.json#/$defs/RadioChange' } },
+          }
+      responses:
+        '200':
+          {
+            description: Done.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/network.json#/$defs/Radio' } },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        default: { $ref: '#/components/responses/Problem' }
+  /network/wifi/leave:
+    post:
+      operationId: leaveWifi
+      tags: [network]
+      summary: Leave the joined network and go back to the instrument's own Wi-Fi.
+      description: 'Also forgets this network, whoever set it up: after a restart the instrument does not go back to it. The other known networks are kept, and one that is in range can be joined after a restart.'
+      x-planktoscope-role: admin
+      x-planktoscope-destructive: true
+      parameters:
+        [
+          { $ref: '#/components/parameters/Confirm' },
+          { $ref: '#/components/parameters/Client' },
+        ]
+      responses:
+        '202': { $ref: '#/components/responses/Accepted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        '428': { $ref: '#/components/responses/ConfirmationRequired' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+        default: { $ref: '#/components/responses/Problem' }
+  /remote-help:
+    get:
+      operationId: getRemoteHelp
+      tags: [access]
+      summary: Whether FairScope is connected, until when, and what it may do.
+      x-planktoscope-role: viewer
+      x-planktoscope-mqtt: status/remote-help
+      responses:
+        '200':
+          {
+            description: The remote help.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/RemoteHelp' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: startRemoteHelp
+      tags: [access]
+      summary: Let FairScope see the pages of this instrument, for one hour at most.
+      description: |
+        With the support code of a ticket, which works once. The instrument calls the FairScope
+        server; nothing is opened on the network it is on. FairScope then sees the pages, and with
+        `devices` it can make POST /devices/light, /devices/pump, /devices/focus and
+        /devices/focus/sharpness. Every other call that changes something answers it 403.
+
+        It closes by a stop, after one hour, when the instrument restarts, and when FairScope ends
+        it. It never opens by itself. Answers once FairScope can come in, which takes up to a
+        minute. `reason` of a refusal: `wrong-code`, `used`, `expired`, `wait` (too many wrong
+        codes), `network` (this network does not let it through), `clock`, `relay`, `busy`,
+        `stopped`, `off` (this software has no FairScope server yet), `failed`.
+      x-planktoscope-role: admin
+      requestBody:
+        required: true
+        content:
+          {
+            application/json:
+              {
+                schema: { $ref: 'schemas/system.json#/$defs/RemoteHelpStart' },
+              },
+          }
+      responses:
+        '200':
+          {
+            description: FairScope can come in.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/RemoteHelp' } },
+              },
+          }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Busy' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+        default: { $ref: '#/components/responses/Problem' }
+  /remote-help/stop:
+    post:
+      operationId: stopRemoteHelp
+      tags: [access]
+      summary: End the connection of FairScope now, its terminals too.
+      description: Whoever is signed in can. What FairScope had started, the lamp or a motor, stops. Also when the message bus is down.
+      x-planktoscope-role: viewer
+      responses:
+        '200':
+          {
+            description: It is closed.,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: 'schemas/system.json#/$defs/RemoteHelp' } },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        default: { $ref: '#/components/responses/Problem' }
+  /remote-help/sessions:
+    get:
+      operationId: listRemoteHelpSessions
+      tags: [access]
+      summary: Who let FairScope in, when, and what it did.
+      x-planktoscope-role: admin
+      responses:
+        '200':
+          {
+            description: The list.,
+            content:
+              {
+                application/json:
+                  {
+                    schema:
+                      { $ref: 'schemas/system.json#/$defs/RemoteHelpSessions' },
+                  },
+              },
+          }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: planktoscope_session
+      description: The session of the login of the instrument. The interface uses the same one.
+  responses:
+    Invalid:
+      description: The body or a value was refused; nothing was done.
+      content:
+        {
+          application/problem+json:
+            { schema: { $ref: 'schemas/common.json#/$defs/Problem' } },
+        }
+    Unauthorized:
+      description: No valid login.
+      content:
+        {
+          application/problem+json:
+            { schema: { $ref: 'schemas/common.json#/$defs/Problem' } },
+        }
+    Forbidden:
+      description: The caller's role is too low for this call, or the page comes from another site.
+      content:
+        {
+          application/problem+json:
+            { schema: { $ref: 'schemas/common.json#/$defs/Problem' } },
+        }
+    NotFound:
+      description: No such thing on this instrument.
+      content:
+        {
+          application/problem+json:
+            { schema: { $ref: 'schemas/common.json#/$defs/Problem' } },
+        }
+    TooMany:
+      description: Too many tries, streams or downloads. `Retry-After` gives the seconds to wait.
+      headers:
+        Retry-After: { schema: { type: integer } }
+      content:
+        {
+          application/problem+json:
+            { schema: { $ref: 'schemas/common.json#/$defs/Problem' } },
+        }
+    Problem:
+      description: Any other error (500, 503...).
+      content:
+        {
+          application/problem+json:
+            { schema: { $ref: 'schemas/common.json#/$defs/Problem' } },
+        }
+    Accepted:
+      description: The device received the command; its outcome arrives as events.
+      content:
+        {
+          application/json:
+            { schema: { $ref: 'schemas/common.json#/$defs/Accepted' } },
+        }
+    Busy:
+      description: The part is busy (an acquisition or a move in progress); nothing was done.
+      content:
+        {
+          application/problem+json:
+            { schema: { $ref: 'schemas/common.json#/$defs/Problem' } },
+        }
+    ConfirmationRequired:
+      description: Nothing was done. Show the summary, then repeat the call with X-Confirm.
+      content:
+        {
+          application/problem+json:
+            { schema: { $ref: 'schemas/common.json#/$defs/Problem' } },
+        }
+    Unavailable:
+      description: This instrument has no working Wi-Fi, or the service behind this call does not answer.
+      content:
+        {
+          application/problem+json:
+            { schema: { $ref: 'schemas/common.json#/$defs/Problem' } },
+        }
+  parameters:
+    Client:
+      name: X-PlanktoScope-Client
+      in: header
+      required: false
+      description: Who is calling, written to the command log, e.g. `interface/2027.1.0` or `script/night-sampler`.
+      schema: { type: string, maxLength: 80 }
+    Confirm:
+      name: X-Confirm
+      in: header
+      required: false
+      description: The token from a 428 answer, to carry out a destructive call.
+      schema: { type: string }
+    Order:
+      name: X-PlanktoScope-Order
+      in: header
+      required: false
+      description: |
+        The order of the commands of one page, or of one script: `<id>-<number>`, a
+        number that grows with each call. A command that arrives after a later one of
+        the same id, for the same part of the instrument, is refused (409, `late`)
+        and nothing is done: the network can deliver a command long after it was
+        given up. A `stop`, or an `off` of the light or of the bubbler, is always
+        carried out. Without this header a command is carried out when it arrives.
+      schema: { type: string, pattern: '^[A-Za-z0-9_.]{1,64}-[0-9]{1,15}$' }
+      example: k3x9q-12

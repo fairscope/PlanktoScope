@@ -1,0 +1,736 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://planktoscope.community/api/v1/schemas/data.json",
+  "title": "PlanktoScope API v1: acquisitions, segmentations and sample metadata",
+  "description": "What the instrument has recorded, to read, to download and to delete, and the sample metadata an operator fills in before an acquisition. Field names are the ones the exports and pages already use; v1 renames nothing a scientist reads.",
+  "$defs": {
+    "Acquisition": {
+      "description": "The folder of one acquisition.",
+      "type": "object",
+      "required": ["path", "sample_id", "acquisition_id", "is_segmented"],
+      "properties": {
+        "project_name": {
+          "type": ["string", "null"]
+        },
+        "sample_id": {
+          "type": "string"
+        },
+        "acquisition_id": {
+          "type": "string"
+        },
+        "operator_name": {
+          "type": ["string", "null"]
+        },
+        "acq_nb_frame": {
+          "type": ["integer", "string", "null"],
+          "description": "How many images its folder holds; the number of its metadata when it holds none."
+        },
+        "is_segmented": {
+          "type": "boolean"
+        },
+        "acq_uuid": {
+          "type": ["string", "null"],
+          "description": "acq_uuid from metadata.json; null for an acquisition of a version that gave none."
+        },
+        "path": {
+          "type": "string",
+          "description": "Identifies the acquisition for the segmentation queue. Opaque: take it from this list, do not read a meaning into the folders."
+        },
+        "gallery": {
+          "type": ["string", "null"],
+          "description": "Path under /api/files/ to browse its images."
+        },
+        "interrupted": {
+          "type": ["boolean", "null"]
+        },
+        "date": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "When it was taken. acq_local_datetime, in metadata.json and in the exported table, is the same moment as the clock of the instrument showed it, without its zone (UTC since v2026.1)."
+        },
+        "acq_magnification": {
+          "type": ["string", "null"]
+        },
+        "acq_flowcell_thickness": {
+          "type": ["number", "string", "null"],
+          "description": "Thickness of the flow cell in micrometres, from metadata.json. The interface proposes the smallest object that goes with it: 10 for 100, 50 for 300, 100 for 500."
+        },
+        "no_objects": {
+          "type": "boolean",
+          "description": "The last segmentation ran and found nothing. Such a run has no table, so it is not in the list of segmentations and cannot be deleted there; segment the acquisition again instead, for example with a smaller smallest size. An acquisition in which objects were found is segmented again once its segmentation is deleted (POST /api/v1/acquisitions/delete with `only`), and refused before that (409)."
+        }
+      },
+      "additionalProperties": true
+    },
+    "AcquisitionList": {
+      "type": "object",
+      "required": ["acquisitions"],
+      "properties": {
+        "acquisitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Acquisition"
+          }
+        }
+      }
+    },
+    "Segmentation": {
+      "description": "The folder of one segmentation.",
+      "type": "object",
+      "required": ["id", "path"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Opaque, unique on this instrument, stable as long as the segmentation exists. Take it from this list and pass it to DELETE /api/v1/segmentations/{id}; never build it. Two segmentations can carry the same names (two dates, for example), never the same id."
+        },
+        "project_name": {
+          "type": ["string", "null"]
+        },
+        "sample_id": {
+          "type": ["string", "null"]
+        },
+        "acquisition_id": {
+          "type": ["string", "null"]
+        },
+        "tsv_path": {
+          "type": ["string", "null"]
+        },
+        "sample_operator": {
+          "type": ["string", "null"]
+        },
+        "acq_nb_objects": {
+          "type": ["integer", "null"]
+        },
+        "acq_nb_frame": {
+          "type": ["integer", "string", "null"],
+          "description": "How many images were segmented; the number of the table when that is not known."
+        },
+        "acq_magnification": {
+          "type": ["string", "null"]
+        },
+        "process_pixel": {
+          "type": ["number", "string", "null"],
+          "description": "The column process_pixel_size of the table, despite its name."
+        },
+        "path": {
+          "type": "string",
+          "description": "Where the segmentation is. Opaque: do not read a meaning into the folders."
+        },
+        "gallery": {
+          "type": ["string", "null"]
+        },
+        "export": {
+          "type": ["string", "null"],
+          "description": "Path under /api/files/ of the EcoTaxa archive, when it exists."
+        },
+        "export_size": {
+          "type": ["integer", "null"],
+          "description": "Size of that archive, in bytes."
+        },
+        "acq_uuid": {
+          "type": ["string", "null"],
+          "format": "uuid",
+          "description": "The acquisition, whatever its names. Null for one made before the instrument gave each its own."
+        },
+        "acq_started_at": {
+          "type": ["string", "null"],
+          "description": "acq_local_datetime from the table, as recorded: the hour of the clock of the instrument, without its zone (UTC since v2026.1)."
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": true
+    },
+    "SegmentationList": {
+      "type": "object",
+      "required": ["segmentations"],
+      "properties": {
+        "segmentations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Segmentation"
+          }
+        }
+      }
+    },
+    "OwnField": {
+      "description": "A field that people added to the sample. The export has it as a text column named after its label and its unit, `sample_temperature_degc`.",
+      "type": "object",
+      "required": ["label"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "What people call it, `Temperature`. Not a name that the instrument uses already, whatever the order of its words."
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 12,
+          "description": "`°C`. Empty when it has none."
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 250,
+          "description": "Kept for the next samples, until it is changed."
+        }
+      },
+      "additionalProperties": false
+    },
+    "SampleMetadata": {
+      "description": "The fields of the sample and of the acquisition that an operator may write. Each is an EcoTaxa column of the export. Values are kept as entered (strings or numbers), without any unit conversion.",
+      "type": "object",
+      "properties": {
+        "acq_magnification": {
+          "type": "string"
+        },
+        "object_date": {
+          "type": ["string", "null"]
+        },
+        "object_time": {
+          "type": ["string", "null"]
+        },
+        "object_lat": {
+          "type": ["number", "string", "null"]
+        },
+        "object_lon": {
+          "type": ["number", "string", "null"]
+        },
+        "object_date_end": {
+          "type": ["string", "null"]
+        },
+        "object_time_end": {
+          "type": ["string", "null"]
+        },
+        "object_lat_end": {
+          "type": ["number", "string", "null"]
+        },
+        "object_lon_end": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_project": {
+          "type": ["string", "null"]
+        },
+        "sample_id": {
+          "type": ["string", "null"]
+        },
+        "sample_operator": {
+          "type": ["string", "null"]
+        },
+        "sample_gear": {
+          "type": ["string", "null"]
+        },
+        "sample_comment": {
+          "type": ["string", "null"]
+        },
+        "sample_depth_min": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_depth_max": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_net_mouth_diameter": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_net_length": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_net_mesh_size": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_filtered_volume": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_concentration_factor": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_sieve_mesh_size": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_collected_volume": {
+          "type": ["number", "string", "null"]
+        },
+        "own_fields": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/OwnField"
+          },
+          "description": "The fields that people added, with their values. A write replaces the whole list; a field that is left out is removed, and what was acquired before keeps it."
+        }
+      }
+    },
+    "SampleMetadataPatch": {
+      "description": "Body of PATCH /api/v1/metadata and of POST /api/v1/metadata/check: any subset. A key outside this list refuses the whole write.",
+      "type": "object",
+      "properties": {
+        "acq_magnification": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "object_date": {
+          "type": ["string", "null"],
+          "pattern": "^(\\d{4}-?\\d{2}-?\\d{2})?(?![\\s\\S])",
+          "description": "A date: YYYYMMDD or YYYY-MM-DD, kept as sent. Empty or null clears it."
+        },
+        "object_time": {
+          "type": ["string", "null"]
+        },
+        "object_lat": {
+          "type": ["number", "string", "null"]
+        },
+        "object_lon": {
+          "type": ["number", "string", "null"]
+        },
+        "object_date_end": {
+          "type": ["string", "null"],
+          "pattern": "^(\\d{4}-?\\d{2}-?\\d{2})?(?![\\s\\S])",
+          "description": "A date: YYYYMMDD or YYYY-MM-DD, kept as sent. Empty or null clears it."
+        },
+        "object_time_end": {
+          "type": ["string", "null"]
+        },
+        "object_lat_end": {
+          "type": ["number", "string", "null"]
+        },
+        "object_lon_end": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_project": {
+          "type": ["string", "null"],
+          "pattern": "^(?!'*\\.{1,2}'*$)[^/\\\\\\x00-\\x1f\\x7f]*(?![\\s\\S])",
+          "description": "Becomes part of a folder name: `/`, `\\`, control characters, `.` and `..` are refused."
+        },
+        "sample_id": {
+          "type": ["string", "null"],
+          "pattern": "^(?!'*\\.{1,2}'*$)[^/\\\\\\x00-\\x1f\\x7f]*(?![\\s\\S])",
+          "description": "Becomes part of a folder name: `/`, `\\`, control characters, `.` and `..` are refused."
+        },
+        "sample_operator": {
+          "type": ["string", "null"]
+        },
+        "sample_gear": {
+          "type": ["string", "null"]
+        },
+        "sample_comment": {
+          "type": ["string", "null"]
+        },
+        "sample_depth_min": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_depth_max": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_net_mouth_diameter": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_net_length": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_net_mesh_size": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_filtered_volume": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_concentration_factor": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_sieve_mesh_size": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_collected_volume": {
+          "type": ["number", "string", "null"]
+        },
+        "own_fields": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/OwnField"
+          },
+          "description": "The fields that people added, with their values. A write replaces the whole list; a field that is left out is removed, and what was acquired before keeps it."
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "MetadataCheck": {
+      "description": "Answer of POST /api/v1/metadata/check: the checks of the Metadata and Acquisition pages, made by the instrument. The patterns of SampleMetadataPatch also apply to the saved values, which may have been written another way.",
+      "type": "object",
+      "required": ["ok", "issues"],
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "description": "True when an acquisition may start with this metadata."
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["field", "code", "message"],
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string",
+                "enum": [
+                  "required",
+                  "not-a-number",
+                  "not-allowed-for-gear",
+                  "invalid"
+                ]
+              },
+              "severity": {
+                "type": "string",
+                "enum": ["error", "warning"],
+                "default": "error"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "next_acquisition_id": {
+          "type": ["string", "null"],
+          "description": "The next free acquisition id for this sample; null while the project or the sample id is missing."
+        }
+      }
+    },
+    "NewSample": {
+      "description": "Body of POST /api/v1/metadata/new-sample and /last-sample. `after` is the id of the sample before the new one. When the instrument holds another sample, nothing is written: the same call heard twice changes nothing more.",
+      "type": "object",
+      "required": ["after"],
+      "properties": {
+        "after": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "AcquisitionDownloadRequest": {
+      "description": "Body of POST /api/v1/acquisitions/download.",
+      "type": "object",
+      "required": ["paths"],
+      "properties": {
+        "paths": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1000,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The `path` of each acquisition, taken from GET /api/v1/acquisitions, or of `others` in GET /api/v1/acquisitions/usage."
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["images", "objects", "working", "export"]
+          },
+          "description": "What to take: the images with their metadata, the objects with their table, the working images of the segmenter, the EcoTaxa archive. Everything when absent."
+        }
+      },
+      "additionalProperties": false
+    },
+    "AcquisitionDownload": {
+      "description": "A download that is ready to be fetched.",
+      "type": "object",
+      "required": ["url", "name", "files", "bytes", "expires_at"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "Address of the zip, on the instrument. It can be fetched more than once until it expires."
+        },
+        "name": {
+          "type": "string"
+        },
+        "files": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Size of the zip, exact."
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "left_out": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Files or folders that could not be read, and are not in the zip. Absent when there is none."
+        }
+      }
+    },
+    "AcquisitionDeleteRequest": {
+      "description": "Body of POST /api/v1/acquisitions/delete.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["paths"],
+          "properties": {
+            "paths": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "The `path` of each acquisition, taken from GET /api/v1/acquisitions, or of `others` in GET /api/v1/acquisitions/usage."
+            },
+            "only": {
+              "type": "string",
+              "enum": ["segmentation"],
+              "description": "Everything when absent. `segmentation`: the objects, the working images and the EcoTaxa archive, and the note that it was segmented. The images and their metadata stay, and can be segmented again, for example with another smallest size. Refused (409) for an acquisition that was not segmented, or whose images are gone."
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["all"],
+          "properties": {
+            "all": {
+              "type": "string",
+              "enum": ["images", "segmentation", "pictures", "everything"],
+              "description": "Everything of one kind, whatever the acquisition. `images`: the acquired images, with their metadata; what was segmented stays, and cannot be segmented again. `segmentation`: the objects, the working images and the EcoTaxa archives; the images stay, and can be segmented again. `pictures`: the still pictures taken from Preview. `everything`: the three."
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "AcquisitionsDeleted": {
+      "type": "object",
+      "required": ["deleted", "bytes"],
+      "properties": {
+        "deleted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The `path` of each acquisition that is gone. What was asked by `paths` alone can be put back (GET /api/v1/acquisitions/deleted)."
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Size of the files that are gone."
+        },
+        "days_kept": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How long they can be put back (GET /api/v1/acquisitions/deleted). Absent when they are gone for good."
+        }
+      }
+    },
+    "DeletedAcquisitions": {
+      "description": "What was deleted, and can still be put back.",
+      "type": "object",
+      "required": ["deleted"],
+      "properties": {
+        "deleted": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "names", "deleted_at", "bytes", "days_left"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Of one deletion, whatever it took."
+              },
+              "names": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Of each acquisition that it took, as the lists of the interface name it."
+              },
+              "deleted_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "By the clock of the instrument."
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "days_left": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Days on which the instrument is on, before it is erased. Sooner when its room is needed."
+              }
+            }
+          }
+        }
+      }
+    },
+    "DeletedRestoreRequest": {
+      "description": "Body of POST /api/v1/acquisitions/deleted/restore.",
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "From GET /api/v1/acquisitions/deleted."
+        }
+      },
+      "additionalProperties": false
+    },
+    "DeletedEraseRequest": {
+      "description": "Body of POST /api/v1/acquisitions/deleted/erase.",
+      "type": "object",
+      "required": ["ids"],
+      "properties": {
+        "ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1000,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
+          "description": "From GET /api/v1/acquisitions/deleted."
+        }
+      },
+      "additionalProperties": false
+    },
+    "AcquisitionsUsage": {
+      "description": "The room the data folder takes, in bytes: the sum of the sizes of the files.",
+      "type": "object",
+      "required": ["parts", "acquisitions", "downloaded", "others"],
+      "properties": {
+        "parts": {
+          "type": "object",
+          "required": ["images", "objects", "working", "export", "other"],
+          "properties": {
+            "images": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "objects": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "working": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "export": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "other": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "acquisitions": {
+          "type": "object",
+          "description": "By the `path` of each acquisition: its images, its objects, its working images and its archive.",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "downloaded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The `path` of each acquisition whose images have all left the instrument in a download. The instrument does not know what became of it."
+        },
+        "others": {
+          "type": "array",
+          "description": "What no list shows. Its `path` can be given to the download, and to the deletion when `can_delete` is true.",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "name",
+              "kind",
+              "bytes",
+              "files",
+              "can_delete"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "acquisition",
+                  "empty",
+                  "objects",
+                  "archive",
+                  "captures",
+                  "leaving",
+                  "aside",
+                  "bin",
+                  "folder"
+                ],
+                "description": "acquisition: its metadata.json cannot be read. empty: no image was counted in it. objects: its images are gone. archive: an EcoTaxa archive alone. captures: the still pictures. leaving: deleted, and not erased yet. aside: of a deletion that was interrupted, put back at the next start. bin: what was deleted, and can be put back (GET /api/v1/acquisitions/deleted). folder: anything else."
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "files": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "can_delete": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "unread": {
+          "type": "array",
+          "description": "The folders that could not be opened: the sizes are without them. Absent when there is none.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "AcquisitionPictures": {
+      "type": "object",
+      "required": ["pictures"],
+      "properties": {
+        "pictures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The address of each image, in the order they were taken."
+        }
+      }
+    },
+    "AcquisitionsDeletion": {
+      "type": "object",
+      "required": ["can_delete"],
+      "properties": {
+        "can_delete": {
+          "type": "boolean",
+          "description": "Whether this user may delete acquisitions on this instrument."
+        }
+      }
+    }
+  }
+}

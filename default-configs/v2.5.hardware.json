@@ -1,0 +1,16 @@
+{
+  "microsteps": 256,
+  "focus_steps_per_mm": 40,
+  "pump_steps_per_ml": 2045,
+  "focus_max_speed": 5,
+  "focus_reversed": false,
+  "pump_max_speed": 50,
+  "red_gain": 2.4,
+  "blue_gain": 1.35,
+  "analog_gain": 1.0,
+  "digital_gain": 1.0,
+  "acq_fnumber_objective": 16,
+  "process_pixel_fixed": 0.88,
+  "hat_type": "planktoscope",
+  "hat_version": 1.2
+}

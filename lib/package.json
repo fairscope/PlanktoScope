@@ -18,5 +18,8 @@
     "p-event": "^7.1.0",
     "systemctl.js": "^0.1.0",
     "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "mqtt-packet": "^9.0.2"
   }
 }

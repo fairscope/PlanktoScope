@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://planktoscope.community/api/v1/schemas/network.json",
+  "title": "PlanktoScope API v1: Ethernet and Wi-Fi",
+  "description": "The Ethernet port and the Wi-Fi of the instrument.",
+  "$defs": {
+    "Wired": {
+      "description": "`status/network/wired`.",
+      "type": "object",
+      "required": ["state", "mac", "address", "internet_check"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "no-cable",
+            "no-address",
+            "local",
+            "sign-in",
+            "online",
+            "unchecked",
+            "checking"
+          ]
+        },
+        "mac": {
+          "type": ["string", "null"]
+        },
+        "address": {
+          "type": ["string", "null"]
+        },
+        "internet_check": {
+          "enum": ["on", "off"]
+        }
+      }
+    },
+    "Radio": {
+      "description": "GET and PUT /api/v1/network/radio.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["on", "by_cable"],
+      "properties": {
+        "on": {
+          "type": "boolean",
+          "description": "False when an administrator has turned the Wi-Fi and the Bluetooth off."
+        },
+        "by_cable": {
+          "type": "boolean",
+          "description": "True when the caller reaches the instrument through its network cable. Only then can they be turned off."
+        }
+      }
+    },
+    "RadioChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["on"],
+      "properties": {
+        "on": {
+          "type": "boolean"
+        }
+      }
+    },
+    "WifiStatus": {
+      "description": "GET /api/v1/network/wifi and the `network.wifi` channel. Never holds a password.",
+      "type": "object",
+      "required": [
+        "available",
+        "mode",
+        "ssid",
+        "address",
+        "access_points",
+        "scanned_at",
+        "last_join"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean",
+          "description": "False when the instrument has no working Wi-Fi. The other calls then answer 503 and the rest of the software works."
+        },
+        "mode": {
+          "enum": ["hotspot", "joined", "joining", "off"]
+        },
+        "ssid": {
+          "type": ["string", "null"],
+          "description": "The network joined or being joined, else null."
+        },
+        "address": {
+          "type": ["string", "null"]
+        },
+        "access_points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AccessPoint"
+          }
+        },
+        "scanned_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "last_join": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/JoinResult"
+            }
+          ]
+        },
+        "last_visit": {
+          "description": "Only on an instrument that makes visits.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/VisitResult"
+            }
+          ]
+        }
+      }
+    },
+    "OwnWifi": {
+      "description": "The instrument's own Wi-Fi, while it is on the radio.",
+      "type": "object",
+      "required": ["ssid", "password"],
+      "properties": {
+        "ssid": {
+          "type": "string"
+        },
+        "password": {
+          "type": ["string", "null"],
+          "description": "For an administrator. null for another user, and while the Wi-Fi waits for a new one."
+        }
+      }
+    },
+    "AccessPoint": {
+      "description": "One network seen by the radio, the strongest point when several share a name.",
+      "type": "object",
+      "required": ["ssid", "frequency", "strength", "secured", "supported"],
+      "properties": {
+        "ssid": {
+          "type": "string",
+          "description": "Empty for a hidden network."
+        },
+        "frequency": {
+          "type": "integer",
+          "description": "MHz"
+        },
+        "strength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "secured": {
+          "type": "boolean",
+          "description": "True when joining needs a password."
+        },
+        "supported": {
+          "type": "boolean",
+          "description": "False for networks v1 cannot join, such as those that ask for a user name (802.1X)."
+        }
+      }
+    },
+    "JoinResult": {
+      "description": "The true outcome of the last attempt. It stays readable after the hotspot comes back, for a client that lost its connection meanwhile.",
+      "type": "object",
+      "required": ["ssid", "at", "result", "reason"],
+      "properties": {
+        "ssid": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "result": {
+          "enum": ["joined", "failed"]
+        },
+        "reason": {
+          "enum": [
+            "wrong-password",
+            "not-found",
+            "no-address",
+            "timeout",
+            "unsupported",
+            "interrupted",
+            "other",
+            null
+          ],
+          "description": "null when joined. `interrupted`: stopped by a restart, or by an acquisition that began; nothing is wrong with the network or the password, so try again."
+        },
+        "hotspot_restored": {
+          "type": "boolean",
+          "description": "After a failure: the instrument's own Wi-Fi is back. False too when another network took its place, or when it had been turned off."
+        }
+      }
+    },
+    "VisitResult": {
+      "description": "The outcome of the last visit to another network. `last_join` has the outcome of its join.",
+      "type": "object",
+      "required": [
+        "ssid",
+        "at",
+        "reason",
+        "errands",
+        "seconds",
+        "hotspot_restored"
+      ],
+      "properties": {
+        "ssid": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reason": {
+          "enum": [
+            "wrong-password",
+            "not-found",
+            "no-address",
+            "timeout",
+            "unsupported",
+            "interrupted",
+            "other",
+            null
+          ],
+          "description": "null when the network was joined; else as in JoinResult."
+        },
+        "errands": {
+          "type": "object",
+          "description": "What was done online: `online`, `clock`, `update` (looked for), `registration`, `feedback`. Empty when the network was not joined, or when the errands took too long.",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "seconds": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "From the moment the radio changed to its return. null after a visit that was cut short."
+        },
+        "hotspot_restored": {
+          "type": "boolean",
+          "description": "The instrument's own Wi-Fi is back."
+        }
+      }
+    },
+    "WifiJoin": {
+      "description": "Body of POST /api/v1/network/wifi/join. One network is remembered: a new attempt forgets the former one, even when it fails.",
+      "type": "object",
+      "required": ["ssid"],
+      "properties": {
+        "ssid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "password": {
+          "type": "string",
+          "format": "password",
+          "minLength": 8,
+          "maxLength": 64,
+          "writeOnly": true,
+          "description": "Absent for an open network. Never on the bus, in an answer, in an event, in the command log, in the system journal (which operators can read) or in the arguments of a system command."
+        },
+        "hidden": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "WifiVisit": {
+      "description": "Body of POST /api/v1/network/wifi/visit, or none: the network of the last visit.",
+      "type": "object",
+      "properties": {
+        "ssid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "password": {
+          "type": "string",
+          "format": "password",
+          "minLength": 8,
+          "maxLength": 64,
+          "writeOnly": true,
+          "description": "Absent for an open network. Never on the bus, in an answer, in an event, in the command log, in the system journal (which operators can read) or in the arguments of a system command."
+        },
+        "hidden": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# A PlanktoScope HAT v3 EEPROM as backend/src/machine/factory.js fills it, with
+# made-up values (never read from a device). The custom data is the JSON of
+# custom_data in base64, as lib/system/hat-eeprom.js writes it:
+# {"serial_number":"TEST-0000","hardware_version":"v3.0","eeprom_version":0,"led_operating_time":3600}
+product_uuid 2f1f99eb-f799-47dd-aa1f-85274b5be49f
+product_id 0x5053
+product_ver 0x0001
+vendor "FairScope"
+product "PlanktoScope HAT v3"
+current_supply 0
+dt_blob "planktoscope-hat-v3"
+custom_data "eyJzZXJpYWxfbnVtYmVyIjoiVEVTVC0wMDAwIiwiaGFyZHdhcmVfdmVyc2lvbiI6InYzLjAiLCJlZXByb21fdmVyc2lvbiI6MCwibGVkX29wZXJhdGluZ190aW1lIjozNjAwfQ=="

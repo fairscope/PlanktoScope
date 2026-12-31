@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://planktoscope.community/api/v1/schemas/segmentation.json",
+  "title": "PlanktoScope API v1: segmentation queue and segmenter",
+  "description": "The segmentation queue and what the segmenter says while it works, as the backend and the segmenter publish them.",
+  "$defs": {
+    "QueueItem": {
+      "description": "An acquisition to segment. `path` identifies it (an acquisition folder under /home/pi/data/img); the other fields are copied from the acquisition list.",
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The `path` of the acquisition in GET /api/v1/acquisitions."
+        },
+        "acquisition_id": {
+          "type": "string"
+        },
+        "sample_id": {
+          "type": "string"
+        },
+        "project_name": {
+          "type": "string"
+        },
+        "acq_nb_frame": {
+          "type": ["integer", "string"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "QueueState": {
+      "description": "`idle`: nothing runs or waits. `waiting`: what waits starts as soon as the segmenter is free. `running`. `stopping`: the one that runs was asked to stop. `halted`: what waits starts once somebody resumes the queue, and `why_halted` says why.",
+      "type": "string",
+      "enum": ["idle", "waiting", "running", "stopping", "halted"]
+    },
+    "QueueResult": {
+      "description": "How the last segmentation of an acquisition ended. It is kept until the next one begins, or until the acquisition is deleted.",
+      "type": "object",
+      "required": ["path", "status", "error", "no_objects"],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["done", "error", "stopped", "unknown"],
+          "description": "`stopped`: somebody asked for it. `unknown`: nobody could learn how it ended, after a restart of the software for example."
+        },
+        "error": {
+          "type": ["string", "null"],
+          "description": "Why, for `error` and `unknown`."
+        },
+        "no_objects": {
+          "type": "boolean",
+          "description": "It is done, and its images hold no object."
+        }
+      },
+      "additionalProperties": true
+    },
+    "QueueStatus": {
+      "description": "The segmentations that wait, the one that runs and how the last ones ended.",
+      "type": "object",
+      "required": [
+        "status",
+        "active",
+        "current",
+        "pending",
+        "results",
+        "why_halted"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/QueueState"
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Something runs, or starts by itself: neither `idle` nor `halted`."
+        },
+        "current": {
+          "description": "The one that runs.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/QueueItem"
+            }
+          ]
+        },
+        "pending": {
+          "description": "Those that wait, the next one first.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QueueItem"
+          }
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QueueResult"
+          }
+        },
+        "why_halted": {
+          "type": ["string", "null"],
+          "description": "For a person, when it is halted."
+        }
+      },
+      "additionalProperties": true
+    },
+    "SegmenterStatus": {
+      "description": "`status/segmenter`, as the gateway forwards it. Known values of `status`: Ready, Started, Calculating flat, `Segmenting image <file>, image i/N`, Done, Interrupted, Dead, and an exception text.",
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "no_objects": {
+          "description": "With Done: the acquisitions in which no object was found.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "SegmenterObject": {
+      "description": "One object found (`status/segmenter/metric`; not retained). Many per second during a run: a client receives them only if it asks for the `segmenter.object` channel.",
+      "type": "object",
+      "required": ["name", "metadata"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "SegmenterFound": {
+      "description": "What is found so far in one acquisition (`status/segmenter/found`; not retained), after each of its images.",
+      "type": "object",
+      "required": ["path", "images", "objects", "pictures"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "The folder of its images."
+        },
+        "images": {
+          "type": "integer",
+          "description": "Those that are segmented."
+        },
+        "objects": {
+          "type": "integer",
+          "description": "Those that are kept from them."
+        },
+        "pictures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The objects of the last image, the newest first: the path of the picture of each in the files of the instrument (`/api/files/<path>`)."
+        }
+      }
+    },
+    "QueueAdd": {
+      "description": "Body of POST /api/v1/segmentation/queue/items.",
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The `path` of an acquisition in GET /api/v1/acquisitions, or, with `follow`, of the one that is under way. Any other one is refused (404)."
+        },
+        "process_min_esd": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Smallest object kept, as an equivalent circular diameter in micrometres. Sent to the segmenter as `process_min_ESD`. Absent: the one that goes with the flow cell of the acquisition."
+        },
+        "follow": {
+          "type": "boolean",
+          "description": "Also while its images are being taken. Absent: false, and one that is under way is refused (409)."
+        }
+      },
+      "additionalProperties": false
+    },
+    "QueueOrder": {
+      "description": "Body of PUT /api/v1/segmentation/queue/order: the pending paths in their new order. It must name exactly the paths now pending.",
+      "type": "object",
+      "required": ["order"],
+      "properties": {
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "QueueCancel": {
+      "description": "Body of POST /api/v1/segmentation/queue/items/cancel: one acquisition that waits, or all of them. The one that is running is not concerned: stop it with POST /segmentation/queue/run.",
+      "type": "object",
+      "oneOf": [
+        {
+          "required": ["path"],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": ["all"],
+          "properties": {
+            "all": {
+              "const": true
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "QueueRun": {
+      "description": "Body of POST /api/v1/segmentation/queue/run. `stop` ends the run in progress. It is always sent to the segmenter, which may work on something that the queue does not know. It does not halt the queue: the next acquisition that waits then starts. To stop everything, first take out all that waits (POST /segmentation/queue/items/cancel with `all`), then stop. `resume` starts a queue that is halted, and does nothing to another one.",
+      "type": "object",
+      "required": ["action"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["stop", "resume"]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

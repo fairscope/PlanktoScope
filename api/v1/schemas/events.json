@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://planktoscope.community/api/v1/schemas/events.json",
+  "title": "PlanktoScope API v1: shapes that exist only on the event stream",
+  "description": "Every other event carries a shape from the other files, unchanged; asyncapi.yaml names which one for each channel.",
+  "$defs": {
+    "GatewayStatus": {
+      "description": "`gateway` channel: sent first on every connection, then whenever the gateway loses or regains the internal bus. While `bus` is false, device states may be stale and the reads that ask a service answer 503.",
+      "type": "object",
+      "required": ["bus", "api_version"],
+      "properties": {
+        "bus": {
+          "type": "boolean"
+        },
+        "api_version": {
+          "type": "string"
+        },
+        "software_version": {
+          "type": "string"
+        }
+      }
+    },
+    "CameraSettingsResult": {
+      "description": "`devices.camera` channel: the camera's answer to a settings change. The controller publishes it on `status/imager` as `{action: \"settings\", status}`; `action` keeps it apart from the state of a run. The gateway sends it here only, never on `acquisition`. `ok` is true for \"Camera settings updated\".",
+      "type": "object",
+      "required": ["ok"],
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "description": "The `id` of the command that this answers, when it had one."
+        }
+      }
+    },
+    "LampTime": {
+      "description": "`machine.lamp-time` channel (`status/led-operating-time`).",
+      "type": "object",
+      "required": ["seconds"],
+      "properties": {
+        "seconds": {
+          "description": "null: no board remembers it.",
+          "type": ["number", "null"],
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
