@@ -1,6 +1,6 @@
 # Check the quality of an acquisition
 
-On **Validation**, press **Open** on the acquisition. Nine panels tell you whether it is good enough to keep.
+As long as you still have the sample, a PlanktoScope acquisition that went wrong can be taken again. On **Validation**, press **Open** on the acquisition, and nine panels tell you whether it is good enough to keep.
 
 !!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
@@ -8,7 +8,7 @@ On **Validation**, press **Open** on the acquisition. Nine panels tell you wheth
 
 ![The nine Quality Control panels, numbered from 1 to 9, some green, some orange, some red](images/quality/panels.webp)
 
-**Green** is good. **Orange** is to review. **Red** needs an action: fix the cause with the table below, then take a new acquisition. This example has a problem of light, of cleanliness and of flow.
+**Green** is good, **Orange** is to review, and **Red** needs an action. Fix the cause with the table below, then take a new acquisition. The one shown here has a problem of light, of cleanliness and of flow.
 
 The **i** button of a panel opens its details, with the advice of the dashboard.
 
@@ -43,15 +43,15 @@ The **i** button of a panel opens its details, with the advice of the dashboard.
 </div>
 </div>
 
-These three are a good image, modified to show each fault.
+All three come from one good image, modified to show each fault.
 
 !!! warning "The panels do not check the magnification"
 
-    Check yourself that the [magnification setting](first-acquisition.md#magnification) matches the parts mounted: nothing in the images shows a wrong setting.
+    Check yourself that the [magnification setting](first-acquisition.md#magnification) matches the parts mounted, because nothing in the images shows a wrong setting.
 
 ## The gallery
 
-Below the panels, the **Gallery** shows the objects found, each with a scale bar.
+Below the panels, the **Gallery** shows the objects found, each with a scale bar. This is where you see whether they are organisms, and whether they are whole.
 
 ![The controls of the gallery, numbered: 1 Image zoom, 2 Filter by ID, 3 Sort by metric, 4 Per page, 5 an object](images/quality/gallery.webp)
 
@@ -79,10 +79,10 @@ For a very large acquisition, the gallery only shows the largest objects, and sa
     | 8. Flow Stability | Variation of the number of objects per image (coefficient of variation) | Below 30% | 30% to 60% | 60% or more |
     | 9. Spatial Distribution | Largest gap between the share of objects in one third of the image width and an even 33.3% | 9 points or less | 9 to 18 points | Above 18 points |
 
-    Panels 1 to 4 look at the background of the images, with no objects: the segmenter computes it from the first images of the acquisition (nine of the first ten). Panels 5 to 9 look at the objects found.
+    Panels 1 to 4 look at the background of the images, the light and the glass without the objects. The segmenter computes it from the first images of the acquisition (nine of the first ten). Panels 5 to 9 look at the objects found.
 
     Panel 4 also names a fault when it finds one: an edge of the image that reaches the limit of the sensor (above 250), an edge much brighter than the centre, or a dark edge where the side of the flow cell is in the image.
 
 ## Next
 
-[Get your data out](your-data.md).
+When the acquisition is good, [get your data out](your-data.md).

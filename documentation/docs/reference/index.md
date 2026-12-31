@@ -1,6 +1,6 @@
 # Reference
 
-Precise information on how the PlanktoScope software works, for users who want to understand their data and for developers.
+An image taken by a PlanktoScope goes through several programs before each of its objects becomes a line in a table. These pages describe them precisely, for the users who want to understand their data and for developers.
 
 | I want to know | Page |
 | --- | --- |

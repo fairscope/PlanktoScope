@@ -1,6 +1,6 @@
 # Hardware development
 
-The designs of the PlanktoScope v2.1 and v2.5 are open. Their files are in the repository, for anyone to study and improve. FairScope holds the copyright of the v3.0 design.
+The designs of the PlanktoScope v2.1 and v2.5 are open, and their files are in the repository for anyone to study and improve. FairScope holds the copyright of the v3.0 design.
 
 ## Where the files are
 
@@ -13,7 +13,7 @@ The design files of the v2.1 and v2.5 are in the [`hardware` folder](https://git
 
 The Autodesk Eagle sources of the PlanktoScope HAT of the v2.5 (`.sch`, `.brd`) stay in the `v2.5/` folder. Those of the HAT 1.3 are not in the repository.
 
-How to make and assemble each version is in the [Hardware](../../setup/hardware/index.md) section.
+The [Hardware](../../setup/hardware/index.md) section explains how to make and assemble each version.
 
 ## Where to get the parts of the v2.6
 
@@ -34,7 +34,7 @@ The files of the v2.6 case are not published. The main parts are in the FairScop
 ## Propose a change
 
 1. Describe the problem or the idea in an [issue](https://github.com/fairscope/PlanktoScope/issues), with photos or drawings.
-2. Discuss it on the [PlanktoScope Slack](https://www.fairscope.com/slack): others may have solved it already.
+2. Discuss it on the [PlanktoScope Slack](https://www.fairscope.com/slack), where others may have solved it already.
 3. Share your modified files in the issue.
 
-The hardware files are under the [CERN-OHL-S-2.0 license](../license.md): if you distribute a modified design, you publish its sources under the same license.
+The hardware files are under the [CERN-OHL-S-2.0 license](../license.md). If you distribute a modified design, you publish its sources under the same license.

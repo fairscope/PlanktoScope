@@ -6,7 +6,7 @@
 
 !!! tip "In short"
 
-    Every part of the PlanktoScope is driven by [MQTT](https://mqtt.org/) messages: the dashboard uses them, and your own program can send the same ones.
+    The pump, the light, the focus and the camera of the PlanktoScope obey short messages, sent with [MQTT](https://mqtt.org/). The dashboard sends them, and your own program can send the same ones.
 
     1. [Connect](../../../operation/connect.md) your computer to the PlanktoScope.
     2. Connect an MQTT client to `192.168.4.1`, port `1883`. There is no user name and no password.
@@ -46,7 +46,7 @@ flowchart LR
 | Login | None |
 | Payload | A JSON object, as text |
 
-A **command** is a message you publish on the topic of a device. Its `action` field says what to do; the other fields are its parameters.
+A **command** is a message you publish on the topic of a device. Its `action` field says what to do, and the other fields are its parameters.
 
 A **status** is a message the device publishes on its `status/…` topic. Most carry a `status` field. Subscribe before you send a command, or you may miss the first status.
 
@@ -210,7 +210,7 @@ At start, the imager publishes `{"status": "Starting up"}`, then `{"status": "Re
 
 The `settings` command gets no answer on `status/imager`. A command with a wrong value, or without the `settings` field, changes nothing: the reason is only written in the log of the controller.
 
-What these settings do to the image is explained in [Camera settings](../functionalities/camera-settings.md).
+[Camera settings](../functionalities/camera-settings.md) explains what these settings do to the image.
 
 ### Take one image
 
@@ -348,7 +348,7 @@ Two more topics follow the objects as they are found:
 | `status/segmenter/object_id` | `{"object_id": "112"}`: number of the object in the acquisition. It keeps counting from one image to the next |
 | `status/segmenter/metric` | `{"name": "2026-05-12_09-30-02-123456_3", "metadata": {…}}`: the name of the object (its image, then its number in this image, from 0) and its measurements, as in [Image segmentation](../functionalities/segmentation.md#measurements). It also has `contour`, the outline of the object: a text that holds a JSON list of `[x, y]` points, in pixels of the raw image |
 
-What the segmenter does and where it writes its results is explained in [Image segmentation](../functionalities/segmentation.md).
+[Image segmentation](../functionalities/segmentation.md) explains what the segmenter does and where it writes its results.
 
 ## Topics used by the web pages
 

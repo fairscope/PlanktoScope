@@ -1,6 +1,6 @@
 # Calibrate your PlanktoScope
 
-A calibration sets the light and the colours of the camera, so that your images can be compared. It runs by itself once you start it.
+Photograph the same copepod on two days, with a brighter light on the second, and it looks like two different animals. A calibration brings the light and the colours of the camera to the same target each time, so that the images of your PlanktoScope can be compared. You start it, and it runs by itself.
 
 !!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
@@ -21,9 +21,9 @@ A calibration sets the light and the colours of the camera, so that your images 
 
 ??? info "Why these ones"
 
-    - The **camera calibration** sets the light and the colour gains from the live image. Run it when something the light goes through has changed.
-    - The **pixel size** depends on the lenses, not on the light.
-    - The **pump** calibration depends on the tube.
+    - The **camera calibration** sets the light and the colour gains from the live image. Run it when something on the path of the light has changed.
+    - The **pixel size** depends on the lenses. The light does not change it.
+    - The **pump** calibration depends on the tube, which wears with use.
 
 ## Camera calibration
 
@@ -68,9 +68,9 @@ The same window opens by itself on the Acquisition page when you change the magn
 
 ## The Calibration page
 
-Most operators never need it. It is meant for setting up an instrument, not for every acquisition.
+Most people never need this page. It is there to set up an instrument, and you can do all your acquisitions without it.
 
-It is not in the menu: open [http://192.168.4.1/ps/node-red-v2/dashboard/calibration](http://192.168.4.1/ps/node-red-v2/dashboard/calibration), or add `/ps/node-red-v2/dashboard/calibration` to the address of your PlanktoScope.
+It is not in the menu. Open [http://192.168.4.1/ps/node-red-v2/dashboard/calibration](http://192.168.4.1/ps/node-red-v2/dashboard/calibration), or add `/ps/node-red-v2/dashboard/calibration` to the address of your PlanktoScope.
 
 ![The Calibration page: 1 the START SEQUENCE button, 2 White Balance, 3 Lightness, 4 Pixel Size, 5 Pump Calibration](images/calibrate/page.webp)
 
@@ -103,7 +103,7 @@ Under **LED Control**, raise or lower the intensity of the LED by the step you c
 
 ### Pixel Size
 
-You need a micrometric ruler.
+To know the size of an organism, the software must know the size of a pixel. You measure it with a micrometric ruler, a small plate engraved with a scale fine enough to be read under a microscope.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
@@ -133,7 +133,7 @@ Compare it with the pixel size of your magnification setting. A large difference
 
 ### Pump
 
-You need a scale. 1 g of water is 1 mL.
+You weigh the water that the pump has moved. All you need is a scale, since 1 g of water is 1 mL.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
@@ -147,7 +147,7 @@ You need a scale. 1 g of water is 1 mL.
 </div>
 </div>
 
-Run it after you change the pump tube, or if the pump does not move the volume you ask for.
+Do it after you change the pump tube, or if the pump does not move the volume you ask for.
 The [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) advises to do it about once a year (step 9).
 
 ??? info "What the pump changes in your data"

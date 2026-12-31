@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Find your problem below. If it is not listed, or the steps do not help, [ask for help](#ask-for-help).
+This page lists the problems met so far with a PlanktoScope, and what to do for each. If yours is not there, or if the steps do not help, [ask for help](#ask-for-help).
 
 !!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
@@ -39,23 +39,23 @@ Find your problem below. If it is not listed, or the steps do not help, [ask for
 
 ### I do not see the PlanktoScope Wi-Fi
 
-- Wait two minutes after the PlanktoScope starts: its Wi-Fi does not appear at once.
+- Wait two minutes after the PlanktoScope starts, because its Wi-Fi does not appear at once.
 - Come closer. The Wi-Fi uses the 5 GHz band, which has a shorter range than 2.4 GHz.
-- Check that your device has 5 GHz Wi-Fi. A device that only has 2.4 GHz does not see this network: connect by cable instead, as described in [Connect to your PlanktoScope](../operation/connect.md).
+- Check that your device has 5 GHz Wi-Fi. A device that only has 2.4 GHz does not see this network. Connect by cable instead, as described in [Connect to your PlanktoScope](../operation/connect.md).
 - Look for the right name. The network is named `PlanktoScope {machine-name}` with the 2026 software, and `pkscope-{machine-name}` with v2025.0.0.
 
 ### I am on the Wi-Fi, but the dashboard does not open
 
 - Type the full address, with `http://` and not `https://`: `http://192.168.4.1`.
 - If your phone or computer warns that this Wi-Fi has no internet, choose to stay connected. A phone may otherwise go back to its mobile data.
-- A name such as `http://planktoscope-{machine-name}.local` does not work everywhere: some phones, Windows 10 and Linux browsers installed with Flatpak can fail to find it ([#1028](https://github.com/fairscope/PlanktoScope/issues/1028)). Use the address with numbers.
+- A name such as `http://planktoscope-{machine-name}.local` does not work everywhere. Some phones, Windows 10 and Linux browsers installed with Flatpak can fail to find it ([#1028](https://github.com/fairscope/PlanktoScope/issues/1028)). Use the address with numbers.
 
 ### I plugged a cable, but the screen still shows `http://192.168.4.1`
 
 The PlanktoScope did not get an address from your router or your computer.
 
 - Check both ends of the Ethernet cable, and wait a few seconds.
-- With a cable to your computer, check that connection sharing is on: see [Cable to your computer](../operation/connect.md#cable-to-your-computer). On macOS, changing the checkboxes can turn Internet Sharing off.
+- With a cable to your computer, check that connection sharing is on, as described in [Cable to your computer](../operation/connect.md#cable-to-your-computer). On macOS, changing the checkboxes can turn Internet Sharing off.
 
 ### On macOS, the browser cannot open the address shown on the screen
 
@@ -94,7 +94,7 @@ After each shutdown, it stays off until you press the power button again, even i
 
 ### The preview keeps loading
 
-A circle turns in place of the image: your browser does not receive the live image.
+A circle turns in place of the image when your browser does not receive it.
 
 1. Reload the page in your web browser.
 2. Join the [Wi-Fi of the PlanktoScope](../operation/connect.md#wi-fi-of-the-planktoscope) and open [http://192.168.4.1](http://192.168.4.1). The live image comes through a port of its own (8889), which another network can block.
@@ -105,7 +105,7 @@ A circle turns in place of the image: your browser does not receive the live ima
 
 The first image shows, then nothing moves ([#900](https://github.com/fairscope/PlanktoScope/issues/900)).
 
-- Scroll the page a little: the image starts again.
+- Scroll the page a little, and the image starts again.
 - Or open [http://192.168.4.1/preview](http://192.168.4.1/preview), the live image outside the dashboard.
 
 ### The light and the bubbler do not come on
@@ -162,12 +162,12 @@ Focus again on **Preview** with **Near** and **Far**, using smaller moves as you
 </div>
 </div>
 
-If one side of the image is sharp and the other is blurry, the flow cell is tilted: seat it again.
-If the objects are sharp at two different focus positions, you are looking at the two walls of the flow cell: set the focus halfway between them.
+If one side of the image is sharp and the other is blurry, the flow cell is tilted, and you have to seat it again.
+If the objects are sharp at two different focus positions, you are looking at the two walls of the flow cell. The organisms are between them, so set the focus halfway.
 
 ### The sizes in my data look wrong
 
-Check the magnification setting of the Acquisition page against the lenses and the flow cell that are mounted: see [Check the magnification twice](../operation/first-acquisition.md#magnification). A wrong setting scales every size, and the acquisition must be taken again.
+Check the magnification setting of the Acquisition page against the lenses and the flow cell that are mounted, as explained in [Check the magnification twice](../operation/first-acquisition.md#magnification). A wrong setting scales every size, and the acquisition must be taken again.
 
 ### The segmentation finds few objects, or none
 
@@ -177,7 +177,7 @@ Check the magnification setting of the Acquisition page against the lenses and t
 
 ### The segmentation does not move
 
-The segmentation runs on the PlanktoScope: the page does not need to stay open.
+The segmentation runs on the PlanktoScope, so the page does not need to stay open.
 
 1. Open the Segmentation page and wait a few minutes. The number of the image goes up when it works.
 2. If the PlanktoScope restarted or lost its power during a segmentation, the page can show it as running when nothing runs. Click **Open segmentation queue**, then **Stop current**: the next acquisition of the queue, if any, starts.
@@ -196,7 +196,7 @@ The Segmentation page shows `An exception was raised during the segmentation:`, 
 
 ### "Segment" is back after a segmentation
 
-Reload the page: the list is only read when the page opens ([#1063](https://github.com/fairscope/PlanktoScope/issues/1063)).
+Reload the page, because the list is only read when the page opens ([#1063](https://github.com/fairscope/PlanktoScope/issues/1063)).
 
 - The button reads **Done**: the segmentation finished.
 - The button still reads **Segment**: the segmentation did not finish. It was stopped, or [it ended with an error](#the-segmentation-ends-with-an-error). If the message is gone, press **Segment** again when the queue is empty, and watch the page.
@@ -205,17 +205,17 @@ Reload the page: the list is only read when the page opens ([#1063](https://gith
 
 See [Check the quality](../operation/quality-control.md#what-to-do-when-a-panel-warns).
 
-With v2026.0.1, panel 5, **Object Focus Quality**, is likely to say "Out of Focus" even when the objects are sharp: the panel and the segmentation do not use the same scale ([#1204](https://github.com/fairscope/PlanktoScope/issues/1204)). Judge the focus on the images of the **Gallery**.
+With v2026.0.1, panel 5, **Object Focus Quality**, is likely to say "Out of Focus" even when the objects are sharp, because the panel and the segmentation do not use the same scale ([#1204](https://github.com/fairscope/PlanktoScope/issues/1204)). Judge the focus on the images of the **Gallery**.
 
 ## Data
 
 ### The storage is full
 
-The **Storage** card of the home page turns red above 90%. [Copy your data](../operation/your-data.md#copy-your-data-to-your-computer) to your computer, then delete what you no longer need: see [Free space](../operation/your-data.md#free-space). A deletion cannot be undone.
+The **Storage** card of the home page turns red above 90%. [Copy your data](../operation/your-data.md#copy-your-data-to-your-computer) to your computer, then delete what you no longer need, as described in [Free space](../operation/your-data.md#free-space). A deletion cannot be undone.
 
 ### I made a mistake in the metadata
 
-Open the case that fits.
+What to do depends on where the acquisition is now. Open the case that fits.
 
 ??? question "The acquisition is on the PlanktoScope, not yet in EcoTaxa"
 
@@ -232,7 +232,7 @@ Open the case that fits.
        This erases its objects and its EcoTaxa zip for good: the next step makes them again.
     6. Press **Segment** on the Segmentation page, with the same minimal diameter as before if you segment again: the EcoTaxa file takes the corrected value.
 
-    Do not change the sample id, the acquisition id or the date this way: they are also the names of the folders.
+    Do not change the sample id, the acquisition id or the date this way, because they are also the names of the folders.
     Afterwards, `integrity.check` no longer matches `metadata.json`.
 
 ??? question "You have the zip, not yet in EcoTaxa"
@@ -266,7 +266,7 @@ The download icon of the Validation page only appears once the acquisition is se
 
 ### "Update available" shows "unknown" or "no"
 
-- **unknown** means that the PlanktoScope has not checked yet: click **Check for update**.
+- **unknown** means that the PlanktoScope has not checked yet. Click **Check for update**.
 - **no** means that it found nothing newer, or that it could not reach the internet. Check that the PlanktoScope has internet through a cable, or [update without internet](../operation/software-upgrades.md#without-internet).
 
 ### The Install button cannot be clicked
@@ -295,7 +295,7 @@ For another model, see [Which software for which PlanktoScope](../setup/index.md
 | Ask other users | The [forum](https://www.fairscope.com/forum/1), or the [PlanktoScope Slack](https://www.fairscope.com/slack) to chat |
 | Report a bug of the software | [GitHub issues](https://github.com/fairscope/PlanktoScope/issues) |
 
-Say:
+In your message, say:
 
 - which PlanktoScope you have (v3.0, v2.6, other), and its machine name;
 - the software version, from the **Software Version** card of the home page;
@@ -304,7 +304,7 @@ Say:
 
 ### Get the logs
 
-Do it before you restart the PlanktoScope.
+Do it before you restart the PlanktoScope, because these logs go back only to the last start.
 
 1. Open [http://192.168.4.1/admin/cockpit/system/terminal](http://192.168.4.1/admin/cockpit/system/terminal) and log in with the [system login](../reference/software/architecture.md#log-in-to-the-system).
 2. Type this line. It writes the logs since the last start to a file:
@@ -315,4 +315,4 @@ Do it before you restart the PlanktoScope.
 
 3. Open the [file browser](http://192.168.4.1/ps/data/browse/) and download `logs.txt`.
 
-The file can hold names and addresses of your network: send it to the person who helps you rather than post it in public. To only read the logs, open [http://192.168.4.1/admin/cockpit/system/logs](http://192.168.4.1/admin/cockpit/system/logs).
+The file can hold names and addresses of your network, so send it to the person who helps you rather than post it in public. To only read the logs, open [http://192.168.4.1/admin/cockpit/system/logs](http://192.168.4.1/admin/cockpit/system/logs).

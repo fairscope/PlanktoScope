@@ -2,13 +2,13 @@
 
 ![A card is copied to a file on your computer, and the file is written to a new card](images/sd-card/backup.webp)
 
-A copy of the whole micro-SD card keeps the system, your settings, your calibration and your acquisitions in one file. If the card fails, you write the copy to a new card and the PlanktoScope is back as it was.
+The system of the PlanktoScope, your settings, your calibration and your acquisitions are all on one micro-SD card, no larger than a fingernail. Copy it whole to a file on your computer, and if the card fails one day, a new card written from this file brings the PlanktoScope back as it was.
 
-This page is for PlanktoScopes that run from a micro-SD card. A PlanktoScope v3.0 keeps its system on an internal SSD.
+This page is for the PlanktoScopes that run from a micro-SD card. A v3.0 keeps its system on an internal SSD, so it does not apply to it.
 
-To keep only your acquisitions, [copy your data](your-data.md#copy-your-data-to-your-computer) instead: it is faster and takes less space.
+If you only want to keep your acquisitions, [copy your data](your-data.md#copy-your-data-to-your-computer) instead, which is faster and takes less space.
 
-Use a copy for the PlanktoScope it comes from. To set up another PlanktoScope, [install the software](../setup/software/standard-install.md) from the release image: a copy would give it the calibration of the first one.
+A copy is only good for the PlanktoScope it comes from, because it holds its calibration. To set up another one, [install the software](../setup/software/standard-install.md) from the release image.
 
 ## Make a copy
 
@@ -25,7 +25,7 @@ You need a computer with macOS or Linux, a card reader, and free space at least 
 </div>
 </div>
 
-The slot is not in the same place on the other models: see the guides of the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1).
+The other models have their slot in another place, which the guides of the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5) and the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1) show.
 
 1. [Shut the PlanktoScope down](user-interface.md#menu), unplug it, take the card out and put it in your computer.
 2. Find the device name of the card: `diskutil list` on macOS, `sudo fdisk --list` on Linux. Pick the disk whose size matches the card, for example `/dev/disk4` on macOS or `/dev/sdb` on Linux. Check it twice: the next step reads the whole disk you name.
@@ -36,7 +36,7 @@ The slot is not in the same place on the other models: see the guides of the [v2
     sudo dd bs=4194304 if=/dev/device status=progress | xz > planktoscope-backup.img.xz
     ```
 
-    This takes a while: up to an hour for a large card.
+    This takes a while, up to an hour for a large card.
 
 5. Eject the card and put it back in the PlanktoScope.
 

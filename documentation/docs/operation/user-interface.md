@@ -1,6 +1,6 @@
 # The dashboard, page by page
 
-The dashboard is the web page you use to drive the PlanktoScope. To open it, see [Connect to your PlanktoScope](connect.md). This page lists every page of the dashboard of the 2026 software, with its buttons and fields. For the steps of an acquisition in order, see [Your first acquisition](first-acquisition.md).
+The light, the pump and the focus of a PlanktoScope have no knob to turn. You drive them from the dashboard, a web page that you open on your computer, your tablet or your phone ([Connect to your PlanktoScope](connect.md)). Here is the dashboard of the 2026 software, button by button and field by field. For the steps of an acquisition in order, see [Your first acquisition](first-acquisition.md).
 
 !!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
@@ -45,7 +45,7 @@ To update, reboot or shut down, open [the menu](#menu) with the name of your Pla
 
 **Preview**, **Metadata**, **Acquisition**, **Segmentation** and **Validation** are the five steps of an acquisition, in order.
 This second bar sits under the bar at the top, on these five pages only.
-The Home, Setup and Calibration pages do not have it: use the menu from there.
+The Home, Setup and Calibration pages do not have it, and you leave them with the menu.
 
 ## Menu
 
@@ -76,11 +76,11 @@ The Home, Setup and Calibration pages do not have it: use the menu from there.
 
 ## Setup
 
-Shown once, the first time you open the dashboard: **Region** (Wi-Fi frequencies) and **Timezone**, then **Save Configuration**. See [Answer the first-start questions](../setup/software/standard-install.md#answer-the-first-start-questions).
+The dashboard shows this page once, the first time you open it. It asks for the **Region** (Wi-Fi frequencies) and the **Timezone**, then waits for **Save Configuration**. See [Answer the first-start questions](../setup/software/standard-install.md#answer-the-first-start-questions).
 
 ## Preview
 
-The live image of the camera, and the manual controls. Guide: [Preview](first-acquisition.md#preview).
+This page shows the live image of the camera, and the controls to drive the instrument by hand. Guide: [Preview](first-acquisition.md#preview).
 
 ![The Preview page with the light on: the live image on the left, the controls on the right](images/dashboard/preview.webp)
 
@@ -92,11 +92,11 @@ The live image of the camera, and the manual controls. Guide: [Preview](first-ac
 | **Bubbler** | **Off**, **25%**, **50%**, **75%**, **100%**. PlanktoScope v3.0 only. |
 | **Calibration** | **Calibrate** opens the **Camera Calibration** window. See [Camera calibration](calibration.md#camera-calibration). |
 
-The button at the bottom right of the live image shows it in full screen. To show your sample to a group, plug a computer into a TV or a projector, open **Preview** on that computer and press this button.
+The button at the bottom right of the live image shows it in full screen. To show your sample to a class or a group, plug a computer into a TV or a projector, open **Preview** on that computer and press this button.
 
 ## Metadata
 
-What you know about the sample. Every change is saved at once. Guide: [Metadata](first-acquisition.md#metadata).
+This page keeps what you know about the sample, and saves every change at once. Guide: [Metadata](first-acquisition.md#metadata).
 
 ![The Metadata page, with the Horizontal Net gear selected](images/dashboard/metadata.webp)
 
@@ -108,11 +108,11 @@ What you know about the sample. Every change is saved at once. Guide: [Metadata]
 | **Net Specificity** | **Mouth Opening Diameter** (cm), **Length of the Net** (cm), **Net Mesh Size** (µm). |
 | **Sample information** | **Filtered volume** (L), **Collected Volume** (mL), **Concentration Factor**, **Min depth** and **Max depth of the Sample** (m), **Sieve Mesh Size** (µm), **Sample Comment**. |
 
-The sampling gear decides which blocks and fields can be filled in: see the [table of the guide](first-acquisition.md#metadata).
+The sampling gear decides which blocks and fields can be filled in, as shown in the [table of the guide](first-acquisition.md#metadata).
 
 ## Acquisition
 
-The live image, and what is needed to take the images. Guide: [Acquisition](first-acquisition.md#acquisition).
+This page shows the live image again, with the settings that take the images. Guide: [Acquisition](first-acquisition.md#acquisition).
 
 ![The Acquisition page before the start: the live image, the banner and the settings](images/dashboard/acquisition.webp)
 
@@ -131,7 +131,7 @@ The live image, and what is needed to take the images. Guide: [Acquisition](firs
 
 ## Segmentation
 
-The acquisitions stored on the PlanktoScope. Guide: [Segmentation](first-acquisition.md#segmentation).
+This page lists the acquisitions stored on the PlanktoScope. Guide: [Segmentation](first-acquisition.md#segmentation).
 
 ![The Segmentation page, with one acquisition done and one to segment](images/dashboard/segmentation.webp)
 
@@ -145,7 +145,7 @@ The acquisitions stored on the PlanktoScope. Guide: [Segmentation](first-acquisi
 
 ## Validation
 
-The segmented acquisitions. Guides: [Validation](first-acquisition.md#validation) and [Check the quality](quality-control.md).
+This page lists the acquisitions once they are segmented. Guides: [Validation](first-acquisition.md#validation) and [Check the quality](quality-control.md).
 
 ![The Validation page, with one segmented acquisition](images/dashboard/validation.webp)
 
@@ -158,10 +158,10 @@ The segmented acquisitions. Guides: [Validation](first-acquisition.md#validation
 
 ## Calibration
 
-At the top, under **Calibration steps**, the live image and a **START SEQUENCE** button, which runs three steps: **Initialization**, **Desaturation** and **Exposure**.
+At the top, under **Calibration steps**, are the live image and a **START SEQUENCE** button, which runs three steps: **Initialization**, **Desaturation** and **Exposure**.
 The **LED** label reads **ON** only while the sequence runs, even if the light is already on.
-Below, four tools to use by hand: **White Balance**, **Lightness**, **Pixel Size** and **Pump Calibration**.
-The page is not in the menu: add `/ps/node-red-v2/dashboard/calibration` to the address of your PlanktoScope. See [The Calibration page](calibration.md#the-calibration-page).
+Below are four tools to use by hand: **White Balance**, **Lightness**, **Pixel Size** and **Pump Calibration**.
+The page is not in the menu. To open it, add `/ps/node-red-v2/dashboard/calibration` to the address of your PlanktoScope. See [The Calibration page](calibration.md#the-calibration-page).
 
 ![The Calibration page: 1 the START SEQUENCE button, 2 White Balance, 3 Lightness, 4 Pixel Size, 5 Pump Calibration](images/calibrate/page.webp)
 

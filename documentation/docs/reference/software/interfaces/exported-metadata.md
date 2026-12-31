@@ -8,7 +8,7 @@
 
     The **Download .zip** button of the Validation page gives one zip file per acquisition, ready to load into [EcoTaxa](https://ecotaxa.obs-vlfr.fr/). It holds one image per object and one table with one line per object. To load it, see [Get your data out](../../../operation/your-data.md#load-an-acquisition-into-ecotaxa).
 
-This page describes the table.
+In this table, the PlanktoScope writes how large each object is, what shape and what colours it has, and where and when the sample was taken. This page describes its columns, one by one.
 
 ## Content of the zip
 
@@ -64,7 +64,7 @@ Look at the column `process_pixel_applied`.
 | Absent | v2025.0.0 or older | In pixels and pixels², even when `process_pixel` is filled |
 | Absent | v2026.0.0 or newer, without a valid pixel size | In pixels and pixels² |
 
-The columns have the same names in both cases. Do not mix the two kinds of tables in one analysis.
+Take care not to mix the two kinds of tables in one analysis, because their columns have the same names.
 
 ### All the columns of the sample, the acquisition and the processing
 
@@ -520,7 +520,7 @@ First step of the segmentation. The next ones are in `process_2nd_operation` to 
 
 ### Position of the object
 
-In pixels, from the top left corner.
+All the positions are in pixels, from the top left corner.
 
 #### object_bx
 

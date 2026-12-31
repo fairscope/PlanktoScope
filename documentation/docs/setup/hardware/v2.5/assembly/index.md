@@ -10,7 +10,7 @@
 
 ## Content of the Kit
 
-It is important to ensure that you have all of the necessary components before beginning the assembly of your PlanktoScope. To do so, please check that all bags are present as part of the kit.
+The kit of a PlanktoScope v2.5 is packed in bags, each marked with a letter. Before you begin, check that none of them is missing.
 
 ![planktoscope-assembly-002.jpg](images/planktoscope-assembly-002.jpg)
 
@@ -35,11 +35,11 @@ It is important to ensure that you have all of the necessary components before b
 | **X4**  | Raspberry PI HQ Camera Modul       |
 | **X5**  | Sandpaper                          |
 
-If any bags are missing, please go back to the [list of parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) and reorder the required components.
+If a bag is missing, go back to the [list of parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) and order its components again.
 
 ## About this document
 
-To read this document, follow these guidelines:
+On the pictures of this guide, colors and icons show you where to look:
 
 ### Color codes
 
@@ -58,7 +58,7 @@ To read this document, follow these guidelines:
 - 🎬 Action !
 - ❌ Don't focus on that location
 
-As you read through the document, be sure to pay attention to these visual cues to guide you through the build process.
+You will find them at each step, from the first part to the last screw.
 
 ## Requirements
 
@@ -101,7 +101,7 @@ Content of **Bag A**:
 ---
 
 ![planktoscope-assembly-006.jpg](images/planktoscope-assembly-006.jpg)
-🔴 Locate the outer **tabs** on the edges of the different **Parts**. These are typically small projections of material that are used to secure the case parts to the panels.
+🔴 Locate the outer **tabs** on the edges of the different **Parts**. These small bridges of material hold the parts of the case in the panels.
 
 ---
 
@@ -124,7 +124,7 @@ Gather all the necessary tools. You will need the B2 🟠 **Razor blade** to cut
 - Make sure you don't damage your table by placing a flat, rigid support under the **S1 panel**.
 - Keep going with the other tabs of this piece F.
 
-Once all of the tabs are cut, gently lift the case parts away from the panels. If the case parts are stuck or difficult to remove, you may need to gently wiggle or pry them loose using a flat tool such as a screwdriver.
+Once all the tabs are cut, gently lift the parts away from the panel. If a part is stuck, wiggle it gently or pry it loose with a flat tool such as a screwdriver.
 
 !!! warning
 
@@ -134,7 +134,7 @@ Once all of the tabs are cut, gently lift the case parts away from the panels. I
 
 ![planktoscope-assembly-011.jpg](images/planktoscope-assembly-011.jpg)
 
-Once you have removed your **Part** from the main panel by cutting off all the tabs holding it, inspect it for potential residual tabs.
+Once your **Part** is out of the main panel, look along its edges for what may be left of the tabs.
 
 - 🟣 Here is a **residual tab** that will need to be removed.
 - 🟠 Here there is no **residual tab** which is perfect.
@@ -171,7 +171,7 @@ Repeat the cutting of the **tabs** on all the **Parts F, P, K, J and I** present
 
 Cut out the **tabs** inside of all the **Parts F, P, K, J and I** detached from the **panel S1**.
 
-Dispose of the cut tabs and any other debris that may have been created during the detachment process.
+Throw away the cut tabs and the other debris.
 
 !!! warning
 
@@ -204,15 +204,15 @@ Discover the 11 differents **Parts**.
 
 ![planktoscope-assembly-020.jpg](images/planktoscope-assembly-020.jpg)
 
-Dispose of the cut tabs and any other debris that may have been created during the detachment process.
-Inspect the case parts and panels for any damage or imperfections that may have occurred during the detachment process. If any damage is found, it may be necessary to repair or replace the affected parts.
+Throw away the cut tabs and the other debris.
+Look at each part, and repair or replace any that was damaged while you cut it out.
 
 ---
 
 ## Chapter 2: Place the 4 **Adhesive Pads** under the **Part I**
 
 ![planktoscope-assembly-023.jpg](images/planktoscope-assembly-023.jpg)
-To secure the PlanktoScope on slippery grounds using the adhesive pads, follow these steps. Gather all the necessary materials. You will need:
+Four adhesive pads keep the PlanktoScope in place on a slippery table. You will need:
 
 - Time: 1 min
 - 👁 and Take the Part I
@@ -223,9 +223,9 @@ To secure the PlanktoScope on slippery grounds using the adhesive pads, follow t
 
 ![planktoscope-assembly-024.jpg](images/planktoscope-assembly-024.jpg)
 
-- Clean the bottom of the case part I. Make sure the surface is free of dirt, debris, and any other substances that may prevent the adhesive pads from sticking properly.
+- Clean the bottom of the case part I, because the adhesive pads do not stick properly on dirt or debris.
 - Remove the paper and place the four adhesive pads in the pockets by pressing firmly on them, sticky-side down.
-- Test the stability of the PlanktoScope by gently shaking or tilting it. If it feels secure and does not slip or slide, the adhesive pads have been successfully installed.
+- Test the pads by gently shaking or tilting the PlanktoScope. If it does not slip or slide, they are well in place.
 
 !!! note
 
@@ -237,7 +237,7 @@ To secure the PlanktoScope on slippery grounds using the adhesive pads, follow t
 
 ![planktoscope-assembly-026.jpg](images/planktoscope-assembly-026.jpg)
 
-Now it's time to assemble the ground plate for the Raspberry Pi as the PlanktoScope main processing unit.
+Part A is the plate that carries the Raspberry Pi, the small computer of the PlanktoScope.
 
 - Time: 5 min
 
@@ -1831,4 +1831,4 @@ The result should look the same as the pictures.
 
 ## Next steps
 
-Next, you will need to [set up the PlanktoScope software](../../../software/standard-install.md#which-version-to-install) on the micro-SD card of your PlanktoScope's Raspberry Pi.
+Your PlanktoScope now needs its software. [Set it up](../../../software/standard-install.md#which-version-to-install) on the micro-SD card of the Raspberry Pi.

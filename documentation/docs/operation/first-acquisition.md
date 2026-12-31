@@ -1,6 +1,6 @@
 # Your first acquisition
 
-From a water sample to images, measured objects and an EcoTaxa file, in five pages of the dashboard.
+A first acquisition with a PlanktoScope takes a sample of water through five pages of the dashboard. It ends with one picture of each object found, its measurements, and a file for EcoTaxa.
 
 !!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
@@ -29,7 +29,7 @@ From a water sample to images, measured objects and an EcoTaxa file, in five pag
 </div>
 </div>
 
-Before you start: the PlanktoScope is on, and [its dashboard is open](connect.md).
+Before you start, switch the PlanktoScope on and [open its dashboard](connect.md).
 
 ## Prepare the sample {: #prepare }
 
@@ -40,7 +40,7 @@ Before you start: the PlanktoScope is on, and [its dashboard is open](connect.md
 </div>
 <div markdown>
 ![The path of the water: syringe, flow cell, pump, waste container](images/first-acquisition/fluidic-line.webp)
-**Check the path**: sample, flow cell, pump, waste. The flow cell and its holder are of the same optic line.
+**Check the path**: sample, flow cell, pump, waste. The flow cell and its holder must come from the same optic line.
 </div>
 <div markdown>
 ![The sample in the syringe, and the cannula going back into it](images/first-acquisition/fill-syringe.webp)
@@ -48,7 +48,7 @@ Before you start: the PlanktoScope is on, and [its dashboard is open](connect.md
 </div>
 </div>
 
-Keep the sample mixed until the end. Organisms that settle are counted wrong, and they clog the tubing.
+Keep the sample mixed until the end, because organisms that settle are counted wrong, and clog the tubing.
 
 ## 1. Preview: light, pump, focus {: #preview }
 
@@ -98,7 +98,7 @@ The blurry and dark-edge images are the good image, edited to show each fault. T
 
 ## 2. Metadata: describe the sample {: #metadata }
 
-What you enter here goes into every file and into the EcoTaxa export. The page saves by itself. It also keeps the values of the previous sample: **check every field for each new sample**.
+This page is the label of your sample, and what you write on it goes into every file and into the EcoTaxa export. The page saves by itself. It also keeps the values of the previous sample, so **check every field for each new sample**.
 
 ![The top of the Metadata page: 1 Sample Information, 2 Sampling Gear, 3 Starting point](images/first-acquisition/metadata-1.webp)
 
@@ -157,7 +157,7 @@ What one image shows with each magnification, to the same scale. The circles are
 </div>
 <div markdown>
 ![The Hardware Setup window, with the Confirm & Update button](images/first-acquisition/hardware-setup.webp)
-When you change it, press **Confirm & Update**. Then run the calibration that opens: the light changes with the lenses.
+When you change it, press **Confirm & Update**. Then run the calibration that opens, because the light changes with the lenses.
 </div>
 </div>
 
@@ -199,11 +199,11 @@ When you change it, press **Confirm & Update**. Then run the calibration that op
     - **Volume Imaged**: the image width × its height × the flow cell thickness × the number of images. It is the volume of water you really looked at.
     - **Total Volume Pumped**: the volume between images × the number of images.
 
-    How an image is taken is explained in [Sample imaging](../reference/software/functionalities/sample-imaging.md).
+    [Sample imaging](../reference/software/functionalities/sample-imaging.md) explains how an image is taken.
 
 ## 4. Segmentation: find the objects {: #segmentation }
 
-The software finds each object in the images, cuts it out and measures it.
+The software goes through the images one by one, finds each object, cuts it out and measures it.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;line-height:1.5;margin:0 0 16px" markdown>
 <div markdown>
@@ -228,7 +228,7 @@ The software finds each object in the images, cuts it out and measures it.
 ![The bottom of the window: 3 Minimal area-equivalent diameter, 4 Segment](images/first-acquisition/segment-window.webp){: style="max-width:460px" }
 
 <ol start="3" style="counter-reset:psd 2" markdown>
-<li markdown>**Minimal area-equivalent diameter**: smaller objects are left out. It is 20 µm by default. For a net sample, the [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) advises the mesh of your net, or more: the net does not keep smaller objects reliably.</li>
+<li markdown>**Minimal area-equivalent diameter**: smaller objects are left out. It is 20 µm by default. For a net sample, the [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) advises the mesh of your net, or more, because the net does not keep smaller objects reliably.</li>
 <li markdown>Press **Segment**. When it is finished, the button reads **Done** and the acquisition appears on **Validation**.</li>
 </ol>
 
@@ -236,7 +236,7 @@ The software finds each object in the images, cuts it out and measures it.
 
     Press **Segment** on each one: they wait in a queue, and their button reads **Queued**. **Open segmentation queue** shows the queue. There you can change the order of the pending acquisitions, remove one, **Stop current** or **Stop queue**.
 
-What it does to the images is explained in [Image segmentation](../reference/software/functionalities/segmentation.md).
+[Image segmentation](../reference/software/functionalities/segmentation.md) explains what the software does to the images.
 
 ## 5. Validation: check, then export {: #validation }
 
@@ -247,7 +247,7 @@ What it does to the images is explained in [Image segmentation](../reference/sof
 
 ![The nine Quality Control panels: some are green, some orange, some red](images/first-acquisition/quality-panels.webp)
 
-Green is good, orange is to review, red needs an action. [Check the quality](quality-control.md) says what to do for each panel. If something is wrong, fix the cause and take a new acquisition.
+A green panel is good, an orange one is to review, and a red one needs an action. [Check the quality](quality-control.md) says what to do for each. If something is wrong, fix the cause and take a new acquisition.
 
 ??? info "Look closer at the gallery"
 
@@ -255,7 +255,7 @@ Green is good, orange is to review, red needs an action. [Check the quality](qua
 
 !!! warning "Delete an acquisition or its objects"
 
-    Neither can be undone: [copy what you want to keep](your-data.md#copy-your-data-to-your-computer) first.
+    Neither can be undone, so [copy what you want to keep](your-data.md#copy-your-data-to-your-computer) first.
 
     | To remove | Use | What is erased |
     | --- | --- | --- |
@@ -275,4 +275,4 @@ Green is good, orange is to review, red needs an action. [Check the quality](qua
 </div>
 </div>
 
-For the whole protocol in short, see [Image a plankton sample](image-a-plankton-sample.md).
+[Image a plankton sample](image-a-plankton-sample.md) gives the whole protocol in short, from the net to the counts in EcoTaxa.

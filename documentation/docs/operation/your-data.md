@@ -1,6 +1,6 @@
 # Get your data out
 
-Deleting on the PlanktoScope cannot be undone: copy first.
+Your images stay on the PlanktoScope until you delete them to make room. Deleting cannot be undone, so copy them first.
 
 !!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
@@ -12,7 +12,7 @@ Deleting on the PlanktoScope cannot be undone: copy first.
 
 ![The Validation page: 1 the Open button, 2 the download icon](images/first-acquisition/validation.webp)
 
-On **Validation**, click the download icon (**2**, **Download .zip**) of the acquisition. It holds everything [EcoTaxa](#load-an-acquisition-into-ecotaxa) needs.
+On **Validation**, click the download icon (**2**, **Download .zip**) of the acquisition. The zip holds everything that [EcoTaxa](#load-an-acquisition-into-ecotaxa) needs.
 
 ### Raw images and everything else: the file browser
 
@@ -33,7 +33,7 @@ Large copies are much faster over a cable than over the Wi-Fi of the PlanktoScop
 
 ![Four folders: img with the raw images, clean with the background and the masks, objects with one image per object, export with the zip for EcoTaxa](images/your-data/folders.webp)
 
-In `img/`, each acquisition has its folder: sampling date, then sample, then acquisition.
+In `img/`, each acquisition has its folder, under the sampling date, then the sample.
 
 ![The folder of an acquisition in the file browser: raw images, done.txt, integrity.check, metadata.json](images/your-data/browser-acquisition.webp)
 
@@ -73,7 +73,7 @@ In `img/`, each acquisition has its folder: sampling date, then sample, then acq
 
 ## Load an acquisition into EcoTaxa
 
-[EcoTaxa](https://ecotaxa.obs-vlfr.fr/) is the web application where plankton images are sorted and identified.
+[EcoTaxa](https://ecotaxa.obs-vlfr.fr/) is the web application where plankton images are sorted, and where each organism is given its name.
 
 1. Download the zip of the acquisition from **Validation**.
 2. Import it into your EcoTaxa project. For accounts, projects and imports, see [About EcoTaxa](https://ecotaxa.obs-vlfr.fr/gui/about/) and the help pages inside the application. The [PlanktoScope protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) also has a chapter on EcoTaxa.
@@ -91,7 +91,7 @@ In `img/`, each acquisition has its folder: sampling date, then sample, then acq
 
 ??? tip "Before you ask EcoTaxa to predict the categories"
 
-    Untick the columns that say where the object was in the image, not what it is: `bx`, `by`, `bw`, `bh`, `x`, `y`, `label`, `local_centroid_col`, `local_centroid_row`.
+    Untick the columns that only say where the object was in the image: `bx`, `by`, `bw`, `bh`, `x`, `y`, `label`, `local_centroid_col`, `local_centroid_row`.
     These are the names that EcoTaxa shows; in the `.tsv` file, each one starts with `object_`.
 
     The [protocol](https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5) explains the settings of the project, the prediction and the validation (steps 15 and 16).
@@ -105,7 +105,7 @@ In `img/`, each acquisition has its folder: sampling date, then sample, then acq
     | `acq_id` | The project, the sample and the acquisition: `Bay_survey_Station_4_net_1` | The same |
     | `process_export_version` | Absent | `2` |
 
-    With v2026.0.1, each acquisition is therefore a sample of its own in EcoTaxa. From the next release, several acquisitions of the same sample land in one EcoTaxa sample: use a different sample id for each real sample, so that two samples do not merge.
+    With v2026.0.1, each acquisition is therefore a sample of its own in EcoTaxa. From the next release, several acquisitions of the same sample land in one EcoTaxa sample, so use a different sample id for each real sample, or two samples will merge.
 
     The name of the zip also changes with the next release: any character of the sample and acquisition ids other than ASCII letters, digits, `.`, `_` and `-` becomes `_`, and a short code is then added at the end so that two names stay distinct. Until then, avoid such characters, `/` above all, in the **Sample ID** and the **Acquisition ID**.
 
@@ -126,7 +126,7 @@ Neither can be undone.
 
 ## Times in your data
 
-All times are in **UTC**, except the column `acq_local_datetime`.
+All times are in **UTC**, the same for every PlanktoScope wherever it sails, except the column `acq_local_datetime`.
 
 ??? info "Where each time comes from"
 
