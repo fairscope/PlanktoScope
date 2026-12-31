@@ -1,0 +1,616 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://planktoscope.community/api/v1/schemas/eplankton.json",
+  "title": "PlanktoScope API v1: ePlankton",
+  "description": "The link of the instrument with an ePlankton account, and what comes with it.",
+  "$defs": {
+    "Link": {
+      "description": "The link of the instrument with an ePlankton account. Never its key.",
+      "type": "object",
+      "required": ["linked", "display_name", "member", "reason", "program"],
+      "properties": {
+        "linked": {
+          "type": "boolean",
+          "description": "The instrument is linked to an account."
+        },
+        "display_name": {
+          "type": ["string", "null"],
+          "description": "The name that this account shows, never its e-mail address."
+        },
+        "member": {
+          "type": "boolean",
+          "description": "The account gives the instrument what members have."
+        },
+        "reason": {
+          "enum": [null, "offline", "clock", "silent"],
+          "description": "Null: this is what ePlankton says now, or has said in the last minutes. Otherwise why it could not say, and the rest is what it said last: the instrument has no internet, its date is wrong, or ePlankton did not answer."
+        },
+        "program": {
+          "description": "The program of ePlankton that carries out the functions of the account. The instrument installs it by itself once it is linked, and those functions wait for it. Null in the first seconds after a start: it is not known yet.",
+          "type": ["object", "null"],
+          "required": ["state", "done", "says"],
+          "properties": {
+            "state": {
+              "enum": ["none", "coming", "ready"],
+              "description": "`none`: the instrument is not linked, or ePlankton has no program for this version of the PlanktoScope."
+            },
+            "done": {
+              "type": ["number", "null"],
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How much of it is there, while it is coming."
+            },
+            "says": {
+              "type": ["string", "null"],
+              "description": "Why it waits, in a sentence for a person."
+            }
+          }
+        }
+      }
+    },
+    "Key": {
+      "description": "Body of PUT /api/v1/eplankton.",
+      "type": "object",
+      "required": ["key"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "format": "password",
+          "description": "Made by ePlankton for this instrument alone.",
+          "maxLength": 128,
+          "writeOnly": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "Id": {
+      "description": "The name of an offer or of a screen, which is also that of its work.",
+      "type": "string",
+      "pattern": "^[\\w-]{1,40}$"
+    },
+    "Needs": {
+      "description": "What the account has to give: a name that is in its pass, or `account`, for the link alone.",
+      "type": "string",
+      "minLength": 1
+    },
+    "Words": {
+      "description": "For a person.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "Sign": {
+      "description": "The `d` of an SVG path, in a square of 24, drawn with lines of 2 and round ends.",
+      "type": "string",
+      "pattern": "^[MmLlHhVvCcSsQqTtAaZz0-9 ,.\\-]{1,4000}$"
+    },
+    "Press": {
+      "description": "A button in a page of this software.",
+      "type": "object",
+      "required": ["id", "needs", "on", "words", "sign"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "needs": {
+          "$ref": "#/$defs/Needs"
+        },
+        "words": {
+          "$ref": "#/$defs/Words"
+        },
+        "help": {
+          "description": "What the help of its place says too.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "words"],
+            "properties": {
+              "title": {
+                "$ref": "#/$defs/Words"
+              },
+              "words": {
+                "$ref": "#/$defs/Words"
+              }
+            }
+          }
+        },
+        "on": {
+          "description": "`focus`: the row of the focus, wherever it is shown. `object`: the window of an object.",
+          "enum": ["focus", "object"]
+        },
+        "kind": false,
+        "sign": {
+          "$ref": "#/$defs/Sign"
+        },
+        "small": {
+          "description": "Its sign alone is shown.",
+          "type": "boolean"
+        },
+        "points": {
+          "description": "On `focus`: a press on the image is this offer too, at that point.",
+          "type": "boolean"
+        },
+        "when": {
+          "description": "The state of its place in which it is shown: `less-sharp` on `focus`, `several` on `object`. Any other one hides it.",
+          "type": "string"
+        }
+      }
+    },
+    "Choice": {
+      "description": "A row where one of a few options is chosen, for every browser.",
+      "type": "object",
+      "required": ["id", "needs", "on", "kind", "words", "options"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "needs": {
+          "$ref": "#/$defs/Needs"
+        },
+        "words": {
+          "$ref": "#/$defs/Words"
+        },
+        "help": {
+          "description": "What the help of its place says too.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "words"],
+            "properties": {
+              "title": {
+                "$ref": "#/$defs/Words"
+              },
+              "words": {
+                "$ref": "#/$defs/Words"
+              }
+            }
+          }
+        },
+        "on": {
+          "description": "`acquisition`: beside its settings. `account`: beside the link, for the administrator.",
+          "enum": ["acquisition", "account"]
+        },
+        "kind": {
+          "const": "choice"
+        },
+        "options": {
+          "description": "The first one is there until somebody chooses.",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/Option"
+          }
+        }
+      }
+    },
+    "Option": {
+      "type": "object",
+      "required": ["id", "words"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "words": {
+          "$ref": "#/$defs/Words"
+        },
+        "says": {
+          "description": "The value of the row while it is chosen, where `{number}` is its number.",
+          "$ref": "#/$defs/Words"
+        },
+        "ends": {
+          "description": "On `acquisition`: with it, the acquisition may end before its last image. The number of images is then the most that it takes.",
+          "type": "boolean"
+        },
+        "number": {
+          "description": "It asks for a whole number.",
+          "type": "object",
+          "required": ["words", "from", "usual", "first"],
+          "properties": {
+            "words": {
+              "$ref": "#/$defs/Words"
+            },
+            "from": {
+              "description": "The smallest one.",
+              "type": "integer"
+            },
+            "usual": {
+              "description": "Those that are marked on its scale, up to its end. A larger one can be typed.",
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "integer"
+              }
+            },
+            "first": {
+              "description": "The one that is there until somebody gives another.",
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "Offer": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Press"
+        },
+        {
+          "$ref": "#/$defs/Choice"
+        }
+      ]
+    },
+    "Screen": {
+      "description": "A page of the package, in a closed frame.",
+      "type": "object",
+      "required": ["id", "needs", "title", "sign", "in"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "needs": {
+          "$ref": "#/$defs/Needs"
+        },
+        "title": {
+          "$ref": "#/$defs/Words"
+        },
+        "sign": {
+          "$ref": "#/$defs/Sign"
+        },
+        "in": {
+          "const": "menu"
+        },
+        "busy": {
+          "description": "Its work holds the whole instrument: this is what who would use it reads meanwhile.",
+          "$ref": "#/$defs/Words"
+        }
+      }
+    },
+    "Gift": {
+      "description": "What the page of the account says that the account gives.",
+      "type": "object",
+      "required": ["needs", "words"],
+      "properties": {
+        "needs": {
+          "$ref": "#/$defs/Needs"
+        },
+        "words": {
+          "$ref": "#/$defs/Words"
+        }
+      }
+    },
+    "Package": {
+      "description": "`status/eplankton/package` (retained): what the package on the instrument offers, with what the account gives of it and what was chosen.",
+      "type": "object",
+      "required": ["version", "offers", "screens", "gives"],
+      "properties": {
+        "version": {
+          "description": "Null without a package.",
+          "type": ["string", "null"]
+        },
+        "offers": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Offer"
+              },
+              {
+                "$ref": "#/$defs/MayStart"
+              }
+            ],
+            "properties": {
+              "chosen": {
+                "$ref": "#/$defs/Chosen"
+              }
+            }
+          }
+        },
+        "screens": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Screen"
+              },
+              {
+                "$ref": "#/$defs/MayStart"
+              }
+            ]
+          }
+        },
+        "gives": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Gift"
+              },
+              {
+                "$ref": "#/$defs/MayStart"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "MayStart": {
+      "type": "object",
+      "required": ["may", "reason", "says"],
+      "properties": {
+        "may": {
+          "description": "As far as the instrument knows without asking ePlankton, which is asked at each start.",
+          "type": "boolean"
+        },
+        "reason": {
+          "description": "Why not, for a program.",
+          "enum": [
+            null,
+            "not-linked",
+            "not-member",
+            "offline",
+            "clock",
+            "silent",
+            "unreadable"
+          ]
+        },
+        "says": {
+          "description": "The same, for a person.",
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "Chosen": {
+      "description": "Of an offer to choose.",
+      "type": "object",
+      "required": ["option"],
+      "properties": {
+        "option": {
+          "$ref": "#/$defs/Id"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "since": {
+          "description": "When it was chosen, or when the instrument was linked.",
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      }
+    },
+    "Choose": {
+      "description": "Body of PUT /api/v1/eplankton/choices/{id}.",
+      "additionalProperties": false,
+      "type": "object",
+      "required": ["option"],
+      "properties": {
+        "option": {
+          "$ref": "#/$defs/Id"
+        },
+        "number": {
+          "description": "With an option that asks for one.",
+          "type": "integer"
+        }
+      }
+    },
+    "Tell": {
+      "description": "Where the work is: what has changed, null to take it away.",
+      "type": "object",
+      "properties": {
+        "says": {
+          "description": "The value of its row.",
+          "type": ["string", "null"]
+        },
+        "note": {
+          "description": "The sentence under the row.",
+          "type": ["string", "null"]
+        },
+        "done": {
+          "description": "How far it is.",
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "left": {
+          "description": "The seconds that are left.",
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "at": {
+          "description": "Where it is in the image.",
+          "oneOf": [
+            {
+              "$ref": "devices.json#/$defs/PlaceInPicture"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pictures": {
+          "description": "Pictures of objects, by their path in the files of the instrument, the newest first. What is told comes before those already there.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^objects/[^\\\\]+\\.jpg$"
+          }
+        },
+        "ends": {
+          "description": "Beside an acquisition: it may end it before its last image.",
+          "type": ["boolean", "null"]
+        },
+        "view": {
+          "description": "What its screen shows, put over what it had. This software does not read it.",
+          "type": "object"
+        }
+      }
+    },
+    "End": {
+      "description": "What the work ends with. `says`, `note` and `at` are shown until something else is pressed there.",
+      "type": "object",
+      "properties": {
+        "says": {
+          "description": "The value of its row.",
+          "type": ["string", "null"]
+        },
+        "note": {
+          "description": "The sentence under the row.",
+          "type": ["string", "null"]
+        },
+        "at": {
+          "description": "Where it is in the image.",
+          "oneOf": [
+            {
+              "$ref": "devices.json#/$defs/PlaceInPicture"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "warn": {
+          "description": "It has not ended well.",
+          "type": "boolean"
+        },
+        "by_hand": {
+          "description": "On `focus` and for `focus.needed`: somebody has to move the focus once before.",
+          "type": "boolean"
+        },
+        "dirty": {
+          "description": "For `focus.needed`: the flow cell has to be cleaned.",
+          "type": "boolean"
+        },
+        "filters": {
+          "description": "On `object`: the limits of each filter of the gallery, by its name. Null is no limit on that side.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": ["number", "null"]
+            }
+          }
+        },
+        "stops": {
+          "description": "Before anything is told: it does not begin, and `says` is why.",
+          "type": "boolean"
+        },
+        "several": {
+          "description": "For `segmentation.asked`: several images may be segmented at the same time.",
+          "type": "boolean"
+        }
+      }
+    },
+    "Work": {
+      "description": "A work of the package: what it told last, or how it ended.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Tell"
+        },
+        {
+          "$ref": "#/$defs/End"
+        }
+      ],
+      "type": "object",
+      "required": ["state", "order", "began", "ended"],
+      "properties": {
+        "state": {
+          "description": "`stopping`: it is over, and what it held is being turned off. `stopped`: by a person. `failed`: `says` why. `cut`: the instrument restarted meanwhile.",
+          "enum": ["running", "stopping", "done", "stopped", "failed", "cut"]
+        },
+        "offer": {
+          "description": "Of a moment: the offer to choose that has asked for it. It is said in its row.",
+          "$ref": "#/$defs/Id"
+        },
+        "order": {
+          "description": "What it was asked.",
+          "type": "object"
+        },
+        "began": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ended": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "busy": {
+          "description": "While it holds the whole instrument: what who would use it reads.",
+          "type": ["string", "null"]
+        },
+        "lent": {
+          "description": "It has given the instrument back for a while: what who would start an acquisition reads.",
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "Works": {
+      "description": "`status/eplankton/works` (retained): the last work of each offer, of each screen and of each moment, by its id.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/Work"
+      }
+    },
+    "WorkStart": {
+      "description": "Body of POST /api/v1/eplankton/works/{id}.",
+      "additionalProperties": false,
+      "type": "object",
+      "required": [],
+      "properties": {
+        "order": {
+          "description": "Given to the work as it is, with what its place knows.",
+          "type": "object"
+        }
+      }
+    },
+    "WorkWord": {
+      "description": "Body of POST /api/v1/eplankton/works/{id}/say.",
+      "additionalProperties": false,
+      "type": "object",
+      "required": ["said"],
+      "properties": {
+        "said": {
+          "description": "Given to the work as it is.",
+          "type": "object"
+        }
+      }
+    },
+    "Lend": {
+      "description": "Body of POST /api/v1/eplankton/lend.",
+      "additionalProperties": false,
+      "type": "object",
+      "required": ["says"],
+      "properties": {
+        "says": {
+          "description": "What who would start an acquisition reads meanwhile. Null: the work takes the instrument again.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Words"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Documents": {
+      "description": "What the package keeps on the instrument.",
+      "type": "object",
+      "required": ["documents"],
+      "properties": {
+        "documents": {
+          "description": "Their names.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Document": {
+      "description": "One of them, as it was put. This software does not read it.",
+      "type": "object"
+    }
+  }
+}

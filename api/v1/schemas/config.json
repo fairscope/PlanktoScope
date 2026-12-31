@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://planktoscope.community/api/v1/schemas/config.json",
+  "title": "Settings",
+  "description": "The settings kept on the instrument. The three files (config.json, hardware.json, calibration.json) are given as they are: a client finds more fields than those named here, and a field may be absent. Numbers typed in a form may be kept as text.",
+  "$defs": {
+    "Magnification": {
+      "description": "The magnification in use.",
+      "type": "string",
+      "examples": ["high", "medium", "low"]
+    },
+    "DeviceState": {
+      "description": "Operator settings that persist. A key is absent when no value is stored, or when the stored one is refused.",
+      "type": "object",
+      "properties": {
+        "acq_led_intensity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "The usual level of the lamp: the one of the last calibration, or the last one that it was given."
+        },
+        "focus_distance": {
+          "type": "number",
+          "description": "Step of the focus buttons, in µm."
+        },
+        "pump_flowrate": {
+          "type": "number",
+          "description": "Flow rate of the manual pump, in mL/min."
+        },
+        "pump_manual_volume": {
+          "type": "number",
+          "description": "Volume of the manual pump, in mL."
+        },
+        "acq_magnification": {
+          "$ref": "#/$defs/Magnification"
+        },
+        "$sources": {
+          "type": "object",
+          "description": "For each key, the store its value comes from, or null.",
+          "additionalProperties": {
+            "type": ["string", "null"]
+          }
+        },
+        "$rejected": {
+          "type": "object",
+          "description": "For each key, the stored values that were refused."
+        },
+        "$unavailable_sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Stores that could not be read."
+        }
+      }
+    },
+    "SoftwareConfig": {
+      "description": "config.json: the instrument's version, and the metadata the next acquisition starts from. Empty when no hardware version has been chosen yet.",
+      "type": "object",
+      "properties": {
+        "acq_instrument": {
+          "type": "string",
+          "examples": ["PlanktoScope v3.0"]
+        },
+        "acq_led_intensity": {
+          "type": ["number", "string", "null"]
+        },
+        "acq_magnification": {
+          "type": ["string", "null"]
+        },
+        "sample_project": {
+          "type": ["string", "null"]
+        },
+        "sample_id": {
+          "type": ["number", "string", "null"]
+        },
+        "sample_operator": {
+          "type": ["string", "null"]
+        },
+        "user_setup": {
+          "type": "boolean",
+          "description": "True once the first-start setup is done."
+        },
+        "own_passwords": {
+          "type": "string",
+          "description": "Names the choice of passwords of the owner (PUT /machine/passwords), which goes with these settings. Not a secret."
+        },
+        "system_password": {
+          "type": "string",
+          "description": "There while the system follows the password of the administrator: which one it was given. Not a secret, and it says nothing of the password."
+        }
+      }
+    },
+    "HardwareConfig": {
+      "description": "hardware.json: what the hardware services start with. Empty when no hardware version has been chosen yet.",
+      "type": "object",
+      "properties": {
+        "hat_type": {
+          "type": "string"
+        },
+        "hat_version": {
+          "type": "number"
+        },
+        "microsteps": {
+          "type": "number"
+        },
+        "pump_steps_per_ml": {
+          "type": "number",
+          "description": "Pump calibration, in steps per mL."
+        },
+        "pump_max_speed": {
+          "type": "number",
+          "description": "mL/min"
+        },
+        "focus_steps_per_mm": {
+          "type": "number"
+        },
+        "focus_max_speed": {
+          "type": "number",
+          "description": "mm/s"
+        },
+        "focus_reversed": {
+          "type": "boolean"
+        },
+        "red_gain": {
+          "type": "number",
+          "description": "Factory white balance, red."
+        },
+        "blue_gain": {
+          "type": "number",
+          "description": "Factory white balance, blue."
+        }
+      }
+    },
+    "Calibration": {
+      "description": "calibration.json: for each magnification, the size of a pixel in µm. `user_calibrated` is null until the person measures it; `factory` then applies.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["factory"],
+        "properties": {
+          "factory": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "user_calibrated": {
+            "type": ["number", "null"]
+          }
+        }
+      }
+    },
+    "WhiteBalance": {
+      "description": "The white balance a calibration found. `user_calibrated` is null or absent when the factory gains of hardware.json apply.",
+      "type": "object",
+      "properties": {
+        "user_calibrated": {
+          "type": ["object", "null"],
+          "required": ["red", "blue"],
+          "properties": {
+            "red": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 32
+            },
+            "blue": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 32
+            },
+            "led_intensity": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "description": "Lamp level the calibration was made with, 0 to 1."
+            },
+            "magnification": {
+              "type": "string",
+              "enum": ["high", "medium", "low"],
+              "description": "The magnification it was calibrated with. Absent when it is not known."
+            }
+          }
+        }
+      }
+    },
+    "DeviceStatePatch": {
+      "description": "Body of PATCH /api/v1/state: any subset of the settings.",
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "acq_led_intensity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "focus_distance": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 10000,
+          "description": "µm"
+        },
+        "pump_flowrate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "mL/min"
+        },
+        "pump_manual_volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 25,
+          "description": "mL"
+        },
+        "acq_magnification": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "WhiteBalanceWrite": {
+      "description": "Body of PUT /api/v1/config/white-balance. Plain gains: 1 changes nothing. null goes back to the factory gains.",
+      "type": "object",
+      "required": ["white_balance_gain"],
+      "properties": {
+        "white_balance_gain": {
+          "type": ["object", "null"],
+          "required": ["red", "blue"],
+          "properties": {
+            "red": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 32
+            },
+            "blue": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 32
+            }
+          },
+          "additionalProperties": false
+        },
+        "led_intensity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "Lamp level the calibration was made with. It also becomes the lamp level of the acquisitions."
+        },
+        "magnification": {
+          "type": "string",
+          "enum": ["high", "medium", "low"],
+          "description": "The magnification stored on the instrument when the calibration began. Without it, the one that is stored now."
+        }
+      },
+      "additionalProperties": false
+    },
+    "PixelSizeWrite": {
+      "type": "object",
+      "required": ["pixel_size"],
+      "properties": {
+        "pixel_size": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0,
+          "description": "µm; null clears the measured value, and the factory one applies."
+        }
+      },
+      "additionalProperties": false
+    },
+    "PixelSizeWriteResult": {
+      "type": "object",
+      "required": ["magnification", "user_calibrated", "factory"],
+      "properties": {
+        "magnification": {
+          "type": "string"
+        },
+        "user_calibrated": {
+          "type": ["number", "null"]
+        },
+        "factory": {
+          "type": ["number", "null"]
+        }
+      }
+    },
+    "PixelSizeCompute": {
+      "description": "A length known on the sample, and how long it is on a preview that shows the whole frame.",
+      "type": "object",
+      "required": ["known_um", "pixel_distance", "displayed_width"],
+      "properties": {
+        "known_um": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The real length, in µm."
+        },
+        "pixel_distance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The same length on the preview, in pixels of the preview."
+        },
+        "displayed_width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Width of the preview, in the same pixels."
+        },
+        "magnification": {
+          "type": "string",
+          "description": "Also gives the values now held for it."
+        }
+      },
+      "additionalProperties": false
+    },
+    "PixelSizeComputed": {
+      "type": "object",
+      "required": ["pixel_size"],
+      "properties": {
+        "pixel_size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "µm"
+        },
+        "current": {
+          "$ref": "#/$defs/Calibration/additionalProperties"
+        }
+      }
+    },
+    "PumpCalibrationCompute": {
+      "type": "object",
+      "required": ["target_ml", "measured_ml"],
+      "properties": {
+        "target_ml": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The volume asked of the pump."
+        },
+        "measured_ml": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The volume that came out."
+        }
+      },
+      "additionalProperties": false
+    },
+    "PumpCalibrationSuggested": {
+      "type": "object",
+      "required": ["pump_steps_per_ml", "base"],
+      "properties": {
+        "pump_steps_per_ml": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The suggested value."
+        },
+        "base": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The value now used, which the suggestion corrects."
+        }
+      }
+    }
+  }
+}

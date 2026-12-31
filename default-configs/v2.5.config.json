@@ -1,0 +1,39 @@
+{
+  "sample_project": "",
+  "sample_id": "",
+  "sample_ship": "",
+  "sample_operator": "",
+  "sample_sampling_gear": "net",
+  "sample_gear_net_opening": 40,
+  "new_sample": {
+    "after": "",
+    "previous": {},
+    "to_give": [
+      "object_date",
+      "object_lat",
+      "object_lon",
+      "object_lat_end",
+      "object_lon_end",
+      "sample_depth_min",
+      "sample_depth_max",
+      "sample_filtered_volume",
+      "sample_collected_volume",
+      "sample_concentration_factor",
+      "sample_sieve_mesh_size"
+    ]
+  },
+  "acq_id": 1,
+  "acq_instrument": "PlanktoScope v2.5",
+  "acq_led_intensity": 0.4,
+  "acq_celltype": 300,
+  "acq_minimum_mesh": 10,
+  "acq_maximum_mesh": 200,
+  "acq_volume": 1,
+  "object_depth_min": 1,
+  "object_depth_max": 2,
+  "process_id": 1,
+  "nb_frame": 100,
+  "sleep_before": 0.5,
+  "imaging_pump_volume": 0.01,
+  "user_setup": false
+}

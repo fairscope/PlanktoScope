@@ -1,0 +1,1026 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://planktoscope.community/api/v1/schemas/devices.json",
+  "title": "PlanktoScope API v1: the moving and lit parts (light, pump, focus, bubbler, display, camera, acquisition)",
+  "description": "What the hardware services publish about themselves. Units are those the services already use: mL, mL/min, mm, mm/s, seconds, levels from 0 to 1.",
+  "$defs": {
+    "OnOffStatus": {
+      "description": "`status/light` and `status/bubbler` (retained). `Unknown`: the service has published nothing since the instrument was first used.",
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["On", "Off", "Unknown"]
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "MotionStatus": {
+      "description": "`status/pump` and `status/focus` (retained). `duration` (seconds) is the expected time of the move, sent with Started. The focus also gives its place: `position`, and `target` with Started. `Interrupted` without a `reason`: the move was stopped by a command. `Unknown`: the service has published nothing since the instrument was first used.",
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["Started", "Done", "Interrupted", "Unknown"]
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["FORWARD", "BACKWARD", "UP", "DOWN"],
+          "description": "With Started: which way it goes, as the command said it."
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["restarted", "connection lost", "fault"],
+          "description": "With Interrupted, when no command stopped the move. `restarted`: the service has just started, and nothing moves. `connection lost`: the service had no link to the bus any more, so it stopped the motor. `fault`: the motor did not make the move."
+        },
+        "error": {
+          "type": "string",
+          "description": "With the reason `fault`: what is wrong with the motor, for a person."
+        },
+        "position": {
+          "type": "number",
+          "description": "Focus only: mm from where it was when its service started, UP being positive."
+        },
+        "target": {
+          "type": "number",
+          "description": "Focus only: the position where the move will end, in mm."
+        },
+        "counted_from": {
+          "type": "string",
+          "description": "Focus only: another value means that the positions are counted from another place. It stays the same when the programs start again while the instrument stays on."
+        },
+        "set_by_hand": {
+          "type": ["number", "null"],
+          "description": "Focus only: where a person last left it, in mm. Null when that is not known: nobody has moved it by hand since the instrument was turned on."
+        }
+      }
+    },
+    "PumpCalibration": {
+      "description": "Pump steps per mL, kept in hardware.json (`actuator/pump` actions get-configuration / set-configuration).",
+      "type": "object",
+      "required": ["pump_steps_per_ml"],
+      "properties": {
+        "pump_steps_per_ml": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "ImagerStatus": {
+      "description": "`status/imager`. Today the imager publishes either a bare string or an object; the gateway always sends an object: `{status}` from a bare string, the object as is otherwise. Retained states: Starting up, Ready, Started, Paused, Resumed, Interrupted, Done, Dead, and the two error texts. Per-frame progress is not retained.",
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "examples": [
+            "Starting up",
+            "Ready",
+            "Started",
+            "Paused",
+            "Resumed",
+            "Interrupted",
+            "Done",
+            "Dead",
+            "Busy",
+            "Config updated",
+            "Error: missing camera"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "description": "With Done: the acquisition folder."
+        },
+        "images": {
+          "type": "integer",
+          "description": "With Done: the images that the run has stored. Fewer than it was started for when it was ended before its last one (`finish`)."
+        },
+        "run": {
+          "description": "Whether an acquisition goes on, whoever started it.",
+          "enum": ["none", "running", "paused"]
+        },
+        "says": {
+          "type": "string",
+          "description": "What went wrong, and what to do, for a person. Absent when nothing did."
+        }
+      },
+      "additionalProperties": true
+    },
+    "ImagerProgress": {
+      "description": "Per-frame progress of an acquisition (`status/imager`, `type: progress`; not retained).",
+      "type": "object",
+      "required": ["path", "current", "total"],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "current": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "LightCommand": {
+      "description": "`light`. `on` without `value` takes the usual level of the lamp, `acq_led_intensity` of GET /state. A level that is given becomes the usual one. `on` with 0 is the same as `off`. On the V2.6 the lamp driver keeps the current at 20 mA at most, whatever the level.",
+      "x-mqtt-topic": "light",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["action"],
+          "properties": {
+            "action": {
+              "const": "on"
+            },
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["action"],
+          "properties": {
+            "action": {
+              "const": "off"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "BubblerCommand": {
+      "description": "`actuator/bubbler`. `on` needs a level: there is no default, so nothing goes to full power by omission. `on` with 0 is the same as `off`.",
+      "x-mqtt-topic": "actuator/bubbler",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["action", "value"],
+          "properties": {
+            "action": {
+              "const": "on"
+            },
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["action"],
+          "properties": {
+            "action": {
+              "const": "off"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "PumpCommand": {
+      "description": "`actuator/pump`. The limits are those of the interface. A flow rate above the instrument's own `pump_max_speed` (GET /config/hardware), or above what the flow cell of the stored magnification takes (5 mL/min for 100 µm, which is also the limit when none is stored, 15 for 300 µm, 30 for 500 µm), is refused.",
+      "x-mqtt-topic": "actuator/pump",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["action", "direction", "volume", "flowrate"],
+          "properties": {
+            "action": {
+              "const": "move"
+            },
+            "direction": {
+              "type": "string",
+              "enum": ["FORWARD", "BACKWARD"]
+            },
+            "volume": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "mL",
+              "maximum": 25
+            },
+            "flowrate": {
+              "type": "number",
+              "description": "mL/min",
+              "minimum": 0.01,
+              "maximum": 30
+            },
+            "purpose": {
+              "const": "calibration",
+              "description": "A transfer to calibrate the pump, always at the same flow rate: the limit of the flow cell does not apply."
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["action"],
+          "properties": {
+            "action": {
+              "const": "stop"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "FocusCommand": {
+      "description": "`actuator/focus`. One move is 10 mm at most, as in the interface. `speed` defaults to, and is capped at, the instrument's `focus_max_speed`.",
+      "x-mqtt-topic": "actuator/focus",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["action", "direction", "distance"],
+          "properties": {
+            "action": {
+              "const": "move"
+            },
+            "direction": {
+              "type": "string",
+              "enum": ["UP", "DOWN"]
+            },
+            "distance": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 10,
+              "description": "mm"
+            },
+            "speed": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "mm/s"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["action"],
+          "properties": {
+            "action": {
+              "const": "stop"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "PlaceInPicture": {
+      "description": "A place in the picture as the camera delivers it, not turned: 0, 0 is its top left corner, 1, 1 its bottom right one.",
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "SharpnessCommand": {
+      "description": "Asks for the live reading of the sharpness.",
+      "type": "object",
+      "required": ["seconds"],
+      "properties": {
+        "seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 120
+        }
+      },
+      "additionalProperties": false
+    },
+    "Sharpness": {
+      "description": "`status/sharpness`. The values have no unit, and compare only within one view: `best` is the highest since the reading started, since the pump last turned, since the package last had the focus, or since the view was last dark: nothing is said then. Never exported.",
+      "type": "object",
+      "required": ["value", "best", "moving"],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "best": {
+          "type": "number",
+          "minimum": 0
+        },
+        "moving": {
+          "type": "boolean",
+          "description": "The focus is moving."
+        }
+      }
+    },
+    "CameraCalibrationStatus": {
+      "description": "`status/camera-calibration` (retained). After `Interrupted` or `Error` nothing was saved, and the camera has the gains from before. What the run last set and measured is there in every state but `Ready` and `Unknown`.",
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "Ready",
+            "Started",
+            "Done",
+            "Interrupted",
+            "Error",
+            "Unknown"
+          ]
+        },
+        "step": {
+          "type": "string",
+          "enum": ["start", "colour", "brightness", "check", "save"],
+          "description": "Where it is, or where it ended. `check`: both limits again, on the same image, at the level of the lamp that is kept."
+        },
+        "lamp": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The level of the lamp."
+        },
+        "red": {
+          "type": "number",
+          "description": "Plain gain: 1 changes nothing."
+        },
+        "blue": {
+          "type": "number",
+          "description": "Plain gain: 1 changes nothing."
+        },
+        "saturation": {
+          "type": ["number", "null"],
+          "description": "In %, in the middle of the image; null until it is measured. The limit is under 1."
+        },
+        "brightness": {
+          "type": ["number", "null"],
+          "description": "On 0 to 255, the mean of the zones that count; null until it is measured. The target is 230, give or take 5."
+        },
+        "zones": {
+          "type": "string",
+          "pattern": "^([01]{400})?$",
+          "description": "The 20 x 20 zones of the image, line by line: 1 for each one that counts, being even and not black. Empty until they are measured."
+        },
+        "seconds": {
+          "type": "number",
+          "description": "With Done: how long it took."
+        },
+        "magnification": {
+          "type": ["string", "null"],
+          "description": "With Done: the one that was stored when it began."
+        },
+        "lamp_off": {
+          "type": "boolean",
+          "description": "At the end: whether the lamp was turned off. With Done it stays on; otherwise false says that it did not confirm it, and may still be on."
+        },
+        "message": {
+          "type": "string",
+          "description": "With Error: what happened, for a person."
+        }
+      }
+    },
+    "AcquisitionStart": {
+      "description": "Starts a stop-flow acquisition with the settings last saved and the fields below. The imager refuses an acquisition whose folder already exists; nothing already on the instrument is overwritten. The optics (lens references, flowcell, pixel size) are those of the saved magnification, as on the Acquisition page.",
+      "x-mqtt-topic": "imager/image",
+      "type": "object",
+      "required": ["nb_frame", "volume"],
+      "properties": {
+        "nb_frame": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of images."
+        },
+        "sleep": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds to wait after each pump step before the picture. Absent: 0.5."
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 25,
+          "description": "mL pumped between two images. 0: the pump stays at rest, and the images are of the same field."
+        },
+        "flowrate": {
+          "type": "number",
+          "minimum": 1,
+          "description": "mL/min, for the pump between two images. The pump really turns at this rate, and it is recorded as `acq_interframe_flowrate`. Above the instrument's own `pump_max_speed` (GET /config/hardware), it is refused. Absent: 2."
+        },
+        "pump_direction": {
+          "type": "string",
+          "enum": ["FORWARD", "BACKWARD"],
+          "description": "Absent: FORWARD."
+        },
+        "acq_id": {
+          "type": "string",
+          "pattern": "^(?!'*\\.{1,2}'*$)[^/\\\\\\x00-\\x1f\\x7f]*(?![\\s\\S])",
+          "minLength": 1,
+          "description": "Acquisition id as the operator types it, without the project and the sample: the instrument adds them. Absent: the next free id for this sample. Already used for this sample: refused. Becomes part of a folder name: `/`, `\\`, control characters, `.` and `..` are refused."
+        },
+        "acq_comment": {
+          "type": "string",
+          "description": "Absent: empty."
+        },
+        "acq_tube_lens_reference": {
+          "type": "string",
+          "description": "Absent: the reference the acquisition page fills in for the saved magnification."
+        },
+        "acq_objective_lens_reference": {
+          "type": "string",
+          "description": "Absent: the reference the acquisition page fills in for the saved magnification."
+        },
+        "acq_flowcell_thickness": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Micrometres. Absent: the value the acquisition page fills in for the saved magnification."
+        }
+      },
+      "additionalProperties": false
+    },
+    "AcquisitionControl": {
+      "type": "object",
+      "required": ["action"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["stop", "finish", "pause", "resume"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "AcquisitionStarted": {
+      "description": "The run has started. The ids are those of the folder and of the export: the project and the sample come first.",
+      "type": "object",
+      "required": ["accepted", "sample_id", "acq_id"],
+      "properties": {
+        "accepted": {
+          "type": "boolean",
+          "const": true
+        },
+        "sample_id": {
+          "type": "string"
+        },
+        "acq_id": {
+          "type": "string"
+        }
+      }
+    },
+    "MoreImages": {
+      "description": "More images for an acquisition that is over. They are taken as those that it has: the wait before each one and the flow rate are its own, and the pump turns forward.",
+      "type": "object",
+      "required": ["path", "nb_frame", "volume"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "The folder of the acquisition, as in the list of the acquisitions."
+        },
+        "nb_frame": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of images to add."
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 25,
+          "description": "mL pumped between two images. 0: the pump stays at rest."
+        }
+      },
+      "additionalProperties": false
+    },
+    "SampleCheckStart": {
+      "description": "Looks at a few images of a sample, taken as an acquisition takes them. None is kept.",
+      "x-mqtt-topic": "imager/image",
+      "type": "object",
+      "required": ["volume", "flowrate", "sleep"],
+      "properties": {
+        "images": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "description": "Number of images. The first three are measured together."
+        },
+        "volume": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "mL pumped between two images.",
+          "maximum": 25
+        },
+        "flowrate": {
+          "type": "number",
+          "minimum": 1,
+          "description": "mL/min. Above what the pump or the flow cell takes, it is refused."
+        },
+        "sleep": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds to wait after each pump step before the picture."
+        },
+        "pump_direction": {
+          "type": "string",
+          "enum": ["FORWARD", "BACKWARD"],
+          "default": "FORWARD"
+        },
+        "flush": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "default": 0,
+          "description": "mL pumped before the first image, at the same flow rate: what waited in the tube goes out."
+        }
+      },
+      "additionalProperties": false
+    },
+    "SampleCheckStatus": {
+      "description": "`status/sample-check` (retained). The images say what they show, not whether it is good. After any end no image is kept. A lamp that did not reach its level has the one from before.",
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "Ready",
+            "Started",
+            "Done",
+            "Interrupted",
+            "Error",
+            "Unknown"
+          ]
+        },
+        "step": {
+          "type": "string",
+          "enum": ["pump", "images", "lamp"],
+          "description": "`pump`: what waited in the tube goes out first."
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With `pump`: how long it takes."
+        },
+        "done": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "With `images`: how many were taken."
+        },
+        "of": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "With `images`: how many are asked for."
+        },
+        "measured": {
+          "type": "array",
+          "description": "With `images`: those that were measured, in their order. Nothing before the third one.",
+          "items": {
+            "type": "object",
+            "required": ["objects", "sharp"],
+            "properties": {
+              "objects": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "The objects from 20 µm: the density of the sample is judged on them."
+              },
+              "kept": {
+                "type": ["integer", "null"],
+                "minimum": 0,
+                "description": "Those that a segmentation will keep, from the size that goes with the flow cell. null: the size of a pixel is not known."
+              },
+              "sharp": {
+                "type": ["number", "null"],
+                "minimum": 0,
+                "maximum": 100,
+                "description": "How many of them are sharp, in %. null: none to judge."
+              }
+            }
+          }
+        },
+        "background": {
+          "type": "object",
+          "description": "With `images`, from the third one: what does not change from one image to the next.",
+          "required": ["level", "tint", "edge", "stays", "still"],
+          "properties": {
+            "level": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 255,
+              "description": "The light, on 0..255."
+            },
+            "tint": {
+              "type": "number",
+              "minimum": 0,
+              "description": "The colour, in %: 0 is grey."
+            },
+            "edge": {
+              "type": "string",
+              "enum": ["good", "review", "alert"],
+              "description": "Whether a side of the flow cell is in the image."
+            },
+            "stays": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The dark spots that are at the same place in every image."
+            },
+            "still": {
+              "type": "boolean",
+              "description": "There is something in view, and none of it has moved."
+            }
+          }
+        },
+        "reached": {
+          "type": "boolean",
+          "description": "With `Done` and `lamp`: the level of the calibration, 230 give or take 5, was reached."
+        },
+        "lamp": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "With `Done` and `lamp`: the level that the lamp has now."
+        },
+        "brightness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "With `Done` and `lamp`: the last one that was measured."
+        },
+        "message": {
+          "type": "string",
+          "description": "With `Error`: for a person."
+        }
+      }
+    },
+    "VerificationStart": {
+      "description": "Every field can be left out: the pump then does what Acquisition opens with, for the magnification that the instrument has stored.",
+      "type": "object",
+      "properties": {
+        "pump_first": {
+          "type": "boolean",
+          "default": false,
+          "description": "Pump 1 mL before anything else: what is in the tube is not the sample, after a rinse for example."
+        },
+        "volume": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 25,
+          "description": "mL pumped between two images of the acquisition that comes next. The verification never pumps more than 0.05 mL between two."
+        },
+        "flowrate": {
+          "type": "number",
+          "minimum": 1,
+          "description": "mL/min. Above what the pump or the flow cell takes, it is refused."
+        },
+        "sleep": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds to wait after each pump step before the picture."
+        }
+      },
+      "additionalProperties": false
+    },
+    "VerificationStatus": {
+      "description": "`status/verification` (retained): where the verification of the sample is, or what it found. Fields that do not go with the state are left out or null.",
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["idle", "pumping", "taking", "fixing", "judged", "broken"],
+          "description": "`idle`: none, or it was stopped, or an acquisition or another sample came since. `pumping`: what waited in the tube goes out first. `taking`: the images. `fixing`: the lamp or the focus is put right. `judged`: the verdict. `broken`: it did not end, `why` says it."
+        },
+        "started": {
+          "type": "string",
+          "description": "When it was asked for, by the clock of the instrument. Another one has another time."
+        },
+        "sample": {
+          "type": "string",
+          "description": "The sample_id."
+        },
+        "fixing": {
+          "type": ["string", "null"],
+          "enum": ["light", "focus", null],
+          "description": "What is put right. The package has the focus for it, and `eplankton.works` says how far it is: its work is `focus.needed`."
+        },
+        "seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "With `pumping`: how long it takes."
+        },
+        "done": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The images that were taken."
+        },
+        "of": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seconds_each": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "The time that an image takes, once a few were timed."
+        },
+        "tried": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["light", "focus"]
+          },
+          "description": "What the images asked for, and that the instrument has put right by itself, or tried to."
+        },
+        "reading": {
+          "type": ["object", "null"],
+          "description": "What the images say together, from the third one.",
+          "properties": {
+            "objects": {
+              "type": "number",
+              "minimum": 0,
+              "description": "In an image, from 20 µm. 0.5: less than one."
+            },
+            "kept": {
+              "type": ["number", "null"],
+              "minimum": 0,
+              "description": "Those in an image that a segmentation will keep. The number of images for an acquisition is worked out from it."
+            },
+            "sharp": {
+              "type": ["number", "null"],
+              "description": "How many of the objects are sharp, in %."
+            },
+            "level": {
+              "type": "number"
+            },
+            "tint": {
+              "type": "number"
+            },
+            "side": {
+              "type": "string"
+            },
+            "spots": {
+              "type": "integer"
+            },
+            "still": {
+              "type": "boolean"
+            },
+            "dirty": {
+              "type": "boolean",
+              "description": "The package calls the flow cell dirty, and the images show the dirt too."
+            },
+            "limits": {
+              "type": "object",
+              "description": "The densities that are good with this flow cell."
+            }
+          }
+        },
+        "verdict": {
+          "type": "object",
+          "required": ["fault", "good", "row"],
+          "properties": {
+            "fault": {
+              "type": ["string", "null"],
+              "enum": [
+                "still",
+                "side",
+                "stuck",
+                "blurred",
+                "settled",
+                "nothing",
+                "dark",
+                "bright",
+                "tint",
+                null
+              ],
+              "description": "The first thing to put right, or null: the acquisition can start."
+            },
+            "good": {
+              "type": "boolean",
+              "description": "Nothing to say against this sample."
+            },
+            "row": {
+              "type": ["string", "null"],
+              "enum": [
+                "bubbler",
+                "objects",
+                "water",
+                "cell",
+                "focus",
+                "light",
+                "white",
+                null
+              ],
+              "description": "What the fault is in, or the first thing that is not quite good."
+            },
+            "again": {
+              "type": "boolean",
+              "description": "The verification before had found the same fault."
+            }
+          }
+        },
+        "title": {
+          "type": "string",
+          "description": "With `judged`: the verdict, for a person."
+        },
+        "detail": {
+          "type": "string",
+          "description": "With `judged`: the sentence under it."
+        },
+        "why": {
+          "type": "string",
+          "description": "With `broken`: for a person."
+        },
+        "dirty": {
+          "type": "boolean"
+        },
+        "unset": {
+          "type": "boolean",
+          "description": "The package did nothing with the focus: nobody has set it by hand since the instrument was turned on."
+        },
+        "offers_pump": {
+          "type": "boolean",
+          "description": "The tube may hold something else than the sample: `pump_first` can help."
+        },
+        "focus_away": {
+          "type": "boolean",
+          "description": "It was stopped while the package had the focus, which is not where the person had it. `POST /acquisition/verification/focus/back` puts it back."
+        },
+        "last": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VerificationResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How the last verification ended, for as long as it holds: also after an acquisition or an update. Null once it does not; `outdated` then has it."
+        },
+        "outdated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VerificationResult",
+              "required": ["changed"]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How the last verification ended, once it does not hold any more: to be shown, never to be relied on. It stays until another one has ended."
+        }
+      }
+    },
+    "VerificationResult": {
+      "description": "How a verification ended (`VerificationStatus`).",
+      "type": "object",
+      "required": ["sample", "words", "fault", "kept", "at"],
+      "properties": {
+        "sample": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of its verdict."
+        },
+        "words": {
+          "type": "string",
+          "description": "The same in a few words, with what the instrument had put right."
+        },
+        "fault": {
+          "type": ["string", "null"]
+        },
+        "kept": {
+          "type": ["number", "null"],
+          "description": "The objects in an image that the segmentation will keep; null when they could not be counted."
+        },
+        "at": {
+          "type": "string",
+          "description": "By the clock of the instrument."
+        },
+        "reading": {
+          "$ref": "#/$defs/VerificationStatus/properties/reading",
+          "description": "What its images said."
+        },
+        "tried": {
+          "$ref": "#/$defs/VerificationStatus/properties/tried"
+        },
+        "changed": {
+          "type": "string",
+          "enum": [
+            "sample",
+            "optics",
+            "light",
+            "colours",
+            "focus",
+            "restart",
+            "time"
+          ],
+          "description": "Only in `outdated`: what is not as it was for its images any more. `restart`: the instrument was off since. `time`: they are more than 12 hours old. Another sample is said rather than anything else."
+        }
+      }
+    },
+    "PumpCalibrationWrite": {
+      "description": "Body of PUT /api/v1/config/pump.",
+      "type": "object",
+      "required": ["pump_steps_per_ml"],
+      "properties": {
+        "pump_steps_per_ml": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "CameraSettings": {
+      "description": "`imager/image`, action `settings`. Every key is optional. The gains below are the plain gains (1.0 = no change); the gateway multiplies by 100 for the controller, which takes gains x100 on the bus.",
+      "x-mqtt-topic": "imager/image",
+      "type": "object",
+      "properties": {
+        "shutter_speed": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "microseconds; checked against the camera's limits"
+        },
+        "iso": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "image_gain": {
+          "type": "object",
+          "properties": {
+            "analog": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 16
+            }
+          },
+          "additionalProperties": false
+        },
+        "white_balance": {
+          "type": "string",
+          "enum": ["auto", "off"]
+        },
+        "white_balance_gain": {
+          "type": "object",
+          "required": ["red", "blue"],
+          "properties": {
+            "red": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "blue": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 32
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "CaptureRequest": {
+      "description": "One still picture outside an acquisition (`imager/image`, action `capture`). Written to /home/pi/data/captures/.",
+      "type": "object",
+      "properties": {
+        "jpeg": {
+          "type": "boolean",
+          "default": true
+        },
+        "dng": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "CaptureResult": {
+      "type": "object",
+      "properties": {
+        "jpeg_url": {
+          "type": ["string", "null"],
+          "description": "Path under /api/files/ where the picture can be read."
+        },
+        "dng_url": {
+          "type": ["string", "null"]
+        }
+      }
+    }
+  }
+}
