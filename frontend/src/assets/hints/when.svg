@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 168" fill="none" stroke-linejoin="round"
+  stroke-linecap="round" font-family="inherit">
+  <rect x="38" y="22" width="112" height="104" rx="4" fill="var(--ps-picture-face)"
+    stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+  <path d="M38 50H150" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+  <path d="M66 14V30M122 14V30" fill="none" stroke="var(--ps-picture-ink)" stroke-width="2.8"/>
+  <text x="94" y="43.5" font-size="13" text-anchor="middle" fill="var(--ps-picture-ink)">June 2026</text>
+  <text x="94" y="109" font-size="50" text-anchor="middle" fill="var(--ps-picture-part)" font-weight="500">12</text>
+  <circle cx="262" cy="74" r="53" fill="var(--ps-picture-face)" stroke="var(--ps-picture-ink)"
+    stroke-width="1.7"/>
+  <path d="M262.0 27.4L262.0 33.7" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.4"/>
+  <path d="M285.3 33.6L282.1 39.1" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.4"/>
+  <path d="M302.4 50.7L296.9 53.9" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.4"/>
+  <path d="M308.6 74.0L302.3 74.0" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.4"/>
+  <path d="M302.4 97.3L296.9 94.1" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.4"/>
+  <path d="M285.3 114.4L282.1 108.9" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.4"/>
+  <path d="M262.0 120.6L262.0 114.3" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.4"/>
+  <path d="M238.7 114.4L241.9 108.9" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.4"/>
+  <path d="M221.6 97.3L227.1 94.1" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.4"/>
+  <path d="M215.4 74.0L221.7 74.0" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.4"/>
+  <path d="M221.6 50.7L227.1 53.9" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.4"/>
+  <path d="M238.7 33.6L241.9 39.1" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.4"/>
+  <path d="M262 74L238.2 65.1" fill="none" stroke="var(--ps-picture-part)" stroke-width="3.4"/>
+  <path d="M262 74L229.1 88.7" fill="none" stroke="var(--ps-picture-part)" stroke-width="2.2"/>
+  <circle cx="262.0" cy="74.0" r="3.6" fill="var(--ps-picture-part)"/>
+  <text x="94" y="154" font-size="14" text-anchor="middle" fill="var(--ps-picture-ink)">2026-06-12</text>
+  <text x="262" y="154" font-size="14" text-anchor="middle" fill="var(--ps-picture-ink)">09:41, in UTC</text>
+</svg>

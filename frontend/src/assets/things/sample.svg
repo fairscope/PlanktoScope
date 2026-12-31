@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"
+  stroke="var(--ps-picture-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M32 34v54q0 7 7 7h42q7 0 7-7V34z" fill="var(--ps-picture-shade)"/>
+  <rect x="28" y="12" width="64" height="15" rx="5" fill="var(--ps-picture-face)"/>
+  <path d="M32 27v7h56v-7" fill="var(--ps-picture-face)"/>
+  <rect x="42" y="45" width="36" height="34" rx="3" fill="var(--ps-picture-face)" stroke-width="1.6"/>
+  <path d="M50 54h20" stroke-width="1.6"/>
+  <rect x="47" y="63" width="26" height="9" rx="1.5" fill="var(--ps-picture-part)" stroke="none"/>
+</svg>

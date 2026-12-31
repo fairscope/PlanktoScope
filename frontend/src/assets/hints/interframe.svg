@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 184" fill="none" stroke-linejoin="round"
+  stroke-linecap="round" font-family="inherit">
+  <rect x="4" y="56" width="352" height="72" rx="0" fill="var(--ps-picture-shade)"/>
+  <path d="M4 56H356M4 128H356" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+  <image x="24" y="59" width="60" height="66" preserveAspectRatio="none"
+    href="data:image/webp;base64,
+      UklGRkgBAABXRUJQVlA4IDwBAACQCwCdASp4AIkAPsFgrFCnpaSiorVY+PAYCWkKGFhmBA8FvZlT2UPuNi7llnnOG8XotR
+      I1y0/yw7Ravl0ta4d9iOIF6mu/+diAegqgV9Tz7mCXf9p1AR1A6b5h6867xz+1y2u9AAD+/v40m+YcFNvxzZxyV2U82Frv
+      8zgIOfCIP8lzDg39PSt9j/R/h8KI37yQgtY489iDoIJjNsXKlZJTM6QtX4Qh5U/CDIgbo4XFj+gV2y3D97HdKtbjkmf4Nk
+      mXYF+C/HUQePlRikVJBAfVGVpRxVp31sY8D2HDF5kueM8bLg4d2y5oebggvFYnuCKRZpauuUnyw19BBJS82Mv25nWJ4OSK
+      F2dt7JITFtc3dJCzwn7jwgK0ghCPcMs356WwYiwFJFnFFrilR2JnVNPdTS3EQExl2MFbgAAA"/>
+  <rect x="24" y="59" width="60" height="66" rx="2" fill="none" stroke="var(--ps-picture-ink)"
+    stroke-width="1.7"/>
+  <image x="142" y="59" width="60" height="66" preserveAspectRatio="none"
+    href="data:image/webp;base64,
+      UklGRhIBAABXRUJQVlA4IAYBAACQCwCdASp4AIkAPsFgrlCnpaSiorVYYPAYCWlu4XSRxxfQMoHgBpWWewtQ+xNHGKQ46v
+      WJoma0XFdJy7OHgsZQ+wN8+YXQhkJaDh44masazaWNAy3bLTyvjUbynC8nID+sz+lZAAD+/u5GQYHk8r6yQJ5f+T7AeTNH
+      BW16E57nhgfwCxZeF7negrmv9k8y5F0uaLbfB+lv/fMixm+lMxtUX0xMEZtS6eiYDkid8j8fCCGJQPnhaVzxSYTAxiXiM7
+      exJbcD87Dov1C0ioxFgJbYQJkgIZ/KUJZ80L8NwsUMtEgyEDb851NkvAYJLl+XkqNjuZz0pkrm1Wy64QGXFiinYWKEAAAA"/>
+  <rect x="142" y="59" width="60" height="66" rx="2" fill="none" stroke="var(--ps-picture-ink)"
+    stroke-width="1.7"/>
+  <image x="260" y="59" width="60" height="66" preserveAspectRatio="none"
+    href="data:image/webp;base64,
+      UklGRjABAABXRUJQVlA4ICQBAACQCwCdASp4AIkAPsFgr1CnpaSior1YYPAYCWlu4XSQrO0ELvnH5CJbzJ4N7BVs1E9bV6
+      08pUrQowXbD8DWqjm7ST59jBkHtgMi0HCgW/kmQ7pry0/NDy08rzVp5XmrTxPYHlp4YAD+/uPoOvlVixRx4KDe4loqXRCH
+      UvITwlz+6PblFIwMvISAAAJ4zcKyb59ekoURzvc5mfQADYC8C4DtwLXufPJ81GzFd6E4C3eFbxkLB4XDehPJZq3SdjkX9W
+      O36E1n9C766JXYsSpZOCSotEIubK/nuWIhJYuYLA8EA84mSFGdEtPyKADtLEmHRmCh5u1skTneN1yhOovwVcHLZwKYGUGo
+      CtpThPc8Z1NG2Hop9EHZemvOSx+AfdkCUI6gAAAA"/>
+  <rect x="260" y="59" width="60" height="66" rx="2" fill="none" stroke="var(--ps-picture-ink)"
+    stroke-width="1.7"/>
+  <rect x="84" y="57" width="58" height="70" fill="var(--ps-picture-part)" fill-opacity=".85"/>
+  <path d="M96.0 92.0L123.0 92.0" fill="none" stroke="var(--ps-picture-face)" stroke-width="2"/>
+  <path d="M131.0 92.0L123.0 96.0L123.0 88.0Z" fill="var(--ps-picture-face)"
+    stroke="var(--ps-picture-face)"/>
+  <text x="54" y="44" font-size="14" text-anchor="middle" fill="var(--ps-picture-ink)">Image 1</text>
+  <text x="172" y="44" font-size="14" text-anchor="middle" fill="var(--ps-picture-ink)">Image 2</text>
+  <text x="290" y="44" font-size="14" text-anchor="middle" fill="var(--ps-picture-ink)">Image 3</text>
+  <path d="M84 136V144H142V136" fill="none" stroke="var(--ps-picture-part)" stroke-width="1.4"/>
+  <text x="113" y="166" font-size="15" text-anchor="middle" fill="var(--ps-picture-part)" font-weight="500">Volume between images</text>
+</svg>

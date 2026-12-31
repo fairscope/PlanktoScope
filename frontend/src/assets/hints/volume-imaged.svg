@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 168" fill="none" stroke-linejoin="round"
+  stroke-linecap="round" font-family="inherit">
+  <path d="M42 84L212 84L212 128L42 128ZM282 20L212 84L212 128L282 64Z"
+    fill="var(--ps-picture-shade)"/>
+  <image width="100" height="75" preserveAspectRatio="none"
+    transform="matrix(1.7 0 -0.9333 0.8533 112 20)"
+    href="data:image/webp;base64,
+      UklGRvICAABXRUJQVlA4IOYCAACwJgCdASp8AR0BPtForlMoJiQioRbYMQAaCWlu4XaxG/N4L8iia1UO8O+vE96SBAgQIE
+      CBAgQIECBAgQIECBAgQIECBAgQIEB91Xx2thOJz6V+dOnTp02I70EwlBGp1sA9WfRowpunA0+2B3KcuXLly9fgeb2OPLyz
+      b2B+WkZQvsnK/OnTp0N15coROoRAhrbA33oenTp06dOnf1Au8TonvSQIECBAgQIECBAgQIECBAgQID4gAdsz/Lm+8CjzZY
+      Ifut9NeJ70kCBAgMZWBuYCG2G9hnjo5P47Ul/eGgQID5bVJgLUgvxOie9I/FKbxPekgJZ9zr8r86dOnQ88T3iRENdlndIL
+      8To7tK/OnTp06dOnTp0K2PUfA1SQeCbQH9U0CBAgQIEB8RgFFgRIgE9uvPGYC1IFLqcuXLly5WAA/v+VjlARcWHgofWH2C
+      yhWg6xQ61dwAkNSWEIk9Tay/X4E/08fjm9tNhJ+Xspjsxixt4mq9sght0lnYd8GnBoDNLYejYjTT5f5kbog6yUEZ943FM+
+      tGmvVzk/7DX/buuxfbBKeJSymvtLG5W4iUVNFVZVDvXz1SSodMZPhE9/stqYfn+G/mrO2+BhN+FXyNHPZoJv6Ow4vB1+np
+      OrhjOKbr49b06sGXnCwAD5rrd9DCZWRx/TaqHMT2SgFGBXhjUC4aSkJmXhpggDAByWZ9oingOdG5nsitqFWfgg6xe2wdgR
+      RFjZ83Vp9bjvuRhq8G0gu4V2opI2pYaFdDxYdH07tKnl7d+njNGadh/m3VZ/KQFULaywQeypFRRqILFTX/0C6sy5ccjAEG
+      xzvYFdhWb/5VPC2aHf/J7ca+dE2zwUcYMWBGR8LcD3QzyBpRA2R8/of4oxnul7cSLVnfihNgMAU63g8frEQa/GiDr3z3xz
+      YZp1DSye7iBMH6HLI0udcRS0Kee2sR7Vn/nMg8MPXsXqq16WUkPuamDs2ojZGLSEoCzUg7L5qAAA"/>
+  <path d="M112 20L282 20L212 84L42 84ZM42 84L212 84L212 128L42 128ZM282 20L212 84L212 128L282 64Z"
+    fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+  <path d="M26.0 106.0L26.0 90.4" fill="none" stroke="var(--ps-picture-part)" stroke-width="2"/>
+  <path d="M26.0 84.0L29.2 90.4L22.8 90.4Z" fill="var(--ps-picture-part)"
+    stroke="var(--ps-picture-part)"/>
+  <path d="M26.0 106.0L26.0 121.6" fill="none" stroke="var(--ps-picture-part)" stroke-width="2"/>
+  <path d="M26.0 128.0L22.8 121.6L29.2 121.6Z" fill="var(--ps-picture-part)"
+    stroke="var(--ps-picture-part)"/>
+  <path d="M20 84H38M20 128H38" fill="none" stroke="var(--ps-picture-part)" stroke-width="1.2"
+    stroke-dasharray="4 3.5"/>
+  <text x="180" y="156" font-size="13.5" text-anchor="middle" fill="var(--ps-picture-part)" font-weight="500">What one image sees, times the number of images</text>
+</svg>

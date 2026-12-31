@@ -1,0 +1,32 @@
+/*
+ * The digits of Poppins, with a set of equal width.
+ *
+ * Poppins has proportional digits only, and no `tnum` feature: `font-variant-numeric: tabular-nums`
+ * alone would do nothing, a running counter would wobble and the digits of a column would not line
+ * up. These two files, made by tools/poppins_digits.py from those of the package, hold the ten
+ * digits twice: as they are in Poppins, and centred in a cell as wide as the zero, for
+ * `tabular-nums` (class `ps-num`, `ps-date`, table cells…).
+ *
+ * They must be declared after the faces of the package (index.css): when two faces of one family
+ * cover the same character, the browser takes the last one.
+ *
+ * SIL Open Font License 1.1, like Poppins: OFL.txt, beside this file.
+ */
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./poppins-digits-400.woff2) format("woff2");
+  unicode-range: U+0030-0039;
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./poppins-digits-500.woff2) format("woff2");
+  unicode-range: U+0030-0039;
+}

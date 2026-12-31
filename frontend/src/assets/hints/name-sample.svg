@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 196" fill="none" stroke-linejoin="round"
+  stroke-linecap="round" font-family="inherit">
+  <path d="M88 86H104V38H118M104 86V134H118" fill="none" stroke="var(--ps-picture-faint)"
+    stroke-width="1.4"/>
+  <path d="M192 38H206V26H222M206 38V66H222M192 134H222" fill="none"
+    stroke="var(--ps-picture-faint)" stroke-width="1.4"/>
+  <rect x="10" y="64" width="78" height="44" rx="6" fill="var(--ps-picture-face)"
+    stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+  <text x="49" y="83" font-size="13" text-anchor="middle" fill="var(--ps-picture-ink)">Baltic</text>
+  <text x="49" y="99" font-size="13" text-anchor="middle" fill="var(--ps-picture-ink)">2026</text>
+  <path d="M122 22.6V45Q122 52 129 52H143Q150 52 150 45V22.6Z" fill="var(--ps-picture-shade)"/>
+  <path d="M122 22.6H150" fill="none" stroke="var(--ps-picture-faint)" stroke-width="1"/>
+  <path d="M118 10H154M122 10V45Q122 52 129 52H143Q150 52 150 45V10" fill="none"
+    stroke="var(--ps-picture-part)" stroke-width="1.7"/>
+  <text x="156" y="42" font-size="13" fill="var(--ps-picture-part)" font-weight="500">S001</text>
+  <path d="M122 118.6V141Q122 148 129 148H143Q150 148 150 141V118.6Z" fill="var(--ps-picture-shade)"/>
+  <path d="M122 118.6H150" fill="none" stroke="var(--ps-picture-faint)" stroke-width="1"/>
+  <path d="M118 106H154M122 106V141Q122 148 129 148H143Q150 148 150 141V106" fill="none"
+    stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+  <text x="156" y="138" font-size="13" fill="var(--ps-picture-ink)">S002</text>
+  <rect x="233" y="6" width="38" height="28" rx="2" fill="var(--ps-picture-face)"
+    stroke="var(--ps-picture-ink)" stroke-width="1.1"/>
+  <rect x="229" y="10" width="38" height="28" rx="2" fill="var(--ps-picture-face)"
+    stroke="var(--ps-picture-ink)" stroke-width="1.1"/>
+  <image x="225" y="14" width="38" height="28" preserveAspectRatio="none"
+    href="data:image/webp;base64,
+      UklGRoQAAABXRUJQVlA4IHgAAABwBQCdASpMADkAPsFgqk8npiQiJNVZaPAYCWkAACoSCII6B7V85zhjsFZTEjnhF3UEaU
+      WAAP7zmZt7/HQ8FVWx6FjHBiIvGapQt2XwSSVs+Zp2AQ0PosDKiBpAQ9aL2RBvvbdwS3E5a7dMx1C1TKzSpXKxzZqAAAA="/>
+  <rect x="225" y="14" width="38" height="28" rx="2" fill="none" stroke="var(--ps-picture-ink)"
+    stroke-width="1.2"/>
+  <text x="284" y="31" font-size="13" fill="var(--ps-picture-ink)">ID 1</text>
+  <rect x="233" y="46" width="38" height="28" rx="2" fill="var(--ps-picture-face)"
+    stroke="var(--ps-picture-ink)" stroke-width="1.1"/>
+  <rect x="229" y="50" width="38" height="28" rx="2" fill="var(--ps-picture-face)"
+    stroke="var(--ps-picture-ink)" stroke-width="1.1"/>
+  <image x="225" y="54" width="38" height="28" preserveAspectRatio="none"
+    href="data:image/webp;base64,
+      UklGRnAAAABXRUJQVlA4IGQAAADwBACdASpMADkAPsFgq04npqQiKBmYiPAYCWkAA+Fp3Zs5odKfhNYbiIUbUrdggAAA/v
+      P2b3Nm0MaHpR91OAAKXyTN3r2LmDwuzJK7duoaUj143L+C4rrmxmwKr3xJ2nxMcIAA"/>
+  <rect x="225" y="54" width="38" height="28" rx="2" fill="none" stroke="var(--ps-picture-ink)"
+    stroke-width="1.2"/>
+  <text x="284" y="71" font-size="13" fill="var(--ps-picture-ink)">ID 2</text>
+  <rect x="233" y="114" width="38" height="28" rx="2" fill="var(--ps-picture-face)"
+    stroke="var(--ps-picture-ink)" stroke-width="1.1"/>
+  <rect x="229" y="118" width="38" height="28" rx="2" fill="var(--ps-picture-face)"
+    stroke="var(--ps-picture-ink)" stroke-width="1.1"/>
+  <image x="225" y="122" width="38" height="28" preserveAspectRatio="none"
+    href="data:image/webp;base64,
+      UklGRn4AAABXRUJQVlA4IHIAAAAQBQCdASpMADkAPsFgrE6npaSiJmiA8BgJaQAAMS/IiUqxcNyHIiF0/r/OG6CPSIQAAP
+      7z9kNbsXD/uqeQvyAEVxJGadpCKoe17ejQIwT4thZiG+ZgDB0aUExmasF7nfFLmjcnb2s8c1b/wAbtLAAAAAA="/>
+  <rect x="225" y="122" width="38" height="28" rx="2" fill="none" stroke="var(--ps-picture-ink)"
+    stroke-width="1.2"/>
+  <text x="284" y="139" font-size="13" fill="var(--ps-picture-ink)">ID 1</text>
+  <text x="49" y="186" font-size="14" text-anchor="middle" fill="var(--ps-picture-ink)">Project</text>
+  <text x="150" y="186" font-size="14" text-anchor="middle" fill="var(--ps-picture-part)" font-weight="500">Samples</text>
+  <text x="262" y="186" font-size="14" text-anchor="middle" fill="var(--ps-picture-ink)">Acquisitions</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 182" fill="none" stroke-linejoin="round"
+  stroke-linecap="round" font-family="inherit">
+  <rect x="4" y="56" width="352" height="72" rx="0" fill="var(--ps-picture-shade)"/>
+  <path d="M4 56H356M4 128H356" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+  <image x="24" y="59" width="60" height="66" preserveAspectRatio="none"
+    href="data:image/webp;base64,
+      UklGRkgBAABXRUJQVlA4IDwBAACQCwCdASp4AIkAPsFgrFCnpaSiorVY+PAYCWkKGFhmBA8FvZlT2UPuNi7llnnOG8XotR
+      I1y0/yw7Ravl0ta4d9iOIF6mu/+diAegqgV9Tz7mCXf9p1AR1A6b5h6867xz+1y2u9AAD+/v40m+YcFNvxzZxyV2U82Frv
+      8zgIOfCIP8lzDg39PSt9j/R/h8KI37yQgtY489iDoIJjNsXKlZJTM6QtX4Qh5U/CDIgbo4XFj+gV2y3D97HdKtbjkmf4Nk
+      mXYF+C/HUQePlRikVJBAfVGVpRxVp31sY8D2HDF5kueM8bLg4d2y5oebggvFYnuCKRZpauuUnyw19BBJS82Mv25nWJ4OSK
+      F2dt7JITFtc3dJCzwn7jwgK0ghCPcMs356WwYiwFJFnFFrilR2JnVNPdTS3EQExl2MFbgAAA"/>
+  <rect x="24" y="59" width="60" height="66" rx="2" fill="none" stroke="var(--ps-picture-ink)"
+    stroke-width="1.7"/>
+  <image x="142" y="59" width="60" height="66" preserveAspectRatio="none"
+    href="data:image/webp;base64,
+      UklGRhIBAABXRUJQVlA4IAYBAACQCwCdASp4AIkAPsFgrlCnpaSiorVYYPAYCWlu4XSRxxfQMoHgBpWWewtQ+xNHGKQ46v
+      WJoma0XFdJy7OHgsZQ+wN8+YXQhkJaDh44masazaWNAy3bLTyvjUbynC8nID+sz+lZAAD+/u5GQYHk8r6yQJ5f+T7AeTNH
+      BW16E57nhgfwCxZeF7negrmv9k8y5F0uaLbfB+lv/fMixm+lMxtUX0xMEZtS6eiYDkid8j8fCCGJQPnhaVzxSYTAxiXiM7
+      exJbcD87Dov1C0ioxFgJbYQJkgIZ/KUJZ80L8NwsUMtEgyEDb851NkvAYJLl+XkqNjuZz0pkrm1Wy64QGXFiinYWKEAAAA"/>
+  <rect x="142" y="59" width="60" height="66" rx="2" fill="none" stroke="var(--ps-picture-ink)"
+    stroke-width="1.7"/>
+  <image x="260" y="59" width="60" height="66" preserveAspectRatio="none"
+    href="data:image/webp;base64,
+      UklGRjABAABXRUJQVlA4ICQBAACQCwCdASp4AIkAPsFgr1CnpaSior1YYPAYCWlu4XSQrO0ELvnH5CJbzJ4N7BVs1E9bV6
+      08pUrQowXbD8DWqjm7ST59jBkHtgMi0HCgW/kmQ7pry0/NDy08rzVp5XmrTxPYHlp4YAD+/uPoOvlVixRx4KDe4loqXRCH
+      UvITwlz+6PblFIwMvISAAAJ4zcKyb59ekoURzvc5mfQADYC8C4DtwLXufPJ81GzFd6E4C3eFbxkLB4XDehPJZq3SdjkX9W
+      O36E1n9C766JXYsSpZOCSotEIubK/nuWIhJYuYLA8EA84mSFGdEtPyKADtLEmHRmCh5u1skTneN1yhOovwVcHLZwKYGUGo
+      CtpThPc8Z1NG2Hop9EHZemvOSx+AfdkCUI6gAAAA"/>
+  <rect x="260" y="59" width="60" height="66" rx="2" fill="none" stroke="var(--ps-picture-ink)"
+    stroke-width="1.7"/>
+  <path d="M180.0 146.0L11.2 146.0" fill="none" stroke="var(--ps-picture-part)" stroke-width="2"/>
+  <path d="M4.0 146.0L11.2 142.4L11.2 149.6Z" fill="var(--ps-picture-part)"
+    stroke="var(--ps-picture-part)"/>
+  <path d="M180.0 146.0L348.8 146.0" fill="none" stroke="var(--ps-picture-part)" stroke-width="2"/>
+  <path d="M356.0 146.0L348.8 149.6L348.8 142.4Z" fill="var(--ps-picture-part)"
+    stroke="var(--ps-picture-part)"/>
+  <text x="180" y="172" font-size="15" text-anchor="middle" fill="var(--ps-picture-part)" font-weight="500">All the water pumped, seen or not</text>
+  <text x="172" y="32" font-size="14" text-anchor="middle" fill="var(--ps-picture-ink)">Only this part is imaged</text>
+  <path d="M54 52V42H290V52M172 52V42" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.2"/>
+</svg>

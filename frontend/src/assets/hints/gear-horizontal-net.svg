@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" fill="none" stroke-linejoin="round"
+  stroke-linecap="round" font-family="inherit">
+  <path
+    d="M4 30q5.0 -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0q5.0
+      -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0V94H4Z" fill="var(--ps-picture-shade)"/>
+  <path
+    d="M4 30q5.0 -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0q5.0
+      -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0" fill="none" stroke="var(--ps-picture-ink)"
+    stroke-width="1.4"/>
+  <g transform="translate(74 30)">
+    <path d="M10.5 -8.4L10.5 -16.5Q10.5 -17.6 11.6 -17.6L26.5 -17.6L30.8 -8.4Z"
+      fill="var(--ps-picture-face)" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+    <path d="M13.0 -15.1H18.1V-11.1H13.0ZM20.5 -15.1H25.1L26.9 -11.1H20.5Z" fill="none"
+      stroke="var(--ps-picture-ink)" stroke-width="1.1"/>
+    <path d="M0.0 -8.4L44.6 -8.4Q42.9 -3.0 38.3 1.9L3.0 1.9Q0.3 1.4 0.0 -8.4Z"
+      fill="var(--ps-picture-face)" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+    <path d="M0.5 -5.7L43.5 -5.7" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.1"/>
+    <path d="M4.1 -8.4L4.1 -20.2L-1.9 -23.8" fill="none" stroke="var(--ps-picture-ink)"
+      stroke-width="1.7"/>
+    <circle cx="-1.9" cy="-23.0" r="0.8" fill="var(--ps-picture-face)"
+      stroke="var(--ps-picture-ink)" stroke-width="1.2"/>
+  </g>
+  <path d="M46.5 30.6L72 6" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+  <g transform="translate(36.0 40.7) rotate(46)">
+    <path d="M-1.0 36.4L-1.0 36.9A1.0 0.2 0 0 0 1.0 36.9L1.0 36.4A1.0 0.2 0 0 1 -1.0 36.4Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.4" fill="var(--ps-picture-face)"/>
+    <path d="M-1.0 36.2L-1.0 36.7A1.0 0.2 0 0 0 1.0 36.7L1.0 36.2A1.0 0.2 0 0 1 -1.0 36.2Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.4" fill="var(--ps-picture-face)"/>
+    <path d="M-0.8 33.6L-0.8 36.2A0.8 0.2 0 0 0 0.8 36.2L0.8 33.6A0.8 0.2 0 0 1 -0.8 33.6Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.4" fill="var(--ps-picture-face)"/>
+    <path d="M-1.1 33.2L-1.1 33.7A1.1 0.2 0 0 0 1.1 33.7L1.1 33.2A1.1 0.2 0 0 1 -1.1 33.2Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.4" fill="var(--ps-picture-face)"/>
+    <path d="M-0.9 32.2L-0.9 33.2A0.9 0.2 0 0 0 0.9 33.2L0.9 32.2A0.9 0.2 0 0 1 -0.9 32.2Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.4" fill="var(--ps-picture-face)"/>
+    <path d="M-1.1 31.9L-1.1 32.3A1.1 0.2 0 0 0 1.1 32.3L1.1 31.9A1.1 0.2 0 0 1 -1.1 31.9Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.4" fill="var(--ps-picture-face)"/>
+    <path d="M-1.3 30.6L-1.3 31.9A1.3 0.3 0 0 0 1.3 31.9L1.3 30.6A1.3 0.3 0 0 1 -1.3 30.6Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.4" fill="var(--ps-picture-face)"/>
+    <path d="M-1.5 29.9L-1.4 30.6A1.4 0.3 0 0 0 1.4 30.6L1.5 29.9A1.5 0.3 0 0 1 -1.5 29.9Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.4" fill="var(--ps-picture-face)"/>
+    <path
+      d="M-6.3 1.6L-6.0 2.8L-5.8 4.0L-5.6 5.2L-5.3 6.4L-5.1 7.6L-4.9 8.7L-4.7 9.9L-4.4 11.1L-4.2
+        12.3L-4.0 13.5L-3.8 14.7L-3.6 15.8L-3.4 17.0L-3.2 18.2L-3.0 19.4L-2.8 20.6L-2.7 21.8L-2.5
+        22.9L-2.3 24.1L-2.2 25.3L-2.0 26.5L-1.8 27.7L-1.7 28.9L-1.5 30.1A1.5 0.3 0 0 0 1.5 30.1L1.5
+        30.1L1.7 28.9L1.8 27.7L2.0 26.5L2.2 25.3L2.3 24.1L2.5 22.9L2.7 21.8L2.8 20.6L3.0 19.4L3.2
+        18.2L3.4 17.0L3.6 15.8L3.8 14.7L4.0 13.5L4.2 12.3L4.4 11.1L4.7 9.9L4.9 8.7L5.1 7.6L5.3 6.4
+        L5.6 5.2L5.8 4.0L6.0 2.8L6.3 1.6A6.3 1.5 0 0 1 -6.3 1.6Z" stroke="var(--ps-picture-ink)"
+      stroke-width="1.4" fill="var(--ps-picture-face)"/>
+    <path d="M-6.5 0.1L-6.3 1.7A6.3 1.5 0 0 0 6.3 1.7L6.5 0.1A6.5 1.6 0 0 1 -6.5 0.1Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.4" fill="var(--ps-picture-face)"/>
+    <ellipse rx="6.5" ry="1.6" fill="var(--ps-picture-shade)" stroke="none"/>
+    <path d="M-6.2 0.3A6.2 1.5 0 0 1 6.2 0.3" stroke="var(--ps-picture-faint)" stroke-width="0.5"
+      fill="none"/>
+    <path d="M-1.3 -1.5L0.0 -13.6" stroke="var(--ps-picture-ink)" stroke-width="0.8" fill="none"/>
+    <ellipse rx="6.5" ry="1.6" stroke="var(--ps-picture-ink)" stroke-width="3.5"/>
+    <path d="M6.1 0.5L0.0 -13.6" stroke="var(--ps-picture-ink)" stroke-width="0.8" fill="none"/>
+    <path d="M-4.8 1.0L0.0 -13.6" stroke="var(--ps-picture-ink)" stroke-width="0.8" fill="none"/>
+    <circle cx="-1.3" cy="-1.5" r="1.3" fill="var(--ps-picture-ink)"/>
+    <circle cx="6.1" cy="0.5" r="1.3" fill="var(--ps-picture-ink)"/>
+    <circle cx="-4.8" cy="1.0" r="1.3" fill="var(--ps-picture-ink)"/>
+    <circle cx="0" cy="-14.0" r="1.7" fill="var(--ps-picture-face)" stroke="var(--ps-picture-ink)"
+      stroke-width="1.1"/>
+  </g>
+</svg>

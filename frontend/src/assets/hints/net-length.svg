@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 204" fill="none" stroke-linejoin="round"
+  stroke-linecap="round" font-family="inherit">
+  <path d="M150 4V10.7" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+  <g transform="translate(150 62) rotate(0)">
+    <path d="M-3.5 129.1L-3.5 130.5A3.5 0.8 0 0 0 3.5 130.5L3.5 129.1A3.5 0.8 0 0 1 -3.5 129.1Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.6" fill="var(--ps-picture-face)"/>
+    <path d="M-3.8 128.2L-3.8 129.9A3.8 0.9 0 0 0 3.8 129.9L3.8 128.2A3.8 0.9 0 0 1 -3.8 128.2Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.6" fill="var(--ps-picture-face)"/>
+    <path d="M-3.0 118.9L-3.0 128.2A3.0 0.7 0 0 0 3.0 128.2L3.0 118.9A3.0 0.7 0 0 1 -3.0 118.9Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.6" fill="var(--ps-picture-face)"/>
+    <path d="M-4.1 117.8L-4.1 119.2A4.1 1.0 0 0 0 4.1 119.2L4.1 117.8A4.1 1.0 0 0 1 -4.1 117.8Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.6" fill="var(--ps-picture-face)"/>
+    <path d="M-3.3 114.2L-3.3 117.8A3.3 0.8 0 0 0 3.3 117.8L3.3 114.2A3.3 0.8 0 0 1 -3.3 114.2Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.6" fill="var(--ps-picture-face)"/>
+    <path d="M-4.1 113.0L-4.1 114.5A4.1 1.0 0 0 0 4.1 114.5L4.1 113.0A4.1 1.0 0 0 1 -4.1 113.0Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.6" fill="var(--ps-picture-face)"/>
+    <path d="M-4.7 108.5L-4.7 113.0A4.7 1.1 0 0 0 4.7 113.0L4.7 108.5A4.7 1.1 0 0 1 -4.7 108.5Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.6" fill="var(--ps-picture-face)"/>
+    <path d="M-5.3 105.9L-5.0 108.5A5.0 1.2 0 0 0 5.0 108.5L5.3 105.9A5.3 1.3 0 0 1 -5.3 105.9Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.6" fill="var(--ps-picture-face)"/>
+    <path
+      d="M-22.3 5.9L-21.5 10.1L-20.7 14.3L-19.8 18.5L-19.0 22.7L-18.2 26.9L-17.4 31.0L-16.6 35.2
+        L-15.8 39.4L-15.0 43.6L-14.3 47.8L-13.5 52.0L-12.8 56.2L-12.1 60.4L-11.5 64.6L-10.8 68.7
+        L-10.2 72.9L-9.5 77.1L-8.9 81.3L-8.3 85.5L-7.7 89.7L-7.2 93.9L-6.6 98.1L-6.0 102.3L-5.5
+        106.4A5.5 1.3 0 0 0 5.5 106.4L5.5 106.4L6.0 102.3L6.6 98.1L7.2 93.9L7.7 89.7L8.3 85.5L8.9
+        81.3L9.5 77.1L10.2 72.9L10.8 68.7L11.5 64.6L12.1 60.4L12.8 56.2L13.5 52.0L14.3 47.8L15.0
+        43.6L15.8 39.4L16.6 35.2L17.4 31.0L18.2 26.9L19.0 22.7L19.8 18.5L20.7 14.3L21.5 10.1L22.3
+        5.9A22.3 5.6 0 0 1 -22.3 5.9Z" stroke="var(--ps-picture-ink)" stroke-width="1.6"
+      fill="var(--ps-picture-face)"/>
+    <path d="M-23.0 0.5L-22.3 6.2A22.3 5.6 0 0 0 22.3 6.2L23.0 0.5A23.0 5.7 0 0 1 -23.0 0.5Z"
+      stroke="var(--ps-picture-ink)" stroke-width="1.6" fill="var(--ps-picture-face)"/>
+    <ellipse rx="23.0" ry="5.7" fill="var(--ps-picture-shade)" stroke="none"/>
+    <path d="M-21.9 1.2A21.9 5.4 0 0 1 21.9 1.2" stroke="var(--ps-picture-faint)" stroke-width="0.6"
+      fill="none"/>
+    <path d="M-4.7 -5.6L0.0 -48.3" stroke="var(--ps-picture-ink)" stroke-width="1.0" fill="none"/>
+    <ellipse rx="23.0" ry="5.7" stroke="var(--ps-picture-ink)" stroke-width="4.2"/>
+    <path d="M21.8 1.7L0.0 -48.3" stroke="var(--ps-picture-ink)" stroke-width="1.0" fill="none"/>
+    <path d="M-17.0 3.8L0.0 -48.3" stroke="var(--ps-picture-ink)" stroke-width="1.0" fill="none"/>
+    <circle cx="-4.7" cy="-5.6" r="1.5" fill="var(--ps-picture-ink)"/>
+    <circle cx="21.8" cy="1.7" r="1.5" fill="var(--ps-picture-ink)"/>
+    <circle cx="-17.0" cy="3.8" r="1.5" fill="var(--ps-picture-ink)"/>
+    <circle cx="0" cy="-49.8" r="2.0" fill="var(--ps-picture-face)" stroke="var(--ps-picture-ink)"
+      stroke-width="1.4"/>
+  </g>
+  <path d="M214.0 127.8L214.0 69.2" fill="none" stroke="var(--ps-picture-part)" stroke-width="2"/>
+  <path d="M214.0 62.0L217.6 69.2L210.4 69.2Z" fill="var(--ps-picture-part)"
+    stroke="var(--ps-picture-part)"/>
+  <path d="M214.0 127.8L214.0 186.4" fill="none" stroke="var(--ps-picture-part)" stroke-width="2"/>
+  <path d="M214.0 193.6L210.4 186.4L217.6 186.4Z" fill="var(--ps-picture-part)"
+    stroke="var(--ps-picture-part)"/>
+  <path d="M179.0 62H222M160 194H222" fill="none" stroke="var(--ps-picture-part)" stroke-width="1.2"
+    stroke-dasharray="4 3.5"/>
+  <text x="228" y="122" font-size="15" fill="var(--ps-picture-part)" font-weight="500">Length, from the</text>
+  <text x="228" y="141" font-size="15" fill="var(--ps-picture-part)" font-weight="500">opening to the</text>
+  <text x="228" y="160" font-size="15" fill="var(--ps-picture-part)" font-weight="500">collector</text>
+</svg>
