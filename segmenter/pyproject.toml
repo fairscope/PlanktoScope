@@ -14,7 +14,6 @@ classifiers = [
 dependencies = [
     "paho-mqtt>=2.1.0,<3",
     "numpy>=2.3.3,<3",
-    "pandas>=2.3.3,<3",
     "loguru>=0.7.3,<0.8",
     "opencv-python-headless>=4.6.0.66,<5",
     "scikit-image>=0.25.2,<0.26",
@@ -43,6 +42,9 @@ build-backend = "hatchling.build"
 
 [tool.ruff]
 line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I"] # the order of the imports
 
 [tool.mypy]
 warn_unused_configs = true

@@ -1,0 +1,5 @@
+sample_project	sample_id	sample_operator	sample_concentrated_sample_volume	sample_total_volume	acq_id	acq_volume	acq_camera_resolution	acq_camera_shutter_speed	object_date	object_lat	object_depth_min	process_pixel	process_1st_operation	process_3rd_operation	process_pixel_applied	sample_ship	acq_comment	object_threshold	object_blur	object_note	object_ok	object_id	img_file_name	img_rank	object_late
+[t]	[t]	[t]	[f]	[f]	[t]	[t]	[t]	[f]	[t]	[f]	[f]	[f]	[t]	[t]	[t]	[t]	[t]	[f]	[f]	[t]	[t]	[t]	[t]	[f]	[t]
+Tara atlantique sud 2021	001	Zoé	100	0.019	001_1	37.50	4056x3040	1	20210122		0	0.75	{'type': 'remove_background', 'parameters': {'type': 'flat'}}	{'type': 'no_op', 'parameters': {}}	True			118.0	1.5		True	a_0	a_0.jpg	1	
+Tara atlantique sud 2021	001	Zoé	100	0.019	001_1	37.50	4056x3040	1	20210122		0	0.75	{'type': 'remove_background', 'parameters': {'type': 'flat'}}	{'type': 'no_op', 'parameters': {}}	True							a_1	a_1.jpg	1	7
+Tara atlantique sud 2021	001	Zoé	100	0.019	001_1	37.50	4056x3040	1	20210122		0	0.75	{'type': 'remove_background', 'parameters': {'type': 'flat'}}	{'type': 'no_op', 'parameters': {}}	True			121.0	3.0	x		a_2	a_2.jpg	1	y

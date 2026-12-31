@@ -7,14 +7,14 @@ segmenter builds, and reads the table back from the archive.
 import zipfile
 
 import numpy as np
-import pandas
 import PIL.Image
 import pytest
 
 from planktoscope.segmenter import ecotaxa
+from tests.ecotaxa_table import read_table
 
 
-def _export(tmp_path, sample_id, acq_id):
+def _export(tmp_path, sample_id, acq_id, **more):
     objects_dir = tmp_path / "objects"
     objects_dir.mkdir()
     objects = []
@@ -32,6 +32,7 @@ def _export(tmp_path, sample_id, acq_id):
         "acq_camera_resolution": [4056, 3040],
         "process_id": "Project_GG45_1",
         "objects": objects,
+        **more,
     }
     archive = tmp_path / "export.zip"
     assert ecotaxa.ecotaxa_export(str(archive), metadata, str(objects_dir), keep_files=True)
@@ -39,9 +40,9 @@ def _export(tmp_path, sample_id, acq_id):
     with zipfile.ZipFile(archive) as zf:
         [tsv_name] = [n for n in zf.namelist() if n.endswith(".tsv")]
         with zf.open(tsv_name) as tsv:
-            table = pandas.read_csv(tsv, sep="\t", header=[0, 1], dtype=str)
-    types = dict(table.columns)
-    table.columns = table.columns.droplevel(1)
+            types, table = read_table(tsv)
+        # The copy kept beside the images is the table of the archive.
+        assert (objects_dir / tsv_name).read_bytes() == zf.read(tsv_name)
     return tsv_name, table, types
 
 
@@ -57,8 +58,8 @@ def _export(tmp_path, sample_id, acq_id):
 def test_sample_is_kept_and_acquisition_is_prefixed(tmp_path, sample_id, acq_id, expected_acq_id):
     _, table, types = _export(tmp_path, sample_id, acq_id)
 
-    assert (table["sample_id"] == sample_id).all()
-    assert (table["acq_id"] == expected_acq_id).all()
+    assert {row["sample_id"] for row in table} == {sample_id}
+    assert {row["acq_id"] for row in table} == {expected_acq_id}
     for column in ("sample_id", "acq_id", "process_export_version"):
         assert types[column] == "[t]"
 
@@ -69,8 +70,8 @@ def test_same_acquisition_id_in_two_samples_stays_unique(tmp_path):
         folder = tmp_path / sample_id
         folder.mkdir()
         _, table, _ = _export(folder, sample_id, "A_001")
-        assert (table["sample_id"] == sample_id).all()
-        acq_ids.append(table["acq_id"].iloc[0])
+        assert {row["sample_id"] for row in table} == {sample_id}
+        acq_ids.append(table[0]["acq_id"])
 
     assert acq_ids == ["S1_A_001", "S2_A_001"]
 
@@ -81,7 +82,7 @@ def test_two_acquisitions_of_one_sample_share_the_sample(tmp_path):
         folder = tmp_path / acq_id
         folder.mkdir()
         _, table, _ = _export(folder, "S1", acq_id)
-        rows.append((table["sample_id"].iloc[0], table["acq_id"].iloc[0]))
+        rows.append((table[0]["sample_id"], table[0]["acq_id"]))
 
     assert rows == [("S1", "S1_1"), ("S1", "S1_2")]
 
@@ -89,15 +90,15 @@ def test_two_acquisitions_of_one_sample_share_the_sample(tmp_path):
 def test_the_only_image_of_an_object_has_rank_0(tmp_path):
     _, table, types = _export(tmp_path, "GG45", "5_2")
 
-    assert table["object_id"].is_unique
-    assert (table["img_rank"] == "0").all()
+    assert len({row["object_id"] for row in table}) == len(table) == 2
+    assert {row["img_rank"] for row in table} == {"0"}
     assert types["img_rank"] == "[f]"
 
 
 def test_export_version_marks_the_layout(tmp_path):
     _, table, _ = _export(tmp_path, "GG45", "5_2")
 
-    assert (table["process_export_version"] == "2").all()
+    assert {row["process_export_version"] for row in table} == {"2"}
 
 
 @pytest.mark.parametrize(
@@ -112,3 +113,12 @@ def test_tsv_file_name_is_unchanged(tmp_path, sample_id, acq_id, tsv_name):
     name, _, _ = _export(tmp_path, sample_id, acq_id)
 
     assert name == tsv_name
+
+
+def test_the_fields_that_people_added_are_text_columns(tmp_path):
+    own = {"sample_temperature_degc": "14.2", "sample_fixative": "Lugol 1%", "sample_station": ""}
+    _, table, types = _export(tmp_path, "GG45", "5_2", **own)
+
+    for column, value in own.items():
+        assert types[column] == "[t]"
+        assert {row[column] for row in table} == {value}

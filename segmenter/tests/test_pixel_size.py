@@ -8,7 +8,6 @@ import math
 
 import pytest
 
-
 # -- Helpers that mirror the segmenter logic without importing hardware deps --
 
 
@@ -26,7 +25,7 @@ def compute_min_esd_pixels(process_min_ESD: float, process_pixel: float | None) 
 
 
 def extract_metadata_scaling(pixel_size_um: float | None) -> tuple[float, float]:
-    """Mirrors _extract_metadata_from_regionprop scaling logic."""
+    """Mirrors _extract_metadata scaling logic."""
     px = pixel_size_um if pixel_size_um and pixel_size_um > 0 else 1.0
     return px, px * px
 
@@ -41,16 +40,11 @@ def metadata_prefix_filter(metadata: dict) -> dict:
     )
 
 
-# -- Magnification presets (mirrors Node-RED acquisition page) --
-
 PRESETS = {
     "high": {"pixel_size": 0.53, "thickness": 100},
     "medium": {"pixel_size": 0.75, "thickness": 300},
     "low": {"pixel_size": 1.34, "thickness": 500},
 }
-
-
-# ── ESD threshold conversion ────────────────────────────────────────────────
 
 
 class TestESDThreshold:
@@ -72,9 +66,6 @@ class TestESDThreshold:
         assert compute_min_esd_pixels(20, None) == 20
 
 
-# ── Measurement scaling ─────────────────────────────────────────────────────
-
-
 class TestMeasurementScaling:
     def test_linear_and_area_scale(self) -> None:
         px, px2 = extract_metadata_scaling(0.75)
@@ -94,9 +85,6 @@ class TestMeasurementScaling:
         px, px2 = extract_metadata_scaling(None)
         assert px == 1.0
         assert px2 == 1.0
-
-
-# ── Metadata prefix filter ──────────────────────────────────────────────────
 
 
 class TestMetadataFilter:
@@ -122,9 +110,6 @@ class TestMetadataFilter:
         assert "acq_id" in filtered
 
 
-# ── EcoTaxa naming ──────────────────────────────────────────────────────────
-
-
 class TestEcoTaxaNaming:
     @staticmethod
     def make_archive_name(project: str, acquisition: str) -> str:
@@ -144,9 +129,6 @@ class TestEcoTaxaNaming:
 
     def test_tsv_missing_project_fallback(self) -> None:
         assert self.make_tsv_name(None, "acq_001") == "Ecotaxa_unknown_project_acq_001.tsv"
-
-
-# ── End-to-end per-magnification ─────────────────────────────────────────────
 
 
 class TestEndToEnd:
