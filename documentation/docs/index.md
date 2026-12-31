@@ -5,15 +5,15 @@ hide:
 
 # PlanktoScope documentation
 
-The PlanktoScope is a portable microscope for plankton, with open-source software. It pumps a water sample through a flow cell, takes images of it, then cuts out each organism and measures it, so that you can count and identify what lives in the water.
+The PlanktoScope is a microscope that you carry to the water. It draws a sample past its lens and photographs the plankton in it, then cuts each organism out of the picture and measures it. It shows you what lives in your lake or along your coast, so that you can count it and give it a name.
 
 !!! info "For the PlanktoScope v3.0 (software v2026.0)"
 
     Another model? Open the software pages of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6/software), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5/software) or the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1/software).
 
-This site covers the PlanktoScope software, version 2026: the dashboard you open in your web browser, the data it produces and how to keep it up to date. The instruction manuals of the instrument are on [fairscope.com](https://www.fairscope.com/docs).
+You drive it from your web browser, on a page called the dashboard. This documentation follows its software, version 2026, from the first start to the pictures and measurements that you take home, and through each update. The instrument itself has [its own manuals](https://www.fairscope.com/docs).
 
-Not sure which software you need? See [Which software for which PlanktoScope](setup/index.md#which-software-for-which-planktoscope).
+If you are not sure which software goes with your PlanktoScope, [look it up by model](setup/index.md#which-software-for-which-planktoscope).
 
 !!! tip "In short"
 
@@ -85,8 +85,10 @@ Not sure which software you need? See [Which software for which PlanktoScope](se
 
 </div>
 
-## About the project
+## Where the PlanktoScope comes from {: #about-the-project }
 
-Plankton are the living things that drift with the currents in oceans, rivers and lakes. Most are too small to see without a microscope. Knowing which plankton live where, and how they change, tells us how healthy the water is.
+From November 2014 to January 2016, 27 sailing crews collect plankton from their own boats for Plankton Planet, a project based in Roscoff, in Brittany. They dry it in a pan on the gas cooker, then post it to the laboratory in a plain envelope. Most of them never see what they have caught.
 
-Most instruments that image plankton are large and expensive. The PlanktoScope aims to be one that anyone can use, anywhere: scientists, but also sailors, fish and shellfish farmers, teachers and students. It is developed in the open by a [community](community/index.md) of users and contributors around the world.
+The PlanktoScope is imagined for them. In January 2018, it is in the middle of the Pacific with Guirec Soudée, who nets plankton and photographs it on board. Since then it has shown the plankton of Lake Geneva, of an estuary in Senegal and of the fjords of Svalbard, at the foot of the glaciers.
+
+FairScope builds it in Morlaix, and others make their own from the open designs of the v2.1 and the v2.5. The software is open source, and it gets better each time someone reports a problem or proposes a change. [Meet the community](community/index.md), or [read the whole story](https://www.fairscope.com/story).

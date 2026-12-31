@@ -1,6 +1,6 @@
 # PlanktoScope Hat Hardware
 
-The PlanktoScope HAT is the electronics board that sits on the Raspberry Pi. It drives the light, the focus, the pump and the fan.
+The PlanktoScope HAT is the electronics board that sits on the Raspberry Pi, the small computer of the instrument. It drives the light, the focus, the pump and the fan.
 
 [Buy the assembled HAT in the FairScope shop](https://www.fairscope.com/shop/201-003-planktoscope-hat-1-3-v2-6-assembled-168). It fits the PlanktoScope v2.6 and v2.5.
 
@@ -24,9 +24,9 @@ The picture shows the HAT 1.3.
 | v2.6 | 1.3, or 1.2 in the first units, built in spring 2023 | `1.2` |
 | v3.0 | 3.3 | `3.3` |
 
-To know which one you have, read the board: `HAT v1.2` or `HAT v1.3` is printed next to the fan.
+To know which one you have, look next to the fan, where `HAT v1.2` or `HAT v1.3` is printed on the board.
 
-`hat_version` is a line of `hardware.json`. The 2026 software knows only the values `1.2` and `3.3`: keep `1.2` for a HAT 1.3. With any other value, the light does not work.
+`hat_version` is a line of `hardware.json`. The 2026 software knows only the values `1.2` and `3.3`, so keep `1.2` for a HAT 1.3. With any other value, the light does not work.
 
 The 2026 software has settings for the v2.6, but do not install v2026.0.1 on it: see [Which software for which PlanktoScope](../../setup/index.md#which-software-for-which-planktoscope).
 
@@ -57,7 +57,7 @@ The LED is controlled through specific software. On the HAT 1.2 and 1.3, its cur
 
 !!! note "The real-time clock is often missing"
 
-    FairScope no longer fits the RV-3028 clock on the board, because the software does not support it. Some PlanktoScope HAT units may have it but that is currently unsupported. The PlanktoScope v3.0 uses the real-time clock of its Raspberry Pi 5, with a backup battery.
+    FairScope no longer fits the RV-3028 clock on the board, because the software does not support it. Some PlanktoScope HATs may still carry one, but the software does not use it. The PlanktoScope v3.0 uses the real-time clock of its Raspberry Pi 5, with a backup battery.
 
 ## What the software uses on the HAT 3.3
 

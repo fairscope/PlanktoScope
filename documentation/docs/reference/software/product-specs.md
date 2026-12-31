@@ -1,6 +1,6 @@
 # Software specifications
 
-What each version of the PlanktoScope OS does and which hardware it runs on, newest first. For the full list of changes, see the [changelog](./changelog.md); for how versions are numbered, see [Version numbers](./release-process.md#version-numbers).
+This page says what each version of the PlanktoScope OS does and which hardware it runs on, from the newest to the oldest. The [changelog](./changelog.md) gives the full list of changes, and [Version numbers](./release-process.md#version-numbers) explains how versions are numbered.
 
 ## v2026.0
 

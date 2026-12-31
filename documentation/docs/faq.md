@@ -6,11 +6,14 @@
 
 ## Can I build one myself?
 
-Yes. The designs are open. The guides list the parts and the assembly steps of the [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit), the [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) and the [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-kit). FairScope sells the v2.6 [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts. A [fablab](https://fablabs.io/labs) or a [hackerspace](https://wiki.hackerspaces.org/List_of_Hacker_Spaces) near you may have the tools and people to help.
+Yes, a [v2.6](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-kit), a [v2.5](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit) or a [v2.1](https://www.fairscope.com/docs/planktoscope-v2-1/v2-1-kit), with guides that list the parts and show how to put them together.
+FairScope sells the v2.6 [as a kit](https://www.fairscope.com/shop/101-005-planktoscope-v2-6-kit-to-assemble-97) with all its parts.
+The designs of the v2.5 and the v2.1 [are open](community/contribute/hardware.md#where-the-files-are), and a [fablab](https://fablabs.io/labs) or a [hackerspace](https://wiki.hackerspaces.org/List_of_Hacker_Spaces) near you may have the tools, and people to help.
+The v3.0 comes assembled.
 
 ## v3.0 or v2.6?
 
-The v3.0 has a screen, runs on USB-C and takes flow cells of 100, 300 and 500 µm. The v2.6 has one flow cell, of 300 µm, and you can assemble it yourself. FairScope [compares the two](https://www.fairscope.com/planktoscope#compare).
+The v3.0 has a screen, runs on USB-C and takes flow cells of 100, 300 and 500 µm, for organisms of very different sizes. The v2.6 has one flow cell, of 300 µm, and you can assemble it yourself. FairScope [compares the two](https://www.fairscope.com/planktoscope#compare).
 
 ## Which software version should I use?
 
@@ -18,7 +21,7 @@ It depends on the model. A PlanktoScope v3.0 runs PlanktoScope OS 2026 and updat
 
 ## What is the Wi-Fi password?
 
-`copepode`. The network is named `PlanktoScope` followed by the name of your machine. On a v2.6 or older, it starts with `pkscope-`. See [Connect](operation/connect.md).
+The password is `copepode`. The network is named `PlanktoScope` followed by the name of your machine, or starts with `pkscope-` on a v2.6 or older. See [Connect](operation/connect.md).
 
 ## Can I use a phone or a tablet?
 
@@ -26,11 +29,11 @@ Yes, with a web browser and 5 GHz Wi-Fi. On an iPad or an iPhone, the live image
 
 ## Can I connect it to my own Wi-Fi?
 
-Not yet: it is asked for in [#886](https://github.com/fairscope/PlanktoScope/issues/886). Use a cable [to your router](operation/connect.md#cable-to-a-router) or [to your computer](operation/connect.md#cable-to-your-computer).
+Not yet, but users have asked for it in [#886](https://github.com/fairscope/PlanktoScope/issues/886). Until then, use a cable [to your router](operation/connect.md#cable-to-a-router) or [to your computer](operation/connect.md#cable-to-your-computer).
 
 ## Do I need an internet connection?
 
-No. The PlanktoScope makes its own Wi-Fi network and everything runs on the machine: acquisition, segmentation and quality control. You need internet only to [update the software](operation/software-upgrades.md) online and to load your data into EcoTaxa.
+No. The PlanktoScope makes its own Wi-Fi network, and the acquisition, the segmentation and the quality control all run on the machine, at sea as on land. You need internet only to [update the software](operation/software-upgrades.md) online and to load your data into EcoTaxa.
 
 ## Can I close the page while it works?
 
@@ -38,7 +41,7 @@ Yes. The acquisition and the segmentation run on the PlanktoScope, not in your b
 
 ## Where are my images?
 
-On the PlanktoScope, until you copy them. See [Get your data out](operation/your-data.md).
+They stay on the PlanktoScope until you delete them. [Get your data out](operation/your-data.md) explains how to copy them to your computer.
 
 ## How do I update the software?
 
@@ -46,7 +49,7 @@ On a v3.0, open the menu of the dashboard, then **Update your PlanktoScope**. Se
 
 ## Does an update erase my data?
 
-On a v3.0, no: your acquisitions are kept. You choose the region and the time zone again: see [After an update](operation/software-upgrades.md#after-an-update). On a v2.6 or older, yes: you write the card again, which erases it. Copy your data first.
+On a v3.0, no. Your acquisitions are kept, and you choose the region and the time zone again, as said in [After an update](operation/software-upgrades.md#after-an-update). On a v2.6 or older, yes, because you write the whole card again. Copy your data first.
 
 ## How do I switch it off?
 
@@ -76,4 +79,4 @@ On a v3.0, the magnification (`high`, `medium` or `low`), the thickness of the f
 
 ## Something does not work. Who can help?
 
-See [Troubleshooting](troubleshooting/index.md). It ends with [where to ask for help](troubleshooting/index.md#ask-for-help) and what to send.
+[Troubleshooting](troubleshooting/index.md) lists the problems met so far, and what to do for each. It ends with [where to ask for help](troubleshooting/index.md#ask-for-help) and what to send.

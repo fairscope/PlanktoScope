@@ -1,0 +1,11 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <h1>Page not found</h1>
+  <p>This page has moved, or it no longer exists. Open what you need:</p>
+  <ul>
+    <li><a href="https://www.fairscope.com/docs">The manuals of the PlanktoScope</a>, on fairscope.com</li>
+    <li><a href="{{ config.site_url or base_url }}">The software documentation</a>, on this site</li>
+    <li><a href="https://www.protocols.io/view/planktoscope-protocol-for-plankton-imaging-bp2l6bq3zgqe/v5">The protocol for plankton imaging</a>, on protocols.io. It replaces the files protocol-v1.pdf to protocol-v4.pdf</li>
+  </ul>
+{% endblock %}

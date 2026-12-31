@@ -1,6 +1,6 @@
 # Set up your PlanktoScope
 
-From the box to the dashboard open in your web browser.
+This page takes you from the closed box to the dashboard of your PlanktoScope, open in your web browser. Begin with the model you have, because each one has its own manual, and they do not all run the same software.
 
 ## Which PlanktoScope do you have?
 
@@ -23,16 +23,16 @@ From the box to the dashboard open in your web browser.
 </div>
 </div>
 
-Not sure? [Hardware versions](../reference/hardware/changelog.md) compares them.
+If you hesitate between two of them, [Hardware versions](../reference/hardware/changelog.md) compares them all.
 
 ## The steps
 
 1. **Switch it on.** A PlanktoScope from FairScope comes with its software installed. For any other, [install the software](software/standard-install.md) first.
 2. **Connect.** [Join its Wi-Fi](../operation/connect.md) from a computer, tablet or phone, and open its dashboard.
-3. **Answer the two first-start questions.** The dashboard asks for your [region and time zone](software/standard-install.md#answer-the-first-start-questions) once.
-4. **[Calibrate the camera](../operation/calibration.md#camera-calibration)** before your first acquisition. The pump and the pixel size of a PlanktoScope from FairScope are already set. After an assembly, a repair or a change of optics, see [when to calibrate](../operation/calibration.md#when-to-calibrate).
+3. **Answer the two first-start questions.** The dashboard asks for your [region and time zone](software/standard-install.md#answer-the-first-start-questions), and it asks only once.
+4. **[Calibrate the camera](../operation/calibration.md#camera-calibration)** before your first acquisition, so that your images can be compared with one another. On a PlanktoScope from FairScope, the pump and the pixel size are already set. After an assembly, a repair or a change of optics, see [when to calibrate](../operation/calibration.md#when-to-calibrate).
 
-You can then do [your first acquisition](../operation/first-acquisition.md).
+Your PlanktoScope is ready. Find some water with plankton in it, and do [your first acquisition](../operation/first-acquisition.md).
 
 ## Which software for which PlanktoScope
 
@@ -51,8 +51,10 @@ To write an image to a card, see [Install the software](software/standard-instal
 
 ## Get a PlanktoScope
 
+There are three ways to get one. They differ above all in the time you give to building it.
+
 | Way | For whom | What to expect |
 | --- | --- | --- |
 | **Buy it assembled** from [FairScope](https://www.fairscope.com/planktoscope-v3) | You want to spend your time on samples | Tested and calibrated, software installed. Its data can be compared with data from other calibrated PlanktoScopes. |
 | **Buy the kit and build a v2.6**: [FairScope](https://www.fairscope.com/planktoscope-v2-6#build) sells it with all its parts | Limited budget, or you want to know how it works | Follow [the assembly guide](https://www.fairscope.com/docs/planktoscope-v2-6/v2-6-assembly). You assemble and troubleshoot it, then [calibrate](../operation/calibration.md) it. |
-| **Make your own** from the open designs | More time than budget, hardware experience | You source every part, mill the case and assemble the electronics. See [Hardware](hardware/index.md). |
+| **Make your own** v2.5 or v2.1 from the [open designs](../community/contribute/hardware.md#where-the-files-are) | More time than budget, hardware experience | You source every part, mill the case and assemble the electronics. See [Hardware](hardware/index.md). |

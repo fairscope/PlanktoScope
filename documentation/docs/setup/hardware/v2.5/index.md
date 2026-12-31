@@ -6,16 +6,16 @@
 
     FairScope has newer guides with drawings: [parts](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-kit), [case](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-cut-case), [assembly](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-assembly).
 
-This page will help you to build the v2.5 hardware for a PlanktoScope.
+This page leads you through the building of a PlanktoScope v2.5, from the kit of parts to the first start.
 
 ## Make an assembly kit
 
-If you do not already have an assembly kit, you will need to [make a kit for yourself](kit/index.md).
+If you do not have a kit of parts yet, begin by [making one yourself](kit/index.md).
 
 ## Assemble a PlanktoScope from a kit
 
-Once you have an assembly kit, you will need to [assemble it](assembly/index.md) into a PlanktoScope.
+When your kit is complete, [assemble it](assembly/index.md) into a PlanktoScope.
 
 ## Next steps
 
-If you assembled your PlanktoScope from a kit provided by FairScope, follow [Start and connect](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-start) to learn how to operate your PlanktoScope. Otherwise, you will first need to [set up the PlanktoScope software](../../software/standard-install.md#which-version-to-install) on the micro-SD card of your PlanktoScope's Raspberry Pi.
+If your kit came from FairScope, [Start and connect](https://www.fairscope.com/docs/planktoscope-v2-5/v2-5-start) shows you how to use your PlanktoScope. Otherwise, begin by [setting up the PlanktoScope software](../../software/standard-install.md#which-version-to-install) on the micro-SD card of its Raspberry Pi.

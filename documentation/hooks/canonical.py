@@ -24,6 +24,7 @@ ON_FAIRSCOPE = {
     "operation/clone-sd.md",
     "operation/connect.md",
     "operation/first-acquisition.md",
+    "operation/image-a-plankton-sample.md",
     "operation/index.md",
     "operation/quality-control.md",
     "operation/sample-collection.md",

@@ -11,6 +11,9 @@ on:
       - 'documentation/**'
       - 'hardware/**'
       - 'CHANGELOG.md'
+      - 'CODE_OF_CONDUCT.md'
+      - 'CONTRIBUTING.md'
+      - 'LICENSE.md'
       - '.github/workflows/documentation-publish.yml'
   workflow_dispatch:
 

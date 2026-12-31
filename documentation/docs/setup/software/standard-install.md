@@ -1,8 +1,8 @@
 # Install the software
 
-If your PlanktoScope came from FairScope, its software is already installed: go to [Connect to your PlanktoScope](../../operation/connect.md).
+If your PlanktoScope came from FairScope, its software is already installed and you can go straight to [Connect to your PlanktoScope](../../operation/connect.md).
 
-For any other, you write the PlanktoScope OS to a micro-SD card, from your computer. A v3.0 keeps its software on an internal SSD: see [Reinstall a v3.0](#reinstall-a-planktoscope-v30).
+For any other, you write the PlanktoScope OS, the system that runs the instrument, to a micro-SD card from your computer. The PlanktoScope then starts from this card. A v3.0 keeps its software on an internal SSD, and has [its own instructions](#reinstall-a-planktoscope-v30) further down.
 
 ## Which version to install
 
@@ -25,11 +25,11 @@ For any other, you write the PlanktoScope OS to a micro-SD card, from your compu
 </div>
 </div>
 
-You do not need to unzip the image.
+Keep the file as it is, without unzipping it.
 
 !!! warning "v2026.0.1 is for the PlanktoScope v3.0 only"
 
-    Do not write it to the card of a v2.6: keep v2025.0.0 until a release announces v2.6 support ([release notes](https://github.com/fairscope/PlanktoScope/releases/tag/v2026.0.1)).
+    A v2.6 keeps v2025.0.0 until a release announces that it supports the v2.6, so do not write v2026.0.1 to its card ([release notes](https://github.com/fairscope/PlanktoScope/releases/tag/v2026.0.1)).
 
 ??? info "File names, other models and test versions"
 
@@ -41,13 +41,13 @@ You do not need to unzip the image.
 
     The same table with the documentation of each model: [Which software for which PlanktoScope](../index.md#which-software-for-which-planktoscope).
 
-    The rest of this documentation describes the 2026 software. The pages for v2025.0.0 are kept with that release: see the [documentation of v2025.0.0](https://github.com/fairscope/PlanktoScope/blob/documentation/v2025.0.0/documentation/docs/index.md).
+    The rest of this documentation describes the 2026 software. The pages written for v2025.0.0 are kept with that release, in the [documentation of v2025.0.0](https://github.com/fairscope/PlanktoScope/blob/documentation/v2025.0.0/documentation/docs/index.md).
 
-    Releases marked "Pre-release" on the [releases page](https://github.com/fairscope/PlanktoScope/releases) are test versions. Use them only if you are ready to report problems. The [software specifications](../../reference/software/product-specs.md) list what each version supports, and the [changelog](../../reference/software/changelog.md) what changed.
+    On the [releases page](https://github.com/fairscope/PlanktoScope/releases), the versions marked "Pre-release" are there to be tested. Use one only if you are ready to report the problems you meet. The [software specifications](../../reference/software/product-specs.md) list what each version supports, and the [changelog](../../reference/software/changelog.md) what changed.
 
 ## What you need
 
-- A micro-SD card. Choose 32 GB or more, to leave room for your data.
+- A micro-SD card of 32 GB or more. The system takes its share, and your images need the rest.
 - A computer with a card reader (a micro-SD to SD or USB adapter may be needed).
 - [Raspberry Pi Imager](https://www.raspberrypi.com/software/), free, for Windows, macOS and Linux.
 
@@ -63,11 +63,11 @@ You do not need to unzip the image.
     ![The Operating System list, with Use custom at the end](../images/install/use-custom.webp)
 
 5. Click **Choose Storage** and select your micro-SD card. Check that it is the card: everything on it will be erased.
-6. Click **Next**. When asked whether to apply OS customisation settings, click **No**. These settings are not needed and wrong ones can stop the PlanktoScope from working.
+6. Click **Next**. When asked whether to apply OS customisation settings, click **No**. The PlanktoScope does not need them, and wrong ones can stop it from working.
 7. Confirm with **Yes**. Writing and checking take several minutes.
 8. When Raspberry Pi Imager says it is finished, eject the card and remove it.
 
-These are screenshots of version 1.8.5, in a drawn window. Other versions can look different.
+The screenshots come from version 1.8.5, in a drawn window. Yours may look different.
 
 ## Start the PlanktoScope
 
@@ -83,11 +83,11 @@ These are screenshots of version 1.8.5, in a drawn window. Other versions can lo
 </div>
 
 1. With the PlanktoScope switched off and unplugged, insert the card into the Raspberry Pi.
-2. Switch the PlanktoScope on and wait a few minutes: the first start is slower than the next ones.
+2. Switch the PlanktoScope on and wait a few minutes. The first start is slower than all the others.
 3. Join its Wi-Fi network. With v2025.0.0, the network is named `pkscope-{machine-name}` and its password is `copepode`.
 4. In your web browser, open [http://192.168.4.1](http://192.168.4.1).
 
-You cannot use the PlanktoScope by plugging a screen into the Raspberry Pi: the PlanktoScope OS has no desktop. You always use it from a web browser on another device.
+A screen plugged into the Raspberry Pi shows nothing you can use, because the PlanktoScope OS has no desktop. The PlanktoScope is always used from the web browser of another device, a computer, a tablet or a phone.
 
 ## Answer the first-start questions
 
@@ -100,21 +100,21 @@ You cannot use the PlanktoScope by plugging a screen into the Raspberry Pi: the 
 | **Region** | The country where you use the PlanktoScope | The Wi-Fi frequencies allowed there |
 | **Timezone** | Your time zone | The local time of the PlanktoScope |
 
-Click **Save Configuration**. The dashboard then opens its home page. This page is shown once.
+Click **Save Configuration**, and the dashboard opens its home page. You will not see the setup page again.
 
 ??? info "How the region works, and how to change it"
 
-    Each country has its own rules for Wi-Fi: which channels may be used, and how strong the signal may be.
-    The PlanktoScope applies the rules of the region you chose at once, then at each start. Until you choose, it uses none in particular.
+    Each country decides which Wi-Fi channels may be used, and how strong the signal may be.
+    The PlanktoScope applies the rules of your region as soon as you choose it, then at each start. Until you choose, it follows none in particular.
 
     To change the region or the time zone, open [http://192.168.4.1/ps/node-red-v2/dashboard/setup](http://192.168.4.1/ps/node-red-v2/dashboard/setup), or add `/ps/node-red-v2/dashboard/setup` to the address of your PlanktoScope. Do it:
 
     - when you take the PlanktoScope to another country;
     - after a [software update](../../operation/software-upgrades.md#after-an-update), which loses the region.
 
-    The time zone changes the local time only: the names of the images stay in UTC. See [Times in your data](../../operation/your-data.md#times-in-your-data).
+    The time zone changes the local time only. The names of the images stay in UTC, whatever you choose. See [Times in your data](../../operation/your-data.md#times-in-your-data).
 
-**With v2025.0.0.** Choose your hardware version.
+**With v2025.0.0.** Choose your hardware version, if the dashboard asks for it.
 
 ![The home page of v2025.0.0 asks for the hardware version](../images/install/first-start-v2025.webp){ width="480" }
 
@@ -122,7 +122,7 @@ The image for the PlanktoScope HAT asks for the hardware version (v2.3, v2.5 or 
 
 ## Reinstall a PlanktoScope v3.0
 
-You rarely need this: to change version, [update from the dashboard](../../operation/software-upgrades.md#update-from-the-dashboard). Reinstall only if the PlanktoScope no longer starts, or if you replaced its SSD.
+You will rarely need this. To change version, [update from the dashboard](../../operation/software-upgrades.md#update-from-the-dashboard). Reinstall only if the PlanktoScope no longer starts, or if you replaced its SSD.
 
 !!! warning "Everything on the SSD is erased"
 
@@ -132,7 +132,7 @@ You need [PlanktoScopeOS-2026.0.1.img.xz](https://github.com/fairscope/PlanktoSc
 
 ### 1. Write the image to the SSD
 
-There are two ways. Opening the PlanktoScope is not described here: ask FairScope first.
+There are two ways, and the second leaves the PlanktoScope closed. Opening it is not described here, so ask FairScope first.
 
 **With a USB adapter for NVMe SSD.** Take the SSD out, plug it into your computer with the adapter, and follow [Write the image to the card](#write-the-image-to-the-card), choosing the SSD in step 5.
 
@@ -173,7 +173,7 @@ There are two ways. Opening the PlanktoScope is not described here: ask FairScop
 
 ### 2. Set the hardware version
 
-The image is the same for every instrument and holds no hardware settings. The first-start page does not ask for the version: until you set it, the pump and the focus do not work.
+The image is the same for every instrument, so it does not know which PlanktoScope it is in. The first-start page does not ask either, and until you set the version, the pump and the focus do not work.
 
 1. Switch the PlanktoScope on and [connect to it](../../operation/connect.md).
 2. Open [http://192.168.4.1/factory](http://192.168.4.1/factory), before you answer the first-start questions.
