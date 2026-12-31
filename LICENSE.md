@@ -20,6 +20,4 @@ Some files come from other projects and keep their own license:
 | --- | --- | --- |
 | `controller/display/e-paper/lib/waveshare_epd/` | Driver of the screen, by Waveshare | [MIT](https://opensource.org/license/mit), in the header of the files |
 | `controller/display/e-paper/pic/Font.ttc` | WenQuanYi Micro Hei font | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
-| `frontend/public/plotly-2.27.0.min.js` | [Plotly.js](https://github.com/plotly/plotly.js) 2.27.0 | MIT |
-| `frontend/public/html2canvas.min.js` | [html2canvas](https://github.com/niklasvh/html2canvas) 1.4.1 | MIT |
 | `documentation/docs/images/readme/function-*.svg` | [Material Design Icons](https://github.com/Templarian/MaterialDesign), recoloured | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
