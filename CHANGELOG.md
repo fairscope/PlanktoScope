@@ -1,11 +1,10 @@
 # Changelog
 
-All notable changes to the PlanktoScope's software will be documented in this file.
+This page records what changed in the PlanktoScope software, version after version, from the newest to the oldest.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project uses [Calendar Versioning](https://calver.org/) with a `YYYY.minor.patch` scheme
-for all releases after `v2.3.0`.
-All dates in this file are given in the [UTC time zone](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).
+Its format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+The releases after `v2.3.0` are numbered by the calendar ([Calendar Versioning](https://calver.org/)), as `YYYY.minor.patch`.
+All the dates are in the [UTC time zone](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).
 
 ## Unreleased
 
