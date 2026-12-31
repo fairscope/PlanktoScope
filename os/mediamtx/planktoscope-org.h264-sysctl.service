@@ -1,0 +1,11 @@
+[Unit]
+Description=Network settings of the live image, for this Raspberry Pi model
+Before=mediamtx.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/PlanktoScope/os/mediamtx/setup_h264_sysctl.sh
+
+# Runs each time mediamtx starts, which does not need it to succeed
+[Install]
+WantedBy=mediamtx.service
