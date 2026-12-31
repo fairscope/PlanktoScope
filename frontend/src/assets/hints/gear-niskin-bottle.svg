@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" fill="none" stroke-linejoin="round"
+  stroke-linecap="round" font-family="inherit">
+  <path
+    d="M4 9q5.0 -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0q5.0
+      -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0V94H4Z" fill="var(--ps-picture-shade)"/>
+  <path
+    d="M4 9q5.0 -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0q5.0
+      -3 10.0 0t10.0 0q5.0 -3 10.0 0t10.0 0" fill="none" stroke="var(--ps-picture-ink)"
+    stroke-width="1.4"/>
+  <g transform="translate(10 17) scale(.8)">
+    <path d="M88 -21V96" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+    <path d="M78 34H88M78 70H88" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+    <rect x="46" y="28" width="32" height="50" rx="3" fill="var(--ps-picture-face)"
+      stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+    <path d="M47 46H77V75a2 2 0 0 1-2 2H49a2 2 0 0 1-2-2z" fill="var(--ps-picture-part)"/>
+    <path d="M50 28V22a4 4 0 0 1 4-4H70a4 4 0 0 1 4 4V28M50 78V84a4 4 0 0 0 4 4H70a4 4 0 0 0 4-4V78"
+      fill="var(--ps-picture-face)" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+    <path d="M46 68H38V73" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+  </g>
+</svg>

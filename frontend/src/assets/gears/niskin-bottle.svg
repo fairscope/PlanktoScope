@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" stroke="var(--ps-picture-line)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M74 4V92M62 32H74M62 66H74"/>
+  <rect x="26" y="24" width="36" height="50" rx="3" fill="var(--ps-picture-face)"/>
+  <path d="M27.500 46H60.500V71A1.500 1.500 0 0 1 59 72.500H29A1.500 1.500 0 0 1 27.500 71z" fill="var(--ps-picture-part)" stroke="none"/>
+  <path d="M30 24V16a4 4 0 0 1 4-4H54a4 4 0 0 1 4 4V24M30 74V82a4 4 0 0 0 4 4H54a4 4 0 0 0 4-4V74" fill="var(--ps-picture-face)"/>
+  <path d="M26 64H16V70"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"
+  stroke="var(--ps-picture-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="60" cy="56" r="34" fill="var(--ps-picture-face)"/>
+  <circle cx="60" cy="56" r="26" fill="var(--ps-picture-shade)" stroke-width="1.4"/>
+  <path d="M54 8h12M60 8v14M87 27l5-5M90 19l5 5"/>
+  <path d="M60 35v3M60 74v3M39 56h3M78 56h3" stroke-width="1.6"/>
+  <path d="M60 56l11-13" stroke-width="3" stroke="var(--ps-picture-part)"/>
+  <circle cx="60" cy="56" r="3" fill="var(--ps-picture-part)" stroke="none"/>
+</svg>

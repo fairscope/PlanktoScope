@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" fill="none" stroke-linejoin="round"
+  stroke-linecap="round" font-family="inherit">
+  <path d="M38 46V68a10 10 0 0 0 20 0V46z" fill="var(--ps-picture-shade)"/>
+  <path d="M38 46h20" fill="none" stroke="var(--ps-picture-faint)" stroke-width="1"/>
+  <path d="M38 12V68a10 10 0 0 0 20 0V12" fill="none" stroke="var(--ps-picture-ink)"
+    stroke-width="1.7"/>
+  <path d="M34 12h28" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+  <path d="M70 32V68a10 10 0 0 0 20 0V32z" fill="var(--ps-picture-shade)"/>
+  <path d="M70 32h20" fill="none" stroke="var(--ps-picture-faint)" stroke-width="1"/>
+  <path d="M70 12V68a10 10 0 0 0 20 0V12" fill="none" stroke="var(--ps-picture-ink)"
+    stroke-width="1.7"/>
+  <path d="M66 12h28" fill="none" stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+  <path d="M22 56H38M58 56H70M90 56H106M22 56V88M106 56V88M18 88H110" fill="none"
+    stroke="var(--ps-picture-ink)" stroke-width="1.7"/>
+</svg>
