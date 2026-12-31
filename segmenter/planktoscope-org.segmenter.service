@@ -8,9 +8,16 @@ Type=simple
 Environment=HOME=/home/pi
 Environment=PLANKTOSCOPE_DATA_PATH=/home/pi/data
 WorkingDirectory=/opt/PlanktoScope/segmenter
-ExecStart=/usr/local/bin/uv run main.py
+ExecStart=/opt/PlanktoScope/segmenter/.venv/bin/python main.py
+# main.py ends normally when its process dies, so on-failure would not see it.
+Restart=always
+RestartSec=5
 User=pi
 Group=pi
+# It takes all the cores: when they are all busy, the camera, the pump and the pages get
+# five times its share (100 for each service by default). Nice= does not count between
+# services.
+CPUWeight=20
 
 [Install]
 WantedBy=multi-user.target

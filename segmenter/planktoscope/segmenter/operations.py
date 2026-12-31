@@ -15,7 +15,8 @@
 # You should have received a copy of the GNU General Public License
 # along with PlanktoScope.  If not, see <http://www.gnu.org/licenses/>.
 
-# Logger library compatible with multiprocessing
+"""The steps that find the objects of an image, and what is measured in their pixels."""
+
 import cv2
 import numpy as np
 from loguru import logger
@@ -25,53 +26,12 @@ __last_threshold_value = None
 
 
 def get_last_threshold_value():
-    """Return the threshold value from the most recent simple_threshold() call."""
+    """The threshold of the last simple_threshold()."""
     return __last_threshold_value
 
 
-def adaptative_threshold(img):
-    """Apply a threshold to a color image to get a mask from it
-    Uses an adaptative threshold with a blocksize of 19 and reduction of 4.
-
-    Args:
-        img (cv2 img): Image to extract the mask from
-
-    Returns:
-        cv2 img: binary mask
-    """
-    # start = time.monotonic()
-    # logger.debug(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
-
-    logger.debug("Adaptative threshold calc")
-    # img_hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
-    img_gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    # ret, mask = cv2.threshold(img_gray, 127, 200, cv2.THRESH_OTSU)
-    mask = cv2.adaptiveThreshold(
-        img_gray,
-        maxValue=255,
-        adaptiveMethod=cv2.ADAPTIVE_THRESH_MEAN_C,
-        thresholdType=cv2.THRESH_BINARY_INV,
-        blockSize=19,  # must be odd
-        C=4,
-    )
-    # mask = 255 - img_tmaskhres
-
-    # logger.debug(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
-    # logger.debug(time.monotonic() - start)
-    # logger.success(f"Threshold used was {ret}")
-    logger.success("Adaptative threshold is done")
-    return mask
-
-
 def simple_threshold(img):
-    """Apply a threshold to a color image to get a mask from it
-
-    Args:
-        img (cv2 img): Image to extract the mask from
-
-    Returns:
-        cv2 img: binary mask
-    """
+    """A mask of the points darker than the background: the triangle method finds the threshold."""
     global __last_threshold_value
 
     logger.debug("Simple threshold calc")
@@ -85,109 +45,49 @@ def simple_threshold(img):
 
 
 def erode(mask):
-    """Erode the given mask with a rectangular kernel of 2x2
-
-    Args:
-        mask (cv2 img): mask to erode
-
-    Returns:
-        cv2 img: binary mask after transformation
-    """
     logger.info("Erode calc")
-    # start = time.monotonic()
-    # logger.debug(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
     kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (2, 2))
     mask_erode = cv2.erode(mask, kernel)
 
-    # logger.debug(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
-    # logger.debug(time.monotonic() - start)
     logger.success("Erode calc")
     return mask_erode
 
 
 def dilate(mask):
-    """Apply a dilate operation to the given mask, with an elliptic kernel of 8x8
-
-    Args:
-        mask (cv2 img): mask to apply the operation on
-
-    Returns:
-        cv2 img: mask after the transformation
-    """
     logger.info("Dilate calc")
-    # start = time.monotonic()
-    # logger.debug(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (8, 8))
     mask_dilate = cv2.dilate(mask, kernel)
 
-    # logger.debug(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
-    # logger.debug(time.monotonic() - start)
     logger.success("Dilate calc")
     return mask_dilate
 
 
 def close(mask):
-    """Apply a close operation to the given mask, with an elliptic kernel of 8x8
-
-    Args:
-        mask (cv2 img): mask to apply the operation on
-
-    Returns:
-        cv2 img: mask after the transformation
-    """
     logger.info("Close calc")
-    # start = time.monotonic()
-    # logger.debug(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (8, 8))
     mask_close = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
 
-    # logger.debug(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
-    # logger.debug(time.monotonic() - start)
     logger.success("Close calc")
     return mask_close
 
 
 def erode2(mask):
-    """Apply an erode operation to the given mask, with an elliptic kernel of 8x8
-
-    Args:
-        mask (cv2 img): mask to apply the operation on
-
-    Returns:
-        cv2 img: mask after the transformation
-    """
     logger.info("Erode calc 2")
-    # start = time.monotonic()
-    # logger.debug(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (8, 8))
     mask_erode_2 = cv2.erode(mask, kernel)
 
-    # logger.debug(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
-    # logger.debug(time.monotonic() - start)
     logger.success("Erode calc 2")
     return mask_erode_2
 
 
-# https://planktoscope.slack.com/archives/C01V5ENKG0M/p1714146253356569
 def remove_previous_mask(mask):
-    """Remove the mask from the previous pass from the given mask
-    The given mask is then saved to be applied to the next pass
-
-    Args:
-        mask (cv2 img): mask to apply the operation on
-
-    Returns:
-        cv2 img: mask after the transformation
-    """
+    """Take out of the mask what was already in the one before."""
     global __mask_to_remove
     if __mask_to_remove is not None:
-        # start = time.monotonic()
-        # np.append(__mask_to_remove, img_erode_2)
-        # logger.debug(time.monotonic() - start)
         mask_and = mask & __mask_to_remove
         mask_final = mask - mask_and
         logger.success("Done removing the previous mask")
@@ -200,61 +100,26 @@ def remove_previous_mask(mask):
 
 
 def no_op(mask):
-    """Return the mask without modifying it.
-
-    This is provided as a quick-and-dirty hack to disable certain steps in the pipeline such as
-    remove_previous_mask, by allowing those steps to be substituted with this no-op step.
-    """
+    """The step that takes the place of remove_previous_mask() when it is not wanted."""
     return mask
 
 
 def reset_previous_mask():
-    """Remove the mask from the previous pass from the given mask
-    The given mask is then saved to be applied to the next pass
-
-    Args:
-        mask (cv2 img): mask to apply the operation on
-
-    Returns:
-        cv2 img: mask after the transformation
-    """
     global __mask_to_remove
     __mask_to_remove = None
 
 
 def calculate_blur(img, mask=None):
-    """Calculate a scale- and contrast-invariant focus measure for an object.
+    """How sharp an object is, higher being sharper; None when it has no edge.
 
-    Higher values indicate a sharper image, lower values indicate more blur.
-
-    The previous metric was the raw Laplacian variance over the bounding-box
-    crop. That metric is biased toward small, high-contrast objects: the edge
-    (high-Laplacian) pixels scale with the object perimeter (~r) while the
-    variance divides by the crop area (~r^2), so the score scales as ~1/r and
-    small objects always look "sharper". It also scales with contrast^2, so a
-    dark, well-focused object can score lower than a faint, blurry one.
-
-    Instead we return the ratio of Laplacian energy to gradient energy over the
-    object's edge band (the standard way scale/contrast invariance is achieved
-    in focus-measure literature, e.g. Pertuz et al. 2013):
-
-        S = sum(Laplacian^2) / sum(|grad I|^2)
-
-    For an edge blurred by a Gaussian of width sigma, |Laplacian| ~ |grad|/sigma,
-    so this ratio scales as ~1/sigma^2 — a direct measure of focus that is
-    independent of object size (both sums run over the same edge pixels) and of
-    contrast (it cancels in the ratio). One extra Sobel pass; cheap on a Pi.
+    The energy of the Laplacian over that of the gradient, on the edges of the object: about
+    1/sigma² for an edge blurred by a Gaussian of width sigma. Both sums run over the same pixels,
+    so it depends neither on the size of the object nor on its contrast, unlike the variance of the
+    Laplacian (Pertuz et al. 2013).
 
     Args:
-        img (cv2 img): Image to calculate blur for (BGR or grayscale).
-        mask (ndarray, optional): Boolean/uint8 object mask aligned with ``img``
-            (e.g. skimage ``region.filled_image``). When given, the measure is
-            restricted to the object's edge band so background corners of the
-            bounding box don't dilute it.
-
-    Returns:
-        float: Focus score (higher = sharper), or None if the image is invalid
-        or contains no measurable edges.
+        img: the object in its box, in colour (BGR) or in grey
+        mask: its pixels, for the background in the corners of the box to be left out
     """
     if img is None or img.size == 0 or img.ndim < 2:
         return None
@@ -268,8 +133,7 @@ def calculate_blur(img, mask=None):
     grad_sq = grad_x * grad_x + grad_y * grad_y
 
     if mask is not None and mask.shape == gray.shape:
-        # Dilate by one pixel so the object boundary — where the focus signal
-        # lives — is included, then keep only that edge band.
+        # One pixel more, to have the whole edge
         band = cv2.dilate(mask.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
         lap = lap[band]
         grad_sq = grad_sq[band]
@@ -278,3 +142,57 @@ def calculate_blur(img, mask=None):
     if edge_energy <= 1e-6:
         return None  # no edges -> focus is undefined for this object
     return float((lap * lap).sum() / edge_energy)
+
+
+# Windows of 15 pixels, where the grey changes by 15 levels at least: the grain of the camera, and
+# the ghost of what is far out of focus, change by less.
+_EDGE_WINDOW = np.ones((15, 15), np.uint8)
+_EDGE_FROM = 15
+# Set on the images that a PlanktoScope v3 took at 21 heights around the focus, and on usual ones
+_SOFT_BELOW = 0.115
+
+
+def is_soft(img, mask):
+    """Whether an object is far out of focus, whatever calculate_blur() says of it.
+
+    calculate_blur() falls as an image gets blurred, then rises: what is left in a very blurred
+    object is the grain of the camera, which is sharp. The slope of its edges goes on falling: it
+    is the part of the height of an edge that one pixel climbs.
+
+    Args:
+        img: the object in its box, in colour (BGR)
+        mask: its pixels
+    """
+    gray = cv2.GaussianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 1.5)
+    grad_x = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3) / 8
+    grad_y = cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3) / 8
+    height = cv2.dilate(gray, _EDGE_WINDOW) - cv2.erode(gray, _EDGE_WINDOW)
+    band = cv2.dilate(mask.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    edges = band & (height >= _EDGE_FROM)
+    if np.count_nonzero(edges) < 10:
+        return True
+    slopes = np.hypot(grad_x[edges], grad_y[edges]) / height[edges]
+    return bool(np.percentile(slopes, 90) < _SOFT_BELOW)
+
+
+# A pixel as clear as the background, once the image is divided by the flat: divide_by_flat()
+# writes 255 for 1.04 times the background.
+_BACKGROUND_LEVEL = 255 / 1.04
+# Absorbance of each of the 256 levels. A black pixel counts as level 1: its own is infinite.
+_ABSORBANCE = np.log10(_BACKGROUND_LEVEL / np.maximum(np.arange(256), 1))
+
+
+def mean_absorbance(bgr_img, mask):
+    """Mean absorbance of an object in the blue, the green and the red channel.
+
+    The absorbance of a pixel is -log10(pixel / background): 0 where the object is as clear as the
+    background, 1 where a tenth of its level is left. These are the levels of the image, which the
+    camera does not make proportional to the light.
+    It is the mean of the absorbances, not the absorbance of the mean colour: clear pixels inside of
+    the outline lower the three values alike, and keep their proportions.
+
+    Args:
+        bgr_img: image of the object, divided by the flat by divide_by_flat()
+        mask: True for the pixels of the object
+    """
+    return _ABSORBANCE[bgr_img[mask]].mean(axis=0)

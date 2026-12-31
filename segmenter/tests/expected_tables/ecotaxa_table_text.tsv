@@ -1,0 +1,8 @@
+sample_project	sample_id	sample_operator	sample_concentrated_sample_volume	sample_total_volume	acq_id	acq_volume	acq_camera_resolution	acq_camera_shutter_speed	object_date	object_lat	object_depth_min	process_pixel	process_1st_operation	process_3rd_operation	process_pixel_applied	acq_list	object_note	object_code	object_mixed	object_id	img_file_name	img_rank
+[t]	[t]	[t]	[f]	[f]	[t]	[t]	[t]	[f]	[t]	[t]	[f]	[f]	[t]	[t]	[t]	[t]	[t]	[t]	[t]	[t]	[t]	[f]
+"Port ""A""	sud"	001	Zoé	100	0.019	001_1	37.50	4056x3040	1	20210122	-21.6167	0	0.75	{'type': 'remove_background', 'parameters': {'type': 'flat'}}	{'type': 'no_op', 'parameters': {}}	True	[1, 2.5, 'x']	"a ""quoted"" word"	007	1	a_0	a_0.jpg	1
+"Port ""A""	sud"	001	Zoé	100	0.019	001_1	37.50	4056x3040	1	20210122	-21.6167	0	0.75	{'type': 'remove_background', 'parameters': {'type': 'flat'}}	{'type': 'no_op', 'parameters': {}}	True	[1, 2.5, 'x']	"a	tab"	1e5	2.5	a_1	a_1.jpg	1
+"Port ""A""	sud"	001	Zoé	100	0.019	001_1	37.50	4056x3040	1	20210122	-21.6167	0	0.75	{'type': 'remove_background', 'parameters': {'type': 'flat'}}	{'type': 'no_op', 'parameters': {}}	True	[1, 2.5, 'x']	"two
+lines
+"	nan	three	a_2	a_2.jpg	1
+"Port ""A""	sud"	001	Zoé	100	0.019	001_1	37.50	4056x3040	1	20210122	-21.6167	0	0.75	{'type': 'remove_background', 'parameters': {'type': 'flat'}}	{'type': 'no_op', 'parameters': {}}	True	[1, 2.5, 'x']	µm, 'é', 🦠	NA	False	a_3	a_3.jpg	1

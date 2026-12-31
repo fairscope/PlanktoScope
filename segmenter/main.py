@@ -16,7 +16,7 @@
 # along with PlanktoScope.  If not, see <http://www.gnu.org/licenses/>.
 import multiprocessing
 import os
-import signal  # for handling SIGINT/SIGTERM
+import signal
 import time
 
 from loguru import logger
@@ -25,7 +25,7 @@ import planktoscope.segmenter
 
 logger.info("Starting the PlanktoScope data processing segmenter!")
 
-run = True  # global variable to enable clean shutdown from stop signals
+run = True
 
 data_path = os.getenv(
     "PLANKTOSCOPE_DATA_PATH", os.path.normpath(os.path.join(os.path.dirname(__file__), "../data"))
@@ -33,7 +33,6 @@ data_path = os.getenv(
 
 
 def handler_stop_signals(signum, _):
-    """This handler simply stop the forever running loop in __main__"""
     global run
     logger.info(f"Received a signal asking to stop {signum}")
     run = False
@@ -48,14 +47,11 @@ if __name__ == "__main__":
 
     export_path = os.path.join(data_path, "export/ecotaxa")
 
-    # create the path!
     os.makedirs(export_path, exist_ok=True)
 
-    # Prepare the event for a graceful shutdown
     shutdown_event = multiprocessing.Event()
     shutdown_event.clear()
 
-    # Starts the segmenter process
     logger.info("Starting the segmenter control process (step 2/2)")
     try:
         segmenter_thread = planktoscope.segmenter.SegmenterProcess(shutdown_event, data_path)
